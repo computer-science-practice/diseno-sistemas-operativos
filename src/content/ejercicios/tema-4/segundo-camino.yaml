@@ -1,0 +1,19 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- tiempo-de-arranque
+enunciado:
+  es: Un arranque tiene dos caminos independientes, de 14 s y 11 s, que se juntan en un último servicio
+    de 2 s. Se puede acortar cualquier servicio en total 5 s, repartidos como se quiera entre los dos
+    caminos. ¿Cuál es el menor tiempo total posible?
+  en: A boot has two independent paths, of 14 s and 11 s, which join in a final 2 s service. Services
+    can be shortened by 5 s in total, shared as desired between the two paths. What is the shortest possible
+    total time?
+casillas:
+- respuesta: 12
+pistas:
+- es: Primero, iguala los dos caminos.
+  en: First, make the two paths equal.
+explicacion:
+  es: Con 3 s, los dos quedan en 11. Con 1 s más en cada uno, en 10. Más 2. Ver [[tiempo-de-arranque]].
+  en: With 3 s, both are at 11. With 1 s more on each, at 10. Plus 2. See [[tiempo-de-arranque]].

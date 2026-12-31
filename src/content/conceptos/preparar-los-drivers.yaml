@@ -1,0 +1,7 @@
+nombre: { es: "Funciones __init", en: "__init functions" }
+tipo: metodo
+definicion:
+  es: "Cada driver apunta su función de preparación; el núcleo las llama por niveles y luego libera su memoria."
+  en: "Each driver registers its set-up function; the kernel calls them by levels and then frees their memory."
+alias: { es: ["__init"], en: ["__init"] }
+relacionados: [orden-de-preparacion]

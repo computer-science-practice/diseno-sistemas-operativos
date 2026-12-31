@@ -1,0 +1,27 @@
+tipo: ordenar
+dificultad: baja
+conceptos:
+- que-carga-el-cargador
+- uefi-y-bios
+enunciado:
+  es: Ordena el arranque de un Linux.
+  en: Put the boot of a Linux in order.
+pasos:
+- es: Firmware
+  en: Firmware
+- es: Cargador
+  en: Loader
+- es: Núcleo
+  en: Kernel
+- es: '`/init` del initramfs'
+  en: '`/init` of the initramfs'
+- es: '`init` de la partición raíz'
+  en: '`init` of the root partition'
+- es: Servicios
+  en: Services
+pistas:
+- es: Cada uno carga al siguiente.
+  en: Each one loads the next.
+explicacion:
+  es: Ver [[que-carga-el-cargador]].
+  en: See [[que-carga-el-cargador]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- que-carga-el-cargador
+enunciado:
+  es: ¿Dónde se ven los parámetros con los que ha arrancado Linux?
+  en: Where can the parameters Linux booted with be seen?
+opciones:
+- texto:
+    es: En `/dev/null`
+    en: In `/dev/null`
+  porque:
+    es: Está siempre vacío.
+    en: It is always empty.
+- texto:
+    es: En `/sbin/init`
+    en: In `/sbin/init`
+  porque:
+    es: Es un programa.
+    en: It is a program.
+- texto:
+    es: En `/etc/passwd`
+    en: In `/etc/passwd`
+  porque:
+    es: Son los usuarios.
+    en: Those are the users.
+- texto:
+    es: En `/proc/cmdline`
+    en: In `/proc/cmdline`
+  correcta: true
+  porque:
+    es: Lo escribe el núcleo.
+    en: The kernel writes it.
+pistas:
+- es: '`/proc` enseña datos del núcleo.'
+  en: '`/proc` shows kernel data.'
+explicacion:
+  es: Ver [[que-carga-el-cargador]].
+  en: See [[que-carga-el-cargador]].

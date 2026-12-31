@@ -1,0 +1,7 @@
+nombre: { es: "Lo que deja el cargador", en: "What the loader leaves" }
+tipo: definicion
+definicion:
+  es: "En la memoria: el núcleo comprimido, el initramfs y una línea de parámetros (`root=`, `init=`, `quiet`…)."
+  en: "In memory: the compressed kernel, the initramfs and a line of parameters (`root=`, `init=`, `quiet`…)."
+alias: { es: ["vmlinuz"], en: ["vmlinuz"] }
+relacionados: [initramfs, uefi-y-bios]

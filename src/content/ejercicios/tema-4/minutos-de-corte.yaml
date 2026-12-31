@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- tiempo-de-arranque
+enunciado:
+  es: Tras un corte de luz, el firmware tarda 6 s, el cargador 2 s, el núcleo 1,5 s y los servicios, que
+    van a la vez, 4 s y 9 s. ¿Cuántos segundos pasan hasta que está todo?
+  en: After a power cut, the firmware takes 6 s, the loader 2 s, the kernel 1.5 s and the services, which
+    run at once, 4 s and 9 s. How many seconds go by until everything is up?
+casillas:
+- respuesta: 18.5
+pistas:
+- es: De los servicios solo cuenta el más lento.
+  en: Only the slowest service counts.
+explicacion:
+  es: 6 + 2 + 1,5 + 9. Ver [[tiempo-de-arranque]].
+  en: 6 + 2 + 1.5 + 9. See [[tiempo-de-arranque]].

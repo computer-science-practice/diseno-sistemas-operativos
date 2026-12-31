@@ -1,0 +1,24 @@
+tipo: ordenar
+dificultad: media
+conceptos:
+- initramfs
+enunciado:
+  es: La raíz está en un disco cifrado. Ordena lo que hace el initramfs.
+  en: The root is on an encrypted disk. Put what the initramfs does in order.
+pasos:
+- es: Cargar el módulo del disco
+  en: Load the disk module
+- es: Pedir la clave y abrir el cifrado
+  en: Ask for the key and open the encryption
+- es: Montar la partición raíz
+  en: Mount the root partition
+- es: Cambiar la raíz a ella
+  en: Switch the root to it
+- es: Ejecutar el `init` de verdad
+  en: Run the real `init`
+pistas:
+- es: Sin driver no se ve ni el disco.
+  en: Without a driver not even the disk can be seen.
+explicacion:
+  es: Ver [[initramfs]].
+  en: See [[initramfs]].

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- unidades-de-systemd
+enunciado:
+  es: '`web` tiene `After=datos`, `datos` tiene `After=registro` y `registro` tiene `After=web`. ¿Qué
+    pasa si se arrancan los tres?'
+  en: '`web` has `After=datos`, `datos` has `After=registro` and `registro` has `After=web`. What happens
+    if all three are started?'
+opciones:
+- texto:
+    es: Empieza `web`, porque es el primero de la lista
+    en: '`web` starts, as it is first in the list'
+  porque:
+    es: Tiene que esperar a `datos`.
+    en: It must wait for `datos`.
+- texto:
+    es: Cada uno arranca dos veces, hasta que cuadra
+    en: Each one starts twice, until it fits
+  porque:
+    es: No se repiten.
+    en: They are not repeated.
+- texto:
+    es: Arrancan los tres a la vez, sin mirar el orden
+    en: All three start at once, ignoring the order
+  porque:
+    es: No es lo que se ha pedido.
+    en: That is not what was requested.
+- texto:
+    es: 'Es un círculo: no hay ningún orden que lo cumpla'
+    en: 'It is a circle: no order can satisfy it'
+  correcta: true
+  porque:
+    es: '`systemd` avisa y quita uno para seguir.'
+    en: '`systemd` warns and drops one in order to go on.'
+pistas:
+- es: Intenta escribir el orden.
+  en: Try to write down the order.
+explicacion:
+  es: Ver [[unidades-de-systemd]].
+  en: See [[unidades-de-systemd]].

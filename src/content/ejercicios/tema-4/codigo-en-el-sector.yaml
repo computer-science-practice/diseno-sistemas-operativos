@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- uefi-y-bios
+enunciado:
+  es: 'El primer sector de un disco con BIOS tiene 512 bytes: el código, 64 bytes de tabla de particiones
+    y 2 de marca final. ¿Cuántos quedan para el código?'
+  en: 'The first sector of a disk with BIOS has 512 bytes: the code, 64 bytes of partition table and 2
+    of final mark. How many are left for the code?'
+casillas:
+- respuesta: 446
+pistas:
+- es: Resta.
+  en: Subtract.
+explicacion:
+  es: 512 − 64 − 2 = 446. Ver [[uefi-y-bios]].
+  en: 512 − 64 − 2 = 446. See [[uefi-y-bios]].

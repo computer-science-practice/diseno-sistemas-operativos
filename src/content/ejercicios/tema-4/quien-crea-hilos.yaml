@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- primeras-tareas
+enunciado:
+  es: ¿Quién crea los hilos del núcleo en Linux?
+  en: Who creates kernel threads in Linux?
+opciones:
+- texto:
+    es: GRUB
+    en: GRUB
+  porque:
+    es: Ya ha acabado su trabajo.
+    en: Its work is already done.
+- texto:
+    es: '`systemd`'
+    en: '`systemd`'
+  porque:
+    es: Crea los servicios, que son programas.
+    en: It creates services, which are programs.
+- texto:
+    es: '`kthreadd`'
+    en: '`kthreadd`'
+  correcta: true
+  porque:
+    es: Es la tarea 2.
+    en: It is task 2.
+- texto:
+    es: La tarea 0
+    en: Task 0
+  porque:
+    es: Solo crea la 1 y la 2.
+    en: It only creates 1 and 2.
+pistas:
+- es: 'Su nombre lo dice: *kernel thread*.'
+  en: 'Its name says so: kernel thread.'
+explicacion:
+  es: Ver [[primeras-tareas]].
+  en: See [[primeras-tareas]].

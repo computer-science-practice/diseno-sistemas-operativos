@@ -1,0 +1,6 @@
+nombre: { es: "initramfs", en: "initramfs" }
+tipo: definicion
+definicion:
+  es: "Sistema mínimo en RAM con los módulos y programas que hacen falta para montar la partición raíz."
+  en: "A minimal system in RAM with the modules and programs needed to mount the root partition."
+relacionados: [panico, que-carga-el-cargador]

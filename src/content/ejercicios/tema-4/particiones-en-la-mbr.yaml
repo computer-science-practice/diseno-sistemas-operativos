@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- uefi-y-bios
+enunciado:
+  es: La tabla de particiones de la MBR ocupa 64 bytes, con 16 por partición. En la GPT caben 128 entradas
+    de 128 bytes. ¿Cuántas particiones caben en la MBR? ¿Cuántos KiB ocupa la tabla de la GPT?
+  en: The MBR partition table takes 64 bytes, 16 per partition. The GPT holds 128 entries of 128 bytes.
+    How many partitions fit in the MBR? How many KiB does the GPT table take?
+casillas:
+- nombre:
+    es: MBR
+    en: MBR
+  respuesta: 4
+- nombre:
+    es: GPT (KiB)
+    en: GPT (KiB)
+  respuesta: 16
+pistas:
+- es: Divide y multiplica.
+  en: Divide and multiply.
+explicacion:
+  es: 64 / 16 = 4 y 128 · 128 = 16.384 bytes. Ver [[uefi-y-bios]].
+  en: 64 / 16 = 4 and 128 · 128 = 16,384 bytes. See [[uefi-y-bios]].

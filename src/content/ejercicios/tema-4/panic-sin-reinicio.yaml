@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- panico
+enunciado:
+  es: Un servidor sin nadie delante tiene un pánico una vez al mes. ¿Qué arregla `panic=10` y qué no?
+  en: A server with nobody in front of it has a panic once a month. What does `panic=10` fix and what
+    does it not?
+opciones:
+- texto:
+    es: Guarda los datos de los programas y los recupera
+    en: It saves the programs' data and restores it
+  porque:
+    es: Se pierden.
+    en: They are lost.
+- texto:
+    es: Vuelve a funcionar solo, pero el fallo sigue ahí
+    en: It works again by itself, but the fault is still there
+  correcta: true
+  porque:
+    es: Hay que buscar la causa en los mensajes.
+    en: The cause must be sought in the messages.
+- texto:
+    es: Pasa a otro núcleo que no tenga ese fallo
+    en: It moves to another kernel without that fault
+  porque:
+    es: Arranca el mismo.
+    en: It boots the same one.
+- texto:
+    es: Evita el pánico, si se detecta con 10 s de adelanto
+    en: It avoids the panic, if detected 10 s ahead
+  porque:
+    es: No lo evita.
+    en: It does not avoid it.
+pistas:
+- es: ¿Qué hace a los 10 segundos?
+  en: What does it do after 10 seconds?
+explicacion:
+  es: Ver [[panico]].
+  en: See [[panico]].

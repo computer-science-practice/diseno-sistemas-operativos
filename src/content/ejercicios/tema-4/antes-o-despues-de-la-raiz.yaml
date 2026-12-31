@@ -1,0 +1,37 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- initramfs
+enunciado:
+  es: La raíz está en un disco cifrado, y su driver es un módulo. Escribe 1 si hace falta en el initramfs
+    y 0 si puede esperar en el disco.
+  en: The root is on an encrypted disk, and its driver is a module. Write 1 if it is needed in the initramfs
+    and 0 if it can wait on the disk.
+columnas:
+- es: Qué
+  en: What
+- es: ¿En el initramfs?
+  en: In the initramfs?
+filas:
+- - es: El módulo de la controladora del disco
+    en: The disk controller's module
+  - ?1
+- - es: El programa que pide la clave del cifrado
+    en: The program that asks for the encryption key
+  - ?1
+- - es: El reproductor de la emisora
+    en: The station's player
+  - ?0
+- - es: El módulo de la tarjeta de sonido
+    en: The sound card's module
+  - ?0
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: ¿Hace falta antes de poder leer la raíz?
+  en: Is it needed before the root can be read?
+explicacion:
+  es: Ver [[initramfs]].
+  en: See [[initramfs]].

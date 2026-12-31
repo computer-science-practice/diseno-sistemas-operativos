@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- orden-de-preparacion
+enunciado:
+  es: 'Cinco piezas: A no necesita nada; B y C necesitan A; D necesita B y C; E necesita A. ¿En cuántos
+    órdenes distintos se pueden preparar, una detrás de otra?'
+  en: 'Five parts: A needs nothing; B and C need A; D needs B and C; E needs A. In how many different
+    orders can they be set up, one after another?'
+casillas:
+- respuesta: 8
+pistas:
+- es: A va la primera. Coloca B, C y D, y mete E donde quepa.
+  en: A goes first. Place B, C and D, and put E wherever it fits.
+explicacion:
+  es: 'B C D o C B D, y E cabe en 4 sitios: 2 · 4 = 8. Ver [[orden-de-preparacion]].'
+  en: 'B C D or C B D, and E fits in 4 places: 2 · 4 = 8. See [[orden-de-preparacion]].'

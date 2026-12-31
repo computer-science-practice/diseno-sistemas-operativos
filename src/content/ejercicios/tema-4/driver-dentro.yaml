@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- initramfs
+enunciado:
+  es: Se compila un núcleo con el driver del disco y el del sistema de archivos dentro, no como módulos.
+    El disco no está cifrado. ¿Hace falta el initramfs?
+  en: A kernel is compiled with the disk driver and the file system driver inside, not as modules. The
+    disk is not encrypted. Is the initramfs needed?
+opciones:
+- texto:
+    es: 'No: ya puede montar la raíz él solo'
+    en: 'No: it can already mount the root by itself'
+  correcta: true
+  porque:
+    es: No hay círculo que romper.
+    en: There is no circle to break.
+- texto:
+    es: 'No: ahora lo monta el firmware'
+    en: 'No: the firmware mounts it now'
+  porque:
+    es: El firmware no monta la raíz.
+    en: The firmware does not mount the root.
+- texto:
+    es: 'Sí: sin él no hay proceso 1'
+    en: 'Yes: without it there is no process 1'
+  porque:
+    es: Se ejecuta el `init` del disco.
+    en: The disk's `init` is run.
+- texto:
+    es: 'Sí: el cargador lo exige siempre'
+    en: 'Yes: the loader always demands it'
+  porque:
+    es: Es opcional.
+    en: It is optional.
+pistas:
+- es: ¿Qué problema resuelve el initramfs?
+  en: What problem does the initramfs solve?
+explicacion:
+  es: Ver [[initramfs]].
+  en: See [[initramfs]].

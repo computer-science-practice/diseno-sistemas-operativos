@@ -1,0 +1,33 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- preparar-los-drivers
+enunciado:
+  es: En los mensajes del núcleo, el número entre corchetes son segundos desde el principio. ¿Cuántos
+    ms ha costado todo el arranque del núcleo, hasta ejecutar el primer programa?
+  en: In the kernel messages, the number in brackets is seconds since the start. How many ms did the whole
+    kernel boot, up to running the first program take?
+casillas:
+- respuesta: 679.822
+figura:
+  codigo:
+    es: '[    0.276522] Trying to unpack rootfs image as initramfs...
+
+      [    0.304133] Freeing initrd memory: 1048K
+
+      [    0.661761] Freeing unused kernel memory: 2176K
+
+      [    0.679822] Run /init as init process'
+    en: '[    0.276522] Trying to unpack rootfs image as initramfs...
+
+      [    0.304133] Freeing initrd memory: 1048K
+
+      [    0.661761] Freeing unused kernel memory: 2176K
+
+      [    0.679822] Run /init as init process'
+pistas:
+- es: Busca el mensaje de empezar y el de acabar. Un segundo son 1000 ms.
+  en: Find the starting message and the ending one. A second is 1000 ms.
+explicacion:
+  es: El núcleo empezó en 0. Ver [[preparar-los-drivers]].
+  en: The kernel started at 0. See [[preparar-los-drivers]].

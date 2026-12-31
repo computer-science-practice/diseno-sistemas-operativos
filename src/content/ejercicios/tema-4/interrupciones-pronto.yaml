@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- orden-de-preparacion
+enunciado:
+  es: ¿Qué pasaría si el núcleo encendiera las interrupciones nada más empezar?
+  en: What would happen if the kernel switched interrupts on right at the start?
+opciones:
+- texto:
+    es: El firmware volvería a tomar el control
+    en: The firmware would take control again
+  porque:
+    es: Ya ha acabado su parte.
+    en: Its part is over.
+- texto:
+    es: 'Nada: el procesador las guarda hasta el final'
+    en: 'Nothing: the processor keeps them until the end'
+  porque:
+    es: Las atiende si están encendidas.
+    en: It serves them if they are on.
+- texto:
+    es: Arrancaría antes, porque se avisa más pronto
+    en: It would boot sooner, as notices come earlier
+  porque:
+    es: Se colgaría.
+    en: It would crash.
+- texto:
+    es: Llegaría una sin función que la atendiera
+    en: One would arrive with no function to serve it
+  correcta: true
+  porque:
+    es: La tabla aún no está rellena.
+    en: The table is not filled in yet.
+pistas:
+- es: ¿Qué lee el procesador al llegar una?
+  en: What does the processor read when one arrives?
+explicacion:
+  es: Ver [[orden-de-preparacion]].
+  en: See [[orden-de-preparacion]].

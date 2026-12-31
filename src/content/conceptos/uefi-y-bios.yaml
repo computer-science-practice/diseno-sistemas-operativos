@@ -1,0 +1,7 @@
+nombre: { es: "BIOS y UEFI", en: "BIOS and UEFI" }
+tipo: definicion
+definicion:
+  es: "BIOS ejecuta el primer sector del disco, con 446 bytes de código. UEFI ejecuta un archivo `.efi` de una partición FAT."
+  en: "BIOS runs the disk's first sector, with 446 bytes of code. UEFI runs an `.efi` file on a FAT partition."
+alias: { es: ["UEFI"], en: ["UEFI"] }
+relacionados: [que-carga-el-cargador, arranque-seguro]

@@ -1,0 +1,30 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- preparar-los-drivers
+enunciado:
+  es: Este programa imita cómo llama el núcleo a las funciones de preparación. ¿Qué escribe?
+  en: This program imitates how the kernel calls the set-up functions. What does it write?
+salida: 'bus
+
+  archivos
+
+  disco
+
+  sonido'
+figura:
+  codigo:
+    es: "struct prep {\n    int nivel;\n    char *nombre;\n};\n\nstruct prep v[4] = {{6, \"disco\"}, {2,\
+      \ \"bus\"}, {5, \"archivos\"}, {6, \"sonido\"}};\n\nint main(void) {\n    for (int n = 0; n <= 7;\
+      \ n++)\n        for (int i = 0; i < 4; i++)\n            if (v[i].nivel == n)\n                printf(\"\
+      %s\\n\", v[i].nombre);\n    return 0;\n}"
+    en: "struct prep {\n    int nivel;\n    char *nombre;\n};\n\nstruct prep v[4] = {{6, \"disco\"}, {2,\
+      \ \"bus\"}, {5, \"archivos\"}, {6, \"sonido\"}};\n\nint main(void) {\n    for (int n = 0; n <= 7;\
+      \ n++)\n        for (int i = 0; i < 4; i++)\n            if (v[i].nivel == n)\n                printf(\"\
+      %s\\n\", v[i].nombre);\n    return 0;\n}"
+pistas:
+- es: Primero los niveles bajos. Dentro de un nivel, por orden del vector.
+  en: Low levels first. Within a level, in array order.
+explicacion:
+  es: Niveles 2, 5, 6 y 6. Ver [[preparar-los-drivers]].
+  en: Levels 2, 5, 6 and 6. See [[preparar-los-drivers]].

@@ -1,0 +1,40 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- tiempo-de-arranque
+enunciado:
+  es: 'Los que no dependen de nadie empiezan en 0. Tiempos: Disco, 2 s; Datos, 3 s (después de Disco);
+    Web, 1 s (después de Datos).'
+  en: 'Those that depend on nobody start at 0. Times: Disk, 2 s; Database, 3 s (after Disk); Website,
+    1 s (after Database).'
+columnas:
+- es: Servicio
+  en: Service
+- es: Empieza
+  en: Starts
+- es: Acaba
+  en: Ends
+filas:
+- - es: Disco
+    en: Disk
+  - ?0
+  - ?2
+- - es: Datos
+    en: Database
+  - ?2
+  - ?5
+- - es: Web
+    en: Website
+  - ?5
+  - ?6
+casillas:
+- texto
+- valor
+- valor
+titulos: true
+pistas:
+- es: Es una cadena.
+  en: It is a chain.
+explicacion:
+  es: Cada uno empieza cuando acaba el último de los que espera. Ver [[tiempo-de-arranque]].
+  en: Each one starts when the last of those it waits for ends. See [[tiempo-de-arranque]].

@@ -1,0 +1,33 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- preparar-los-drivers
+enunciado:
+  es: En los mensajes del núcleo, el número entre corchetes son segundos desde el principio. ¿Cuántos
+    ms ha costado despertar a los demás procesadores?
+  en: In the kernel messages, the number in brackets is seconds since the start. How many ms did waking
+    the other processors take?
+casillas:
+- respuesta: 6.965
+figura:
+  codigo:
+    es: '[    0.045486] smp: Bringing up secondary CPUs ...
+
+      [    0.052451] smp: Brought up 1 node, 2 CPUs
+
+      [    0.205751] clocksource: Switched to clocksource
+
+      [    0.679822] Run /init as init process'
+    en: '[    0.045486] smp: Bringing up secondary CPUs ...
+
+      [    0.052451] smp: Brought up 1 node, 2 CPUs
+
+      [    0.205751] clocksource: Switched to clocksource
+
+      [    0.679822] Run /init as init process'
+pistas:
+- es: Busca el mensaje de empezar y el de acabar. Un segundo son 1000 ms.
+  en: Find the starting message and the ending one. A second is 1000 ms.
+explicacion:
+  es: 0,052451 − 0,045486 s. Ver [[preparar-los-drivers]].
+  en: 0.052451 − 0.045486 s. See [[preparar-los-drivers]].

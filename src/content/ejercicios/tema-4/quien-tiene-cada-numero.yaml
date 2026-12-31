@@ -1,0 +1,30 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- primeras-tareas
+enunciado:
+  es: ¿Qué número tiene cada tarea en Linux?
+  en: What number does each task have in Linux?
+columnas:
+- es: Tarea
+  en: Task
+- es: Número
+  en: Number
+filas:
+- - '`kthreadd`'
+  - ?2
+- - '`systemd`'
+  - ?1
+- - es: La que se ejecuta si no hay nada que hacer
+    en: The one that runs if there is nothing to do
+  - ?0
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: '`init` se crea antes que `kthreadd`.'
+  en: '`init` is created before `kthreadd`.'
+explicacion:
+  es: Ver [[primeras-tareas]].
+  en: See [[primeras-tareas]].

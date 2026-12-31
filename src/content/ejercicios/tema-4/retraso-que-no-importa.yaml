@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- tiempo-de-arranque
+enunciado:
+  es: Disco, 2 s; Datos, 6 s (después de Disco); Red, 3 s; Web, 1 s (después de Datos y Red). ¿Cuántos
+    segundos más puede tardar la red sin retrasar la web?
+  en: Disk, 2 s; Database, 6 s (after Disk); Network, 3 s; Website, 1 s (after Database and Network).
+    How many more seconds can the network take without delaying the website?
+casillas:
+- respuesta: 5
+pistas:
+- es: ¿Cuándo está lista la base de datos?
+  en: When is the database ready?
+explicacion:
+  es: Los datos acaban en 8 y la red en 3. Ver [[tiempo-de-arranque]].
+  en: The database ends at 8 and the network at 3. See [[tiempo-de-arranque]].

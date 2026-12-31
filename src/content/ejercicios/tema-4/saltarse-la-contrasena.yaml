@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- que-carga-el-cargador
+- arranque-seguro
+enunciado:
+  es: Un ordenador tiene arranque seguro, pero el disco sin cifrar y el menú del cargador abierto. ¿Puede
+    alguien con teclado leer los archivos de otro?
+  en: A computer has Secure Boot, but an unencrypted disk and an open loader menu. Can someone at the
+    keyboard read another person's files?
+opciones:
+- texto:
+    es: 'Sí: con `init=/bin/bash`, el núcleo firmado le da un *shell*'
+    en: 'Yes: with `init=/bin/bash`, the signed kernel gives them a shell'
+  correcta: true
+  porque:
+    es: No ha cambiado ninguna pieza firmada.
+    en: No signed part was changed.
+- texto:
+    es: Sí, pero solo si antes quita el núcleo
+    en: Yes, but only by removing the kernel first
+  porque:
+    es: No le hace falta.
+    en: There is no need.
+- texto:
+    es: 'No: el arranque seguro cifra también los archivos'
+    en: 'No: Secure Boot also encrypts the files'
+  porque:
+    es: Solo comprueba firmas.
+    en: It only checks signatures.
+- texto:
+    es: 'No: `init=` solo lo puede cambiar root'
+    en: 'No: only root can change `init=`'
+  porque:
+    es: Aún no hay usuarios.
+    en: There are no users yet.
+pistas:
+- es: ¿Qué comprueba el arranque seguro y qué no?
+  en: What does Secure Boot check and what not?
+explicacion:
+  es: Ver [[que-carga-el-cargador]].
+  en: See [[que-carga-el-cargador]].

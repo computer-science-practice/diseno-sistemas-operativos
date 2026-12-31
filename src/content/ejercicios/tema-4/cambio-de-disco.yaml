@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- panico
+- initramfs
+enunciado:
+  es: Se pasa el disco de la emisora a otro ordenador con otra controladora. GRUB sale, el núcleo empieza
+    y acaba en "Unable to mount root fs". ¿Qué es lo más probable?
+  en: The station's disk is moved to another computer with a different controller. GRUB appears, the kernel
+    starts and ends in "Unable to mount root fs". What is most likely?
+opciones:
+- texto:
+    es: Falta el programa `/sbin/init` en la partición raíz
+    en: The program `/sbin/init` is missing from the root partition
+  porque:
+    es: No se ha llegado a montarla.
+    en: It never got mounted.
+- texto:
+    es: El initramfs no lleva el driver de la controladora nueva
+    en: The initramfs does not carry the new controller's driver
+  correcta: true
+  porque:
+    es: El cargador usaba el firmware para leer el disco; el núcleo, no.
+    en: The loader used the firmware to read the disk; the kernel does not.
+- texto:
+    es: El firmware es más antiguo que el núcleo de Linux
+    en: The firmware is older than the Linux kernel
+  porque:
+    es: El núcleo ha empezado bien.
+    en: The kernel started well.
+- texto:
+    es: El disco se ha borrado al cambiarlo de sitio
+    en: The disk was erased when it was moved
+  porque:
+    es: GRUB se ha leído de él.
+    en: GRUB was read from it.
+pistas:
+- es: ¿Cómo lee el disco el cargador? ¿Y el núcleo?
+  en: How does the loader read the disk? And the kernel?
+explicacion:
+  es: Ver [[panico]].
+  en: See [[panico]].

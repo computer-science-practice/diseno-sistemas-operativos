@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- panico
+enunciado:
+  es: ¿Qué es un pánico del núcleo?
+  en: What is a kernel panic?
+opciones:
+- texto:
+    es: Demasiados procesos a la vez
+    en: Too many processes at once
+  porque:
+    es: '`fork` devolvería un error.'
+    en: '`fork` would return an error.'
+- texto:
+    es: Un programa que falla y se cierra
+    en: A program that fails and closes
+  porque:
+    es: Eso es normal, y el núcleo sigue.
+    en: That is normal, and the kernel goes on.
+- texto:
+    es: Un aviso de poca batería
+    en: A low battery warning
+  porque:
+    es: No tiene que ver.
+    en: It is unrelated.
+- texto:
+    es: 'El núcleo se detiene: no puede seguir'
+    en: 'The kernel stops: it cannot go on'
+  correcta: true
+  porque:
+    es: Hay que reiniciar.
+    en: A restart is needed.
+pistas:
+- es: Es lo más grave que le puede pasar.
+  en: It is the most serious thing that can happen to it.
+explicacion:
+  es: Ver [[panico]].
+  en: See [[panico]].

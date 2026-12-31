@@ -1,0 +1,202 @@
+---
+title: 'Tema 4. El arranque'
+description: 'Del botón de encendido al primer proceso: firmware, cargador, preparación del núcleo, initramfs y servicios.'
+sidebar:
+  label: '4. El arranque'
+  order: 4
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+Se ha ido la luz en Radio Marejada. Al volver, el ordenador tiene que pasar de no tener nada en la memoria a emitir música. Los pasos generales se vieron en [[sistemas-operativos/arranque|Sistemas Operativos]]. Aquí se mira qué hace cada uno, en qué orden y por qué.
+
+## Antes del núcleo
+
+<Explica concepto="uefi-y-bios">
+
+
+El firmware tiene que encontrar en el disco el cargador de arranque. Hay dos formas:
+
+| | BIOS (antigua) | UEFI (actual) |
+|---|---|---|
+| Qué lee | El **primer sector** del disco | Un **archivo** `.efi` |
+| Dónde | 512 bytes, acabados en 0x55 y 0xAA | En una partición FAT, la **ESP** |
+| Tamaño | 446 bytes para el código | El que haga falta |
+| Tabla de particiones | MBR: como mucho 4 primarias y 2 TiB | GPT: 128 particiones y discos enormes |
+
+En 446 bytes no cabe un cargador completo. Por eso, con BIOS, ese trozo solo sirve para cargar otro mayor.
+
+
+
+</Explica>
+
+<Explica concepto="arranque-seguro">
+
+
+Si alguien cambia el cargador, controla todo lo que viene detrás. El **arranque seguro** (*Secure Boot*) de UEFI lo evita: el firmware solo ejecuta programas **firmados** con una clave que conoce. El cargador comprueba la firma del núcleo, y el núcleo, la de sus módulos.
+
+Es una cadena: cada eslabón comprueba el siguiente **antes** de cederle el paso. Si se rompe uno, los de detrás no valen.
+
+
+</Explica>
+
+<Explica concepto="que-carga-el-cargador">
+
+
+El cargador (GRUB, por ejemplo) deja en la memoria tres cosas y salta al núcleo:
+
+1. La **imagen del núcleo**, `vmlinuz`. Está comprimida, y lo primero que hace es descomprimirse.
+2. El **initramfs**, un archivo con un sistema mínimo.
+3. Los **parámetros**: una línea de texto.
+
+| Parámetro | Para qué |
+|---|---|
+| `root=/dev/sda2` | Dónde está la partición raíz |
+| `ro` | Montarla de solo lectura al principio |
+| `quiet` | Escribir menos mensajes |
+| `init=/bin/bash` | Usar otro programa como primer proceso |
+
+Con el sistema en marcha se ven en `/proc/cmdline`.
+
+**Ejemplo.** Se ha olvidado la contraseña de root. Quien pueda tocar el teclado al arrancar puede poner `init=/bin/bash` y tener un *shell* de root. Por eso, si alguien tiene el ordenador delante, los permisos de los archivos no bastan: hay que cifrar el disco.
+
+
+</Explica>
+
+## El núcleo se prepara
+
+<Explica concepto="orden-de-preparacion">
+
+
+Al empezar, el núcleo no tiene nada: ni reparto de memoria, ni reloj, ni procesos. En Linux, la función `start_kernel`, en `init/main.c`, llama a unas cien, una detrás de otra. Cada pieza va **detrás de las que necesita**:
+
+1. Interrupciones apagadas.
+2. Memoria: qué trozos hay y quién los usa.
+3. Tabla de interrupciones y excepciones.
+4. Reparto de memoria: a partir de aquí se puede pedir.
+5. Planificador.
+6. Relojes y temporizadores.
+7. Se **encienden las interrupciones**.
+8. Primeras tareas.
+
+Encenderlas antes sería un desastre: llegaría un aviso sin función que lo atendiera.
+
+Todo esto lo hace **un solo procesador**. Los demás están parados hasta que el primero los despierta, uno a uno.
+
+
+</Explica>
+
+<Explica concepto="primeras-tareas">
+
+
+El código que arranca se convierte en la tarea **0**. No la crea nadie. Ella crea otras dos:
+
+| Número | Nombre | Qué es |
+|---|---|---|
+| 0 | `swapper` | La tarea que se ejecuta cuando no hay nada que hacer |
+| 1 | `init` | Empieza en el núcleo y se convierte en el primer programa |
+| 2 | `kthreadd` | Crea todos los demás hilos del núcleo |
+
+Se crea antes la 1 que la 2 para que le toque ese número. Hay una tarea 0 por procesador, y `ps` no la enseña.
+
+
+</Explica>
+
+<Explica concepto="preparar-los-drivers">
+
+
+Cada driver tiene una función de preparación. No están en una lista escrita a mano: cada archivo apunta la suya con una macro, y el enlazador las junta por niveles. El núcleo las recorre por orden: primero las que preparan los buses, luego las de los sistemas de archivos, luego las de los dispositivos.
+
+Esas funciones se marcan con `__init`. **Solo hacen falta una vez**, así que el núcleo las pone juntas y, al acabar, libera su memoria. En un Linux pequeño se lee al arrancar:
+
+```text
+[    0.661761] Freeing unused kernel memory: 2176K
+[    0.679822] Run /init as init process
+```
+
+El número entre corchetes son los segundos desde que empezó el núcleo. `dmesg` enseña todos estos mensajes.
+
+
+</Explica>
+
+## Llegar al disco
+
+<Explica concepto="initramfs">
+
+
+Para montar la partición raíz hace falta el driver de su disco. Pero ese driver puede ser un módulo, y los módulos están… **en la partición raíz**. Si además está cifrada o en red, hay que hacer más cosas antes de poder leerla.
+
+El **initramfs** rompe el círculo. Es un archivo con unos pocos programas y módulos que el cargador ya ha dejado en la memoria. El núcleo lo descomprime en un sistema de archivos en RAM y ejecuta su `/init`. Este:
+
+1. carga los módulos necesarios;
+2. abre el disco cifrado, si lo está;
+3. monta la partición raíz de verdad;
+4. cambia a ella y ejecuta el `init` de verdad, **sin crear otro proceso**: sigue siendo el 1.
+
+
+</Explica>
+
+<Explica concepto="panico">
+
+
+Si el núcleo no puede seguir, se detiene con un **pánico** (*kernel panic*). En el arranque hay dos muy conocidos:
+
+- `Unable to mount root fs`: no encuentra la partición raíz. Suele ser un `root=` mal puesto, o que falta un driver en el initramfs.
+- `No working init found`: la ha montado, pero no hay ningún programa que ejecutar.
+
+También hay pánico si acaba el proceso 1.
+
+Con `panic=10` el ordenador se reinicia solo a los 10 segundos. Es útil en un servidor sin nadie delante.
+
+
+</Explica>
+
+## Los servicios
+
+<Explica concepto="unidades-de-systemd">
+
+
+El proceso 1 pone en marcha lo demás. En `systemd`, cada servicio se describe en un archivo, su **unidad**:
+
+```text
+[Unit]
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/local/bin/emisora
+Restart=on-failure
+```
+
+- `After=` dice el **orden**: empieza después de eso.
+- `Wants=` y `Requires=` dicen la **necesidad**: hay que poner eso en marcha también. Con `Requires=` y `After=` juntos, si aquello falla, este no empieza.
+- `Restart=on-failure`: si acaba mal, se vuelve a arrancar.
+
+Orden y necesidad son cosas distintas. Con `Requires=` y sin `After=`, los dos empiezan a la vez.
+
+
+</Explica>
+
+<Explica concepto="tiempo-de-arranque">
+
+
+Los servicios que no dependen unos de otros arrancan **a la vez**. El tiempo total no es la suma, sino el del **camino más largo**. Se calcula así: cada uno empieza cuando acaba el último de los que espera.
+
+**Ejemplo.** Red: 3 s. Disco: 2 s. Base de datos: 4 s, después del disco. Emisora: 1 s, después de la red y de la base de datos.
+
+| | Empieza | Acaba |
+|---|---|---|
+| Red | 0 | 3 |
+| Disco | 0 | 2 |
+| Base de datos | 2 | 6 |
+| Emisora | 6 | 7 |
+
+En total 7 s, y no 10. Acelerar la red no serviría de nada: no está en el camino más largo.
+
+
+
+</Explica>
+
+## Para practicar
+
+Los ejercicios de este tema ordenan el arranque, buscan por qué no arranca un ordenador y calculan cuánto tardan los servicios.

@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- que-carga-el-cargador
+enunciado:
+  es: Se quiere un *shell* sin pasar por los servicios. ¿Qué hay que añadir a los parámetros del núcleo?
+  en: A shell is wanted without going through the services. What must be added to the kernel parameters?
+figura:
+  codigo:
+    es: root=/dev/sda2 ro ____
+    en: root=/dev/sda2 ro ____
+opciones:
+- texto:
+    es: '`quiet`'
+    en: '`quiet`'
+  porque:
+    es: Solo quita mensajes.
+    en: It only removes messages.
+- texto:
+    es: '`panic=0`'
+    en: '`panic=0`'
+  porque:
+    es: Dice cuándo reiniciar.
+    en: It says when to restart.
+- texto:
+    es: '`root=/bin/bash`'
+    en: '`root=/bin/bash`'
+  porque:
+    es: '`root=` es la partición raíz.'
+    en: '`root=` is the root partition.'
+- texto:
+    es: '`init=/bin/bash`'
+    en: '`init=/bin/bash`'
+  correcta: true
+  porque:
+    es: Ese programa será el proceso 1.
+    en: That program will be process 1.
+pistas:
+- es: Hay que cambiar el primer programa.
+  en: The first program must be changed.
+explicacion:
+  es: Ver [[que-carga-el-cargador]].
+  en: See [[que-carga-el-cargador]].

@@ -1,0 +1,34 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- arranque-seguro
+enunciado:
+  es: 'Con arranque seguro, un atacante cambia la pieza indicada, sin poder firmarla. ¿Quién lo detecta?
+    F: firmware. C: cargador. N: núcleo.'
+  en: 'With Secure Boot, an attacker changes the given part, without being able to sign it. Who detects
+    it? F: firmware. C: loader ("cargador"). N: kernel ("núcleo").'
+columnas:
+- es: Pieza cambiada
+  en: Changed part
+- es: Quién
+  en: Who
+filas:
+- - es: El cargador
+    en: The loader
+  - ?F
+- - es: El núcleo
+    en: The kernel
+  - ?C
+- - es: Un módulo
+    en: A module
+  - ?N
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: Cada uno comprueba el siguiente.
+  en: Each one checks the next.
+explicacion:
+  es: Ver [[arranque-seguro]].
+  en: See [[arranque-seguro]].

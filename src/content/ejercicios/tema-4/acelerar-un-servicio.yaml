@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- tiempo-de-arranque
+enunciado:
+  es: Disco, 3 s; Datos, 7 s (después de Disco); Red, 8 s; Web, 4 s (después de Datos y Red). Se consigue
+    que la base de datos tarde 2 s en lugar de 7. ¿Cuántos segundos se gana en total?
+  en: Disk, 3 s; Database, 7 s (after Disk); Network, 8 s; Website, 4 s (after Database and Network).
+    The database is made to take 2 s instead of 7. How many seconds are gained in total?
+casillas:
+- respuesta: 2
+pistas:
+- es: El camino más largo puede cambiar.
+  en: The longest path may change.
+explicacion:
+  es: 'Antes, 14 por el disco y los datos. Ahora manda la red: 12. Ver [[tiempo-de-arranque]].'
+  en: 'Before, 14 through the disk and the database. Now the network rules: 12. See [[tiempo-de-arranque]].'

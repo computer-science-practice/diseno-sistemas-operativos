@@ -1,0 +1,20 @@
+tipo: ordenar
+dificultad: media
+conceptos:
+- arranque-seguro
+enunciado:
+  es: Ordena la cadena del arranque seguro.
+  en: Put the Secure Boot chain in order.
+pasos:
+- es: El firmware comprueba el cargador
+  en: The firmware checks the loader
+- es: El cargador comprueba el núcleo
+  en: The loader checks the kernel
+- es: El núcleo comprueba un módulo
+  en: The kernel checks a module
+pistas:
+- es: Quien va a ceder el paso comprueba antes.
+  en: Whoever is about to hand over checks first.
+explicacion:
+  es: Ver [[arranque-seguro]].
+  en: See [[arranque-seguro]].

@@ -1,0 +1,6 @@
+nombre: { es: "Unidades de systemd", en: "systemd units" }
+tipo: definicion
+definicion:
+  es: "`After=` es el orden. `Wants=` y `Requires=`, la necesidad. Son independientes."
+  en: "`After=` is the order. `Wants=` and `Requires=`, the need. They are independent."
+relacionados: [tiempo-de-arranque]

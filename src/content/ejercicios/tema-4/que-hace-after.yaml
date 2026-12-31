@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- unidades-de-systemd
+enunciado:
+  es: ¿Qué dice `After=red.service` en una unidad?
+  en: What does `After=red.service` say in a unit?
+opciones:
+- texto:
+    es: Que pone en marcha `red`
+    en: That it starts `red`
+  porque:
+    es: Eso es `Wants=` o `Requires=`.
+    en: That is `Wants=` or `Requires=`.
+- texto:
+    es: Que se ejecuta una vez al día
+    en: That it runs once a day
+  porque:
+    es: No tiene que ver con la hora.
+    en: It has nothing to do with the time.
+- texto:
+    es: Que empieza después de `red`
+    en: That it starts after `red`
+  correcta: true
+  porque:
+    es: Es solo el orden.
+    en: It is only the order.
+- texto:
+    es: Que para `red` al empezar
+    en: That it stops `red` on starting
+  porque:
+    es: No la para.
+    en: It does not stop it.
+pistas:
+- es: '*After* es "después de".'
+  en: Think of the order.
+explicacion:
+  es: Ver [[unidades-de-systemd]].
+  en: See [[unidades-de-systemd]].

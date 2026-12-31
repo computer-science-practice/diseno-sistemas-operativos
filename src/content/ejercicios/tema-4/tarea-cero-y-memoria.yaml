@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- primeras-tareas
+- orden-de-preparacion
+enunciado:
+  es: ¿Por qué la tarea 0 no se puede crear con el mismo código que las demás?
+  en: Why can task 0 not be created with the same code as the others?
+opciones:
+- texto:
+    es: Ese código necesita memoria y una tarea de la que copiar
+    en: That code needs memory and a task to copy from
+  correcta: true
+  porque:
+    es: Al empezar no hay ni una cosa ni la otra.
+    en: At the start there is neither.
+- texto:
+    es: Porque su número es 0, y ese código empieza en 1
+    en: Because its number is 0, and that code starts at 1
+  porque:
+    es: Eso es una consecuencia.
+    en: That is a consequence.
+- texto:
+    es: Porque se ejecuta en modo usuario desde el principio
+    en: Because it runs in user mode from the start
+  porque:
+    es: Siempre está en el núcleo.
+    en: It is always in the kernel.
+- texto:
+    es: Porque la crea el cargador antes de saltar al núcleo
+    en: Because the loader creates it before jumping to the kernel
+  porque:
+    es: El cargador no sabe de tareas.
+    en: The loader knows nothing about tasks.
+pistas:
+- es: ¿Qué hace falta para duplicar algo?
+  en: What is needed to duplicate something?
+explicacion:
+  es: Ver [[primeras-tareas]].
+  en: See [[primeras-tareas]].

@@ -1,0 +1,26 @@
+tipo: ordenar
+dificultad: alta
+conceptos:
+- orden-de-preparacion
+enunciado:
+  es: Ordena lo que hace el núcleo al prepararse.
+  en: Put in order what the kernel does to get ready.
+pasos:
+- es: Mirar qué memoria hay
+  en: See what memory there is
+- es: Rellenar la tabla de excepciones
+  en: Fill in the exception table
+- es: Preparar el planificador
+  en: Set up the scheduler
+- es: Preparar los temporizadores
+  en: Set up the timers
+- es: Encender las interrupciones
+  en: Switch interrupts on
+- es: Crear las tareas 1 y 2
+  en: Create tasks 1 and 2
+pistas:
+- es: Las interrupciones, cuando ya hay quien las atienda.
+  en: Interrupts, once there is something to serve them.
+explicacion:
+  es: Ver [[orden-de-preparacion]].
+  en: See [[orden-de-preparacion]].

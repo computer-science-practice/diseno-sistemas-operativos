@@ -1,0 +1,33 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- que-carga-el-cargador
+- panico
+enunciado:
+  es: ¿Qué hay en la línea de parámetros `root=/dev/sdb3 ro quiet panic=30 init=/bin/bash`?
+  en: What is in the parameter line `root=/dev/sdb3 ro quiet panic=30 init=/bin/bash`?
+columnas:
+- es: Pregunta
+  en: Question
+- es: Respuesta
+  en: Answer
+filas:
+- - es: Partición raíz
+    en: Root partition
+  - ?/dev/sdb3
+- - es: Primer programa
+    en: First program
+  - ?/bin/bash
+- - es: Segundos antes de reiniciar tras un pánico
+    en: Seconds before restarting after a panic
+  - ?30
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: Mira lo que hay detrás de cada `=`.
+  en: Look at what comes after each `=`.
+explicacion:
+  es: Ver [[que-carga-el-cargador]].
+  en: See [[que-carga-el-cargador]].

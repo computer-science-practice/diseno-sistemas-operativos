@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- unidades-de-systemd
+enunciado:
+  es: La emisora tiene `Restart=on-failure`. ¿Cuándo la vuelve a arrancar `systemd`?
+  en: The station has `Restart=on-failure`. When does `systemd` start it again?
+opciones:
+- texto:
+    es: Cada vez que acaba, también si va bien
+    en: Every time it ends, even if it went well
+  porque:
+    es: Eso sería `Restart=always`.
+    en: That would be `Restart=always`.
+- texto:
+    es: Cuando falla cualquier otro servicio
+    en: When any other service fails
+  porque:
+    es: Solo mira el suyo.
+    en: It only looks at its own.
+- texto:
+    es: Cuando acaba con un código distinto de 0
+    en: When it ends with a code other than 0
+  correcta: true
+  porque:
+    es: Eso es acabar mal.
+    en: That is ending badly.
+- texto:
+    es: 'Nunca: solo avisa en los mensajes'
+    en: 'Never: it only warns in the messages'
+  porque:
+    es: La vuelve a arrancar.
+    en: It does start it again.
+pistas:
+- es: ¿Cómo sabe el padre si un proceso ha ido bien?
+  en: How does the parent know whether a process went well?
+explicacion:
+  es: Ver [[unidades-de-systemd]].
+  en: See [[unidades-de-systemd]].

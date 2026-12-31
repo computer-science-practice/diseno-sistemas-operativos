@@ -1,0 +1,7 @@
+nombre: { es: "Cómo se prepara el núcleo", en: "How the kernel gets ready" }
+tipo: metodo
+definicion:
+  es: "Sin interrupciones y con un solo procesador: memoria, excepciones, planificador, relojes. Después se encienden las interrupciones."
+  en: "With no interrupts and a single processor: memory, exceptions, scheduler, clocks. Then interrupts are switched on."
+alias: { es: ["start_kernel"], en: ["start_kernel"] }
+relacionados: [primeras-tareas]

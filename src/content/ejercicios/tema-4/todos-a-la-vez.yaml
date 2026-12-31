@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tiempo-de-arranque
+enunciado:
+  es: 'Se añaden muchos procesadores a un servidor cuyos servicios forman una cadena: cada uno espera
+    al anterior. ¿Cuánto mejora el arranque?'
+  en: 'Many processors are added to a server whose services form a chain: each waits for the one before.
+    How much does booting improve?'
+opciones:
+- texto:
+    es: 'Nada: no hay dos que puedan ir a la vez'
+    en: 'Not at all: no two can go at once'
+  correcta: true
+  porque:
+    es: El camino más largo es la cadena entera.
+    en: The longest path is the whole chain.
+- texto:
+    es: A la mitad, porque dos van siempre a la vez
+    en: To half, as two always go at once
+  porque:
+    es: Cada uno espera al anterior.
+    en: Each waits for the one before.
+- texto:
+    es: Se divide entre el número de procesadores
+    en: It is divided by the number of processors
+  porque:
+    es: Solo si fueran independientes.
+    en: Only if they were independent.
+- texto:
+    es: Depende de lo que tarde el más corto
+    en: It depends on how long the shortest takes
+  porque:
+    es: Cuenta la suma de la cadena.
+    en: The sum of the chain counts.
+pistas:
+- es: ¿Cuál es el camino más largo?
+  en: What is the longest path?
+explicacion:
+  es: Ver [[tiempo-de-arranque]].
+  en: See [[tiempo-de-arranque]].

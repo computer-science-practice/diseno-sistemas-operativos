@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- que-carga-el-cargador
+enunciado:
+  es: ¿Qué cambia el parámetro `quiet`?
+  en: What does the `quiet` parameter change?
+opciones:
+- texto:
+    es: No se ponen en marcha los servicios
+    en: Services are not started
+  porque:
+    es: Arrancan igual.
+    en: They start all the same.
+- texto:
+    es: Se escriben menos mensajes al arrancar
+    en: Fewer messages are written at boot
+  correcta: true
+  porque:
+    es: Siguen en `dmesg`.
+    en: They are still in `dmesg`.
+- texto:
+    es: El ventilador gira más despacio
+    en: The fan spins more slowly
+  porque:
+    es: No lo controla.
+    en: It does not control that.
+- texto:
+    es: El ordenador arranca sin sonido
+    en: The computer boots without sound
+  porque:
+    es: No tiene que ver con el audio.
+    en: It has nothing to do with audio.
+pistas:
+- es: '*Quiet* es "callado".'
+  en: Who is being quiet?
+explicacion:
+  es: Ver [[que-carga-el-cargador]].
+  en: See [[que-carga-el-cargador]].

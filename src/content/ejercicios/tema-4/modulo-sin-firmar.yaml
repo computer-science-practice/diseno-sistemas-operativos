@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- arranque-seguro
+enunciado:
+  es: Un atacante ya es root en un sistema con arranque seguro y quiere meter su módulo en el núcleo.
+    ¿Qué se lo impide?
+  en: An attacker is already root on a system with Secure Boot and wants to put their module in the kernel.
+    What prevents it?
+opciones:
+- texto:
+    es: El firmware revisa cada módulo cuando se carga
+    en: The firmware checks each module when it is loaded
+  porque:
+    es: Solo comprueba el cargador.
+    en: It only checks the loader.
+- texto:
+    es: El núcleo solo carga módulos con una firma que conoce
+    en: The kernel only loads modules with a signature it knows
+  correcta: true
+  porque:
+    es: root no tiene la clave para firmar.
+    en: root does not have the key to sign.
+- texto:
+    es: 'Nada: ser root permite cargar cualquier cosa'
+    en: 'Nothing: being root allows loading anything'
+  porque:
+    es: Sin la firma, el núcleo se niega.
+    en: Without the signature, the kernel refuses.
+- texto:
+    es: Los módulos solo se pueden cargar al arrancar
+    en: Modules can only be loaded at boot
+  porque:
+    es: Se cargan cuando se quiera.
+    en: They can be loaded at any time.
+pistas:
+- es: La cadena sigue más allá del núcleo.
+  en: The chain goes on beyond the kernel.
+explicacion:
+  es: Ver [[arranque-seguro]].
+  en: See [[arranque-seguro]].

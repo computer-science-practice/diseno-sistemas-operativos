@@ -1,0 +1,40 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- tiempo-de-arranque
+enunciado:
+  es: 'Los que no dependen de nadie empiezan en 0. Tiempos: Red, 4 s; Hora, 1 s (después de Red); Sonido,
+    2 s.'
+  en: 'Those that depend on nobody start at 0. Times: Network, 4 s; Clock, 1 s (after Network); Sound,
+    2 s.'
+columnas:
+- es: Servicio
+  en: Service
+- es: Empieza
+  en: Starts
+- es: Acaba
+  en: Ends
+filas:
+- - es: Red
+    en: Network
+  - ?0
+  - ?4
+- - es: Hora
+    en: Clock
+  - ?4
+  - ?5
+- - es: Sonido
+    en: Sound
+  - ?0
+  - ?2
+casillas:
+- texto
+- valor
+- valor
+titulos: true
+pistas:
+- es: '`Hora` espera a la red.'
+  en: '`Clock` waits for the network.'
+explicacion:
+  es: Cada uno empieza cuando acaba el último de los que espera. Ver [[tiempo-de-arranque]].
+  en: Each one starts when the last of those it waits for ends. See [[tiempo-de-arranque]].

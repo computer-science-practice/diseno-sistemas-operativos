@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- uefi-y-bios
+enunciado:
+  es: ¿Por qué un cargador para BIOS se carga en dos partes?
+  en: Why is a loader for BIOS loaded in two parts?
+opciones:
+- texto:
+    es: Una parte es para 32 bits y otra para 64
+    en: One part is for 32 bits and another for 64
+  porque:
+    es: No es por eso.
+    en: That is not why.
+- texto:
+    es: La BIOS tiene dos procesadores que arrancar
+    en: BIOS has two processors to boot
+  porque:
+    es: No es por eso.
+    en: That is not why.
+- texto:
+    es: Así se comprueba la firma dos veces
+    en: That way the signature is checked twice
+  porque:
+    es: La BIOS no comprueba firmas.
+    en: BIOS does not check signatures.
+- texto:
+    es: En el primer sector solo caben 446 bytes de código
+    en: Only 446 bytes of code fit in the first sector
+  correcta: true
+  porque:
+    es: Ese trozo carga el resto.
+    en: That piece loads the rest.
+pistas:
+- es: ¿Cuánto lee la BIOS?
+  en: How much does BIOS read?
+explicacion:
+  es: Ver [[uefi-y-bios]].
+  en: See [[uefi-y-bios]].

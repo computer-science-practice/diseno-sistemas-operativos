@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- unidades-de-systemd
+enunciado:
+  es: La emisora necesita que la hora esté corregida **antes** de empezar, y que el servicio de la hora
+    esté en marcha. ¿Qué pone en su unidad?
+  en: The station needs the time to be corrected **before** it starts, and the time service to be running.
+    What goes in its unit?
+opciones:
+- texto:
+    es: '`Requires=hora` y `After=hora`'
+    en: '`Requires=hora` and `After=hora`'
+  correcta: true
+  porque:
+    es: Necesidad y orden.
+    en: Need and order.
+- texto:
+    es: '`Restart=hora` y `After=hora`'
+    en: '`Restart=hora` and `After=hora`'
+  porque:
+    es: '`Restart=` dice qué hacer si falla.'
+    en: '`Restart=` says what to do on failure.'
+- texto:
+    es: Solo `Requires=hora`
+    en: Only `Requires=hora`
+  porque:
+    es: Empezarían a la vez.
+    en: They would start at once.
+- texto:
+    es: Solo `After=hora`
+    en: Only `After=hora`
+  porque:
+    es: Nadie pondría en marcha la hora.
+    en: Nobody would start the time service.
+pistas:
+- es: Son dos cosas distintas.
+  en: They are two different things.
+explicacion:
+  es: Ver [[unidades-de-systemd]].
+  en: See [[unidades-de-systemd]].

@@ -1,0 +1,28 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- que-carga-el-cargador
+enunciado:
+  es: ¿Qué escribe este programa, que busca parámetros como hace el núcleo?
+  en: What does this program write, which looks for parameters as the kernel does?
+salida: '/dev/sda2
+
+  10
+
+  2'
+figura:
+  codigo:
+    es: "int main(void) {\n    char linea[] = \"ro root=/dev/sda2 panic=10 quiet\";\n    int n = 0;\n\
+      \    for (char *p = strtok(linea, \" \"); p; p = strtok(NULL, \" \")) {\n        char *v = strchr(p,\
+      \ '=');\n        if (v)\n            printf(\"%s\\n\", v + 1);\n        else\n            n++;\n\
+      \    }\n    printf(\"%d\\n\", n);\n    return 0;\n}"
+    en: "int main(void) {\n    char linea[] = \"ro root=/dev/sda2 panic=10 quiet\";\n    int n = 0;\n\
+      \    for (char *p = strtok(linea, \" \"); p; p = strtok(NULL, \" \")) {\n        char *v = strchr(p,\
+      \ '=');\n        if (v)\n            printf(\"%s\\n\", v + 1);\n        else\n            n++;\n\
+      \    }\n    printf(\"%d\\n\", n);\n    return 0;\n}"
+pistas:
+- es: '`strtok` va dando los trozos entre espacios.'
+  en: '`strtok` gives the pieces between spaces.'
+explicacion:
+  es: Dos llevan valor, y `ro` y `quiet` no. Ver [[que-carga-el-cargador]].
+  en: Two have a value, and `ro` and `quiet` do not. See [[que-carga-el-cargador]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- initramfs
+enunciado:
+  es: ¿Para qué sirve el initramfs?
+  en: What is the initramfs for?
+opciones:
+- texto:
+    es: Para comprobar la memoria
+    en: To check the memory
+  porque:
+    es: Eso lo hace el firmware.
+    en: The firmware does that.
+- texto:
+    es: Para poder montar la partición raíz
+    en: To be able to mount the root partition
+  correcta: true
+  porque:
+    es: Lleva los drivers que hacen falta.
+    en: It carries the drivers needed.
+- texto:
+    es: Para elegir qué sistema arranca
+    en: To choose which system boots
+  porque:
+    es: Eso lo hace el cargador.
+    en: The loader does that.
+- texto:
+    es: Para guardar los datos al apagar
+    en: To save the data on shutting down
+  porque:
+    es: 'Está en la RAM: se pierde.'
+    en: 'It is in RAM: it is lost.'
+pistas:
+- es: El driver del disco puede estar dentro del disco.
+  en: The disk driver may be on the disk.
+explicacion:
+  es: Ver [[initramfs]].
+  en: See [[initramfs]].

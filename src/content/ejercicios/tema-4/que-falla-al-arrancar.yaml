@@ -1,0 +1,38 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- panico
+- initramfs
+enunciado:
+  es: Escribe R si el pánico es por no poder montar la raíz, I si es por no tener un primer programa y
+    N si no hay pánico.
+  en: Write R if the panic is due to not being able to mount the root, I if it is due to having no first
+    program and N if there is no panic.
+columnas:
+- es: Qué pasa
+  en: What happens
+- es: Resultado
+  en: Result
+filas:
+- - es: El driver del disco es un módulo y no está en el initramfs
+    en: The disk driver is a module and is not in the initramfs
+  - ?R
+- - es: Se ha borrado `/sbin/init`, y tampoco hay `/bin/sh`
+    en: '`/sbin/init` has been deleted, and there is no `/bin/sh` either'
+  - ?I
+- - es: Falla el servicio de la web
+    en: The website service fails
+  - ?N
+- - es: '`root=` lleva una partición que no existe'
+    en: '`root=` has a partition that does not exist'
+  - ?R
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: ¿Se ha llegado a ver el contenido del disco?
+  en: Did it get to see the contents of the disk?
+explicacion:
+  es: Ver [[panico]].
+  en: See [[panico]].

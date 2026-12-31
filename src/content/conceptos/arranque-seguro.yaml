@@ -1,0 +1,6 @@
+nombre: { es: "Arranque seguro", en: "Secure Boot" }
+tipo: definicion
+definicion:
+  es: "Cada pieza comprueba la firma de la siguiente antes de cederle el paso."
+  en: "Each part checks the signature of the next before handing over."
+relacionados: [uefi-y-bios]

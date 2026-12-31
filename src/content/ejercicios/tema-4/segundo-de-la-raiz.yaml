@@ -1,0 +1,28 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- panico
+enunciado:
+  es: Este programa imita cómo busca Linux el primer programa. ¿Qué escribe?
+  en: This program imitates how Linux looks for the first program. What does it write?
+salida: 3 /bin/init
+figura:
+  codigo:
+    es: "char *hay[2] = {\"/bin/init\", \"/bin/sh\"};\n\nint prueba(char *p) {\n    for (int i = 0; i\
+      \ < 2; i++)\n        if (strcmp(hay[i], p) == 0)\n            return 0;\n    return -2;\n}\n\nint\
+      \ main(void) {\n    char *v[4] = {\"/sbin/init\", \"/etc/init\", \"/bin/init\", \"/bin/sh\"};\n\
+      \    int n = 0;\n    for (int i = 0; i < 4; i++) {\n        n++;\n        if (!prueba(v[i])) {\n\
+      \            printf(\"%d %s\\n\", n, v[i]);\n            return 0;\n        }\n    }\n    printf(\"\
+      panic\\n\");\n    return 0;\n}"
+    en: "char *hay[2] = {\"/bin/init\", \"/bin/sh\"};\n\nint prueba(char *p) {\n    for (int i = 0; i\
+      \ < 2; i++)\n        if (strcmp(hay[i], p) == 0)\n            return 0;\n    return -2;\n}\n\nint\
+      \ main(void) {\n    char *v[4] = {\"/sbin/init\", \"/etc/init\", \"/bin/init\", \"/bin/sh\"};\n\
+      \    int n = 0;\n    for (int i = 0; i < 4; i++) {\n        n++;\n        if (!prueba(v[i])) {\n\
+      \            printf(\"%d %s\\n\", n, v[i]);\n            return 0;\n        }\n    }\n    printf(\"\
+      panic\\n\");\n    return 0;\n}"
+pistas:
+- es: Se queda con el primero que funciona.
+  en: It keeps the first one that works.
+explicacion:
+  es: 'Fallan dos y el tercero funciona: `/bin/sh` no se llega a probar. Ver [[panico]].'
+  en: 'Two fail and the third works: `/bin/sh` is never tried. See [[panico]].'

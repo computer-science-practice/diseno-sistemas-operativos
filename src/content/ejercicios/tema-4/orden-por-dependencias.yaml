@@ -1,0 +1,30 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- orden-de-preparacion
+enunciado:
+  es: '`pide[i]` es la pieza que necesita la pieza `i`, o −1. ¿En qué orden las prepara este programa?'
+  en: '`pide[i]` is the part that part `i` needs, or −1. In which order does this program set them up?'
+salida: '2
+
+  0
+
+  1
+
+  3'
+figura:
+  codigo:
+    es: "int main(void) {\n    int pide[4] = {2, 0, -1, 1};\n    int hecha[4] = {0};\n    for (int n =\
+      \ 0; n < 4; n++)\n        for (int i = 0; i < 4; i++)\n            if (!hecha[i] && (pide[i] ==\
+      \ -1 || hecha[pide[i]])) {\n                hecha[i] = 1;\n                printf(\"%d\\n\", i);\n\
+      \                break;\n            }\n    return 0;\n}"
+    en: "int main(void) {\n    int pide[4] = {2, 0, -1, 1};\n    int hecha[4] = {0};\n    for (int n =\
+      \ 0; n < 4; n++)\n        for (int i = 0; i < 4; i++)\n            if (!hecha[i] && (pide[i] ==\
+      \ -1 || hecha[pide[i]])) {\n                hecha[i] = 1;\n                printf(\"%d\\n\", i);\n\
+      \                break;\n            }\n    return 0;\n}"
+pistas:
+- es: En cada vuelta sale la primera que ya tiene lo que necesita.
+  en: Each round, the first one that already has what it needs comes out.
+explicacion:
+  es: La 2 no necesita nada; luego la 0, la 1 y la 3. Ver [[orden-de-preparacion]].
+  en: 2 needs nothing; then 0, 1 and 3. See [[orden-de-preparacion]].

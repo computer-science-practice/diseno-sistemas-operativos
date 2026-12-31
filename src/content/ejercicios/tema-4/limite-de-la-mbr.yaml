@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- uefi-y-bios
+enunciado:
+  es: La MBR guarda el tamaño de una partición en 32 bits, contado en sectores. ¿Cuántos TiB caben como
+    mucho con sectores de 512 bytes? ¿Y con sectores de 4096?
+  en: The MBR stores a partition's size in 32 bits, counted in sectors. How many TiB fit at most with
+    512-byte sectors? And with 4096-byte ones?
+casillas:
+- nombre:
+    es: 512 bytes
+    en: 512 bytes
+  respuesta: 2
+- nombre:
+    es: 4096 bytes
+    en: 4096 bytes
+  respuesta: 16
+pistas:
+- es: 2³² sectores por el tamaño de cada uno. 1 TiB son 2⁴⁰.
+  en: 2³² sectors times the size of each. 1 TiB is 2⁴⁰.
+explicacion:
+  es: 2³² · 2⁹ = 2⁴¹ y 2³² · 2¹² = 2⁴⁴. Ver [[uefi-y-bios]].
+  en: 2³² · 2⁹ = 2⁴¹ and 2³² · 2¹² = 2⁴⁴. See [[uefi-y-bios]].

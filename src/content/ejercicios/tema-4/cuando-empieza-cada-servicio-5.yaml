@@ -1,0 +1,44 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- tiempo-de-arranque
+enunciado:
+  es: 'Los que no dependen de nadie empiezan en 0. Tiempos: Red, 3 s; Hora, 2 s (después de Red); Disco,
+    4 s; Copias, 3 s (después de Disco y Hora).'
+  en: 'Those that depend on nobody start at 0. Times: Network, 3 s; Clock, 2 s (after Network); Disk,
+    4 s; Backups, 3 s (after Disk and Clock).'
+columnas:
+- es: Servicio
+  en: Service
+- es: Empieza
+  en: Starts
+- es: Acaba
+  en: Ends
+filas:
+- - es: Red
+    en: Network
+  - ?0
+  - ?3
+- - es: Hora
+    en: Clock
+  - ?3
+  - ?5
+- - es: Disco
+    en: Disk
+  - ?0
+  - ?4
+- - es: Copias
+    en: Backups
+  - ?5
+  - ?8
+casillas:
+- texto
+- valor
+- valor
+titulos: true
+pistas:
+- es: Compara cuándo acaban el disco y la hora.
+  en: Compare when the disk and the clock end.
+explicacion:
+  es: Cada uno empieza cuando acaba el último de los que espera. Ver [[tiempo-de-arranque]].
+  en: Each one starts when the last of those it waits for ends. See [[tiempo-de-arranque]].

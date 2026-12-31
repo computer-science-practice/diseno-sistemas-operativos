@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- uefi-y-bios
+enunciado:
+  es: ¿Qué busca el firmware UEFI para arrancar?
+  en: What does UEFI firmware look for to boot?
+opciones:
+- texto:
+    es: El primer sector del disco
+    en: The disk's first sector
+  porque:
+    es: Eso lo hacía la BIOS.
+    en: BIOS did that.
+- texto:
+    es: Un archivo `.efi`
+    en: An `.efi` file
+  correcta: true
+  porque:
+    es: Está en una partición FAT, la ESP.
+    en: It is on a FAT partition, the ESP.
+- texto:
+    es: Un módulo del núcleo
+    en: A kernel module
+  porque:
+    es: Aún no hay núcleo.
+    en: There is no kernel yet.
+- texto:
+    es: El archivo `/sbin/init`
+    en: The file `/sbin/init`
+  porque:
+    es: Lo busca el núcleo.
+    en: The kernel looks for that.
+pistas:
+- es: UEFI sabe leer archivos.
+  en: UEFI can read files.
+explicacion:
+  es: Ver [[uefi-y-bios]].
+  en: See [[uefi-y-bios]].

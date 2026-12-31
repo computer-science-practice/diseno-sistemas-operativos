@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- que-carga-el-cargador
+enunciado:
+  es: ¿Qué es `vmlinuz`?
+  en: What is `vmlinuz`?
+opciones:
+- texto:
+    es: El núcleo, comprimido
+    en: The kernel, compressed
+  correcta: true
+  porque:
+    es: Se descomprime al empezar.
+    en: It decompresses itself when starting.
+- texto:
+    es: Una copia de la RAM
+    en: A copy of RAM
+  porque:
+    es: No guarda la memoria.
+    en: It does not store memory.
+- texto:
+    es: El primer proceso
+    en: The first process
+  porque:
+    es: Ese es `init`.
+    en: That is `init`.
+- texto:
+    es: El cargador de arranque
+    en: The boot loader
+  porque:
+    es: Ese es GRUB, por ejemplo.
+    en: That is GRUB, for example.
+pistas:
+- es: El cargador lo lleva a la memoria.
+  en: The loader takes it to memory.
+explicacion:
+  es: Ver [[que-carga-el-cargador]].
+  en: See [[que-carga-el-cargador]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- preparar-los-drivers
+enunciado:
+  es: ¿Con qué orden se ven los mensajes que ha escrito el núcleo al arrancar?
+  en: Which command shows the messages the kernel wrote while booting?
+opciones:
+- texto:
+    es: '`ls /boot`'
+    en: '`ls /boot`'
+  porque:
+    es: Enseña los archivos del núcleo.
+    en: It shows the kernel's files.
+- texto:
+    es: '`uname -r`'
+    en: '`uname -r`'
+  porque:
+    es: Enseña la versión.
+    en: It shows the version.
+- texto:
+    es: '`dmesg`'
+    en: '`dmesg`'
+  correcta: true
+  porque:
+    es: Enseña los mensajes del núcleo.
+    en: It shows the kernel's messages.
+- texto:
+    es: '`ps`'
+    en: '`ps`'
+  porque:
+    es: Enseña los procesos.
+    en: It shows processes.
+pistas:
+- es: La "m" es de mensajes.
+  en: The "mesg" is for messages.
+explicacion:
+  es: Ver [[preparar-los-drivers]].
+  en: See [[preparar-los-drivers]].

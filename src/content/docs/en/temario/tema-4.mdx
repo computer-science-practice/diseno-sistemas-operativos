@@ -1,0 +1,202 @@
+---
+title: 'Topic 4. Booting'
+description: 'From the power button to the first process: firmware, loader, kernel set-up, initramfs and services.'
+sidebar:
+  label: '4. Booting'
+  order: 4
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+There has been a power cut at Radio Marejada. When the power is back, the computer has to go from having nothing in memory to broadcasting music. The general steps were covered in [[sistemas-operativos/arranque|Operating Systems]]. Here we look at what each one does, in which order and why.
+
+## Before the kernel
+
+<Explica concepto="uefi-y-bios">
+
+
+The firmware has to find the boot loader on the disk. There are two ways:
+
+| | BIOS (old) | UEFI (current) |
+|---|---|---|
+| What it reads | The disk's **first sector** | An `.efi` **file** |
+| Where | 512 bytes, ending in 0x55 and 0xAA | On a FAT partition, the **ESP** |
+| Size | 446 bytes for the code | Whatever is needed |
+| Partition table | MBR: at most 4 primary ones and 2 TiB | GPT: 128 partitions and huge disks |
+
+A full loader does not fit in 446 bytes. That is why, with BIOS, that piece only serves to load a bigger one.
+
+
+
+</Explica>
+
+<Explica concepto="arranque-seguro">
+
+
+Whoever changes the loader controls everything that comes after it. UEFI's **Secure Boot** prevents this: the firmware only runs programs **signed** with a key it knows. The loader checks the kernel's signature, and the kernel, that of its modules.
+
+It is a chain: each link checks the next one **before** handing over. If one breaks, those after it are worthless.
+
+
+</Explica>
+
+<Explica concepto="que-carga-el-cargador">
+
+
+The loader (GRUB, for example) leaves three things in memory and jumps to the kernel:
+
+1. The **kernel image**, `vmlinuz`. It is compressed, and the first thing it does is decompress itself.
+2. The **initramfs**, a file with a minimal system.
+3. The **parameters**: a line of text.
+
+| Parameter | What for |
+|---|---|
+| `root=/dev/sda2` | Where the root partition is |
+| `ro` | Mounting it read-only at first |
+| `quiet` | Writing fewer messages |
+| `init=/bin/bash` | Using another program as the first process |
+
+With the system running they can be seen in `/proc/cmdline`.
+
+**Example.** The root password has been forgotten. Whoever can reach the keyboard at boot can set `init=/bin/bash` and get a root shell. That is why, if someone has the computer in front of them, file permissions are not enough: the disk must be encrypted.
+
+
+</Explica>
+
+## The kernel gets ready
+
+<Explica concepto="orden-de-preparacion">
+
+
+At the start, the kernel has nothing: no memory allocation, no clock, no processes. In Linux, the function `start_kernel`, in `init/main.c`, calls about a hundred others, one after another. Each part goes **after those it needs**:
+
+1. Interrupts off.
+2. Memory: which pieces there are and who uses them.
+3. Table of interrupts and exceptions.
+4. Memory allocation: from here on, memory can be requested.
+5. Scheduler.
+6. Clocks and timers.
+7. Interrupts are **switched on**.
+8. First tasks.
+
+Switching them on earlier would be a disaster: a notice would arrive with no function to serve it.
+
+All this is done by **a single processor**. The others are stopped until the first one wakes them, one by one.
+
+
+</Explica>
+
+<Explica concepto="primeras-tareas">
+
+
+The code that boots becomes task **0**. Nobody creates it. It creates two others:
+
+| Number | Name | What it is |
+|---|---|---|
+| 0 | `swapper` | The task that runs when there is nothing to do |
+| 1 | `init` | It starts in the kernel and becomes the first program |
+| 2 | `kthreadd` | It creates all the other kernel threads |
+
+Task 1 is created before task 2 so that it gets that number. There is one task 0 per processor, and `ps` does not show it.
+
+
+</Explica>
+
+<Explica concepto="preparar-los-drivers">
+
+
+Each driver has a set-up function. They are not in a hand-written list: each file registers its own with a macro, and the linker gathers them by levels. The kernel goes through them in order: first those that set up the buses, then those of file systems, then those of devices.
+
+Those functions are marked with `__init`. **They are only needed once**, so the kernel puts them together and, when done, frees their memory. A small Linux writes this while booting:
+
+```text
+[    0.661761] Freeing unused kernel memory: 2176K
+[    0.679822] Run /init as init process
+```
+
+The number in brackets is the seconds since the kernel started. `dmesg` shows all these messages.
+
+
+</Explica>
+
+## Reaching the disk
+
+<Explica concepto="initramfs">
+
+
+To mount the root partition, its disk's driver is needed. But that driver may be a module, and modules are… **on the root partition**. If it is also encrypted or on the network, more has to be done before it can be read.
+
+The **initramfs** breaks the circle. It is a file with a few programs and modules that the loader has already left in memory. The kernel unpacks it into a file system in RAM and runs its `/init`. That program:
+
+1. loads the modules needed;
+2. opens the encrypted disk, if it is one;
+3. mounts the real root partition;
+4. switches to it and runs the real `init`, **without creating another process**: it is still number 1.
+
+
+</Explica>
+
+<Explica concepto="panico">
+
+
+If the kernel cannot go on, it stops with a **kernel panic**. There are two well-known ones at boot:
+
+- `Unable to mount root fs`: it cannot find the root partition. It is usually a wrong `root=`, or a driver missing from the initramfs.
+- `No working init found`: it has mounted it, but there is no program to run.
+
+There is also a panic if process 1 ends.
+
+With `panic=10` the computer restarts by itself after 10 seconds. It is useful on a server with nobody in front of it.
+
+
+</Explica>
+
+## Services
+
+<Explica concepto="unidades-de-systemd">
+
+
+Process 1 starts everything else. In `systemd`, each service is described in a file, its **unit**:
+
+```text
+[Unit]
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/local/bin/emisora
+Restart=on-failure
+```
+
+- `After=` states the **order**: it starts after that.
+- `Wants=` and `Requires=` state the **need**: that must be started too. With `Requires=` and `After=` together, if that fails, this one does not start.
+- `Restart=on-failure`: if it ends badly, it is started again.
+
+Order and need are different things. With `Requires=` and no `After=`, both start at the same time.
+
+
+</Explica>
+
+<Explica concepto="tiempo-de-arranque">
+
+
+Services that do not depend on each other start **at once**. The total time is not the sum, but that of the **longest path**. It is worked out like this: each one starts when the last of those it waits for ends.
+
+**Example.** Network: 3 s. Disk: 2 s. Database: 4 s, after the disk. Station: 1 s, after the network and the database.
+
+| | Starts | Ends |
+|---|---|---|
+| Network | 0 | 3 |
+| Disk | 0 | 2 |
+| Database | 2 | 6 |
+| Station | 6 | 7 |
+
+7 s in total, not 10. Speeding up the network would be no use: it is not on the longest path.
+
+
+
+</Explica>
+
+## Practice
+
+The exercises in this topic put booting in order, look for why a computer does not start and work out how long services take.

@@ -1,0 +1,7 @@
+nombre: { es: "Las tareas 0, 1 y 2", en: "Tasks 0, 1 and 2" }
+tipo: definicion
+definicion:
+  es: "0: la que se ejecuta si no hay nada que hacer. 1: `init`. 2: `kthreadd`, que crea los hilos del núcleo."
+  en: "0: the one that runs if there is nothing to do. 1: `init`. 2: `kthreadd`, which creates kernel threads."
+alias: { es: ["kthreadd"], en: ["kthreadd"] }
+relacionados: [orden-de-preparacion]

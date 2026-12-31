@@ -1,0 +1,27 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- preparar-los-drivers
+- orden-de-preparacion
+enunciado:
+  es: Un núcleo prepara 6 dispositivos. Preparar cada uno son 5 ms de procesador y luego 40 ms esperando
+    a que el dispositivo conteste. Con un procesador, ¿cuántos ms tarda de uno en uno? ¿Y si empieza con
+    el siguiente mientras espera?
+  en: A kernel sets up 6 devices. Setting up each one is 5 ms of processor and then 40 ms waiting for
+    the device to answer. With one processor, how many ms does it take one at a time? And if it starts
+    the next one while waiting?
+casillas:
+- nombre:
+    es: De uno en uno
+    en: One at a time
+  respuesta: 270
+- nombre:
+    es: Sin esperar
+    en: Without waiting
+  respuesta: 70
+pistas:
+- es: Las esperas se pueden solapar; el procesador, no.
+  en: Waits can overlap; the processor cannot.
+explicacion:
+  es: 6 · 45 = 270 y 6 · 5 + 40 = 70. Ver [[preparar-los-drivers]].
+  en: 6 · 45 = 270 and 6 · 5 + 40 = 70. See [[preparar-los-drivers]].

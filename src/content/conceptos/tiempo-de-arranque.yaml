@@ -1,0 +1,6 @@
+nombre: { es: "Tiempo de arranque", en: "Boot time" }
+tipo: metodo
+definicion:
+  es: "Cada servicio empieza cuando acaba el último de los que espera. El total es el camino más largo."
+  en: "Each service starts when the last of those it waits for ends. The total is the longest path."
+relacionados: [unidades-de-systemd]

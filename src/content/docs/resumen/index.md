@@ -13,7 +13,7 @@ Versión condensada de cada tema, pensada para repasar.
 1. [Cómo se organiza un núcleo](tema-1/)
 2. [Lo que pone el procesador: privilegios, reloj y protección](tema-2/)
 3. [Entrar en el núcleo por dentro](tema-3/)
-4. El arranque
+4. [El arranque](tema-4/)
 5. Compilar Linux y escribir un módulo
 
 ## Procesos

@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- initramfs
+- primeras-tareas
+enunciado:
+  es: El `/init` del initramfs ejecuta al final el `init` del disco, y este también es el proceso 1. ¿Cómo
+    es posible?
+  en: The initramfs's `/init` finally runs the disk's `init`, and this one is also process 1. How is that
+    possible?
+opciones:
+- texto:
+    es: Lo hace con `exec`, sin crear otro proceso
+    en: It does so with `exec`, without creating another process
+  correcta: true
+  porque:
+    es: El número no cambia.
+    en: The number does not change.
+- texto:
+    es: Hay dos procesos 1, uno por cada raíz
+    en: There are two processes 1, one per root
+  porque:
+    es: El número es único.
+    en: The number is unique.
+- texto:
+    es: El núcleo reinicia los números de proceso
+    en: The kernel resets the process numbers
+  porque:
+    es: No lo hace.
+    en: It does not.
+- texto:
+    es: Acaba, y el siguiente recibe el número libre
+    en: It ends, and the next one gets the free number
+  porque:
+    es: Si acabara, habría un pánico.
+    en: If it ended, there would be a panic.
+pistas:
+- es: ¿Qué llamada cambia de programa sin cambiar de proceso?
+  en: Which call changes program without changing process?
+explicacion:
+  es: Ver [[initramfs]].
+  en: See [[initramfs]].

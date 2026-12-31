@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- que-carga-el-cargador
+enunciado:
+  es: El disco da 200 MB por segundo. Un núcleo sin comprimir ocupa 60 MB; comprimido, 12 MB, y descomprimirlo
+    cuesta 90 ms. ¿Cuántos ms tarda en estar listo de cada forma?
+  en: The disk gives 200 MB per second. An uncompressed kernel takes 60 MB; compressed, 12 MB, and decompressing
+    it takes 90 ms. How many ms does it take to be ready each way?
+casillas:
+- nombre:
+    es: Sin comprimir
+    en: Uncompressed
+  respuesta: 300
+- nombre:
+    es: Comprimido
+    en: Compressed
+  respuesta: 150
+pistas:
+- es: Son 5 ms por MB.
+  en: That is 5 ms per MB.
+explicacion:
+  es: 60 · 5 y 12 · 5 + 90. Ver [[que-carga-el-cargador]].
+  en: 60 · 5 and 12 · 5 + 90. See [[que-carga-el-cargador]].

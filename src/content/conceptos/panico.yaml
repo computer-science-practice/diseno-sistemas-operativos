@@ -1,0 +1,6 @@
+nombre: { es: "Pánico del núcleo", en: "Kernel panic" }
+tipo: definicion
+definicion:
+  es: "El núcleo se detiene porque no puede seguir: no hay raíz, no hay `init` o ha acabado el proceso 1."
+  en: "The kernel stops because it cannot go on: no root, no `init` or process 1 has ended."
+relacionados: [initramfs]

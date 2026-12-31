@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- panico
+enunciado:
+  es: ¿Qué pasa en Linux si acaba el proceso 1?
+  en: What happens on Linux if process 1 ends?
+opciones:
+- texto:
+    es: Un pánico del núcleo
+    en: A kernel panic
+  correcta: true
+  porque:
+    es: El sistema no puede seguir sin él.
+    en: The system cannot go on without it.
+- texto:
+    es: 'Nada: era solo para arrancar'
+    en: 'Nothing: it was only for booting'
+  porque:
+    es: Sigue hasta apagar.
+    en: It goes on until shutdown.
+- texto:
+    es: Se cierra la sesión
+    en: The session is closed
+  porque:
+    es: Es mucho más grave.
+    en: It is far more serious.
+- texto:
+    es: Lo sustituye el proceso 2
+    en: Process 2 replaces it
+  porque:
+    es: 'Es otra cosa: crea hilos del núcleo.'
+    en: 'That is something else: it creates kernel threads.'
+pistas:
+- es: De él descienden todos los programas.
+  en: All programs descend from it.
+explicacion:
+  es: Ver [[panico]].
+  en: See [[panico]].

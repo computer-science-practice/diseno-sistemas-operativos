@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- preparar-los-drivers
+enunciado:
+  es: Un driver llama a una de sus funciones `__init` una hora después de arrancar. ¿Qué pasa?
+  en: A driver calls one of its `__init` functions an hour after booting. What happens?
+opciones:
+- texto:
+    es: La función devuelve `-ENOSYS`
+    en: The function returns `-ENOSYS`
+  porque:
+    es: Eso es para llamadas que no existen.
+    en: That is for calls that do not exist.
+- texto:
+    es: El núcleo la vuelve a cargar del disco
+    en: The kernel loads it from disk again
+  porque:
+    es: No sabe hacerlo.
+    en: It cannot do that.
+- texto:
+    es: Esa memoria ya se ha usado para otra cosa
+    en: That memory is already used for something else
+  correcta: true
+  porque:
+    es: El núcleo la liberó al arrancar.
+    en: The kernel freed it at boot.
+- texto:
+    es: Se vuelve a preparar el dispositivo sin problema
+    en: The device is set up again with no trouble
+  porque:
+    es: La función ya no está.
+    en: The function is gone.
+pistas:
+- es: ¿Qué hace el núcleo con ellas al acabar?
+  en: What does the kernel do with them when done?
+explicacion:
+  es: Ver [[preparar-los-drivers]].
+  en: See [[preparar-los-drivers]].

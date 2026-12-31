@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- orden-de-preparacion
+enunciado:
+  es: ¿Cuántos procesadores trabajan al empezar el núcleo en un ordenador de 8?
+  en: How many processors work when the kernel starts on a computer with 8?
+opciones:
+- texto:
+    es: '8'
+    en: '8'
+  porque:
+    es: Se estorbarían al preparar lo mismo.
+    en: They would get in each other's way.
+- texto:
+    es: '2'
+    en: '2'
+  porque:
+    es: No hace falta un segundo.
+    en: No second one is needed.
+- texto:
+    es: '1'
+    en: '1'
+  correcta: true
+  porque:
+    es: Él despierta después a los demás.
+    en: It wakes the others later.
+- texto:
+    es: '0'
+    en: '0'
+  porque:
+    es: Alguno tiene que ejecutar el código.
+    en: One must run the code.
+pistas:
+- es: Preparar las cosas a la vez sería un lío.
+  en: Setting things up at once would be a mess.
+explicacion:
+  es: Ver [[orden-de-preparacion]].
+  en: See [[orden-de-preparacion]].

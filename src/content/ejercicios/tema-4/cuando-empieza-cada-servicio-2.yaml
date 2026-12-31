@@ -1,0 +1,44 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- tiempo-de-arranque
+enunciado:
+  es: 'Los que no dependen de nadie empiezan en 0. Tiempos: Disco, 3 s; Registro, 1 s (después de Disco);
+    Red, 2 s; Emisora, 2 s (después de Registro y Red).'
+  en: 'Those that depend on nobody start at 0. Times: Disk, 3 s; Log, 1 s (after Disk); Network, 2 s;
+    Station, 2 s (after Log and Network).'
+columnas:
+- es: Servicio
+  en: Service
+- es: Empieza
+  en: Starts
+- es: Acaba
+  en: Ends
+filas:
+- - es: Disco
+    en: Disk
+  - ?0
+  - ?3
+- - es: Registro
+    en: Log
+  - ?3
+  - ?4
+- - es: Red
+    en: Network
+  - ?0
+  - ?2
+- - es: Emisora
+    en: Station
+  - ?4
+  - ?6
+casillas:
+- texto
+- valor
+- valor
+titulos: true
+pistas:
+- es: La emisora espera al más lento de los dos.
+  en: The station waits for the slower of the two.
+explicacion:
+  es: Cada uno empieza cuando acaba el último de los que espera. Ver [[tiempo-de-arranque]].
+  en: Each one starts when the last of those it waits for ends. See [[tiempo-de-arranque]].

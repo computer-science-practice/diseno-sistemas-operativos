@@ -1,0 +1,34 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- unidades-de-systemd
+enunciado:
+  es: Se arranca solo `web`, y `datos` falla al empezar. Escribe 1 si `web` llega a empezar **después**
+    de saber que `datos` ha fallado o sin contar con él, y 0 si no empieza.
+  en: Only `web` is started, and `datos` fails to start. Write 1 if `web` does start **after** knowing
+    that `datos` failed or without relying on it, and 0 if it does not start.
+columnas:
+- es: Unidad de `web`
+  en: Unit of `web`
+- es: ¿Empieza?
+  en: Does it start?
+filas:
+- - es: '`Requires=datos` y `After=datos`'
+    en: '`Requires=datos` and `After=datos`'
+  - ?0
+- - es: '`Wants=datos` y `After=datos`'
+    en: '`Wants=datos` and `After=datos`'
+  - ?1
+- - es: Solo `After=datos`
+    en: Only `After=datos`
+  - ?1
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: Solo una de las palabras obliga.
+  en: Only one of the words is compulsory.
+explicacion:
+  es: Con `After=` solo, `datos` ni siquiera se pone en marcha. Ver [[unidades-de-systemd]].
+  en: With only `After=`, `datos` is not even started. See [[unidades-de-systemd]].

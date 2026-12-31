@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- preparar-los-drivers
+enunciado:
+  es: 'Un núcleo escribe al arrancar "Freeing unused kernel memory: 2176K". Las páginas son de 4 KiB.
+    ¿Cuántas páginas libera?'
+  en: 'A kernel writes while booting "Freeing unused kernel memory: 2176K". Pages are 4 KiB. How many
+    pages does it free?'
+casillas:
+- respuesta: 544
+pistas:
+- es: 2176 / 4.
+  en: 2176 / 4.
+explicacion:
+  es: 2176 / 4 = 544. Ver [[preparar-los-drivers]].
+  en: 2176 / 4 = 544. See [[preparar-los-drivers]].
