@@ -1,0 +1,28 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- recorrer-la-tabla
+enunciado:
+  es: Un ordenador de juguete tiene dos niveles, índices de 2 bits y desplazamiento de 4. En cada fila,
+    el bit 0 es P y el resto, por 16, dónde sigue. ¿Qué escribe?
+  en: A toy computer has two levels, 2-bit indexes and a 4-bit offset. In each row, bit 0 is P and the
+    rest, times 16, is where it continues. What does it write?
+salida: 5a 34 -1
+figura:
+  codigo:
+    es: "int memoria[64] = {[1] = 0x11, [3] = 0x21, [16] = 0x71, [18] = 0x51, [33] = 0x31};\n\nint traduce(int\
+      \ v) {\n    int tabla = 0;\n    for (int d = 6; d >= 4; d -= 2) {\n        int fila = memoria[tabla\
+      \ + (v >> d & 3)];\n        if (!(fila & 1))\n            return -1;\n        tabla = fila & ~15;\n\
+      \    }\n    return tabla + (v & 15);\n}\n\nint main(void) {\n    printf(\"%x \", traduce(0x6a));\n\
+      \    printf(\"%x \", traduce(0xd4));\n    printf(\"%d\\n\", traduce(0xf0));\n    return 0;\n}"
+    en: "int memoria[64] = {[1] = 0x11, [3] = 0x21, [16] = 0x71, [18] = 0x51, [33] = 0x31};\n\nint traduce(int\
+      \ v) {\n    int tabla = 0;\n    for (int d = 6; d >= 4; d -= 2) {\n        int fila = memoria[tabla\
+      \ + (v >> d & 3)];\n        if (!(fila & 1))\n            return -1;\n        tabla = fila & ~15;\n\
+      \    }\n    return tabla + (v & 15);\n}\n\nint main(void) {\n    printf(\"%x \", traduce(0x6a));\n\
+      \    printf(\"%x \", traduce(0xd4));\n    printf(\"%d\\n\", traduce(0xf0));\n    return 0;\n}"
+pistas:
+- es: 0x6a = 01 10 1010.
+  en: 0x6a = 01 10 1010.
+explicacion:
+  es: La última llega a una fila vacía. Ver [[recorrer-la-tabla]].
+  en: The last one reaches an empty row. See [[recorrer-la-tabla]].

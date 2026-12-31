@@ -1,0 +1,30 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- partir-la-direccion
+enunciado:
+  es: ¿Qué fila de cada tabla se mira para traducir `0x7f12c0605abc`? En decimal.
+  en: Which row of each table is looked at to translate `0x7f12c0605abc`? In decimal.
+casillas:
+- nombre:
+    es: Nivel 4
+    en: Level 4
+  respuesta: 254
+- nombre:
+    es: Nivel 3
+    en: Level 3
+  respuesta: 75
+- nombre:
+    es: Nivel 2
+    en: Level 2
+  respuesta: 3
+- nombre:
+    es: Nivel 1
+    en: Level 1
+  respuesta: 5
+pistas:
+- es: Quita las tres últimas cifras y parte lo que queda en grupos de 9 bits, de derecha a izquierda.
+  en: Remove the last three digits and split the rest into groups of 9 bits, from right to left.
+explicacion:
+  es: Página 0x7f12c0605 = 0b11111110001001011000000011000000101. Ver [[partir-la-direccion]].
+  en: Page 0x7f12c0605 = 0b11111110001001011000000011000000101. See [[partir-la-direccion]].

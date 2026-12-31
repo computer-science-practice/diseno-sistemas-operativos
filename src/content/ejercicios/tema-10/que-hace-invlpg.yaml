@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- borrar-una-entrada
+enunciado:
+  es: ¿Qué borra la instrucción `invlpg`?
+  en: What does the `invlpg` instruction delete?
+opciones:
+- texto:
+    es: Una entrada de la TLB de este procesador
+    en: One entry in this processor's TLB
+  correcta: true
+  porque:
+    es: Solo de la suya.
+    en: Only in its own.
+- texto:
+    es: Una fila de la tabla de páginas
+    en: One row of the page table
+  porque:
+    es: Eso lo hace el núcleo escribiendo en ella.
+    en: The kernel does that by writing to it.
+- texto:
+    es: Un marco de la memoria
+    en: One frame of memory
+  porque:
+    es: No toca los datos.
+    en: It does not touch the data.
+- texto:
+    es: Una entrada de la TLB de todos
+    en: One entry in everyone's TLB
+  porque:
+    es: A los demás hay que avisarlos.
+    en: The others have to be told.
+pistas:
+- es: Cada procesador tiene la suya.
+  en: Each processor has its own.
+explicacion:
+  es: Ver [[borrar-una-entrada]].
+  en: See [[borrar-una-entrada]].

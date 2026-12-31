@@ -1,0 +1,40 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- fila-de-64-bits
+enunciado:
+  es: Un programa, en modo usuario, usa una página. Con estas dos últimas cifras de la fila (y NX a 0),
+    escribe S si salta una excepción y N si no.
+  en: A program, in user mode, uses a page. With these last two digits of the row (and NX at 0), write
+    S if an exception is raised ("sí") and N if not.
+columnas:
+- es: Fila y acceso
+  en: Row and access
+- es: ¿Excepción?
+  en: Exception?
+filas:
+- - es: 0x…25, leer
+    en: 0x…25, read
+  - ?N
+- - es: 0x…25, escribir
+    en: 0x…25, write
+  - ?S
+- - es: 0x…67, escribir
+    en: 0x…67, write
+  - ?N
+- - es: 0x…63, leer
+    en: 0x…63, read
+  - ?S
+- - es: 0x…66, leer
+    en: 0x…66, read
+  - ?S
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: P es el 1; W, el 2; U, el 4.
+  en: P is 1; W, 2; U, 4.
+explicacion:
+  es: Ver [[fila-de-64-bits]].
+  en: See [[fila-de-64-bits]].

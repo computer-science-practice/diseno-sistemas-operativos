@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- paginas-grandes
+enunciado:
+  es: ¿Por qué no usa Linux páginas de 2 MiB para todo?
+  en: Why does Linux not use 2 MiB pages for everything?
+opciones:
+- texto:
+    es: Se malgasta memoria y cuesta encontrar 2 MiB juntos
+    en: Memory is wasted and 2 MiB together are hard to find
+  correcta: true
+  porque:
+    es: Muchas zonas son pequeñas.
+    en: Many areas are small.
+- texto:
+    es: El procesador solo deja una por proceso
+    en: The processor only allows one per process
+  porque:
+    es: No hay ese límite.
+    en: There is no such limit.
+- texto:
+    es: No se pueden proteger de los demás procesos
+    en: They cannot be protected from other processes
+  porque:
+    es: Tienen los mismos bits.
+    en: They have the same bits.
+- texto:
+    es: Necesitan un nivel más de tablas
+    en: They need one more level of tables
+  porque:
+    es: Necesitan uno menos.
+    en: They need one less.
+pistas:
+- es: Piensa en una zona de 12 KiB.
+  en: Think of an area of 12 KiB.
+explicacion:
+  es: Ver [[paginas-grandes]].
+  en: See [[paginas-grandes]].

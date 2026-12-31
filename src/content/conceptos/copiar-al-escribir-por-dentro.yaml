@@ -1,0 +1,6 @@
+nombre: { es: "Copia al escribir, por dentro", en: "Copy-on-write, from the inside" }
+tipo: metodo
+definicion:
+  es: "`fork` copia la tabla, quita W y cuenta los usos. Al escribir se copia el marco si lo usa alguien más; si no, se devuelve W."
+  en: "`fork` copies the table, clears W and counts the users. On writing, the frame is copied if someone else uses it; if not, W is given back."
+relacionados: [cuentas-de-un-marco]

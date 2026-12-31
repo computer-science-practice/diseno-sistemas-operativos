@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- recorrido-con-tlb
+enunciado:
+  es: La TLB tarda 1 ns y acierta el 99 %; cada acceso a memoria tarda 90 ns, y hay 5 niveles. ¿Cuál es
+    el tiempo medio, en ns?
+  en: The TLB takes 1 ns and hits 99%; each memory access takes 90 ns, and there are 5 levels. What is
+    the average time, in ns?
+casillas:
+- respuesta: 95.5
+pistas:
+- es: Un fallo añade una lectura por nivel.
+  en: A miss adds one read per level.
+explicacion:
+  es: 1 + 90 + 0,01 · 5 · 90. Ver [[recorrido-con-tlb]].
+  en: 1 + 90 + 0.01 · 5 · 90. See [[recorrido-con-tlb]].

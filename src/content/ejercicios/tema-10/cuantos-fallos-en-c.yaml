@@ -1,0 +1,29 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- copiar-al-escribir-por-dentro
+- cuentas-de-un-marco
+enunciado:
+  es: 'Un modelo de la copia al escribir: `usos` es la cuenta de cada marco. ¿Qué escribe?'
+  en: 'A model of copy-on-write: `usos` is each frame''s count. What does it write?'
+salida: 03 21 4
+figura:
+  codigo:
+    es: "int usos[8], libre = 2;\nint padre[2] = {0, 1}, hijo[2];\n\nvoid escribe(int *tabla, int pag)\
+      \ {\n    int m = tabla[pag];\n    if (usos[m] > 1) {\n        usos[m]--;\n        tabla[pag] = libre;\n\
+      \        usos[libre++] = 1;\n    }\n}\n\nint main(void) {\n    usos[0] = usos[1] = 1;\n    for (int\
+      \ i = 0; i < 2; i++) {\n        hijo[i] = padre[i];\n        usos[hijo[i]]++;\n    }\n    escribe(hijo,\
+      \ 0);\n    escribe(padre, 0);\n    escribe(padre, 1);\n    printf(\"%d%d %d%d %d\\n\", padre[0],\
+      \ padre[1], hijo[0], hijo[1], libre);\n    return 0;\n}"
+    en: "int usos[8], libre = 2;\nint padre[2] = {0, 1}, hijo[2];\n\nvoid escribe(int *tabla, int pag)\
+      \ {\n    int m = tabla[pag];\n    if (usos[m] > 1) {\n        usos[m]--;\n        tabla[pag] = libre;\n\
+      \        usos[libre++] = 1;\n    }\n}\n\nint main(void) {\n    usos[0] = usos[1] = 1;\n    for (int\
+      \ i = 0; i < 2; i++) {\n        hijo[i] = padre[i];\n        usos[hijo[i]]++;\n    }\n    escribe(hijo,\
+      \ 0);\n    escribe(padre, 0);\n    escribe(padre, 1);\n    printf(\"%d%d %d%d %d\\n\", padre[0],\
+      \ padre[1], hijo[0], hijo[1], libre);\n    return 0;\n}"
+pistas:
+- es: La segunda escritura ya no comparte el marco 0.
+  en: The second write no longer shares frame 0.
+explicacion:
+  es: 'Hay dos copias: marcos 2 y 3. Ver [[copiar-al-escribir-por-dentro]].'
+  en: 'There are two copies: frames 2 and 3. See [[copiar-al-escribir-por-dentro]].'

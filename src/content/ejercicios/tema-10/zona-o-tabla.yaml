@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- zonas-de-un-proceso
+enunciado:
+  es: Un programa toca por primera vez una dirección, y en la tabla no hay nada. ¿Cómo sabe el núcleo
+    si tenía derecho?
+  en: A program touches an address for the first time, and there is nothing in the table. How does the
+    kernel know whether it had the right to?
+opciones:
+- texto:
+    es: Mira el bit U de la fila
+    en: It looks at bit U of the row
+  porque:
+    es: La fila está vacía.
+    en: The row is empty.
+- texto:
+    es: Pregunta al programa
+    en: It asks the program
+  porque:
+    es: No se fía de él.
+    en: It does not trust it.
+- texto:
+    es: Mira su lista de zonas
+    en: It looks at its list of areas
+  correcta: true
+  porque:
+    es: Ahí está lo que debería haber.
+    en: What should be there is in it.
+- texto:
+    es: Mira la TLB
+    en: It looks at the TLB
+  porque:
+    es: Tampoco hay nada.
+    en: There is nothing there either.
+pistas:
+- es: La tabla solo dice lo que hay ahora.
+  en: The table only says what is there now.
+explicacion:
+  es: Ver [[zonas-de-un-proceso]].
+  en: See [[zonas-de-un-proceso]].

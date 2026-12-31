@@ -1,0 +1,9 @@
+nombre: { es: "Borrar una entrada de la TLB", en: "Deleting a TLB entry" }
+tipo: regla
+definicion:
+  es: "Hace falta al quitar una página o un permiso. Con `invlpg` se borra una; si son muchas, se vacía entera."
+  en: "Needed on removing a page or a permission. `invlpg` deletes one; if there are many, it is flushed whole."
+relacionados: [avisar-a-los-demas]
+errores:
+  - es: "Cambiar la tabla y olvidar que la TLB guarda una copia."
+    en: "Changing the table and forgetting that the TLB keeps a copy."

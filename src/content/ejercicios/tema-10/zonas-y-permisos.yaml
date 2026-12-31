@@ -1,0 +1,40 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- zonas-de-un-proceso
+- decidir-en-un-fallo
+enunciado:
+  es: 'Un proceso tiene estas zonas: `0x400000-0x403000 r-x`, `0x404000-0x405000 rw-` y `0x7f0000-0x7f2000
+    r--`. Escribe S si el acceso acaba en `SIGSEGV` y N si no.'
+  en: 'A process has these areas: `0x400000-0x403000 r-x`, `0x404000-0x405000 rw-` and `0x7f0000-0x7f2000
+    r--`. Write S if the access ends in `SIGSEGV` ("sí") and N if not.'
+columnas:
+- es: Acceso
+  en: Access
+- ¿SIGSEGV?
+filas:
+- - es: Leer 0x403000
+    en: Reading 0x403000
+  - ?S
+- - es: Escribir en 0x404ffc
+    en: Writing to 0x404ffc
+  - ?N
+- - es: Leer 0x7f1fff
+    en: Reading 0x7f1fff
+  - ?N
+- - es: Ejecutar en 0x404010
+    en: Executing at 0x404010
+  - ?S
+- - es: Escribir en 0x7f0008
+    en: Writing to 0x7f0008
+  - ?S
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: El final de la zona no entra en ella.
+  en: The end of the area is not part of it.
+explicacion:
+  es: Ver [[zonas-de-un-proceso]].
+  en: See [[zonas-de-un-proceso]].

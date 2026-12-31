@@ -1,0 +1,18 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- fila-de-64-bits
+- recorrer-la-tabla
+enunciado:
+  es: Al traducir `0x55d0c0de1234`, la fila del nivel 1 es `0x80000000deadb865`. ¿Cuál es la dirección
+    física, en hexadecimal?
+  en: When translating `0x55d0c0de1234`, the level 1 row is `0x80000000deadb865`. What is the physical
+    address, in hexadecimal?
+base: 16
+solucion: deadb234
+pistas:
+- es: Quita de la fila los bits de control de los dos lados y pon el desplazamiento.
+  en: Remove the control bits from both ends of the row and put in the offset.
+explicacion:
+  es: Marco en 0xdeadb000, desplazamiento 0x234. Ver [[fila-de-64-bits]].
+  en: Frame at 0xdeadb000, offset 0x234. See [[fila-de-64-bits]].

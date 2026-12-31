@@ -1,0 +1,17 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- partir-la-direccion
+enunciado:
+  es: Se miran las filas 0, 1, 3 y 4 (niveles 4, 3, 2 y 1), y el desplazamiento es 0x8c. ¿Cuál es la dirección
+    virtual, en hexadecimal?
+  en: Rows 0, 1, 3 and 4 are looked at (levels 4, 3, 2 and 1), and the offset is 0x8c. What is the virtual
+    address, in hexadecimal?
+base: 16
+solucion: 4060408c
+pistas:
+- es: Cada índice son 9 bits; el desplazamiento, 12.
+  en: Each index is 9 bits; the offset, 12.
+explicacion:
+  es: 1 · 1 GiB + 3 · 2 MiB + 4 · 4 KiB + 0x8c. Ver [[partir-la-direccion]].
+  en: 1 · 1 GiB + 3 · 2 MiB + 4 · 4 KiB + 0x8c. See [[partir-la-direccion]].

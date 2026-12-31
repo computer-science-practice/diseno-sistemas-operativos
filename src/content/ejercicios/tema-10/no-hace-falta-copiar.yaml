@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cuentas-de-un-marco
+- copiar-al-escribir-por-dentro
+enunciado:
+  es: Tras un `fork`, el hijo hace `exec` enseguida. Después el padre escribe en sus páginas. ¿Qué pasa?
+  en: After a `fork`, the child calls `exec` right away. Then the parent writes to its pages. What happens?
+opciones:
+- texto:
+    es: Hay un fallo por página, pero no copia ningún marco
+    en: There is one fault per page, but no frame is copied
+  correcta: true
+  porque:
+    es: 'Ya no los usa nadie más: se devuelve W.'
+    en: 'No one else uses them any more: W is given back.'
+- texto:
+    es: No hay fallos, porque el hijo ya no está
+    en: There are no faults, as the child is gone
+  porque:
+    es: W sigue a 0 en la tabla del padre.
+    en: W is still 0 in the parent's table.
+- texto:
+    es: El padre recibe `SIGSEGV`, porque W vale 0
+    en: The parent gets `SIGSEGV`, because W is 0
+  porque:
+    es: La zona sí deja escribir.
+    en: The area does allow writing.
+- texto:
+    es: Hay un fallo por página y se copian todas
+    en: There is one fault per page and all are copied
+  porque:
+    es: La cuenta de usos es 1.
+    en: The use count is 1.
+pistas:
+- es: ¿Cuánto vale la cuenta de usos? ¿Y W?
+  en: What is the use count? And W?
+explicacion:
+  es: Ver [[copiar-al-escribir-por-dentro]].
+  en: See [[copiar-al-escribir-por-dentro]].

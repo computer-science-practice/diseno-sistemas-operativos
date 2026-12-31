@@ -1,0 +1,20 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- partir-la-direccion
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 2 6 5 7
+figura:
+  codigo:
+    es: "int main(void) {\n    unsigned long v = 0x80c05007;\n    for (int d = 30; d >= 12; d -= 9)\n\
+      \        printf(\"%lu \", v >> d & 511);\n    printf(\"%lu\\n\", v & 4095);\n    return 0;\n}"
+    en: "int main(void) {\n    unsigned long v = 0x80c05007;\n    for (int d = 30; d >= 12; d -= 9)\n\
+      \        printf(\"%lu \", v >> d & 511);\n    printf(\"%lu\\n\", v & 4095);\n    return 0;\n}"
+pistas:
+- es: 0x80000000 son 2 GiB, y 0xc00000, 6 veces 2 MiB.
+  en: 0x80000000 is 2 GiB, and 0xc00000, 6 times 2 MiB.
+explicacion:
+  es: Ver [[partir-la-direccion]].
+  en: See [[partir-la-direccion]].

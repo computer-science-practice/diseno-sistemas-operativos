@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- decidir-en-un-fallo
+enunciado:
+  es: ¿Por qué se pone a 0 un marco antes de darlo?
+  en: Why is a frame set to 0 before giving it out?
+opciones:
+- texto:
+    es: Así ocupa menos memoria
+    en: That way it takes up less memory
+  porque:
+    es: Ocupa lo mismo.
+    en: It takes up the same.
+- texto:
+    es: El procesador lo exige
+    en: The processor requires it
+  porque:
+    es: No le importa.
+    en: It does not mind.
+- texto:
+    es: Puede tener datos ajenos
+    en: It may hold someone else's data
+  correcta: true
+  porque:
+    es: Podrían ser contraseñas.
+    en: They might be passwords.
+- texto:
+    es: Para que haya un fallo
+    en: To cause a fault
+  porque:
+    es: El fallo ya ha ocurrido.
+    en: The fault has already happened.
+pistas:
+- es: ¿Quién lo usaba antes?
+  en: Who was using it before?
+explicacion:
+  es: Ver [[decidir-en-un-fallo]].
+  en: See [[decidir-en-un-fallo]].

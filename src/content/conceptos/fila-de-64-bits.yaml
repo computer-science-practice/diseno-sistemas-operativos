@@ -1,0 +1,6 @@
+nombre: { es: "Bits de una fila en un PC", en: "Bits of a row on a PC" }
+tipo: regla
+definicion:
+  es: "0 presente, 1 escribir, 2 usuario, 5 usada, 6 modificada, 63 no ejecutar. Marco: bits 12 a 51."
+  en: "0 present, 1 write, 2 user, 5 accessed, 6 dirty, 63 no execute. Frame: bits 12 to 51."
+relacionados: [recorrer-la-tabla, decidir-en-un-fallo]

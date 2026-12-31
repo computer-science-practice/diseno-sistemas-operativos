@@ -1,0 +1,19 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- tabla-invertida
+enunciado:
+  es: En una tabla invertida, la función *hash* lleva a una lista de filas. La mitad de las veces la buena
+    es la primera; tres de cada diez, la segunda, y el resto, la tercera. La memoria tarda 100 ns. ¿Cuántos
+    ns cuesta de media encontrar el marco?
+  en: In an inverted table, the hash function leads to a list of rows. Half the time the right one is
+    the first; three times out of ten, the second, and the rest, the third. Memory takes 100 ns. How many
+    ns does it take on average to find the frame?
+casillas:
+- respuesta: 170
+pistas:
+- es: Cada fila de la lista es una lectura.
+  en: Each row in the list is one read.
+explicacion:
+  es: (0,5 · 1 + 0,3 · 2 + 0,2 · 3) · 100. Ver [[tabla-invertida]].
+  en: (0.5 · 1 + 0.3 · 2 + 0.2 · 3) · 100. See [[tabla-invertida]].

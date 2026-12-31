@@ -1,0 +1,22 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- paginas-grandes
+enunciado:
+  es: Una zona de 7 MiB se guarda en páginas de 2 MiB. ¿Cuántas hacen falta? ¿Cuántos KiB se desaprovechan?
+  en: An area of 7 MiB is stored in 2 MiB pages. How many are needed? How many KiB are wasted?
+casillas:
+- nombre:
+    es: Páginas
+    en: Pages
+  respuesta: 4
+- nombre:
+    es: KiB
+    en: KiB
+  respuesta: 1024
+pistas:
+- es: Redondea hacia arriba.
+  en: Round up.
+explicacion:
+  es: 4 · 2 − 7 = 1 MiB. Ver [[paginas-grandes]].
+  en: 4 · 2 − 7 = 1 MiB. See [[paginas-grandes]].

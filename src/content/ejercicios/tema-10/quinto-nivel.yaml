@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cuatro-niveles
+- cuanto-cubre-una-fila
+enunciado:
+  es: Con un quinto nivel hay 57 bits de dirección. ¿Qué cambia para un programa pequeño?
+  en: With a fifth level there are 57 address bits. What changes for a small program?
+opciones:
+- texto:
+    es: La TLB cubre 512 veces más memoria
+    en: The TLB covers 512 times more memory
+  porque:
+    es: El alcance no cambia.
+    en: The reach does not change.
+- texto:
+    es: Tiene 512 veces más memoria física para usar
+    en: It has 512 times more physical memory to use
+  porque:
+    es: Son direcciones, no memoria.
+    en: They are addresses, not memory.
+- texto:
+    es: Una tabla más y una lectura más en cada fallo de la TLB
+    en: One more table and one more read on each TLB miss
+  correcta: true
+  porque:
+    es: No le aporta nada.
+    en: It gains nothing from it.
+- texto:
+    es: Sus páginas pasan a ser de 2 MiB
+    en: Its pages become 2 MiB
+  porque:
+    es: Siguen siendo de 4 KiB.
+    en: They are still 4 KiB.
+pistas:
+- es: El recorrido empieza un piso más arriba.
+  en: The walk starts one floor higher.
+explicacion:
+  es: Ver [[cuatro-niveles]].
+  en: See [[cuatro-niveles]].

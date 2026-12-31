@@ -1,0 +1,36 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- fila-de-64-bits
+- recorrer-la-tabla
+enunciado:
+  es: Escribe P si lo hace el procesador y N si lo hace el núcleo.
+  en: Write P if the processor does it and N if the kernel ("núcleo") does it.
+columnas:
+- es: Qué
+  en: What
+- es: Quién
+  en: Who
+filas:
+- - es: Poner a 1 el bit A al usar la página
+    en: Setting bit A to 1 on using the page
+  - ?P
+- - es: Quitar el bit W tras un fork
+    en: Clearing bit W after a fork
+  - ?N
+- - es: Recorrer los cuatro niveles en un PC
+    en: Walking the four levels on a PC
+  - ?P
+- - es: Escribir el marco en una fila nueva
+    en: Writing the frame in a new row
+  - ?N
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: ¿Pasa en cada acceso o de vez en cuando?
+  en: Does it happen on every access or now and then?
+explicacion:
+  es: Ver [[fila-de-64-bits]].
+  en: See [[fila-de-64-bits]].

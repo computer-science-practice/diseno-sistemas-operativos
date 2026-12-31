@@ -1,0 +1,26 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- etiquetas-de-espacio
+enunciado:
+  es: 'Una TLB vacía de 8 entradas. A1 es la página 1 del proceso A. Se usan, en orden: A1, A2, A1, B1,
+    B5, A2, A1, A3, B5, B1. ¿Cuántos fallos hay si se vacía en cada cambio de proceso? ¿Y si cada entrada
+    lleva su número de espacio?'
+  en: 'An empty TLB with 8 entries. A1 is page 1 of process A. In order, these are used: A1, A2, A1, B1,
+    B5, A2, A1, A3, B5, B1. How many misses are there if it is flushed on each process switch? And if
+    each entry carries its address space number?'
+casillas:
+- nombre:
+    es: Vaciando
+    en: Flushing
+  respuesta: 9
+- nombre:
+    es: Con número
+    en: With number
+  respuesta: 5
+pistas:
+- es: A1 y B1 son páginas distintas.
+  en: A1 and B1 are different pages.
+explicacion:
+  es: Con número solo falla la primera vez de cada una. Ver [[etiquetas-de-espacio]].
+  en: With a number, only the first time of each one misses. See [[etiquetas-de-espacio]].

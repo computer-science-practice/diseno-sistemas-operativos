@@ -1,0 +1,297 @@
+---
+title: 'Topic 10. Page tables and the TLB'
+description: 'What the page tables of a 64-bit PC are really like, what it costs to maintain the TLB and what the kernel does when a program touches a missing page.'
+sidebar:
+  label: '10. Page tables and the TLB'
+  order: 10
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+[[sistemas-operativos/tabla-de-varios-niveles|Operating Systems]] covered the idea: one table per process, split into pieces. Now we look at it with the numbers of a real PC and from the side of whoever writes it, which is the kernel.
+
+## A 64-bit address
+
+<Explica concepto="cuatro-niveles">
+
+
+On a 64-bit PC, 48 bits of the address are used. Each table takes up exactly one page: 512 rows of 8 bytes. Choosing one of 512 rows takes 9 bits.
+
+| Bits | 47 to 39 | 38 to 30 | 29 to 21 | 20 to 12 | 11 to 0 |
+|---|---|---|---|---|---|
+| What for | Level 4 row | Level 3 | Level 2 | Level 1 | Offset |
+
+The level 4 row says where the level 3 table is, and so on down to level 1, which gives the page's frame. Some processors have a fifth level: 57 bits.
+
+
+</Explica>
+
+<Explica concepto="partir-la-direccion">
+
+
+To get each index, the address is shifted and the lowest 9 bits are kept.
+
+```c
+unsigned long v = 0x7f0040a03123;
+for (int d = 39; d >= 12; d -= 9)
+    printf("%lu ", (v >> d) & 511);
+printf("0x%lx\n", v & 4095);
+```
+
+```text
+254 1 5 3 0x123
+```
+
+The offset is the last three digits, as always.
+
+
+</Explica>
+
+<Explica concepto="cuanto-cubre-una-fila">
+
+
+A level 1 row covers a page. A level 2 row, a whole level 1 table: 512 pages. Each level multiplies by 512.
+
+| Row at level | Covers |
+|---|---|
+| 1 | 4 KiB |
+| 2 | 2 MiB |
+| 3 | 1 GiB |
+| 4 | 512 GiB |
+
+
+</Explica>
+
+<Explica concepto="lo-que-ocupan-las-tablas">
+
+
+Only the tables that are needed exist. To know how many, see how many pieces of each size the area touches.
+
+**Example.** An area of 64 MiB starting at a multiple of 1 GiB: 64 / 2 = 32 level 1 tables, and one at each of the other levels. That is 35 pages: 140 KiB, 0.2% of what is used.
+
+If the program touches one page here and another 512 GiB away, it needs different tables for each. **What is expensive is using memory that is very spread out.**
+
+Linux gives what each process's tables take up in the `VmPTE` line of `/proc/PID/status`.
+
+
+</Explica>
+
+<Explica concepto="fila-de-64-bits">
+
+
+A row of 8 bytes holds the frame number and the control bits. On PCs:
+
+| Bit | Name | Set to 1 if… |
+|---|---|---|
+| 0 | P | It is present |
+| 1 | W | It can be written |
+| 2 | U | It can be used in user mode |
+| 5 | A | It has been used (set by the processor) |
+| 6 | D | It has been written (set by the processor) |
+| 63 | NX | It can **not** be executed |
+
+The frame's address is in bits 12 to 51.
+
+**Example.** `0x80000001a4c03067` ends in 0x67 = 0110 0111: P, W, U, A and D are set to 1. So is bit 63: it is data, not code. The frame starts at 0x1a4c03000.
+
+If P is 0, the processor looks at nothing else. The kernel uses the other bits to note **where** the page is in the swap area.
+
+
+</Explica>
+
+<Explica concepto="recorrer-la-tabla">
+
+
+The processor does the walk, without the kernel. Told in C, it would be something like this:
+
+```c
+unsigned long fila, tabla = raiz;                       // held in register CR3
+for (int d = 39; d >= 12; d -= 9) {
+    fila = memoria[tabla + ((v >> d) & 511) * 8];
+    if (!(fila & 1))
+        return FALLO;                                   // not present
+    tabla = fila & 0x000ffffffffff000;                  // the next table or the frame
+}
+return tabla + (v & 4095);
+```
+
+That is 4 memory reads before reaching the data. The addresses of the tables are **physical**: if they were virtual, they would have to be translated too.
+
+
+</Explica>
+
+<Explica concepto="tabla-invertida">
+
+
+Another solution is to have **a single table for the whole computer**, with one row per frame: it says which page of which process is in it. It is the **inverted page table**.
+
+- Its size depends on how much memory there is, not on how many processes there are or what they ask for.
+- Searching is harder: you have the page and want the row. A *hash* function is used, which tells where to start.
+- Sharing a frame between two processes is complicated: there is a single row for it.
+
+**Example.** With 16 GiB of memory there are 4,194,304 frames. At 16 bytes per row, 64 MiB in total.
+
+PowerPCs and others have used it. PCs and ARMs use levels.
+
+
+</Explica>
+
+## The TLB, from the kernel
+
+<Explica concepto="recorrido-con-tlb">
+
+
+With $n$ levels, a TLB miss costs $n$ reads before reaching the data:
+
+$$\text{average time} = t + m + (1 - a) \cdot n \cdot m$$
+
+**Example.** TLB of 1 ns, memory of 80 ns, 99% hits and 4 levels: 1 + 80 + 0.01 · 4 · 80 = 84.2 ns.
+
+In practice it usually costs less: the tables also go through the cache, and the processor remembers the upper levels.
+
+In some processors the hardware does not do the walk: a TLB miss calls the kernel, which searches wherever it likes and fills in the entry. It is more flexible and slower.
+
+
+</Explica>
+
+<Explica concepto="alcance-de-la-tlb">
+
+
+The **reach** is the memory the TLB covers without missing: entries × page size.
+
+**Example.** 1536 entries of 4 KiB make 6 MiB. A program that jumps around a 1 GiB table misses almost always. With 2 MiB pages, the same entries cover 3 GiB.
+
+
+</Explica>
+
+<Explica concepto="paginas-grandes">
+
+
+A level 2 row can point directly to **2 MiB in a row** instead of to a level 1 table. It is a **huge page**.
+
+- One level less to walk and a single TLB entry.
+- In exchange, 2 MiB of free memory **in a row** are needed and more is wasted.
+
+Linux uses them by itself when it can, if the program asks for a lot of memory in a row. It can be checked in `/sys/kernel/mm/transparent_hugepage/enabled`.
+
+```text
+[always] madvise never
+```
+
+With `madvise`, only those who ask get them.
+
+
+</Explica>
+
+<Explica concepto="etiquetas-de-espacio">
+
+
+On switching process, the previous one's translations are no good. Flushing the TLB is simple, but the new one starts by always missing.
+
+Today's processors note an **address space number** in each entry (PCID on PCs, ASID on ARMs). So entries from several processes live side by side, and one that comes back soon finds its own.
+
+There are few numbers. Linux on a PC uses only 6 on each processor, for the latest processes that have been on it, and keeps recycling them.
+
+
+</Explica>
+
+<Explica concepto="borrar-una-entrada">
+
+
+The TLB keeps a **copy**. If the kernel changes a row in the table, the old copy is still there, and the processor uses it.
+
+So, after removing a page or a permission, the kernel has to **delete that entry**. On PCs the `invlpg` instruction does so. If there are many pages, it is better to flush it all: Linux does so for more than 33.
+
+Putting in a page where there was **none** does not require deleting: on PCs, what is not present is not kept in the TLB.
+
+
+</Explica>
+
+<Explica concepto="avisar-a-los-demas">
+
+
+Each processor has its own TLB, and `invlpg` only touches its own. If other threads of the process are on other processors, they have to be told with an interrupt, and the kernel must **wait** for them to answer. It is called a *TLB shootdown*.
+
+**Example.** A program with threads on 6 processors releases a page: 5 interrupts and 5 waits. A program that keeps asking for and releasing memory from many threads is slowed down by this.
+
+The frame cannot be given to anyone until all have answered: someone might still be writing to it.
+
+
+</Explica>
+
+## What the kernel knows
+
+<Explica concepto="zonas-de-un-proceso">
+
+
+The page table says what is in memory **now**. But what should be there? The kernel notes that separately: a list of **areas** (`struct vm_area_struct`), each with its start, its end, its permissions and the file it comes from, if any.
+
+```text
+aaaad4800000-aaaad480c000 r-xp 00000000 00:3f 323424   /usr/bin/head
+aaaad4820000-aaaad4821000 rw-p 00010000 00:3f 323424   /usr/bin/head
+aaaaebcde000-aaaaebcff000 rw-p 00000000 00:00 0        [heap]
+```
+
+This is what is seen in `/proc/PID/maps`. The heap in this example is 33 pages, although hardly any of them has a frame yet.
+
+
+</Explica>
+
+<Explica concepto="decidir-en-un-fallo">
+
+
+With both things, the kernel decides what to do on a page fault exception:
+
+1. Is there an area with that address? If not, `SIGSEGV`.
+2. Does the area allow it? Writing where it is read-only: `SIGSEGV`.
+3. The row is **empty**: it is the first time.
+   - Area with a file: the page is looked up in the disk cache or read.
+   - Area without a file: a frame **set to 0** is given.
+4. The row is not empty, but P is 0: it is in the swap area. It is brought in.
+5. P is 1 and it wanted to write: it is a pending copy.
+
+The frame is set to 0 for safety: it might hold someone else's data.
+
+
+</Explica>
+
+<Explica concepto="marco-de-ceros">
+
+
+If the first thing done with a new page is **reading** it, it is all zeros. The kernel does not spend a frame: it points to one, always the same, full of zeros and read-only. On writing, it gives a real one.
+
+**Example.** A program asks for 64 MiB. Reading them causes 16,384 minor faults and takes hardly any memory. Writing them causes another 16,384, and now it does take up the 64 MiB.
+
+
+</Explica>
+
+<Explica concepto="copiar-al-escribir-por-dentro">
+
+
+With `fork`, the child gets a copy of the **table**, not of the frames. For it to work:
+
+1. The W bit is cleared in both tables, even though the area allows writing.
+2. 1 is added to the **use count** of each frame.
+3. Whoever writes causes a fault. The kernel sees that the area does allow it: it is a pending copy.
+4. If someone else uses it, the frame is copied. If **no one else uses it** any more, it is not: giving the W bit back is enough.
+
+**Example.** A process with 1000 pages calls `fork`, and the child writes to 10. There are 10 copies: between them they take up 1010 frames.
+
+Copying the table also costs. So `fork` is slower in processes that take up a lot, even if not a single frame is copied.
+
+
+</Explica>
+
+<Explica concepto="cuentas-de-un-marco">
+
+
+The kernel has a record for each frame in the computer (`struct page`), of 64 bytes. Among other things it keeps how many are using it. When it reaches 0, the frame becomes free.
+
+**Example.** The records take up 64 bytes out of every 4096: 1.6% of all memory. On a 64 GiB server, 1 GiB.
+
+
+</Explica>
+
+## Practice
+
+The exercises split addresses, count tables and read rows in hexadecimal. Unless stated otherwise, there are 4 KiB pages, 4 levels and rows of 8 bytes.

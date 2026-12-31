@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- cuentas-de-un-marco
+enunciado:
+  es: Un servidor tiene 16 GiB. ¿Cuántos MiB ocupan las fichas de 64 bytes de todos sus marcos de 4 KiB?
+  en: A server has 16 GiB. How many MiB do the 64-byte records of all its 4 KiB frames take up?
+casillas:
+- respuesta: 256
+pistas:
+- es: Un marco de cada 64 se va en fichas.
+  en: One frame in every 64 goes on records.
+explicacion:
+  es: 16 384 / 64. Ver [[cuentas-de-un-marco]].
+  en: 16,384 / 64. See [[cuentas-de-un-marco]].

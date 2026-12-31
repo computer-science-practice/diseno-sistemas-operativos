@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- zonas-de-un-proceso
+enunciado:
+  es: ¿Qué enseña `/proc/PID/maps`?
+  en: What does `/proc/PID/maps` show?
+opciones:
+- texto:
+    es: El marco de cada página
+    en: Each page's frame
+  porque:
+    es: No sale.
+    en: It is not shown.
+- texto:
+    es: Las entradas de la TLB
+    en: The TLB entries
+  porque:
+    es: No se pueden ver así.
+    en: They cannot be seen that way.
+- texto:
+    es: Las páginas que están en el disco
+    en: The pages that are on disk
+  porque:
+    es: No distingue.
+    en: It does not tell them apart.
+- texto:
+    es: Las zonas del proceso y sus permisos
+    en: The process's areas and their permissions
+  correcta: true
+  porque:
+    es: Lo que debería haber.
+    en: What should be there.
+pistas:
+- es: Cada línea tiene un principio y un final.
+  en: Each line has a start and an end.
+explicacion:
+  es: Ver [[zonas-de-un-proceso]].
+  en: See [[zonas-de-un-proceso]].

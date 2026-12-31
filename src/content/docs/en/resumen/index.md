@@ -25,7 +25,7 @@ A condensed version of each topic, for revision.
 
 ## Memory
 
-10. Page tables and the TLB
+10. [Page tables and the TLB](tema-10/)
 11. Replacement algorithms
 12. How much memory to give each process
 13. The kernel's own memory

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tabla-invertida
+enunciado:
+  es: ¿Cuántas filas tiene una tabla de páginas invertida?
+  en: How many rows does an inverted page table have?
+opciones:
+- texto:
+    es: Una por página de cada proceso
+    en: One per page of each process
+  porque:
+    es: Eso es la normal.
+    en: That is the normal one.
+- texto:
+    es: Una por marco del ordenador
+    en: One per frame in the computer
+  correcta: true
+  porque:
+    es: No depende de los procesos.
+    en: It does not depend on the processes.
+- texto:
+    es: Una por proceso
+    en: One per process
+  porque:
+    es: No bastaría.
+    en: It would not be enough.
+- texto:
+    es: 512, como las demás
+    en: 512, like the others
+  porque:
+    es: No tiene niveles.
+    en: It has no levels.
+pistas:
+- es: Es una para todo el ordenador.
+  en: There is one for the whole computer.
+explicacion:
+  es: Ver [[tabla-invertida]].
+  en: See [[tabla-invertida]].

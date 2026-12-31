@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- alcance-de-la-tlb
+enunciado:
+  es: Una TLB tiene 512 entradas y las páginas son de 16 KiB. ¿Cuántos MiB cubre?
+  en: A TLB has 512 entries and pages are 16 KiB. How many MiB does it cover?
+casillas:
+- respuesta: 8
+pistas:
+- es: Entradas por tamaño de página.
+  en: Entries times page size.
+explicacion:
+  es: 512 · 16 KiB. Ver [[alcance-de-la-tlb]].
+  en: 512 · 16 KiB. See [[alcance-de-la-tlb]].

@@ -1,0 +1,25 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- cuentas-de-un-marco
+- copiar-al-escribir-por-dentro
+enunciado:
+  es: Un proceso tiene una página en el marco M. Hace `fork` dos veces, y después uno de los hijos escribe
+    en ella y el otro acaba. ¿Cuánto vale la cuenta de usos de M tras los dos `fork`? ¿Y al final?
+  en: A process has a page in frame M. It calls `fork` twice, and then one of the children writes to it
+    and the other ends. What is M's use count after both `fork` calls? And at the end?
+casillas:
+- nombre:
+    es: Tras los fork
+    en: After the forks
+  respuesta: 3
+- nombre:
+    es: Al final
+    en: At the end
+  respuesta: 1
+pistas:
+- es: Quien copia deja de usar M.
+  en: Whoever copies stops using M.
+explicacion:
+  es: 1 + 2 = 3; el que escribe resta 1 y el que acaba, otro. Ver [[cuentas-de-un-marco]].
+  en: 1 + 2 = 3; the one that writes takes away 1 and the one that ends, another. See [[cuentas-de-un-marco]].

@@ -1,0 +1,25 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- marco-de-ceros
+- paginas-grandes
+enunciado:
+  es: Un programa pide 64 MiB alineados y escribe en todas sus páginas, en orden. ¿Cuántos fallos leves
+    hay con páginas de 4 KiB? ¿Y si el núcleo le da páginas de 2 MiB?
+  en: A program asks for 64 aligned MiB and writes to all its pages, in order. How many minor faults are
+    there with 4 KiB pages? And if the kernel gives it 2 MiB pages?
+casillas:
+- nombre:
+    es: 4 KiB
+    en: 4 KiB
+  respuesta: 16384
+- nombre:
+    es: 2 MiB
+    en: 2 MiB
+  respuesta: 32
+pistas:
+- es: Un fallo por página, sea del tamaño que sea.
+  en: One fault per page, whatever its size.
+explicacion:
+  es: 64 MiB / 4 KiB y 64 / 2. Ver [[paginas-grandes]].
+  en: 64 MiB / 4 KiB and 64 / 2. See [[paginas-grandes]].

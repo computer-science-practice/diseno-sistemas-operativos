@@ -1,0 +1,17 @@
+tipo: numero
+dificultad: media
+conceptos:
+- fila-de-64-bits
+enunciado:
+  es: 'El núcleo pone una página de datos en el marco que empieza en `0x2f8000`: presente, se puede escribir,
+    de usuario y no se puede ejecutar. A y D, a 0. ¿Cuánto vale la fila, en hexadecimal?'
+  en: 'The kernel puts a data page in the frame starting at `0x2f8000`: present, writable, user and not
+    executable. A and D, at 0. What is the row''s value, in hexadecimal?'
+base: 16
+solucion: 80000000002f8007
+pistas:
+- es: P + W + U = 7, y el bit 63 a 1.
+  en: P + W + U = 7, and bit 63 at 1.
+explicacion:
+  es: 0x8000000000000000 + 0x2f8000 + 0x7. Ver [[fila-de-64-bits]].
+  en: 0x8000000000000000 + 0x2f8000 + 0x7. See [[fila-de-64-bits]].

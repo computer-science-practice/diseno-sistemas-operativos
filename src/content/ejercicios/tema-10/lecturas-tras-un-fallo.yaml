@@ -1,0 +1,25 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- recorrido-con-tlb
+- recorrer-la-tabla
+enunciado:
+  es: Un procesador con 4 niveles falla en la TLB. ¿Cuántas veces lee la memoria en total, contando el
+    dato? ¿Y si acierta?
+  en: A processor with 4 levels misses in the TLB. How many times does it read memory in total, counting
+    the data? And if it hits?
+casillas:
+- nombre:
+    es: Falla
+    en: Miss
+  respuesta: 5
+- nombre:
+    es: Acierta
+    en: Hit
+  respuesta: 1
+pistas:
+- es: Una por nivel, y después el dato.
+  en: One per level, and then the data.
+explicacion:
+  es: Ver [[recorrido-con-tlb]].
+  en: See [[recorrido-con-tlb]].

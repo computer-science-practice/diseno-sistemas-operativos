@@ -1,0 +1,18 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- alcance-de-la-tlb
+- paginas-grandes
+enunciado:
+  es: Una TLB tiene 1024 entradas. Un programa usa 100 de ellas para páginas de 2 MiB y el resto, para
+    páginas de 4 KiB. ¿Cuántos MiB cubre, con dos decimales?
+  en: A TLB has 1024 entries. A program uses 100 of them for 2 MiB pages and the rest for 4 KiB pages.
+    How many MiB does it cover, with two decimals?
+casillas:
+- respuesta: 203.61
+pistas:
+- es: Suma los dos alcances.
+  en: Add up both reaches.
+explicacion:
+  es: 100 · 2 + 924 · 4 / 1024. Ver [[alcance-de-la-tlb]].
+  en: 100 · 2 + 924 · 4 / 1024. See [[alcance-de-la-tlb]].

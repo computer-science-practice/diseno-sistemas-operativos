@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- lo-que-ocupan-las-tablas
+enunciado:
+  es: ¿Cuántas tablas de nivel 1 necesita una zona de 3 GiB que empieza en un múltiplo de 2 MiB?
+  en: How many level 1 tables does an area of 3 GiB starting at a multiple of 2 MiB need?
+casillas:
+- respuesta: 1536
+pistas:
+- es: Cada una cubre 2 MiB.
+  en: Each covers 2 MiB.
+explicacion:
+  es: 3 GiB / 2 MiB. Ver [[lo-que-ocupan-las-tablas]].
+  en: 3 GiB / 2 MiB. See [[lo-que-ocupan-las-tablas]].

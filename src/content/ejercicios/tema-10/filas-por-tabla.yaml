@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cuatro-niveles
+enunciado:
+  es: ¿Por qué cada índice tiene 9 bits?
+  en: Why does each index have 9 bits?
+opciones:
+- texto:
+    es: Una tabla ocupa 9 bytes
+    en: A table takes up 9 bytes
+  porque:
+    es: Ocupa 4096.
+    en: It takes up 4096.
+- texto:
+    es: La fila tiene 9 bits
+    en: The row has 9 bits
+  porque:
+    es: Tiene 64.
+    en: It has 64.
+- texto:
+    es: Una tabla tiene 512 filas
+    en: A table has 512 rows
+  correcta: true
+  porque:
+    es: 4096 / 8 = 512 = 2⁹.
+    en: 4096 / 8 = 512 = 2⁹.
+- texto:
+    es: Hay 9 niveles
+    en: There are 9 levels
+  porque:
+    es: Hay 4.
+    en: There are 4.
+pistas:
+- es: Una tabla es una página, y una fila, 8 bytes.
+  en: A table is a page, and a row, 8 bytes.
+explicacion:
+  es: Ver [[cuatro-niveles]].
+  en: See [[cuatro-niveles]].

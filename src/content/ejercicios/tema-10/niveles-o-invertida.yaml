@@ -1,0 +1,27 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- tabla-invertida
+- lo-que-ocupan-las-tablas
+enunciado:
+  es: En un ordenador con 8 GiB hay 400 procesos, y cada uno gasta de media 700 KiB en tablas de varios
+    niveles. Una tabla invertida tendría filas de 16 bytes. ¿Cuántos MiB ocuparía cada solución? Con un
+    decimal.
+  en: On a computer with 8 GiB there are 400 processes, each spending on average 700 KiB on multilevel
+    tables. An inverted table would have rows of 16 bytes. How many MiB would each solution take up? With
+    one decimal.
+casillas:
+- nombre:
+    es: Varios niveles
+    en: Multilevel
+  respuesta: 273.4
+- nombre:
+    es: Invertida
+    en: Inverted
+  respuesta: 32
+pistas:
+- es: La invertida no depende de los procesos.
+  en: The inverted one does not depend on the processes.
+explicacion:
+  es: 400 · 700 / 1024 y 2 097 152 · 16 bytes. Ver [[tabla-invertida]].
+  en: 400 · 700 / 1024 and 2,097,152 · 16 bytes. See [[tabla-invertida]].

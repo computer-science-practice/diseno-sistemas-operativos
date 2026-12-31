@@ -1,0 +1,6 @@
+nombre: { es: "Cuatro niveles", en: "Four levels" }
+tipo: regla
+definicion:
+  es: "48 bits: índices de 9 bits para los niveles 4, 3, 2 y 1, y 12 de desplazamiento. Cada tabla es una página: 512 filas de 8 bytes."
+  en: "48 bits: 9-bit indexes for levels 4, 3, 2 and 1, and a 12-bit offset. Each table is a page: 512 rows of 8 bytes."
+relacionados: [partir-la-direccion, cuanto-cubre-una-fila]

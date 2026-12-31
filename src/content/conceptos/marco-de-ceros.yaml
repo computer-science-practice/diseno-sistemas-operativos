@@ -1,0 +1,6 @@
+nombre: { es: "El marco de ceros", en: "The zero frame" }
+tipo: regla
+definicion:
+  es: "Leer una página nueva apunta a un marco compartido lleno de ceros. El marco propio llega al escribir."
+  en: "Reading a new page points to a shared frame full of zeros. The page's own frame comes on writing."
+relacionados: [decidir-en-un-fallo]

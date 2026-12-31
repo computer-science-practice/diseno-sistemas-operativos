@@ -1,0 +1,25 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- recorrer-la-tabla
+enunciado:
+  es: La tabla del nivel 1 empieza en la dirección física `0x81000`. ¿En qué dirección física está la
+    fila que traduce `0x40a07abc`? Escribe solo el desplazamiento dentro de la tabla, en decimal, y el
+    número de fila.
+  en: The level 1 table starts at physical address `0x81000`. At what physical address is the row that
+    translates `0x40a07abc`? Write only the offset within the table, in decimal, and the row number.
+casillas:
+- nombre:
+    es: Fila
+    en: Row
+  respuesta: 7
+- nombre:
+    es: Bytes desde el principio
+    en: Bytes from the start
+  respuesta: 56
+pistas:
+- es: Cada fila ocupa 8 bytes.
+  en: Each row takes up 8 bytes.
+explicacion:
+  es: (0x40a07abc >> 12) & 511 = 7. Está en 0x81038. Ver [[recorrer-la-tabla]].
+  en: (0x40a07abc >> 12) & 511 = 7. It is at 0x81038. See [[recorrer-la-tabla]].

@@ -1,0 +1,25 @@
+tipo: ordenar
+dificultad: media
+conceptos:
+- recorrer-la-tabla
+- recorrido-con-tlb
+enunciado:
+  es: Un programa lee una dirección cuya traducción no está en la TLB. Ordena lo que hace el procesador.
+  en: A program reads an address whose translation is not in the TLB. Order what the processor does.
+pasos:
+- es: Busca la página en la TLB y no está
+  en: It looks for the page in the TLB and it is not there
+- es: Lee en CR3 dónde está la tabla del nivel 4
+  en: It reads in CR3 where the level 4 table is
+- es: Lee una fila de cada nivel, del 4 al 1
+  en: It reads one row at each level, from 4 to 1
+- es: Guarda la traducción en la TLB
+  en: It keeps the translation in the TLB
+- es: Lee el dato
+  en: It reads the data
+pistas:
+- es: CR3 es el punto de partida.
+  en: CR3 is the starting point.
+explicacion:
+  es: Ver [[recorrer-la-tabla]].
+  en: See [[recorrer-la-tabla]].

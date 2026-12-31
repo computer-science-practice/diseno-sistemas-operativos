@@ -1,0 +1,7 @@
+nombre: { es: "Avisar a los demás procesadores", en: "Telling the other processors" }
+tipo: regla
+definicion:
+  es: "Cada uno tiene su TLB. Se les interrumpe para que borren la entrada, y se espera su respuesta antes de reutilizar el marco."
+  en: "Each has its own TLB. They are interrupted so that they delete the entry, and their answer is awaited before reusing the frame."
+alias: { es: ["TLB shootdown"], en: ["TLB shootdown"] }
+relacionados: [borrar-una-entrada]

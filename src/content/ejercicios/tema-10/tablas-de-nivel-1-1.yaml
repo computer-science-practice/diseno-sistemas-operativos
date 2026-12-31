@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- lo-que-ocupan-las-tablas
+enunciado:
+  es: ¿Cuántas tablas de nivel 1 necesita una zona de 10 MiB que empieza en un múltiplo de 2 MiB?
+  en: How many level 1 tables does an area of 10 MiB starting at a multiple of 2 MiB need?
+casillas:
+- respuesta: 5
+pistas:
+- es: Cada una cubre 2 MiB.
+  en: Each covers 2 MiB.
+explicacion:
+  es: 10 MiB / 2 MiB. Ver [[lo-que-ocupan-las-tablas]].
+  en: 10 MiB / 2 MiB. See [[lo-que-ocupan-las-tablas]].

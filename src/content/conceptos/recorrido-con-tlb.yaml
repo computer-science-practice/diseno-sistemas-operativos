@@ -1,0 +1,6 @@
+nombre: { es: "Tiempo medio con varios niveles", en: "Average time with several levels" }
+tipo: metodo
+definicion:
+  es: "$t + m + (1 - a) \\cdot n \\cdot m$, con $n$ niveles."
+  en: "$t + m + (1 - a) \\cdot n \\cdot m$, with $n$ levels."
+relacionados: [recorrer-la-tabla, alcance-de-la-tlb]

@@ -1,0 +1,18 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- fila-de-64-bits
+- recorrer-la-tabla
+enunciado:
+  es: Al traducir `0x7f0000001a2c`, la fila del nivel 1 es `0x5c3e067`. ¿Cuál es la dirección física,
+    en hexadecimal?
+  en: When translating `0x7f0000001a2c`, the level 1 row is `0x5c3e067`. What is the physical address,
+    in hexadecimal?
+base: 16
+solucion: 5c3ea2c
+pistas:
+- es: Quita de la fila los bits de control de los dos lados y pon el desplazamiento.
+  en: Remove the control bits from both ends of the row and put in the offset.
+explicacion:
+  es: Marco en 0x5c3e000, desplazamiento 0xa2c. Ver [[fila-de-64-bits]].
+  en: Frame at 0x5c3e000, offset 0xa2c. See [[fila-de-64-bits]].

@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- alcance-de-la-tlb
+enunciado:
+  es: Una TLB tiene 1024 entradas y las páginas son de 2 MiB. ¿Cuántos GiB cubre?
+  en: A TLB has 1024 entries and pages are 2 MiB. How many GiB does it cover?
+casillas:
+- respuesta: 2
+pistas:
+- es: Entradas por tamaño de página.
+  en: Entries times page size.
+explicacion:
+  es: 1024 · 2 MiB. Ver [[alcance-de-la-tlb]].
+  en: 1024 · 2 MiB. See [[alcance-de-la-tlb]].

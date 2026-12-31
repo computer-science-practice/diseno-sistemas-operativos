@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- alcance-de-la-tlb
+enunciado:
+  es: Una TLB tiene 64 entradas y las páginas son de 4 KiB. ¿Cuántos KiB cubre?
+  en: A TLB has 64 entries and pages are 4 KiB. How many KiB does it cover?
+casillas:
+- respuesta: 256
+pistas:
+- es: Entradas por tamaño de página.
+  en: Entries times page size.
+explicacion:
+  es: 64 · 4 KiB. Ver [[alcance-de-la-tlb]].
+  en: 64 · 4 KiB. See [[alcance-de-la-tlb]].

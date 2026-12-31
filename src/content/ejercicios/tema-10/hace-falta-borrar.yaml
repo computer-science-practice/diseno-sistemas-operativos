@@ -1,0 +1,37 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- borrar-una-entrada
+enunciado:
+  es: El núcleo cambia una fila de la tabla en un PC. Escribe S si tiene que borrar la entrada de la TLB
+    y N si no.
+  en: The kernel changes a row in the table on a PC. Write S if it has to delete the TLB entry ("sí")
+    and N if not.
+columnas:
+- es: Cambio
+  en: Change
+- es: ¿Borrar?
+  en: Delete?
+filas:
+- - es: Quitar el permiso de escribir
+    en: Removing permission to write
+  - ?S
+- - es: Poner una página donde no había
+    en: Putting in a page where there was none
+  - ?N
+- - es: Echar una página al disco
+    en: Throwing a page out to disk
+  - ?S
+- - es: Cambiar el marco de una página presente
+    en: Changing the frame of a present page
+  - ?S
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: ¿Puede haber una copia vieja que haga daño?
+  en: Can there be an old copy that does harm?
+explicacion:
+  es: Ver [[borrar-una-entrada]].
+  en: See [[borrar-una-entrada]].

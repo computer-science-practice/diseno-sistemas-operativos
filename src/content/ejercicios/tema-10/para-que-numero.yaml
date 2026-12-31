@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- etiquetas-de-espacio
+enunciado:
+  es: ¿Qué se evita con el número de espacio en la TLB?
+  en: What does the address space number in the TLB avoid?
+opciones:
+- texto:
+    es: Vaciarla al cambiar de proceso
+    en: Flushing it on switching process
+  correcta: true
+  porque:
+    es: Cada entrada dice de quién es.
+    en: Each entry says whose it is.
+- texto:
+    es: Avisar a los otros procesadores
+    en: Telling the other processors
+  porque:
+    es: Sigue haciendo falta.
+    en: It is still needed.
+- texto:
+    es: Tener tablas de páginas
+    en: Having page tables
+  porque:
+    es: Siguen haciendo falta.
+    en: They are still needed.
+- texto:
+    es: Los fallos de página
+    en: Page faults
+  porque:
+    es: No tiene que ver.
+    en: It has nothing to do with them.
+pistas:
+- es: A1 y B1 pueden estar a la vez.
+  en: A1 and B1 can be there at once.
+explicacion:
+  es: Ver [[etiquetas-de-espacio]].
+  en: See [[etiquetas-de-espacio]].

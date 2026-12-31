@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- recorrer-la-tabla
+enunciado:
+  es: ¿Qué tipo de dirección hay en la fila del nivel 4?
+  en: What kind of address is in the level 4 row?
+opciones:
+- texto:
+    es: La de la TLB
+    en: That of the TLB
+  porque:
+    es: La TLB no tiene dirección.
+    en: The TLB has no address.
+- texto:
+    es: La física del dato
+    en: The physical one of the data
+  porque:
+    es: Faltan tres niveles.
+    en: Three levels are missing.
+- texto:
+    es: La física de una tabla del nivel 3
+    en: The physical one of a level 3 table
+  correcta: true
+  porque:
+    es: Si fuera virtual, habría que traducirla.
+    en: If it were virtual, it would have to be translated.
+- texto:
+    es: La virtual de una tabla del nivel 3
+    en: The virtual one of a level 3 table
+  porque:
+    es: No acabaría nunca.
+    en: It would never end.
+pistas:
+- es: ¿Quién traduciría esa dirección?
+  en: Who would translate that address?
+explicacion:
+  es: Ver [[recorrer-la-tabla]].
+  en: See [[recorrer-la-tabla]].

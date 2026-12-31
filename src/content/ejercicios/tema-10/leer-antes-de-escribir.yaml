@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- marco-de-ceros
+enunciado:
+  es: Un programa pide 40 KiB con `mmap`, lee un byte de cada página y después escribe en las 3 primeras.
+    ¿Cuántos fallos leves hay en total? ¿Cuántos marcos propios acaba usando?
+  en: A program asks for 40 KiB with `mmap`, reads one byte from each page and then writes to the first
+    3. How many minor faults are there in total? How many frames of its own does it end up using?
+casillas:
+- nombre:
+    es: Fallos
+    en: Faults
+  respuesta: 13
+- nombre:
+    es: Marcos
+    en: Frames
+  respuesta: 3
+pistas:
+- es: Leer no gasta marcos, pero sí da un fallo.
+  en: Reading does not spend frames, but it does cause a fault.
+explicacion:
+  es: 10 al leer y 3 al escribir. Ver [[marco-de-ceros]].
+  en: 10 on reading and 3 on writing. See [[marco-de-ceros]].

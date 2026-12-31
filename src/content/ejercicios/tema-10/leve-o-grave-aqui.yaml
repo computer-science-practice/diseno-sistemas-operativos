@@ -1,0 +1,39 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- decidir-en-un-fallo
+- marco-de-ceros
+enunciado:
+  es: Escribe 0 si no hay fallo, L si es leve y G si hay que leer del disco.
+  en: Write 0 if there is no fault, L if it is minor ("leve") and G if the disk must be read ("grave").
+columnas:
+- es: Acceso
+  en: Access
+- es: Letra
+  en: Letter
+filas:
+- - es: Primera lectura de una página nueva del montón
+    en: First read of a new heap page
+  - ?L
+- - es: Segunda lectura de esa página
+    en: Second read of that page
+  - ?0
+- - es: Primera escritura en ella, tras leerla
+    en: First write to it, after reading it
+  - ?L
+- - es: Página guardada en el área de intercambio
+    en: Page stored in the swap area
+  - ?G
+- - es: Página de un archivo que ya está en la caché de disco
+    en: Page of a file already in the disk cache
+  - ?L
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: La primera lectura apunta al marco de ceros.
+  en: The first read points to the zero frame.
+explicacion:
+  es: Ver [[decidir-en-un-fallo]].
+  en: See [[decidir-en-un-fallo]].

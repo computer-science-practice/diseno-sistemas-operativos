@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- fila-de-64-bits
+enunciado:
+  es: Las filas de nivel 1 de un proceso ocupan 8 bytes cada una. Usa 24 MiB en páginas de 4 KiB. ¿Cuántas
+    filas usa? ¿Cuántos KiB suman?
+  en: A process's level 1 rows take up 8 bytes each. It uses 24 MiB in 4 KiB pages. How many rows does
+    it use? How many KiB do they add up to?
+casillas:
+- nombre:
+    es: Filas
+    en: Rows
+  respuesta: 6144
+- nombre:
+    es: KiB
+    en: KiB
+  respuesta: 48
+pistas:
+- es: Una fila por página.
+  en: One row per page.
+explicacion:
+  es: 24 · 256 y 6144 · 8 / 1024. Ver [[lo-que-ocupan-las-tablas]].
+  en: 24 · 256 and 6144 · 8 / 1024. See [[lo-que-ocupan-las-tablas]].

@@ -1,0 +1,6 @@
+nombre: { es: "La ficha de cada marco", en: "Each frame's record" }
+tipo: regla
+definicion:
+  es: "`struct page`: 64 bytes por marco, con cuántos lo usan. Al llegar a 0 queda libre."
+  en: "`struct page`: 64 bytes per frame, with how many are using it. On reaching 0 it becomes free."
+relacionados: [copiar-al-escribir-por-dentro]

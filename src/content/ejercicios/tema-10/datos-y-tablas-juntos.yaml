@@ -1,0 +1,18 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- cuanto-cubre-una-fila
+- lo-que-ocupan-las-tablas
+enunciado:
+  es: 'Un proceso muy pequeño usa 3 páginas: código en 4 MiB, montón en 40 MiB y pila cerca de 128 TiB.
+    ¿Cuántas páginas de tablas necesita?'
+  en: 'A very small process uses 3 pages: code at 4 MiB, heap at 40 MiB and stack near 128 TiB. How many
+    pages of tables does it need?'
+casillas:
+- respuesta: 8
+pistas:
+- es: Código y montón comparten las tablas de nivel 3 y 2; la pila no comparte más que la de arriba.
+  en: Code and heap share the level 3 and 2 tables; the stack shares only the top one.
+explicacion:
+  es: 1 + 2 + 2 + 3 = 8. Ver [[lo-que-ocupan-las-tablas]].
+  en: 1 + 2 + 2 + 3 = 8. See [[lo-que-ocupan-las-tablas]].

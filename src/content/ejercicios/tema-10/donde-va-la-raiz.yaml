@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- recorrer-la-tabla
+- etiquetas-de-espacio
+enunciado:
+  es: ¿Qué tiene que cambiar el núcleo en el procesador para pasar a otro proceso, en cuanto a memoria?
+  en: What must the kernel change in the processor to go to another process, as far as memory is concerned?
+opciones:
+- texto:
+    es: Las 512 filas del nivel 4, una a una
+    en: The 512 rows of level 4, one by one
+  porque:
+    es: Basta con la dirección.
+    en: The address is enough.
+- texto:
+    es: El tamaño de las páginas
+    en: The page size
+  porque:
+    es: Es el mismo.
+    en: It is the same.
+- texto:
+    es: La dirección de la tabla del nivel 4
+    en: The address of the level 4 table
+  correcta: true
+  porque:
+    es: En los PC está en CR3.
+    en: On PCs it is in CR3.
+- texto:
+    es: Los marcos de los dos procesos
+    en: The frames of both processes
+  porque:
+    es: Se quedan donde están.
+    en: They stay where they are.
+pistas:
+- es: ¿Por dónde empieza el recorrido?
+  en: Where does the walk start?
+explicacion:
+  es: Ver [[recorrer-la-tabla]].
+  en: See [[recorrer-la-tabla]].

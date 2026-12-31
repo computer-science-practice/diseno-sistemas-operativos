@@ -1,0 +1,6 @@
+nombre: { es: "Recorrer las tablas", en: "Walking the tables" }
+tipo: metodo
+definicion:
+  es: "Desde la dirección de CR3, en cada nivel se lee la fila del índice. Si no está presente, hay excepción. Las direcciones de las tablas son físicas."
+  en: "From the address in CR3, at each level the row for the index is read. If it is not present, there is an exception. The tables' addresses are physical."
+relacionados: [partir-la-direccion, recorrido-con-tlb]

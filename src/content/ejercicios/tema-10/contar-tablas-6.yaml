@@ -1,0 +1,32 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- lo-que-ocupan-las-tablas
+enunciado:
+  es: Un proceso usa 10 MiB desde 4 MiB, 3 MiB desde 6 GiB + 1 MiB, y 4 KiB desde 600 GiB, y lo toca todo.
+    ¿Cuántas tablas de cada nivel hacen falta?
+  en: A process uses 10 MiB from 4 MiB, 3 MiB from 6 GiB + 1 MiB, and 4 KiB from 600 GiB, and it is all
+    used. How many tables are needed at each level?
+casillas:
+- nombre:
+    es: Nivel 4
+    en: Level 4
+  respuesta: 1
+- nombre:
+    es: Nivel 3
+    en: Level 3
+  respuesta: 2
+- nombre:
+    es: Nivel 2
+    en: Level 2
+  respuesta: 3
+- nombre:
+    es: Nivel 1
+    en: Level 1
+  respuesta: 8
+pistas:
+- es: Una tabla de nivel 1 cubre 2 MiB; una de nivel 2, 1 GiB; una de nivel 3, 512 GiB.
+  en: A level 1 table covers 2 MiB; a level 2 one, 1 GiB; a level 3 one, 512 GiB.
+explicacion:
+  es: 'En total, 14 páginas: 56 KiB. Ver [[lo-que-ocupan-las-tablas]].'
+  en: 'In total, 14 pages: 56 KiB. See [[lo-que-ocupan-las-tablas]].'

@@ -1,0 +1,17 @@
+tipo: numero
+dificultad: media
+conceptos:
+- partir-la-direccion
+enunciado:
+  es: Se miran las filas 0, 0, 1 y 2 (niveles 4, 3, 2 y 1), y el desplazamiento es 0x10. ¿Cuál es la dirección
+    virtual, en hexadecimal?
+  en: Rows 0, 0, 1 and 2 are looked at (levels 4, 3, 2 and 1), and the offset is 0x10. What is the virtual
+    address, in hexadecimal?
+base: 16
+solucion: '202010'
+pistas:
+- es: Cada índice son 9 bits; el desplazamiento, 12.
+  en: Each index is 9 bits; the offset, 12.
+explicacion:
+  es: 1 · 2 MiB + 2 · 4 KiB + 0x10. Ver [[partir-la-direccion]].
+  en: 1 · 2 MiB + 2 · 4 KiB + 0x10. See [[partir-la-direccion]].

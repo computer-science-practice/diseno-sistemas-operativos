@@ -1,0 +1,41 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- fila-de-64-bits
+enunciado:
+  es: Una fila vale `0x8000000237fe4066`. ¿Cuánto vale cada bit?
+  en: A row is `0x8000000237fe4066`. What is the value of each bit?
+columnas:
+- es: Bit
+  en: Bit
+- es: Vale
+  en: Value
+filas:
+- - es: 'P: presente'
+    en: 'P: present'
+  - ?0
+- - es: 'W: escribir'
+    en: 'W: write'
+  - ?1
+- - es: 'U: usuario'
+    en: 'U: user'
+  - ?1
+- - es: 'A: usada'
+    en: 'A: accessed'
+  - ?1
+- - es: 'D: modificada'
+    en: 'D: dirty'
+  - ?1
+- - es: 'NX: no ejecutar'
+    en: 'NX: no execute'
+  - ?1
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: Pasa las dos últimas cifras a binario. NX es el primer bit de todos.
+  en: Turn the last two digits into binary. NX is the very first bit.
+explicacion:
+  es: 0x66 = 01100110. Ver [[fila-de-64-bits]].
+  en: 0x66 = 01100110. See [[fila-de-64-bits]].

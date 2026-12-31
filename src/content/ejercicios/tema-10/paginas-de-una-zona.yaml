@@ -1,0 +1,16 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- zonas-de-un-proceso
+enunciado:
+  es: En `/proc/PID/maps` aparece `7f3a10000000-7f3a10025000 rw-p`. ¿Cuántas páginas de 4 KiB tiene la
+    zona?
+  en: '`/proc/PID/maps` shows `7f3a10000000-7f3a10025000 rw-p`. How many 4 KiB pages does the area have?'
+casillas:
+- respuesta: 37
+pistas:
+- es: Resta y quita las tres últimas cifras.
+  en: Subtract and remove the last three digits.
+explicacion:
+  es: 0x25 = 37. Ver [[zonas-de-un-proceso]].
+  en: 0x25 = 37. See [[zonas-de-un-proceso]].

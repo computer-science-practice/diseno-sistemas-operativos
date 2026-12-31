@@ -1,0 +1,40 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- decidir-en-un-fallo
+enunciado:
+  es: '¿Qué hace el núcleo? S: envía `SIGSEGV`. C: da un marco a cero. I: trae del área de intercambio.
+    F: copia el marco.'
+  en: 'What does the kernel do? S: it sends `SIGSEGV`. C: it gives a frame of zeros. I: it brings it in
+    from the swap area. F: it copies the frame.'
+columnas:
+- es: Caso
+  en: Case
+- es: Letra
+  en: Letter
+filas:
+- - es: Primera escritura en el montón
+    en: First write to the heap
+  - ?C
+- - es: Dirección que no está en ninguna zona
+    en: Address that is in no area
+  - ?S
+- - es: Escribir en el código del programa
+    en: Writing to the program's code
+  - ?S
+- - es: P vale 0 y la fila no está vacía
+    en: P is 0 and the row is not empty
+  - ?I
+- - es: Escribir en una página compartida tras fork
+    en: Writing to a page shared after fork
+  - ?F
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: Mira primero la zona y después la fila.
+  en: Look first at the area and then at the row.
+explicacion:
+  es: Ver [[decidir-en-un-fallo]].
+  en: See [[decidir-en-un-fallo]].

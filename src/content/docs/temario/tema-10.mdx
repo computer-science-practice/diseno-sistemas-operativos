@@ -1,0 +1,308 @@
+---
+title: 'Tema 10. Tablas de páginas y TLB'
+description: 'Cómo son de verdad las tablas de páginas de un PC de 64 bits, qué cuesta mantener la TLB y qué hace el núcleo cuando un programa toca una página que falta.'
+sidebar:
+  label: '10. Tablas de páginas y TLB'
+  order: 10
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+En [[sistemas-operativos/tabla-de-varios-niveles|Sistemas Operativos]] se vio la idea: una tabla por proceso, partida en trozos. Ahora se mira con los números de un PC de verdad y desde el lado de quien la escribe, que es el núcleo.
+
+## Una dirección de 64 bits
+
+<Explica concepto="cuatro-niveles">
+
+
+En un PC de 64 bits se usan 48 bits de la dirección. Cada tabla ocupa justo una página: 512 filas de 8 bytes. Elegir una de 512 filas son 9 bits.
+
+| Bits | 47 a 39 | 38 a 30 | 29 a 21 | 20 a 12 | 11 a 0 |
+|---|---|---|---|---|---|
+| Para qué | Fila del nivel 4 | Nivel 3 | Nivel 2 | Nivel 1 | Desplazamiento |
+
+
+La fila del nivel 4 dice dónde está la tabla del nivel 3, y así hasta el nivel 1, que da el marco de la página. Algunos procesadores tienen un quinto nivel: 57 bits.
+
+
+</Explica>
+
+<Explica concepto="partir-la-direccion">
+
+
+Para sacar cada índice se desplaza la dirección y se dejan los 9 bits de abajo.
+
+```c
+unsigned long v = 0x7f0040a03123;
+for (int d = 39; d >= 12; d -= 9)
+    printf("%lu ", (v >> d) & 511);
+printf("0x%lx\n", v & 4095);
+```
+
+```text
+254 1 5 3 0x123
+```
+
+El desplazamiento son las tres últimas cifras, como siempre.
+
+
+
+</Explica>
+
+<Explica concepto="cuanto-cubre-una-fila">
+
+
+Una fila del nivel 1 cubre una página. Una del nivel 2, una tabla entera del nivel 1: 512 páginas. Cada nivel multiplica por 512.
+
+| Fila del nivel | Cubre |
+|---|---|
+| 1 | 4 KiB |
+| 2 | 2 MiB |
+| 3 | 1 GiB |
+| 4 | 512 GiB |
+
+
+
+</Explica>
+
+<Explica concepto="lo-que-ocupan-las-tablas">
+
+
+Solo existen las tablas que hacen falta. Para saber cuántas, se mira cuántos trozos de cada tamaño toca la zona.
+
+**Ejemplo.** Una zona de 64 MiB que empieza en un múltiplo de 1 GiB: 64 / 2 = 32 tablas de nivel 1, y una de cada uno de los otros niveles. Son 35 páginas: 140 KiB, un 0,2 % de lo que se usa.
+
+
+Si el programa toca una página aquí y otra a 512 GiB, necesita tablas distintas para cada una. **Lo que sale caro es usar memoria muy repartida.**
+
+Linux dice lo que ocupan las tablas de cada proceso en la línea `VmPTE` de `/proc/PID/status`.
+
+
+</Explica>
+
+<Explica concepto="fila-de-64-bits">
+
+
+En una fila de 8 bytes caben el número de marco y los bits de control. En los PC:
+
+| Bit | Nombre | A 1 si… |
+|---|---|---|
+| 0 | P | Está presente |
+| 1 | W | Se puede escribir |
+| 2 | U | Se puede usar en modo usuario |
+| 5 | A | Se ha usado (la pone el procesador) |
+| 6 | D | Se ha escrito (la pone el procesador) |
+| 63 | NX | **No** se puede ejecutar |
+
+La dirección del marco está en los bits 12 a 51.
+
+**Ejemplo.** `0x80000001a4c03067` acaba en 0x67 = 0110 0111: están a 1 P, W, U, A y D. El bit 63 también: son datos, no código. El marco empieza en 0x1a4c03000.
+
+
+Si P vale 0, el procesador no mira nada más. El núcleo aprovecha los otros bits para apuntar **dónde está** la página en el área de intercambio.
+
+
+</Explica>
+
+<Explica concepto="recorrer-la-tabla">
+
+
+El recorrido lo hace el procesador, sin el núcleo. Contado en C, sería algo así:
+
+```c
+unsigned long fila, tabla = raiz;                       // la dice el registro CR3
+for (int d = 39; d >= 12; d -= 9) {
+    fila = memoria[tabla + ((v >> d) & 511) * 8];
+    if (!(fila & 1))
+        return FALLO;                                   // no está presente
+    tabla = fila & 0x000ffffffffff000;                  // la tabla siguiente o el marco
+}
+return tabla + (v & 4095);
+```
+
+Son 4 lecturas de memoria para llegar al dato. Las direcciones de las tablas son **físicas**: si fueran virtuales, habría que traducirlas también.
+
+
+</Explica>
+
+<Explica concepto="tabla-invertida">
+
+
+Otra solución es tener **una sola tabla para todo el ordenador**, con una fila por marco: dice qué página de qué proceso hay en él. Es la **tabla invertida**.
+
+- Su tamaño depende de la memoria que hay, no de cuántos procesos ni de lo que pidan.
+- Buscar es más difícil: se tiene la página y se quiere la fila. Se usa una función *hash*, que da por dónde empezar.
+- Compartir un marco entre dos procesos es complicado: hay una sola fila para él.
+
+**Ejemplo.** Con 16 GiB de memoria hay 4 194 304 marcos. A 16 bytes por fila, 64 MiB en total.
+
+
+La han usado los PowerPC y otros. Los PC y los ARM usan niveles.
+
+
+</Explica>
+
+## La TLB, desde el núcleo
+
+<Explica concepto="recorrido-con-tlb">
+
+
+Con $n$ niveles, un fallo de la TLB cuesta $n$ lecturas antes de llegar al dato:
+
+$$\text{tiempo medio} = t + m + (1 - a) \cdot n \cdot m$$
+
+**Ejemplo.** TLB de 1 ns, memoria de 80 ns, 99 % de aciertos y 4 niveles: 1 + 80 + 0,01 · 4 · 80 = 84,2 ns.
+
+
+En la práctica suele costar menos: las tablas también pasan por la caché, y el procesador recuerda los niveles de arriba.
+
+En algunos procesadores el recorrido no lo hace el hardware: un fallo de la TLB llama al núcleo, que busca donde quiera y llena la entrada. Es más flexible y más lento.
+
+
+</Explica>
+
+<Explica concepto="alcance-de-la-tlb">
+
+
+El **alcance** es la memoria que cubre la TLB sin fallar: entradas × tamaño de página.
+
+**Ejemplo.** 1536 entradas de 4 KiB son 6 MiB. Un programa que salta por una tabla de 1 GiB falla casi siempre. Con páginas de 2 MiB, las mismas entradas cubren 3 GiB.
+
+
+
+</Explica>
+
+<Explica concepto="paginas-grandes">
+
+
+Una fila del nivel 2 puede señalar directamente **2 MiB seguidos** en lugar de una tabla del nivel 1. Es una **página grande** (*huge page*).
+
+- Un nivel menos que recorrer y una sola entrada de la TLB.
+- A cambio, hacen falta 2 MiB libres **seguidos** y se desperdicia más.
+
+Linux las pone solo cuando puede, si el programa pide mucha memoria seguida. Se mira en `/sys/kernel/mm/transparent_hugepage/enabled`.
+
+```text
+[always] madvise never
+```
+
+Con `madvise`, solo las da a quien lo pide.
+
+
+</Explica>
+
+<Explica concepto="etiquetas-de-espacio">
+
+
+Al cambiar de proceso, las traducciones del anterior no valen. Vaciar la TLB es sencillo, pero el nuevo empieza fallando siempre.
+
+Los procesadores de hoy apuntan en cada entrada un **número de espacio** (PCID en los PC, ASID en los ARM). Así conviven entradas de varios procesos, y quien vuelve pronto encuentra las suyas.
+
+Los números son pocos. Linux en un PC usa solo 6 en cada procesador, para los últimos procesos que han pasado por él, y va reciclándolos.
+
+
+</Explica>
+
+<Explica concepto="borrar-una-entrada">
+
+
+La TLB guarda una **copia**. Si el núcleo cambia una fila de la tabla, la copia vieja sigue ahí, y el procesador la usa.
+
+Por eso, tras quitar una página o un permiso, el núcleo tiene que **borrar esa entrada**. En los PC lo hace la instrucción `invlpg`. Si son muchas páginas, sale mejor vaciarla entera: Linux lo hace a partir de 33.
+
+Poner una página donde **no había** no obliga a borrar: en los PC, lo que no está presente no se guarda en la TLB.
+
+
+</Explica>
+
+<Explica concepto="avisar-a-los-demas">
+
+
+Cada procesador tiene su TLB, y `invlpg` solo toca la propia. Si otros hilos del proceso están en otros procesadores, hay que avisarlos con una interrupción y **esperar** a que contesten. Se llama *TLB shootdown*.
+
+**Ejemplo.** Un programa con hilos en 6 procesadores suelta una página: 5 interrupciones y 5 esperas. Un programa que pide y suelta memoria sin parar desde muchos hilos se frena por esto.
+
+El marco no se puede dar a nadie hasta que todos han contestado: alguien podría seguir escribiendo en él.
+
+
+</Explica>
+
+## Lo que sabe el núcleo
+
+<Explica concepto="zonas-de-un-proceso">
+
+
+La tabla de páginas dice qué hay **ahora** en memoria. Pero ¿qué debería haber? Eso lo apunta el núcleo aparte: una lista de **zonas** (`struct vm_area_struct`), cada una con su principio, su final, sus permisos y el archivo del que viene, si viene de alguno.
+
+```text
+aaaad4800000-aaaad480c000 r-xp 00000000 00:3f 323424   /usr/bin/head
+aaaad4820000-aaaad4821000 rw-p 00010000 00:3f 323424   /usr/bin/head
+aaaaebcde000-aaaaebcff000 rw-p 00000000 00:00 0        [heap]
+```
+
+Es lo que se ve en `/proc/PID/maps`. El montón de este ejemplo es de 33 páginas, aunque casi ninguna tenga marco todavía.
+
+
+
+</Explica>
+
+<Explica concepto="decidir-en-un-fallo">
+
+
+Con las dos cosas, el núcleo decide qué hacer en una excepción de página:
+
+1. ¿Hay una zona con esa dirección? Si no, `SIGSEGV`.
+2. ¿Deja la zona hacer eso? Escribir donde solo se lee: `SIGSEGV`.
+3. La fila está **vacía**: es la primera vez.
+   - Zona con archivo: se busca la página en la caché de disco o se lee.
+   - Zona sin archivo: se da un marco **puesto a 0**.
+4. La fila no está vacía, pero P vale 0: está en el área de intercambio. Se trae.
+5. P vale 1 y se quería escribir: es una copia pendiente.
+
+El marco se pone a 0 por seguridad: podía tener datos de otro.
+
+
+</Explica>
+
+<Explica concepto="marco-de-ceros">
+
+
+Si lo primero que se hace con una página nueva es **leerla**, todo son ceros. El núcleo no gasta un marco: apunta uno, siempre el mismo, lleno de ceros y de solo lectura. Al escribir, da uno de verdad.
+
+**Ejemplo.** Un programa pide 64 MiB. Al leerlos hay 16 384 fallos leves y casi no gasta memoria. Al escribirlos, otros 16 384, y ahora sí ocupa los 64 MiB.
+
+
+
+</Explica>
+
+<Explica concepto="copiar-al-escribir-por-dentro">
+
+
+Con `fork`, el hijo recibe una copia de la **tabla**, no de los marcos. Para que funcione:
+
+1. Se quita el bit W en las dos tablas, aunque la zona permita escribir.
+2. Se suma 1 a la **cuenta de usos** de cada marco.
+3. Quien escriba provoca un fallo. El núcleo ve que la zona sí lo permite: es una copia pendiente.
+4. Si lo usa alguien más, copia el marco. Si ya **no lo usa nadie más**, no copia: basta con devolver el bit W.
+
+**Ejemplo.** Un proceso con 1000 páginas hace `fork`, y el hijo escribe en 10. Hay 10 copias: entre los dos ocupan 1010 marcos.
+
+Copiar la tabla también cuesta. Por eso `fork` es más lento en procesos que ocupan mucho, aunque no se copie ni un marco.
+
+
+</Explica>
+
+<Explica concepto="cuentas-de-un-marco">
+
+
+El núcleo tiene una ficha por cada marco del ordenador (`struct page`), de 64 bytes. Entre otras cosas guarda cuántos lo usan. Al llegar a 0, el marco queda libre.
+
+**Ejemplo.** Las fichas ocupan 64 bytes de cada 4096: el 1,6 % de toda la memoria. En un servidor de 64 GiB, 1 GiB.
+
+
+
+</Explica>
+
+## Para practicar
+
+Los ejercicios parten direcciones, cuentan tablas y leen filas en hexadecimal. Si no se dice otra cosa, son páginas de 4 KiB, 4 niveles y filas de 8 bytes.

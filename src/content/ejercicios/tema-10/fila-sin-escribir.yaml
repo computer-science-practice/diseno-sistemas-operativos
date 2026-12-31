@@ -1,0 +1,18 @@
+tipo: numero
+dificultad: media
+conceptos:
+- copiar-al-escribir-por-dentro
+- fila-de-64-bits
+enunciado:
+  es: La fila de una página vale `0x91c4067`. El proceso hace `fork`. ¿Cuánto vale la fila después en
+    las dos tablas, en hexadecimal?
+  en: A page's row is `0x91c4067`. The process calls `fork`. What is the row's value afterwards in both
+    tables, in hexadecimal?
+base: 16
+solucion: 91c4065
+pistas:
+- es: Solo cambia W, que vale 2.
+  en: Only W changes, which is worth 2.
+explicacion:
+  es: 0x67 − 0x2. El resto se deja igual en este ejercicio. Ver [[copiar-al-escribir-por-dentro]].
+  en: 0x67 − 0x2. The rest is left the same in this exercise. See [[copiar-al-escribir-por-dentro]].

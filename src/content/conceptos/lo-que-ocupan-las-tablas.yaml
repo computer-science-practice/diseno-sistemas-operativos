@@ -1,0 +1,6 @@
+nombre: { es: "Contar las tablas", en: "Counting the tables" }
+tipo: metodo
+definicion:
+  es: "En cada nivel, tantas tablas como trozos distintos toca la zona: de 2 MiB en el nivel 1, de 1 GiB en el 2 y de 512 GiB en el 3. En el 4, una."
+  en: "At each level, as many tables as different pieces the area touches: of 2 MiB at level 1, of 1 GiB at level 2 and of 512 GiB at level 3. At level 4, one."
+relacionados: [cuanto-cubre-una-fila]

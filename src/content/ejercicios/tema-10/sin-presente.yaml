@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- fila-de-64-bits
+enunciado:
+  es: Una fila vale `0x3c0400`. ¿Qué sabe de ella el procesador?
+  en: A row is `0x3c0400`. What does the processor know about it?
+opciones:
+- texto:
+    es: Que es una página grande
+    en: That it is a huge page
+  porque:
+    es: No mira ese bit.
+    en: It does not look at that bit.
+- texto:
+    es: Solo que no está presente
+    en: Only that it is not present
+  correcta: true
+  porque:
+    es: 'Acaba en 0: P vale 0.'
+    en: 'It ends in 0: P is 0.'
+- texto:
+    es: Que se puede escribir
+    en: That it can be written
+  porque:
+    es: W también vale 0.
+    en: W is 0 too.
+- texto:
+    es: Que el marco es 0x3c0
+    en: That the frame is 0x3c0
+  porque:
+    es: Con P a 0 no mira más.
+    en: With P at 0 it looks no further.
+pistas:
+- es: Mira el último bit.
+  en: Look at the last bit.
+explicacion:
+  es: El resto lo usa el núcleo para saber dónde está la página. Ver [[fila-de-64-bits]].
+  en: The rest is used by the kernel to know where the page is. See [[fila-de-64-bits]].

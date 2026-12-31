@@ -1,0 +1,26 @@
+tipo: ordenar
+dificultad: media
+conceptos:
+- copiar-al-escribir-por-dentro
+enunciado:
+  es: Tras un `fork`, el hijo escribe en una página que aún comparte con el padre. Ordena lo que pasa.
+  en: After a `fork`, the child writes to a page it still shares with its parent. Order what happens.
+pasos:
+- es: El procesador ve que W vale 0 y salta la excepción
+  en: The processor sees that W is 0 and raises the exception
+- es: El núcleo ve que la zona sí deja escribir
+  en: The kernel sees that the area does allow writing
+- es: 'Mira la cuenta de usos del marco: son 2'
+  en: 'It checks the frame''s use count: it is 2'
+- es: Copia el marco en uno libre
+  en: It copies the frame into a free one
+- es: Apunta el marco nuevo en la tabla del hijo, con W
+  en: It notes the new frame in the child's table, with W
+- es: La instrucción se repite y escribe
+  en: The instruction is repeated and writes
+pistas:
+- es: Primero se decide si es un error.
+  en: First it is decided whether it is an error.
+explicacion:
+  es: Ver [[copiar-al-escribir-por-dentro]].
+  en: See [[copiar-al-escribir-por-dentro]].

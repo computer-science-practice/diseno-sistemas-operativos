@@ -1,0 +1,31 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- cuanto-cubre-una-fila
+enunciado:
+  es: ¿Cuánto cubre cada fila? Escríbelo con su unidad, por ejemplo `8 KiB`.
+  en: How much does each row cover? Write it with its unit, for example `8 KiB`.
+columnas:
+- es: Una fila del nivel…
+  en: A row at level…
+- es: Cubre
+  en: Covers
+filas:
+- - '1'
+  - ?4 KiB
+- - '2'
+  - ?2 MiB
+- - '3'
+  - ?1 GiB
+- - '4'
+  - ?512 GiB
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: Cada nivel multiplica por 512.
+  en: Each level multiplies by 512.
+explicacion:
+  es: Ver [[cuanto-cubre-una-fila]].
+  en: See [[cuanto-cubre-una-fila]].

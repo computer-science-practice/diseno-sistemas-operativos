@@ -1,0 +1,6 @@
+nombre: { es: "Zonas de memoria de un proceso", en: "A process's memory areas" }
+tipo: definicion
+definicion:
+  es: "Lo que debería haber en cada dirección: principio, final, permisos y archivo. Se ven en `/proc/PID/maps`."
+  en: "What should be at each address: start, end, permissions and file. They are seen in `/proc/PID/maps`."
+relacionados: [decidir-en-un-fallo]

@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- recorrido-con-tlb
+enunciado:
+  es: La memoria tarda 100 ns, la TLB, 1 ns, y hay 4 niveles. ¿Qué porcentaje de aciertos hace falta para
+    que la media no pase de 105 ns?
+  en: Memory takes 100 ns, the TLB, 1 ns, and there are 4 levels. What hit percentage is needed for the
+    average not to go over 105 ns?
+casillas:
+- respuesta: 99
+pistas:
+- es: Los fallos pueden añadir 4 ns de media.
+  en: Misses may add 4 ns on average.
+explicacion:
+  es: (1 − a) · 400 = 4. Ver [[recorrido-con-tlb]].
+  en: (1 − a) · 400 = 4. See [[recorrido-con-tlb]].

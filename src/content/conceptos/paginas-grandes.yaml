@@ -1,0 +1,6 @@
+nombre: { es: "Páginas grandes", en: "Huge pages" }
+tipo: regla
+definicion:
+  es: "Una fila del nivel 2 señala 2 MiB seguidos. Un nivel menos y más alcance; hacen falta 2 MiB libres juntos."
+  en: "A level 2 row points to 2 MiB in a row. One level less and more reach; 2 MiB of free memory together are needed."
+relacionados: [alcance-de-la-tlb, cuanto-cubre-una-fila]

@@ -1,0 +1,17 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- partir-la-direccion
+enunciado:
+  es: Se miran las filas 1, 0, 2 y 511 (niveles 4, 3, 2 y 1), y el desplazamiento es 0xff8. ¿Cuál es la
+    dirección virtual, en hexadecimal?
+  en: Rows 1, 0, 2 and 511 are looked at (levels 4, 3, 2 and 1), and the offset is 0xff8. What is the
+    virtual address, in hexadecimal?
+base: 16
+solucion: 80005ffff8
+pistas:
+- es: Cada índice son 9 bits; el desplazamiento, 12.
+  en: Each index is 9 bits; the offset, 12.
+explicacion:
+  es: 1 · 512 GiB + 2 · 2 MiB + 511 · 4 KiB + 0xff8. Ver [[partir-la-direccion]].
+  en: 1 · 512 GiB + 2 · 2 MiB + 511 · 4 KiB + 0xff8. See [[partir-la-direccion]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- avisar-a-los-demas
+enunciado:
+  es: El núcleo da el marco a otro proceso antes de que contesten todos los procesadores. ¿Qué puede pasar?
+  en: The kernel gives the frame to another process before all the processors answer. What can happen?
+opciones:
+- texto:
+    es: El primero pierde todas sus tablas de páginas
+    en: The first loses all its page tables
+  porque:
+    es: No se tocan.
+    en: They are not touched.
+- texto:
+    es: El segundo recibe `SIGSEGV` al usar la página
+    en: The second gets `SIGSEGV` on using the page
+  porque:
+    es: Su tabla está bien.
+    en: Its table is fine.
+- texto:
+    es: Los demás procesadores se quedan parados
+    en: The other processors get stuck
+  porque:
+    es: Siguen, y ese es el problema.
+    en: They go on, and that is the problem.
+- texto:
+    es: Un hilo del primero escribe en datos del segundo
+    en: A thread of the first writes to the second's data
+  correcta: true
+  porque:
+    es: Su TLB aún lleva a ese marco.
+    en: Its TLB still leads to that frame.
+pistas:
+- es: ¿Quién tiene aún la traducción vieja?
+  en: Who still has the old translation?
+explicacion:
+  es: Ver [[avisar-a-los-demas]].
+  en: See [[avisar-a-los-demas]].

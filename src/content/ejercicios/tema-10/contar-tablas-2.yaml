@@ -1,0 +1,30 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- lo-que-ocupan-las-tablas
+enunciado:
+  es: Una zona de 100 MiB empieza en 1 GiB, y se usa entera. ¿Cuántas tablas de cada nivel hacen falta?
+  en: An area of 100 MiB starts at 1 GiB, and it is all used. How many tables are needed at each level?
+casillas:
+- nombre:
+    es: Nivel 4
+    en: Level 4
+  respuesta: 1
+- nombre:
+    es: Nivel 3
+    en: Level 3
+  respuesta: 1
+- nombre:
+    es: Nivel 2
+    en: Level 2
+  respuesta: 1
+- nombre:
+    es: Nivel 1
+    en: Level 1
+  respuesta: 50
+pistas:
+- es: Una tabla de nivel 1 cubre 2 MiB; una de nivel 2, 1 GiB; una de nivel 3, 512 GiB.
+  en: A level 1 table covers 2 MiB; a level 2 one, 1 GiB; a level 3 one, 512 GiB.
+explicacion:
+  es: 'En total, 53 páginas: 212 KiB. Ver [[lo-que-ocupan-las-tablas]].'
+  en: 'In total, 53 pages: 212 KiB. See [[lo-que-ocupan-las-tablas]].'

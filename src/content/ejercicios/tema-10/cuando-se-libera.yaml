@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cuentas-de-un-marco
+enunciado:
+  es: ¿Cuándo queda libre un marco compartido por tres procesos?
+  en: When does a frame shared by three processes become free?
+opciones:
+- texto:
+    es: Cuando uno escribe
+    en: When one writes
+  porque:
+    es: Ese se lleva una copia.
+    en: That one takes a copy.
+- texto:
+    es: Cuando nadie lo usa
+    en: When no one uses it
+  correcta: true
+  porque:
+    es: La cuenta llega a 0.
+    en: The count reaches 0.
+- texto:
+    es: Cuando acaba el primero
+    en: When the first one ends
+  porque:
+    es: Quedan dos.
+    en: Two are left.
+- texto:
+    es: Cuando se vacía la TLB
+    en: When the TLB is flushed
+  porque:
+    es: No cambia la cuenta.
+    en: The count does not change.
+pistas:
+- es: ¿Qué se cuenta?
+  en: What is counted?
+explicacion:
+  es: Ver [[cuentas-de-un-marco]].
+  en: See [[cuentas-de-un-marco]].

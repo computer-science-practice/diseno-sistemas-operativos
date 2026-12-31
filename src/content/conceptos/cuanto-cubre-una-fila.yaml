@@ -1,0 +1,6 @@
+nombre: { es: "Lo que cubre una fila", en: "What a row covers" }
+tipo: regla
+definicion:
+  es: "Nivel 1, 4 KiB; nivel 2, 2 MiB; nivel 3, 1 GiB; nivel 4, 512 GiB."
+  en: "Level 1, 4 KiB; level 2, 2 MiB; level 3, 1 GiB; level 4, 512 GiB."
+relacionados: [lo-que-ocupan-las-tablas, paginas-grandes]

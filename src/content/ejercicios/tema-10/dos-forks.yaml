@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- copiar-al-escribir-por-dentro
+enunciado:
+  es: Un proceso con 100 páginas hace `fork` dos veces. Cada hijo escribe en las 10 primeras, y después
+    el padre escribe en las 5 primeras. ¿Cuántos marcos usan entre los tres?
+  en: A process with 100 pages calls `fork` twice. Each child writes to the first 10, and then the parent
+    writes to the first 5. How many frames do the three use?
+casillas:
+- respuesta: 120
+pistas:
+- es: Cuando escribe el padre, los hijos ya tienen su copia.
+  en: When the parent writes, the children already have their copy.
+explicacion:
+  es: 100 + 10 + 10. El padre se queda con los marcos de siempre. Ver [[copiar-al-escribir-por-dentro]].
+  en: 100 + 10 + 10. The parent keeps the original frames. See [[copiar-al-escribir-por-dentro]].

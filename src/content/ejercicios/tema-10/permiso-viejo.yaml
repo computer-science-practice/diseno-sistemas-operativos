@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- borrar-una-entrada
+enunciado:
+  es: El núcleo quita el permiso de escribir en la tabla, pero no borra la entrada de la TLB. ¿Qué puede
+    pasar?
+  en: The kernel removes permission to write in the table, but does not delete the TLB entry. What can
+    happen?
+opciones:
+- texto:
+    es: La tabla vuelve a como estaba
+    en: The table goes back to how it was
+  porque:
+    es: Nadie la cambia.
+    en: No one changes it.
+- texto:
+    es: El procesador vacía la TLB solo
+    en: The processor flushes the TLB by itself
+  porque:
+    es: Lo tiene que pedir el núcleo.
+    en: The kernel has to ask for it.
+- texto:
+    es: El programa sigue escribiendo un rato
+    en: The program goes on writing for a while
+  correcta: true
+  porque:
+    es: Se usa la copia vieja.
+    en: The old copy is used.
+- texto:
+    es: Salta una excepción en el acto
+    en: An exception is raised at once
+  porque:
+    es: La TLB no sabe nada.
+    en: The TLB knows nothing.
+pistas:
+- es: ¿Mira el procesador la tabla si acierta en la TLB?
+  en: Does the processor look at the table if it hits in the TLB?
+explicacion:
+  es: Ver [[borrar-una-entrada]].
+  en: See [[borrar-una-entrada]].

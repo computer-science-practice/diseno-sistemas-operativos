@@ -1,0 +1,6 @@
+nombre: { es: "Número de espacio en la TLB", en: "Address space number in the TLB" }
+tipo: regla
+definicion:
+  es: "Cada entrada dice de qué proceso es (PCID o ASID), y no hay que vaciar la TLB al cambiar."
+  en: "Each entry says which process it belongs to (PCID or ASID), and the TLB need not be flushed on switching."
+relacionados: [borrar-una-entrada]

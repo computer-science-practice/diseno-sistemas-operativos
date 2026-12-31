@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- tabla-invertida
+enunciado:
+  es: Un ordenador tiene 4 GiB de memoria, páginas de 4 KiB y una tabla invertida con filas de 8 bytes.
+    ¿Cuántos MiB ocupa la tabla?
+  en: A computer has 4 GiB of memory, 4 KiB pages and an inverted table with rows of 8 bytes. How many
+    MiB does the table take up?
+casillas:
+- respuesta: 8
+pistas:
+- es: Una fila por marco.
+  en: One row per frame.
+explicacion:
+  es: 1048576 marcos · 8 bytes. Ver [[tabla-invertida]].
+  en: 1048576 frames · 8 bytes. See [[tabla-invertida]].

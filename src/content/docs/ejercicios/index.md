@@ -23,3 +23,7 @@ número, las casillas de una tabla o lo que muestra un programa. Se corrigen al 
 7. [Planificar: medir y primeros algoritmos](tema-7/) · [examen](tema-7/examen/)
 8. [Prioridades, turnos y colas de varios niveles](tema-8/) · [examen](tema-8/examen/)
 9. [Varios procesadores y el planificador de Linux](tema-9/) · [examen](tema-9/examen/)
+
+## Memoria
+
+10. [Tablas de páginas y TLB](tema-10/) · [examen](tema-10/examen/)

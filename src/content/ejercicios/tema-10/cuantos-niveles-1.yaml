@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- cuatro-niveles
+enunciado:
+  es: Direcciones de 48 bits, páginas de 4 KiB, filas de 8 bytes y tablas de una página. ¿Cuántos bits
+    tiene cada índice? ¿Cuántos niveles hacen falta?
+  en: Addresses of 48 bits, pages of 4 KiB, rows of 8 bytes and tables of one page. How many bits does
+    each index have? How many levels are needed?
+casillas:
+- nombre:
+    es: Bits del índice
+    en: Index bits
+  respuesta: 9
+- nombre:
+    es: Niveles
+    en: Levels
+  respuesta: 4
+pistas:
+- es: Primero, cuántas filas caben en una página.
+  en: First, how many rows fit in a page.
+explicacion:
+  es: 4096 / 8 = 512 filas. Quedan 48 − 12 = 36 bits, de 9 en 9. Ver [[cuatro-niveles]].
+  en: 4096 / 8 = 512 rows. 48 − 12 = 36 bits are left, 9 at a time. See [[cuatro-niveles]].

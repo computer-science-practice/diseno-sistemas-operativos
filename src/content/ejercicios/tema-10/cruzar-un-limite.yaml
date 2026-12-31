@@ -1,0 +1,25 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- lo-que-ocupan-las-tablas
+- partir-la-direccion
+enunciado:
+  es: Un proceso usa 8 KiB seguidos desde `0x1ff000`. ¿Cuántas páginas son? ¿Cuántas tablas de nivel 1
+    hacen falta?
+  en: A process uses 8 KiB in a row from `0x1ff000`. How many pages is that? How many level 1 tables are
+    needed?
+casillas:
+- nombre:
+    es: Páginas
+    en: Pages
+  respuesta: 2
+- nombre:
+    es: Tablas
+    en: Tables
+  respuesta: 2
+pistas:
+- es: 0x200000 son 2 MiB.
+  en: 0x200000 is 2 MiB.
+explicacion:
+  es: La primera página es la última fila de una tabla; la segunda, la primera de otra. Ver [[lo-que-ocupan-las-tablas]].
+  en: The first page is the last row of one table; the second, the first of another. See [[lo-que-ocupan-las-tablas]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- tabla-invertida
+enunciado:
+  es: ¿Por qué cuesta compartir una biblioteca entre procesos con una tabla invertida?
+  en: Why is it hard to share a library between processes with an inverted table?
+opciones:
+- texto:
+    es: Cada proceso tiene su propia tabla invertida
+    en: Each process has its own inverted table
+  porque:
+    es: Hay una para todos.
+    en: There is one for all.
+- texto:
+    es: Hay una sola fila por marco, con un proceso y una página
+    en: There is a single row per frame, with one process and one page
+  correcta: true
+  porque:
+    es: Haría falta apuntar varios.
+    en: Several would have to be noted.
+- texto:
+    es: La función *hash* no admite código
+    en: The hash function does not accept code
+  porque:
+    es: Le da igual lo que haya.
+    en: It does not care what is there.
+- texto:
+    es: La biblioteca es demasiado grande para la tabla
+    en: The library is too large for the table
+  porque:
+    es: El tamaño no importa.
+    en: The size does not matter.
+pistas:
+- es: ¿Qué dice cada fila?
+  en: What does each row say?
+explicacion:
+  es: Ver [[tabla-invertida]].
+  en: See [[tabla-invertida]].

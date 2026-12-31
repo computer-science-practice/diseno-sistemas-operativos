@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- lo-que-ocupan-las-tablas
+enunciado:
+  es: Un programa pide 256 MiB seguidos y los usa todos, en páginas de 4 KiB. ¿Cuántos KiB suben sus tablas
+    de nivel 1?
+  en: A program asks for 256 MiB in a row and uses them all, in 4 KiB pages. By how many KiB do its level
+    1 tables go up?
+casillas:
+- respuesta: 512
+pistas:
+- es: Una tabla de 4 KiB por cada 2 MiB.
+  en: One 4 KiB table for every 2 MiB.
+explicacion:
+  es: 128 tablas · 4 KiB. Ver [[lo-que-ocupan-las-tablas]].
+  en: 128 tables · 4 KiB. See [[lo-que-ocupan-las-tablas]].

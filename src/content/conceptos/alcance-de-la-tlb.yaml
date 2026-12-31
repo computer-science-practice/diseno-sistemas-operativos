@@ -1,0 +1,6 @@
+nombre: { es: "Alcance de la TLB", en: "TLB reach" }
+tipo: definicion
+definicion:
+  es: "Entradas por tamaño de página: la memoria que cubre sin fallar."
+  en: "Entries times page size: the memory it covers without missing."
+relacionados: [paginas-grandes]

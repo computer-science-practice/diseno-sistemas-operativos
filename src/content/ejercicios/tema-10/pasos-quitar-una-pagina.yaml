@@ -1,0 +1,25 @@
+tipo: ordenar
+dificultad: alta
+conceptos:
+- avisar-a-los-demas
+- borrar-una-entrada
+enunciado:
+  es: El núcleo quita una página a un programa con hilos en varios procesadores. Ordena lo que hace.
+  en: The kernel takes a page away from a program with threads on several processors. Order what it does.
+pasos:
+- es: Pone la fila de la tabla como no presente
+  en: It marks the row in the table as not present
+- es: Borra la entrada de la TLB de este procesador
+  en: It deletes the entry in this processor's TLB
+- es: Interrumpe a los otros procesadores
+  en: It interrupts the other processors
+- es: Espera a que todos contesten
+  en: It waits for all of them to answer
+- es: Da el marco por libre
+  en: It treats the frame as free
+pistas:
+- es: Si se borra la TLB antes de cambiar la tabla, puede volver a llenarse con lo viejo.
+  en: If the TLB is cleared before changing the table, it may be filled again with the old data.
+explicacion:
+  es: Ver [[avisar-a-los-demas]].
+  en: See [[avisar-a-los-demas]].

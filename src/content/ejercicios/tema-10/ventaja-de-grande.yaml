@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- paginas-grandes
+enunciado:
+  es: ¿Qué gana un programa con páginas de 2 MiB?
+  en: What does a program gain with 2 MiB pages?
+opciones:
+- texto:
+    es: Menos fallos de la TLB
+    en: Fewer TLB misses
+  correcta: true
+  porque:
+    es: Cada entrada cubre 512 veces más.
+    en: Each entry covers 512 times more.
+- texto:
+    es: Encontrar hueco más fácil
+    en: Finding a gap more easily
+  porque:
+    es: Es más difícil.
+    en: It is harder.
+- texto:
+    es: Más direcciones
+    en: More addresses
+  porque:
+    es: Hay las mismas.
+    en: There are the same.
+- texto:
+    es: Menos memoria desperdiciada
+    en: Less wasted memory
+  porque:
+    es: Se desperdicia más.
+    en: More is wasted.
+pistas:
+- es: Mira el alcance.
+  en: Look at the reach.
+explicacion:
+  es: Ver [[paginas-grandes]].
+  en: See [[paginas-grandes]].

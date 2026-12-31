@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- partir-la-direccion
+enunciado:
+  es: La dirección es `0x5008`, con páginas de 4 KiB. ¿Qué fila del nivel 1 se mira? ¿Cuál es el desplazamiento,
+    en decimal?
+  en: The address is `0x5008`, with 4 KiB pages. Which level 1 row is looked at? What is the offset, in
+    decimal?
+casillas:
+- nombre:
+    es: Fila
+    en: Row
+  respuesta: 5
+- nombre:
+    es: Desplazamiento
+    en: Offset
+  respuesta: 8
+pistas:
+- es: Las tres últimas cifras son el desplazamiento.
+  en: The last three digits are the offset.
+explicacion:
+  es: Las filas de los otros niveles son la 0. Ver [[partir-la-direccion]].
+  en: The rows at the other levels are row 0. See [[partir-la-direccion]].

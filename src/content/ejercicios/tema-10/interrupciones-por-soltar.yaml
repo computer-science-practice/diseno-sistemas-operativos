@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- avisar-a-los-demas
+enunciado:
+  es: Un programa tiene hilos en marcha en 8 procesadores y suelta 500 veces por segundo una página que
+    todos pueden tener en su TLB. ¿Cuántas interrupciones por segundo provoca?
+  en: A program has threads running on 8 processors and releases, 500 times per second, a page that all
+    may have in their TLB. How many interrupts per second does it cause?
+casillas:
+- respuesta: 3500
+pistas:
+- es: Al procesador que la suelta no hace falta interrumpirlo.
+  en: The processor that releases it need not be interrupted.
+explicacion:
+  es: 7 · 500. Ver [[avisar-a-los-demas]].
+  en: 7 · 500. See [[avisar-a-los-demas]].

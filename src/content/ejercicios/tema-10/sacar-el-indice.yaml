@@ -1,0 +1,45 @@
+tipo: test
+dificultad: media
+conceptos:
+- partir-la-direccion
+enunciado:
+  es: 'Completa para que escriba la fila del nivel 2 de cada dirección: 3 y 1.'
+  en: 'Complete so that it writes the level 2 row of each address: 3 and 1.'
+figura:
+  codigo:
+    es: "int fila2(unsigned long v) {\n    return ____;\n}\n\nint main(void) {\n    printf(\"%d %d\\n\"\
+      , fila2(0x600000), fila2(0x40200fff));\n    return 0;\n}"
+    en: "int fila2(unsigned long v) {\n    return ____;\n}\n\nint main(void) {\n    printf(\"%d %d\\n\"\
+      , fila2(0x600000), fila2(0x40200fff));\n    return 0;\n}"
+opciones:
+- texto:
+    es: '`v / 0x200000`'
+    en: '`v / 0x200000`'
+  porque:
+    es: No quita los niveles de arriba.
+    en: It does not remove the upper levels.
+- texto:
+    es: '`v / 0x200000 % 512`'
+    en: '`v / 0x200000% 512`'
+  correcta: true
+  porque:
+    es: Cuántas veces cabe 2 MiB, y quedarse con 9 bits.
+    en: How many times 2 MiB fits, keeping 9 bits.
+- texto:
+    es: '`v % 512 / 0x200000`'
+    en: '`v % 512 / 0x200000`'
+  porque:
+    es: Siempre da 0.
+    en: It always gives 0.
+- texto:
+    es: '`v / 0x1000 % 512`'
+    en: '`v / 0x1000% 512`'
+  porque:
+    es: Esa es la del nivel 1.
+    en: That is the level 1 one.
+pistas:
+- es: Una fila del nivel 2 cubre 0x200000 bytes.
+  en: A level 2 row covers 0x200000 bytes.
+explicacion:
+  es: Ver [[partir-la-direccion]].
+  en: See [[partir-la-direccion]].

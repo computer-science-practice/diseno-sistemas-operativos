@@ -1,0 +1,22 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- fila-de-64-bits
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 4a7c 1011
+figura:
+  codigo:
+    es: "int main(void) {\n    unsigned long fila = 0x8000000004a7c065;\n    printf(\"%lx \", (fila &\
+      \ 0x000ffffffffff000) >> 12);\n    printf(\"%lu\", fila & 1);\n    printf(\"%lu\", fila >> 1 & 1);\n\
+      \    printf(\"%lu\", fila >> 6 & 1);\n    printf(\"%lu\\n\", fila >> 63);\n    return 0;\n}"
+    en: "int main(void) {\n    unsigned long fila = 0x8000000004a7c065;\n    printf(\"%lx \", (fila &\
+      \ 0x000ffffffffff000) >> 12);\n    printf(\"%lu\", fila & 1);\n    printf(\"%lu\", fila >> 1 & 1);\n\
+      \    printf(\"%lu\", fila >> 6 & 1);\n    printf(\"%lu\\n\", fila >> 63);\n    return 0;\n}"
+pistas:
+- es: 0x65 = 0110 0101.
+  en: 0x65 = 0110 0101.
+explicacion:
+  es: Número de marco, P, W, D y NX. Ver [[fila-de-64-bits]].
+  en: Frame number, P, W, D and NX. See [[fila-de-64-bits]].

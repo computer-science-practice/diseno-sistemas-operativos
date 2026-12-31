@@ -1,0 +1,6 @@
+nombre: { es: "Qué hacer en una excepción de página", en: "What to do on a page fault exception" }
+tipo: metodo
+definicion:
+  es: "Sin zona o sin permiso, `SIGSEGV`. Fila vacía: primera vez, del archivo o a ceros. P a 0 con datos: del área de intercambio. P a 1 y se escribe: copia pendiente."
+  en: "No area or no permission, `SIGSEGV`. Empty row: first time, from the file or zeros. P at 0 with data: from the swap area. P at 1 and writing: pending copy."
+relacionados: [zonas-de-un-proceso, copiar-al-escribir-por-dentro]

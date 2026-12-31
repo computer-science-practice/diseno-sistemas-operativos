@@ -1,0 +1,26 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- alcance-de-la-tlb
+enunciado:
+  es: Una tabla de C tiene 1024 filas de 4096 bytes, y la TLB, 64 entradas. ¿Cuántos fallos de la TLB
+    hay al leer un byte de cada fila, en orden? ¿Y al leer una fila entera, byte a byte? La tabla empieza
+    en un múltiplo de 4096.
+  en: A C table has 1024 rows of 4096 bytes, and the TLB, 64 entries. How many TLB misses are there on
+    reading one byte from each row, in order? And on reading a whole row, byte by byte? The table starts
+    at a multiple of 4096.
+casillas:
+- nombre:
+    es: Un byte por fila
+    en: One byte per row
+  respuesta: 1024
+- nombre:
+    es: Una fila
+    en: One row
+  respuesta: 1
+pistas:
+- es: Cada fila es una página.
+  en: Each row is a page.
+explicacion:
+  es: Ver [[alcance-de-la-tlb]].
+  en: See [[alcance-de-la-tlb]].

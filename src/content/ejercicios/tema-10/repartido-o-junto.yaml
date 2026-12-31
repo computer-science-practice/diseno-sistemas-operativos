@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- lo-que-ocupan-las-tablas
+enunciado:
+  es: Un proceso usa 512 páginas. ¿Cuántas páginas de tablas necesita si están juntas y empiezan en un
+    múltiplo de 2 MiB? ¿Y si hay una cada 1 GiB, empezando en 0?
+  en: A process uses 512 pages. How many pages of tables does it need if they are together and start at
+    a multiple of 2 MiB? And if there is one every 1 GiB, starting at 0?
+casillas:
+- nombre:
+    es: Juntas
+    en: Together
+  respuesta: 4
+- nombre:
+    es: Una cada 1 GiB
+    en: One every 1 GiB
+  respuesta: 1026
+pistas:
+- es: En el segundo caso, cada página tiene su tabla de nivel 1 y su tabla de nivel 2.
+  en: In the second case, each page has its level 1 table and its level 2 table.
+explicacion:
+  es: '1 + 1 + 1 + 1 frente a 1 + 1 + 512 + 512: más tablas que datos. Ver [[lo-que-ocupan-las-tablas]].'
+  en: '1 + 1 + 1 + 1 against 1 + 1 + 512 + 512: more tables than data. See [[lo-que-ocupan-las-tablas]].'

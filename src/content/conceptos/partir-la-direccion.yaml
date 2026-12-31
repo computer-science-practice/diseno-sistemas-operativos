@@ -1,0 +1,6 @@
+nombre: { es: "Partir una dirección de 48 bits", en: "Splitting a 48-bit address" }
+tipo: metodo
+definicion:
+  es: "Índice del nivel: (v >> 39, 30, 21 o 12) & 511. Desplazamiento: v & 4095."
+  en: "Index at each level: (v >> 39, 30, 21 or 12) & 511. Offset: v & 4095."
+relacionados: [cuatro-niveles]

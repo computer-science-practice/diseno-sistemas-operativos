@@ -1,0 +1,26 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- alcance-de-la-tlb
+enunciado:
+  es: Un programa da vueltas por una tabla de 4 MiB, leyendo en orden un byte de cada página de 4 KiB.
+    La TLB tiene 1536 entradas, empieza vacía y nadie más la usa. ¿Cuántos fallos hay en la primera vuelta?
+    ¿Y en cada una de las siguientes?
+  en: A program goes round and round a 4 MiB table, reading in order one byte from each 4 KiB page. The
+    TLB has 1536 entries, starts empty and no one else uses it. How many misses are there in the first
+    round? And in each of the following ones?
+casillas:
+- nombre:
+    es: Primera
+    en: First
+  respuesta: 1024
+- nombre:
+    es: Siguientes
+    en: Following
+  respuesta: 0
+pistas:
+- es: ¿Caben todas las páginas en la TLB?
+  en: Do all the pages fit in the TLB?
+explicacion:
+  es: 4 MiB son 1024 páginas, menos que 1536 entradas. Ver [[alcance-de-la-tlb]].
+  en: 4 MiB is 1024 pages, fewer than 1536 entries. See [[alcance-de-la-tlb]].

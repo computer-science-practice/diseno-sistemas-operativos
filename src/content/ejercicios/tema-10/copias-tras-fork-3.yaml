@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- copiar-al-escribir-por-dentro
+enunciado:
+  es: Un proceso con 500 páginas propias hace `fork`. El hijo escribe en las 40 primeras. Después el padre
+    escribe en las 25 primeras. ¿Cuántos marcos ocupan entre los dos?
+  en: A process with 500 pages of its own calls `fork`. The child writes to the first 40. Then the parent
+    writes to the first 25. How many frames do they take up between them?
+casillas:
+- respuesta: 540
+pistas:
+- es: Si ya no comparte el marco, no hay copia.
+  en: If the frame is no longer shared, there is no copy.
+explicacion:
+  es: 500 + 40. Ver [[copiar-al-escribir-por-dentro]].
+  en: 500 + 40. See [[copiar-al-escribir-por-dentro]].

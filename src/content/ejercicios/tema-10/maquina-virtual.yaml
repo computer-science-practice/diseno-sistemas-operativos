@@ -1,0 +1,20 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- recorrido-con-tlb
+- recorrer-la-tabla
+enunciado:
+  es: Dentro de una máquina virtual, las direcciones "físicas" del invitado hay que traducirlas otra vez
+    con otra tabla de 4 niveles. El invitado también usa 4. ¿Cuántas lecturas hacen falta en el peor caso
+    tras un fallo de la TLB, sin contar el dato?
+  en: Inside a virtual machine, the guest's "physical" addresses must be translated again with another
+    4-level table. The guest also uses 4. How many reads are needed in the worst case after a TLB miss,
+    not counting the data?
+casillas:
+- respuesta: 24
+pistas:
+- es: Cada una de las 4 tablas del invitado y la dirección final se traducen con 4 lecturas.
+  en: Each of the guest's 4 tables and the final address are translated with 4 reads.
+explicacion:
+  es: 5 traducciones · 4 lecturas + 4 filas del invitado = 24. Ver [[recorrido-con-tlb]].
+  en: 5 translations · 4 reads + 4 guest rows = 24. See [[recorrido-con-tlb]].

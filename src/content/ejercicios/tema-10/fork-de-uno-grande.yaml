@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- copiar-al-escribir-por-dentro
+enunciado:
+  es: ¿Por qué `fork` tarda más en un proceso que ocupa 20 GiB, si no copia los marcos?
+  en: Why does `fork` take longer in a process taking up 20 GiB, if it does not copy the frames?
+opciones:
+- texto:
+    es: Tiene que leer los 20 GiB del disco
+    en: It has to read the 20 GiB from disk
+  porque:
+    es: No se lee nada.
+    en: Nothing is read.
+- texto:
+    es: Tiene que esperar a que escriba el hijo
+    en: It has to wait for the child to write
+  porque:
+    es: No espera.
+    en: It does not wait.
+- texto:
+    es: Tiene que copiar sus tablas y contar los usos
+    en: It has to copy its tables and count the users
+  correcta: true
+  porque:
+    es: Son millones de filas.
+    en: That is millions of rows.
+- texto:
+    es: Tiene que poner a cero otros 20 GiB
+    en: It has to set another 20 GiB to zero
+  porque:
+    es: No se dan marcos.
+    en: No frames are given.
+pistas:
+- es: ¿Qué sí recibe el hijo?
+  en: What does the child get?
+explicacion:
+  es: Ver [[copiar-al-escribir-por-dentro]].
+  en: See [[copiar-al-escribir-por-dentro]].

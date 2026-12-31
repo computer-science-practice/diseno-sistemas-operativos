@@ -1,0 +1,6 @@
+nombre: { es: "Tabla de páginas invertida", en: "Inverted page table" }
+tipo: definicion
+definicion:
+  es: "Una sola tabla para todo el ordenador, con una fila por marco. Se busca con una función hash."
+  en: "A single table for the whole computer, with one row per frame. It is searched with a hash function."
+relacionados: [lo-que-ocupan-las-tablas]
