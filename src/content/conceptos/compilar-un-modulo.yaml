@@ -1,0 +1,6 @@
+nombre: { es: "Compilar un módulo", en: "Compiling a module" }
+tipo: metodo
+definicion:
+  es: "`obj-m := nombre.o` y `make -C` cabeceras `M=` carpeta `modules`. Sale un `.ko`."
+  en: "`obj-m := name.o` and `make -C` headers `M=` folder `modules`. The result is a `.ko`."
+relacionados: [primer-modulo]

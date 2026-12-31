@@ -1,0 +1,282 @@
+---
+title: 'Topic 5. Compiling Linux and writing a module'
+description: 'Configuring and compiling the kernel, writing a module, loading it, giving it parameters, undoing what was done if something fails and reading an oops.'
+sidebar:
+  label: '5. Compiling Linux and writing a module'
+  order: 5
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+Radio Marejada wants a file, `/proc/emisora`, that always says the volume. It can be done without touching Linux: with a module. This topic explains how the kernel is compiled and how the first module is written. Everything shown has been tested on Linux 6.12.
+
+## The whole kernel
+
+<Explica concepto="configurar-el-nucleo">
+
+
+The Linux code has thousands of optional parts. Before compiling, it is decided what to do with each one:
+
+| Value | What happens to that part |
+|---|---|
+| `y` | It is compiled **into** the kernel |
+| `m` | It is compiled as a separate **module** |
+| `n` | It is not compiled |
+
+The answers are kept in a file, `.config`, with lines such as `CONFIG_USB=y`. It can be written by hand, but the usual thing is a menu, `make menuconfig`, or starting from the distribution's with `make olddefconfig`, which gives anything new its default value.
+
+One part may **depend** on another. If it is built in (`y`), what it needs must be too: the kernel cannot use something that may not get loaded.
+
+
+</Explica>
+
+<Explica concepto="dentro-o-modulo">
+
+
+| | Built in (`y`) | Module (`m`) |
+|---|---|---|
+| Takes up memory | Always | Only if loaded |
+| Is available | From the start | When loaded |
+| Changing it | Restarting | Removing it and loading another |
+
+Distributions make almost everything a module, because they do not know which computer they will end up on.
+
+**Example.** The driver of the root's disk can be built in, and then no [[initramfs]] is needed. The webcam's is better as a module.
+
+
+</Explica>
+
+<Explica concepto="compilar-el-nucleo">
+
+
+With the configuration done, there are three steps:
+
+```bash
+make -j8
+sudo make modules_install
+sudo make install
+```
+
+1. `make` compiles the kernel and the modules. `-j8` does up to 8 jobs at once.
+2. `modules_install` copies the modules to `/lib/modules/` and the version.
+3. `install` copies the kernel to `/boot` and tells the boot loader.
+
+Then you restart. It is wise to **keep the previous kernel**: if the new one does not boot, the old one is chosen in the menu.
+
+When a file is changed, `make` only redoes what depends on it.
+
+
+</Explica>
+
+## A module
+
+<Explica concepto="primer-modulo">
+
+
+A module has no `main`. It has a function to start and another to end:
+
+```c
+#include <linux/module.h>
+
+static int __init empieza(void)
+{
+    pr_info("emisora: en marcha\n");
+    return 0;
+}
+
+static void __exit acaba(void)
+{
+    pr_info("emisora: adios\n");
+}
+
+module_init(empieza);
+module_exit(acaba);
+MODULE_LICENSE("GPL");
+```
+
+- `empieza` runs when it is loaded. If it returns 0, it stays. If it returns an error, such as `-EINVAL`, **it is not loaded**.
+- `acaba` runs when it is removed. A module without that function cannot be removed.
+- `pr_info` writes to the kernel messages, which are seen with `dmesg`.
+
+Between the two there is no loop waiting. The module **is not running**: it is in memory, and its functions run when the kernel calls them.
+
+
+</Explica>
+
+<Explica concepto="compilar-un-modulo">
+
+
+There is no need to compile all of Linux. The **headers** of the running version are enough. A one-line `Makefile` says which module is wanted:
+
+```text
+obj-m := emisora.o
+```
+
+And it is compiled by asking the kernel's `Makefile`:
+
+```bash
+make -C /lib/modules/$(uname -r)/build M=$PWD modules
+```
+
+`-C` says where the kernel is and `M=`, where the module is. The result is `emisora.ko` (kernel object).
+
+The exact version is written inside. If it does not match the kernel's, it is not loaded.
+
+
+</Explica>
+
+<Explica concepto="cargar-y-quitar">
+
+
+| Command | What it does |
+|---|---|
+| `insmod ./emisora.ko` | Loads that file, and nothing else |
+| `modprobe emisora` | Looks for it in `/lib/modules` and first loads those it needs |
+| `lsmod` | Shows those loaded and how many uses each has |
+| `rmmod emisora` | Removes it |
+| `modinfo emisora.ko` | Shows its licence, its version and its parameters |
+
+Loading and removing is for root: a module has **all** the kernel's power.
+
+As long as the use count is not 0, `rmmod` refuses: "Module is in use". Removing code that someone is running would be a disaster.
+
+
+</Explica>
+
+<Explica concepto="parametros-de-un-modulo">
+
+
+A module can have parameters:
+
+```c
+static int volumen = 5;
+module_param(volumen, int, 0644);
+```
+
+They are given when loading it: `insmod emisora.ko volumen=8`. The 0644 is the permissions of a file that appears at `/sys/module/emisora/parameters/volumen`. With it, the value is read and changed **while running**:
+
+```bash
+echo 3 > /sys/module/emisora/parameters/volumen
+```
+
+With 0, there is no file. With 0444, it can be read and not changed.
+
+A person writes the value: it must be checked before using it.
+
+
+</Explica>
+
+<Explica concepto="archivo-en-proc">
+
+
+A file in `/proc` is not on any disk. It is a kernel function that runs **every time someone reads it**:
+
+```c
+static int muestra(struct seq_file *s, void *v)
+{
+    seq_printf(s, "volumen %d\n", volumen);
+    return 0;
+}
+
+static int __init empieza(void)
+{
+    if (!proc_create_single("emisora", 0444, NULL, muestra))
+        return -ENOMEM;
+    return 0;
+}
+
+static void __exit acaba(void)
+{
+    remove_proc_entry("emisora", NULL);
+}
+```
+
+`cat /proc/emisora` writes `volumen 8`. `seq_printf` is like `printf`, but it writes to a kernel buffer, which is copied to the program with the necessary checks.
+
+If `acaba` forgot to remove the file, a name would be left leading to a function that no longer exists.
+
+
+</Explica>
+
+<Explica concepto="deshacer-con-goto">
+
+
+A module usually requests several things at the start. If the third fails, **the first two must be given back**, in reverse order. In the kernel this is done with `goto`:
+
+```c
+static int __init empieza(void)
+{
+    int err;
+
+    err = pide_memoria();
+    if (err)
+        return err;
+    err = pide_interrupcion();
+    if (err)
+        goto sin_interrupcion;
+    err = crea_archivo();
+    if (err)
+        goto sin_archivo;
+    return 0;
+
+sin_archivo:
+    suelta_interrupcion();
+sin_interrupcion:
+    suelta_memoria();
+    return err;
+}
+```
+
+It jumps to the middle of the list and carries on downwards. If `crea_archivo` fails, the interrupt is released and then the memory. If `pide_interrupcion` fails, only the memory.
+
+In a program, everything is given back by itself at the end. Not in the kernel: whatever is forgotten **is lost until restarting**.
+
+
+</Explica>
+
+<Explica concepto="licencia-y-marcas">
+
+
+`MODULE_LICENSE` is not decoration. Functions exported with `EXPORT_SYMBOL_GPL` can only be used by modules with a GPL-compatible licence.
+
+The kernel also notes down whether it has loaded something that is not its own. It is then said to be **tainted**. `/proc/sys/kernel/tainted` is a number in which each bit is a reason:
+
+| Bit | Value | Letter | Reason |
+|---|---|---|---|
+| 0 | 1 | P | Module with a licence that is not free |
+| 7 | 128 | D | There has been an oops |
+| 12 | 4096 | O | Module made outside Linux |
+| 13 | 8192 | E | Unsigned module |
+
+**Example.** On loading a module of your own on Debian, the number goes from 0 to 12288 = 4096 + 8192. It tells whoever is looking for a fault that there is outside code.
+
+
+
+</Explica>
+
+<Explica concepto="leer-un-oops">
+
+
+If a module follows a null pointer, the kernel writes an **oops**, ends the process that called it and tries to go on. It is less than a [[panico|panic]], but from then on it cannot be trusted: the module is left half done and can no longer be removed.
+
+```text
+Unable to handle kernel NULL pointer dereference at virtual address 0000000000000000
+CPU: 0 PID: 153 Comm: insmod Tainted: P
+pc : empieza+0x2c/0xff8 [cuelga]
+Call trace:
+ empieza+0x2c/0xff8 [cuelga]
+ do_one_initcall+0x60/0x298
+ do_init_module+0x5c/0x240
+```
+
+- The first line says **what**: a null pointer.
+- `Comm` and `PID`, **on whose behalf** it was running.
+- `pc`, **where**: 0x2c bytes after the start of `empieza`, in the module `cuelga`.
+- `Call trace`, **how it got there**, from the innermost function to the outermost.
+
+
+</Explica>
+
+## Practice
+
+The exercises in this topic read configurations, modules and kernel messages. After them you can do the course's first project, a module that shows the running processes.

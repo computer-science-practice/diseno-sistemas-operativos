@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- primer-modulo
+enunciado:
+  es: Escribe 1 si va en la función de empezar y 0 si va en la de acabar.
+  en: Write 1 if it goes in the starting function and 0 if it goes in the ending one.
+columnas:
+- es: Qué
+  en: What
+- es: ¿Al empezar?
+  en: At the start?
+filas:
+- - es: Crear el archivo de `/proc`
+    en: Creating the `/proc` file
+  - ?1
+- - es: Soltar la memoria
+    en: Releasing the memory
+  - ?0
+- - es: Pedir la interrupción
+    en: Requesting the interrupt
+  - ?1
+- - es: Quitar el archivo de `/proc`
+    en: Removing the `/proc` file
+  - ?0
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: Lo que hace una lo deshace la otra.
+  en: What one does, the other undoes.
+explicacion:
+  es: Ver [[primer-modulo]].
+  en: See [[primer-modulo]].

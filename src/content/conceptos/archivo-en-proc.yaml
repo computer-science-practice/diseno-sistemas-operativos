@@ -1,0 +1,7 @@
+nombre: { es: "Un archivo en /proc", en: "A file in /proc" }
+tipo: metodo
+definicion:
+  es: "Su contenido lo escribe una función del núcleo cada vez que se lee. Hay que quitarlo al acabar."
+  en: "Its content is written by a kernel function each time it is read. It must be removed at the end."
+alias: { es: ["seq_printf"], en: ["seq_printf"] }
+relacionados: [primer-modulo, deshacer-con-goto]

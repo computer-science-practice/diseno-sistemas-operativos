@@ -1,0 +1,33 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- configurar-el-nucleo
+enunciado:
+  es: Una configuración tiene estas líneas. Escribe D si la pieza va dentro del núcleo, M si es un módulo
+    y N si no se compila.
+  en: A configuration has these lines. Write D if the part goes into the kernel (D is for "dentro", inside),
+    M if it is a module and N if it is not compiled.
+columnas:
+- es: Línea
+  en: Line
+- es: Dónde
+  en: Where
+filas:
+- - '`CONFIG_USB=y`'
+  - ?D
+- - '`CONFIG_BTRFS_FS=m`'
+  - ?M
+- - '`# CONFIG_JOYSTICK is not set`'
+  - ?N
+- - '`CONFIG_EXT4_FS=y`'
+  - ?D
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: '`y` es "sí"; `m`, "módulo".'
+  en: '`y` is "yes"; `m`, "module".'
+explicacion:
+  es: Ver [[configurar-el-nucleo]].
+  en: See [[configurar-el-nucleo]].

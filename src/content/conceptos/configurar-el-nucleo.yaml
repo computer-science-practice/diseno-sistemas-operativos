@@ -1,0 +1,7 @@
+nombre: { es: "Configurar el núcleo", en: "Configuring the kernel" }
+tipo: metodo
+definicion:
+  es: "`.config` dice qué se hace con cada pieza: `y` dentro, `m` módulo, `n` nada. Lo que necesita una pieza `y` también tiene que ser `y`."
+  en: "`.config` says what is done with each part: `y` built in, `m` module, `n` nothing. What a `y` part needs must also be `y`."
+alias: { es: [".config"], en: [".config"] }
+relacionados: [dentro-o-modulo, compilar-el-nucleo]

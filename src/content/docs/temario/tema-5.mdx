@@ -1,0 +1,282 @@
+---
+title: 'Tema 5. Compilar Linux y escribir un módulo'
+description: 'Configurar y compilar el núcleo, escribir un módulo, cargarlo, darle parámetros, deshacer lo hecho si algo falla y leer un oops.'
+sidebar:
+  label: '5. Compilar Linux y escribir un módulo'
+  order: 5
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+Radio Marejada quiere un archivo, `/proc/emisora`, que diga siempre el volumen. Se puede hacer sin tocar Linux: con un módulo. Este tema explica cómo se compila el núcleo y cómo se escribe el primer módulo. Todo lo que aparece está probado en Linux 6.12.
+
+## El núcleo entero
+
+<Explica concepto="configurar-el-nucleo">
+
+
+El código de Linux tiene miles de piezas opcionales. Antes de compilar se decide qué hacer con cada una:
+
+| Valor | Qué pasa con esa pieza |
+|---|---|
+| `y` | Se compila **dentro** del núcleo |
+| `m` | Se compila como **módulo** aparte |
+| `n` | No se compila |
+
+Las respuestas se guardan en un archivo, `.config`, con líneas como `CONFIG_USB=y`. Se puede escribir a mano, pero lo normal es usar un menú, `make menuconfig`, o partir del de la distribución con `make olddefconfig`, que da a lo nuevo su valor por defecto.
+
+Una pieza puede **depender** de otra. Si está dentro (`y`), lo que necesita también tiene que estarlo: el núcleo no puede usar algo que quizá no se cargue.
+
+
+</Explica>
+
+<Explica concepto="dentro-o-modulo">
+
+
+| | Dentro (`y`) | Módulo (`m`) |
+|---|---|---|
+| Ocupa memoria | Siempre | Solo si se carga |
+| Está disponible | Desde el principio | Cuando se carga |
+| Cambiarlo | Reiniciar | Quitarlo y cargar otro |
+
+Las distribuciones ponen casi todo como módulo, porque no saben en qué ordenador van a acabar.
+
+**Ejemplo.** El driver del disco de la raíz puede ir dentro, y así no hace falta el [[initramfs]]. El de la webcam, mejor como módulo.
+
+
+</Explica>
+
+<Explica concepto="compilar-el-nucleo">
+
+
+Con la configuración hecha, son tres pasos:
+
+```bash
+make -j8
+sudo make modules_install
+sudo make install
+```
+
+1. `make` compila el núcleo y los módulos. `-j8` hace hasta 8 trabajos a la vez.
+2. `modules_install` copia los módulos a `/lib/modules/` y la versión.
+3. `install` copia el núcleo a `/boot` y avisa al cargador de arranque.
+
+Después se reinicia. Conviene **dejar el núcleo anterior**: si el nuevo no arranca, se elige el viejo en el menú.
+
+Al cambiar un archivo, `make` solo repite lo que depende de él.
+
+
+</Explica>
+
+## Un módulo
+
+<Explica concepto="primer-modulo">
+
+
+Un módulo no tiene `main`. Tiene una función para empezar y otra para acabar:
+
+```c
+#include <linux/module.h>
+
+static int __init empieza(void)
+{
+    pr_info("emisora: en marcha\n");
+    return 0;
+}
+
+static void __exit acaba(void)
+{
+    pr_info("emisora: adios\n");
+}
+
+module_init(empieza);
+module_exit(acaba);
+MODULE_LICENSE("GPL");
+```
+
+- `empieza` se ejecuta al cargarlo. Si devuelve 0, se queda. Si devuelve un error, como `-EINVAL`, **no se carga**.
+- `acaba` se ejecuta al quitarlo. Un módulo sin esa función no se puede quitar.
+- `pr_info` escribe en los mensajes del núcleo, que se ven con `dmesg`.
+
+Entre una y otra no hay ningún bucle esperando. El módulo **no está en marcha**: está en la memoria, y sus funciones se ejecutan cuando el núcleo las llama.
+
+
+</Explica>
+
+<Explica concepto="compilar-un-modulo">
+
+
+No hace falta compilar todo Linux. Basta con las **cabeceras** de la versión que está en marcha. Un `Makefile` de una línea dice qué módulo se quiere:
+
+```text
+obj-m := emisora.o
+```
+
+Y se compila pidiéndoselo al `Makefile` del núcleo:
+
+```bash
+make -C /lib/modules/$(uname -r)/build M=$PWD modules
+```
+
+`-C` dice dónde está el núcleo y `M=`, dónde está el módulo. Sale `emisora.ko` (*kernel object*).
+
+Dentro queda escrita la versión exacta. Si no coincide con la del núcleo, no se carga.
+
+
+</Explica>
+
+<Explica concepto="cargar-y-quitar">
+
+
+| Orden | Qué hace |
+|---|---|
+| `insmod ./emisora.ko` | Carga ese archivo, y nada más |
+| `modprobe emisora` | Lo busca en `/lib/modules` y carga antes los que necesita |
+| `lsmod` | Enseña los cargados y cuántos usos tiene cada uno |
+| `rmmod emisora` | Lo quita |
+| `modinfo emisora.ko` | Enseña su licencia, su versión y sus parámetros |
+
+Cargar y quitar es cosa de root: un módulo tiene **todo** el poder del núcleo.
+
+Mientras el contador de usos no sea 0, `rmmod` se niega: "Module is in use". Quitar código que alguien está ejecutando sería un desastre.
+
+
+</Explica>
+
+<Explica concepto="parametros-de-un-modulo">
+
+
+Un módulo puede tener parámetros:
+
+```c
+static int volumen = 5;
+module_param(volumen, int, 0644);
+```
+
+Se dan al cargarlo: `insmod emisora.ko volumen=8`. El 0644 son los permisos de un archivo que aparece en `/sys/module/emisora/parameters/volumen`. Con él se lee y se cambia **en marcha**:
+
+```bash
+echo 3 > /sys/module/emisora/parameters/volumen
+```
+
+Con 0, no hay archivo. Con 0444, se puede leer y no cambiar.
+
+El valor lo escribe una persona: hay que comprobarlo antes de usarlo.
+
+
+</Explica>
+
+<Explica concepto="archivo-en-proc">
+
+
+Un archivo de `/proc` no está en ningún disco. Es una función del núcleo que se ejecuta **cada vez que alguien lo lee**:
+
+```c
+static int muestra(struct seq_file *s, void *v)
+{
+    seq_printf(s, "volumen %d\n", volumen);
+    return 0;
+}
+
+static int __init empieza(void)
+{
+    if (!proc_create_single("emisora", 0444, NULL, muestra))
+        return -ENOMEM;
+    return 0;
+}
+
+static void __exit acaba(void)
+{
+    remove_proc_entry("emisora", NULL);
+}
+```
+
+`cat /proc/emisora` escribe `volumen 8`. `seq_printf` se parece a `printf`, pero escribe en un búfer del núcleo, que se copia al programa con las comprobaciones necesarias.
+
+Si `acaba` se olvidara de quitar el archivo, quedaría un nombre que lleva a una función que ya no existe.
+
+
+</Explica>
+
+<Explica concepto="deshacer-con-goto">
+
+
+Un módulo suele pedir varias cosas al empezar. Si falla la tercera, **hay que devolver las dos primeras**, y al revés de como se pidieron. En el núcleo se hace con `goto`:
+
+```c
+static int __init empieza(void)
+{
+    int err;
+
+    err = pide_memoria();
+    if (err)
+        return err;
+    err = pide_interrupcion();
+    if (err)
+        goto sin_interrupcion;
+    err = crea_archivo();
+    if (err)
+        goto sin_archivo;
+    return 0;
+
+sin_archivo:
+    suelta_interrupcion();
+sin_interrupcion:
+    suelta_memoria();
+    return err;
+}
+```
+
+Se salta a la mitad de la lista y se sigue hacia abajo. Si falla `crea_archivo`, se suelta la interrupción y después la memoria. Si falla `pide_interrupcion`, solo la memoria.
+
+En un programa, al acabar se devuelve todo solo. En el núcleo, no: lo que se olvida **se pierde hasta reiniciar**.
+
+
+</Explica>
+
+<Explica concepto="licencia-y-marcas">
+
+
+`MODULE_LICENSE` no es un adorno. Las funciones exportadas con `EXPORT_SYMBOL_GPL` solo las pueden usar los módulos con una licencia compatible con la GPL.
+
+El núcleo apunta además si ha cargado algo que no es suyo. Se dice que está **marcado** (*tainted*). `/proc/sys/kernel/tainted` es un número en el que cada bit es un motivo:
+
+| Bit | Valor | Letra | Motivo |
+|---|---|---|---|
+| 0 | 1 | P | Módulo con licencia que no es libre |
+| 7 | 128 | D | Ha habido un oops |
+| 12 | 4096 | O | Módulo hecho fuera de Linux |
+| 13 | 8192 | E | Módulo sin firmar |
+
+**Ejemplo.** Al cargar un módulo propio en Debian, el número pasa de 0 a 12288 = 4096 + 8192. Sirve a quien busca un fallo para saber que hay código ajeno.
+
+
+
+</Explica>
+
+<Explica concepto="leer-un-oops">
+
+
+Si un módulo sigue un puntero nulo, el núcleo escribe un **oops**, cierra el proceso que lo ha llamado e intenta seguir. Es menos que un [[panico|pánico]], pero desde ese momento no hay que fiarse de él: el módulo se queda a medias y ya no se puede quitar.
+
+```text
+Unable to handle kernel NULL pointer dereference at virtual address 0000000000000000
+CPU: 0 PID: 153 Comm: insmod Tainted: P
+pc : empieza+0x2c/0xff8 [cuelga]
+Call trace:
+ empieza+0x2c/0xff8 [cuelga]
+ do_one_initcall+0x60/0x298
+ do_init_module+0x5c/0x240
+```
+
+- La primera línea dice **qué**: un puntero nulo.
+- `Comm` y `PID`, **en nombre de quién** se ejecutaba.
+- `pc`, **dónde**: 0x2c bytes después del principio de `empieza`, del módulo `cuelga`.
+- `Call trace`, **cómo se llegó**, de la función más interna a la más externa.
+
+
+</Explica>
+
+## Para practicar
+
+Los ejercicios de este tema leen configuraciones, módulos y mensajes del núcleo. Después puedes hacer el primer proyecto de la asignatura, un módulo que muestra los procesos en marcha.

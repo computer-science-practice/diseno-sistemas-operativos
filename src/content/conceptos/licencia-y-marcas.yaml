@@ -1,0 +1,7 @@
+nombre: { es: "Núcleo marcado", en: "Tainted kernel" }
+tipo: definicion
+definicion:
+  es: "Número con un bit por motivo: 1 licencia no libre, 128 oops, 4096 módulo de fuera, 8192 sin firmar."
+  en: "A number with one bit per reason: 1 non-free licence, 128 oops, 4096 outside module, 8192 unsigned."
+alias: { es: ["tainted"], en: ["tainted"] }
+relacionados: [leer-un-oops]

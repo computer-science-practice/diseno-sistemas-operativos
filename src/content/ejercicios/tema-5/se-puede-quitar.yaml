@@ -1,0 +1,32 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- cargar-y-quitar
+- modulos-y-dependencias
+enunciado:
+  es: '`mezcla` usa `sonido`, y `sonido` usa `bus`. También está cargado `hora`, que no usa nadie. Un
+    programa tiene abierto un archivo de `mezcla`. Escribe 1 si `rmmod` funciona ahora y 0 si no.'
+  en: '`mezcla` uses `sonido`, and `sonido` uses `bus`. `hora`, which nobody uses, is loaded too. A program
+    has a file of `mezcla` open. Write 1 if `rmmod` works now and 0 if not.'
+columnas:
+- es: Módulo
+  en: Module
+- es: ¿Se quita?
+  en: Removed?
+filas:
+- - '`mezcla`'
+  - ?0
+- - '`bus`'
+  - ?0
+- - '`hora`'
+  - ?1
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: ¿Quién usa cada uno?
+  en: Who uses each one?
+explicacion:
+  es: A `mezcla` lo usa el programa, y a `bus`, otro módulo. Ver [[cargar-y-quitar]].
+  en: '`mezcla` is used by the program, and `bus`, by another module. See [[cargar-y-quitar]].'

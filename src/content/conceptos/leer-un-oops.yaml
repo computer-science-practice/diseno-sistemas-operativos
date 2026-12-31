@@ -1,0 +1,6 @@
+nombre: { es: "Oops", en: "Oops" }
+tipo: definicion
+definicion:
+  es: "Aviso de un fallo dentro del núcleo. Dice qué, en nombre de quién, dónde (`pc`) y cómo se llegó."
+  en: "A notice of a fault inside the kernel. It says what, on whose behalf, where (`pc`) and how it got there."
+relacionados: [panico, licencia-y-marcas]

@@ -1,0 +1,39 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- leer-un-oops
+enunciado:
+  es: En esta traza, escribe el orden en que se **llamaron** las funciones, del 1 (la primera) al 4.
+  en: In this trace, write the order in which the functions were **called**, from 1 (the first) to 4.
+figura:
+  codigo:
+    es: "Unable to handle kernel NULL pointer dereference at virtual address 0000000000000010\nCPU: 2\
+      \ PID: 811 Comm: cat Tainted: G\npc : cuenta+0x1c/0x90 [oyentes]\nCall trace:\n cuenta+0x1c/0x90\
+      \ [oyentes]\n muestra+0x30/0x60 [oyentes]\n seq_read_iter+0x11c/0x4b0\n vfs_read+0x258/0x328"
+    en: "Unable to handle kernel NULL pointer dereference at virtual address 0000000000000010\nCPU: 2\
+      \ PID: 811 Comm: cat Tainted: G\npc : cuenta+0x1c/0x90 [oyentes]\nCall trace:\n cuenta+0x1c/0x90\
+      \ [oyentes]\n muestra+0x30/0x60 [oyentes]\n seq_read_iter+0x11c/0x4b0\n vfs_read+0x258/0x328"
+columnas:
+- es: Función
+  en: Function
+- es: Orden
+  en: Order
+filas:
+- - '`cuenta`'
+  - ?4
+- - '`seq_read_iter`'
+  - ?2
+- - '`muestra`'
+  - ?3
+- - '`vfs_read`'
+  - ?1
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: La traza va de la más interna a la más externa.
+  en: The trace goes from the innermost to the outermost.
+explicacion:
+  es: Ver [[leer-un-oops]].
+  en: See [[leer-un-oops]].

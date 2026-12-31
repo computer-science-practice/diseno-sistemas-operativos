@@ -1,0 +1,24 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- archivo-en-proc
+enunciado:
+  es: Cada llamada a `lee` imita un `cat` del archivo de `/proc`. ¿Qué se ve?
+  en: Each call to `lee` imitates a `cat` of the `/proc` file. What is seen?
+salida: 'volumen 8
+
+  volumen 6'
+figura:
+  codigo:
+    es: "int volumen = 5;\n\nvoid lee(void) { printf(\"volumen %d\\n\", volumen); }\n\nint main(void)\
+      \ {\n    volumen = 8;\n    lee();\n    volumen = 3;\n    volumen = 6;\n    lee();\n    return 0;\n\
+      }"
+    en: "int volumen = 5;\n\nvoid lee(void) { printf(\"volumen %d\\n\", volumen); }\n\nint main(void)\
+      \ {\n    volumen = 8;\n    lee();\n    volumen = 3;\n    volumen = 6;\n    lee();\n    return 0;\n\
+      }"
+pistas:
+- es: Solo importa el valor en el momento de leer.
+  en: Only the value at the moment of reading matters.
+explicacion:
+  es: 'El 3 no lo ve nadie: cambia antes de la segunda lectura. Ver [[archivo-en-proc]].'
+  en: 'Nobody sees the 3: it changes before the second read. See [[archivo-en-proc]].'

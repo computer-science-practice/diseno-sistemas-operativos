@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- compilar-el-nucleo
+enunciado:
+  es: Un núcleo tiene 3000 archivos `.c`, a 0,8 s cada uno, y unirlos cuesta 60 s. Se cambia una cabecera
+    que usan 150 archivos. Con `make -j4` y 4 procesadores, ¿cuántos segundos tarda en rehacerse?
+  en: A kernel has 3000 `.c` files, at 0.8 s each, and joining them takes 60 s. A header used by 150 files
+    is changed. With `make -j4` and 4 processors, how many seconds does it take to rebuild?
+casillas:
+- respuesta: 90
+pistas:
+- es: '`make` solo repite lo que depende del cambio.'
+  en: '`make` only redoes what depends on the change.'
+explicacion:
+  es: 150 · 0,8 / 4 + 60 = 90. Ver [[compilar-el-nucleo]].
+  en: 150 · 0.8 / 4 + 60 = 90. See [[compilar-el-nucleo]].

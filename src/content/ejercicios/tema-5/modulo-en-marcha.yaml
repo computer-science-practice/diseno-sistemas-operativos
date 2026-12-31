@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- primer-modulo
+enunciado:
+  es: Un módulo está cargado y nadie lo usa. ¿Qué hace?
+  en: A module is loaded and nobody uses it. What does it do?
+opciones:
+- texto:
+    es: 'Nada: espera a que lo llamen'
+    en: 'Nothing: it waits to be called'
+  correcta: true
+  porque:
+    es: Es código en la memoria.
+    en: It is code in memory.
+- texto:
+    es: Se quita solo al rato
+    en: It removes itself after a while
+  porque:
+    es: Se queda hasta `rmmod`.
+    en: It stays until `rmmod`.
+- texto:
+    es: Es un proceso bloqueado
+    en: It is a blocked process
+  porque:
+    es: No es un proceso.
+    en: It is not a process.
+- texto:
+    es: Da vueltas en un bucle
+    en: It goes round in a loop
+  porque:
+    es: No tiene bucle propio.
+    en: It has no loop of its own.
+pistas:
+- es: ¿Tiene `main`?
+  en: Does it have a `main`?
+explicacion:
+  es: Ver [[primer-modulo]].
+  en: See [[primer-modulo]].

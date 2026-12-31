@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- deshacer-con-goto
+enunciado:
+  es: Un módulo pide memoria, luego crea un archivo y al final pide una interrupción, que falla. Devuelve
+    el error sin soltar nada. ¿Qué queda en el núcleo?
+  en: A module requests memory, then creates a file and finally requests an interrupt, which fails. It
+    returns the error without releasing anything. What is left in the kernel?
+opciones:
+- texto:
+    es: Solo la memoria, porque el archivo se quita solo
+    en: Only the memory, because the file removes itself
+  porque:
+    es: El archivo también se queda.
+    en: The file stays too.
+- texto:
+    es: Memoria perdida y un archivo que lleva a código descargado
+    en: Lost memory and a file leading to unloaded code
+  correcta: true
+  porque:
+    es: El módulo no se queda, pero lo que pidió, sí.
+    en: The module does not stay, but what it requested does.
+- texto:
+    es: El módulo a medias, hasta que se haga `rmmod`
+    en: The module half loaded, until `rmmod`
+  porque:
+    es: No queda cargado.
+    en: It does not stay loaded.
+- texto:
+    es: 'Nada: el núcleo lo limpia todo al no cargarse'
+    en: 'Nothing: the kernel cleans it all up as it was not loaded'
+  porque:
+    es: No lleva la cuenta de lo que se pidió.
+    en: It does not keep track of what was requested.
+pistas:
+- es: ¿Se ejecuta la función de acabar si la de empezar falla?
+  en: Does the ending function run if the starting one fails?
+explicacion:
+  es: Ver [[deshacer-con-goto]].
+  en: See [[deshacer-con-goto]].

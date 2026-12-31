@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- licencia-y-marcas
+enunciado:
+  es: P vale 1, D vale 128, O vale 4096 y E vale 8192. ¿Qué número hay en `/proc/sys/kernel/tainted` con
+    las marcas D y O y E?
+  en: P is 1, D is 128, O is 4096 and E is 8192. Which number is in `/proc/sys/kernel/tainted` with the
+    marks D and O and E?
+casillas:
+- respuesta: 12416
+pistas:
+- es: Suma los valores.
+  en: Add up the values.
+explicacion:
+  es: 128 + 4096 + 8192. Ver [[licencia-y-marcas]].
+  en: 128 + 4096 + 8192. See [[licencia-y-marcas]].

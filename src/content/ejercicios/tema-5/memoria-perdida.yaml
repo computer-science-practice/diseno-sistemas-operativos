@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- deshacer-con-goto
+enunciado:
+  es: Un módulo pide 3 búferes de 64 KiB y luego falla siempre en el paso siguiente, sin soltarlos. Un
+    servicio intenta cargarlo cada 2 segundos. ¿Cuántos MiB se han perdido en una hora?
+  en: A module requests 3 buffers of 64 KiB and then always fails in the next step, without releasing
+    them. A service tries to load it every 2 seconds. How many MiB have been lost in an hour?
+casillas:
+- respuesta: 337.5
+pistas:
+- es: En una hora hay 1800 intentos.
+  en: There are 1800 attempts in an hour.
+explicacion:
+  es: 1800 · 192 KiB = 345.600 KiB = 337,5 MiB. Ver [[deshacer-con-goto]].
+  en: 1800 · 192 KiB = 345,600 KiB = 337.5 MiB. See [[deshacer-con-goto]].

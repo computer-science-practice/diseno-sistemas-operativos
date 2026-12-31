@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cargar-y-quitar
+enunciado:
+  es: ¿Quién puede cargar un módulo?
+  en: Who can load a module?
+opciones:
+- texto:
+    es: Cualquier usuario
+    en: Any user
+  porque:
+    es: Sería peligroso.
+    en: It would be dangerous.
+- texto:
+    es: root
+    en: root
+  correcta: true
+  porque:
+    es: Un módulo tiene todo el poder del núcleo.
+    en: A module has all the kernel's power.
+- texto:
+    es: Solo el fabricante
+    en: Only the manufacturer
+  porque:
+    es: No tiene que ver.
+    en: It is unrelated.
+- texto:
+    es: Solo quien lo escribió
+    en: Only whoever wrote it
+  porque:
+    es: No se comprueba eso.
+    en: That is not checked.
+pistas:
+- es: ¿Qué podría hacer con él un usuario malicioso?
+  en: What could a malicious user do with it?
+explicacion:
+  es: Ver [[cargar-y-quitar]].
+  en: See [[cargar-y-quitar]].

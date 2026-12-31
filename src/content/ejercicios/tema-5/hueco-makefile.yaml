@@ -1,0 +1,43 @@
+tipo: test
+dificultad: baja
+conceptos:
+- compilar-un-modulo
+enunciado:
+  es: El código está en `radio.c`. ¿Qué va en el `Makefile`?
+  en: The code is in `radio.c`. What goes in the `Makefile`?
+figura:
+  codigo:
+    es: obj-m := ____
+    en: obj-m := ____
+opciones:
+- texto:
+    es: '`radio.ko`'
+    en: '`radio.ko`'
+  porque:
+    es: Es lo que sale al final.
+    en: That is what comes out at the end.
+- texto:
+    es: '`radio`'
+    en: '`radio`'
+  porque:
+    es: Falta la extensión.
+    en: The extension is missing.
+- texto:
+    es: '`radio.o`'
+    en: '`radio.o`'
+  correcta: true
+  porque:
+    es: De él sale `radio.ko`.
+    en: '`radio.ko` comes from it.'
+- texto:
+    es: '`radio.c`'
+    en: '`radio.c`'
+  porque:
+    es: Se escribe el objeto, no el código.
+    en: The object is written, not the code.
+pistas:
+- es: La "o" de `obj` da una pista.
+  en: The "o" in `obj` is a hint.
+explicacion:
+  es: Ver [[compilar-un-modulo]].
+  en: See [[compilar-un-modulo]].

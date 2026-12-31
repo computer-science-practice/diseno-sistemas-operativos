@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- compilar-un-modulo
+enunciado:
+  es: ¿Qué hace falta para compilar un módulo para el Linux que está en marcha?
+  en: What is needed to compile a module for the running Linux?
+opciones:
+- texto:
+    es: Reiniciar el ordenador
+    en: Restarting the computer
+  porque:
+    es: Se carga en marcha.
+    en: It is loaded while running.
+- texto:
+    es: El código de todos los drivers
+    en: The code of every driver
+  porque:
+    es: Solo las cabeceras.
+    en: Only the headers.
+- texto:
+    es: Las cabeceras de esa versión
+    en: The headers of that version
+  correcta: true
+  porque:
+    es: No hace falta el código entero.
+    en: The full code is not needed.
+- texto:
+    es: La biblioteca de C
+    en: The C library
+  porque:
+    es: En el núcleo no existe.
+    en: It does not exist in the kernel.
+pistas:
+- es: Dicen cómo son las estructuras y las funciones.
+  en: They say what structures and functions look like.
+explicacion:
+  es: Ver [[compilar-un-modulo]].
+  en: See [[compilar-un-modulo]].

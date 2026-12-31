@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- primer-modulo
+enunciado:
+  es: ¿Dónde se ve lo que escribe `pr_info`?
+  en: Where can what `pr_info` writes be seen?
+opciones:
+- texto:
+    es: En `dmesg`
+    en: In `dmesg`
+  correcta: true
+  porque:
+    es: Son los mensajes del núcleo.
+    en: Those are the kernel's messages.
+- texto:
+    es: En `lsmod`
+    en: In `lsmod`
+  porque:
+    es: Solo dice qué módulos hay.
+    en: It only says which modules there are.
+- texto:
+    es: En `/etc/passwd`
+    en: In `/etc/passwd`
+  porque:
+    es: Son los usuarios.
+    en: Those are the users.
+- texto:
+    es: En `/proc/cmdline`
+    en: In `/proc/cmdline`
+  porque:
+    es: Son los parámetros de arranque.
+    en: Those are the boot parameters.
+pistas:
+- es: Es la versión del núcleo de `printf`.
+  en: It is the kernel's version of `printf`.
+explicacion:
+  es: Ver [[primer-modulo]].
+  en: See [[primer-modulo]].

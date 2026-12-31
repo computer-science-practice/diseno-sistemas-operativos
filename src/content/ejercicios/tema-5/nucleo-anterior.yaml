@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- compilar-el-nucleo
+enunciado:
+  es: ¿Por qué conviene guardar el núcleo anterior al instalar uno nuevo?
+  en: Why is it wise to keep the previous kernel when installing a new one?
+opciones:
+- texto:
+    es: Porque se usan los dos a la vez
+    en: Because both are used at once
+  porque:
+    es: Solo hay uno en marcha.
+    en: Only one is running.
+- texto:
+    es: Porque el nuevo lo necesita
+    en: Because the new one needs it
+  porque:
+    es: Es independiente.
+    en: It is independent.
+- texto:
+    es: Por si el nuevo no arranca
+    en: In case the new one does not boot
+  correcta: true
+  porque:
+    es: Se elige el viejo en el menú.
+    en: The old one is chosen in the menu.
+- texto:
+    es: Porque ocupa menos
+    en: Because it takes less space
+  porque:
+    es: No es por eso.
+    en: That is not why.
+pistas:
+- es: ¿Cómo lo arreglarías si no?
+  en: How would you fix it otherwise?
+explicacion:
+  es: Ver [[compilar-el-nucleo]].
+  en: See [[compilar-el-nucleo]].

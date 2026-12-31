@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cargar-y-quitar
+enunciado:
+  es: Un programa está dentro de la función `read` de un módulo, bloqueado, y root hace `rmmod`. ¿Por
+    qué hace falta el contador de usos?
+  en: A program is inside a module's `read` function, blocked, and root runs `rmmod`. Why is the use count
+    needed?
+opciones:
+- texto:
+    es: '`rmmod` tardaría demasiado en borrar el archivo'
+    en: '`rmmod` would take too long to delete the file'
+  porque:
+    es: No es cuestión de tiempo.
+    en: It is not about time.
+- texto:
+    es: El módulo se guardaría dos veces en la memoria
+    en: The module would be stored twice in memory
+  porque:
+    es: No se copia.
+    en: It is not copied.
+- texto:
+    es: Al despertar seguiría en un código que ya no está
+    en: On waking it would go on in code that is gone
+  correcta: true
+  porque:
+    es: La vuelta está guardada en su pila.
+    en: The return point is saved on its stack.
+- texto:
+    es: El programa perdería sus otros archivos abiertos
+    en: The program would lose its other open files
+  porque:
+    es: Son independientes.
+    en: They are independent.
+pistas:
+- es: ¿Adónde vuelve cuando acabe la espera?
+  en: Where does it return when the wait ends?
+explicacion:
+  es: Ver [[cargar-y-quitar]].
+  en: See [[cargar-y-quitar]].

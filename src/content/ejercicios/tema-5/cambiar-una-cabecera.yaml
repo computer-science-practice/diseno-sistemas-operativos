@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- compilar-el-nucleo
+enunciado:
+  es: Se cambia un comentario en una cabecera que usan casi todos los archivos, y `make` recompila el
+    núcleo entero. ¿Por qué, si nada ha cambiado de verdad?
+  en: A comment is changed in a header that almost every file uses, and `make` recompiles the whole kernel.
+    Why, if nothing really changed?
+opciones:
+- texto:
+    es: '`make` recompila siempre todo, haya cambios o no'
+    en: '`make` always recompiles everything, changes or not'
+  porque:
+    es: Solo lo que depende del cambio.
+    en: Only what depends on the change.
+- texto:
+    es: Los comentarios se guardan también en el núcleo compilado
+    en: Comments are also stored in the compiled kernel
+  porque:
+    es: El compilador los quita.
+    en: The compiler removes them.
+- texto:
+    es: Cambiar una cabecera borra el `.config` guardado
+    en: Changing a header deletes the stored `.config`
+  porque:
+    es: No lo toca.
+    en: It does not touch it.
+- texto:
+    es: '`make` mira la fecha del archivo, no lo que se ha cambiado'
+    en: '`make` looks at the file''s date, not at what was changed'
+  correcta: true
+  porque:
+    es: 'Es más nuevo que los objetos: hay que rehacerlos.'
+    en: 'It is newer than the objects: they must be redone.'
+pistas:
+- es: ¿Cómo sabe `make` qué hay que rehacer?
+  en: How does `make` know what to redo?
+explicacion:
+  es: Ver [[compilar-el-nucleo]].
+  en: See [[compilar-el-nucleo]].

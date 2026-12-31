@@ -14,7 +14,7 @@ A condensed version of each topic, for revision.
 2. [What the processor provides: privileges, clock and protection](tema-2/)
 3. [Entering the kernel, from the inside](tema-3/)
 4. [Booting](tema-4/)
-5. Compiling Linux and writing a module
+5. [Compiling Linux and writing a module](tema-5/)
 
 ## Processes
 

@@ -1,0 +1,30 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- parametros-de-un-modulo
+enunciado:
+  es: Este programa imita un módulo que comprueba su parámetro. ¿Qué escribe?
+  en: This program imitates a module that checks its parameter. What does it write?
+salida: '0 7
+
+  -22 7
+
+  0 10
+
+  -22 10'
+figura:
+  codigo:
+    es: "int volumen;\n\nint empieza(int pedido) {\n    if (pedido < 0 || pedido > 10)\n        return\
+      \ -22;\n    volumen = pedido;\n    return 0;\n}\n\nint main(void) {\n    int v[4] = {7, 11, 10,\
+      \ -1};\n    for (int i = 0; i < 4; i++) {\n        int r = empieza(v[i]);\n        printf(\"%d %d\\\
+      n\", r, volumen);\n    }\n    return 0;\n}"
+    en: "int volumen;\n\nint empieza(int pedido) {\n    if (pedido < 0 || pedido > 10)\n        return\
+      \ -22;\n    volumen = pedido;\n    return 0;\n}\n\nint main(void) {\n    int v[4] = {7, 11, 10,\
+      \ -1};\n    for (int i = 0; i < 4; i++) {\n        int r = empieza(v[i]);\n        printf(\"%d %d\\\
+      n\", r, volumen);\n    }\n    return 0;\n}"
+pistas:
+- es: Si el valor no vale, el volumen se queda como estaba.
+  en: If the value is not valid, the volume stays as it was.
+explicacion:
+  es: 7 y 10 valen; 11 y −1 se rechazan. Ver [[parametros-de-un-modulo]].
+  en: 7 and 10 are valid; 11 and −1 are rejected. See [[parametros-de-un-modulo]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- parametros-de-un-modulo
+enunciado:
+  es: Un módulo reserva `n * 4` bytes, y `n` es un parámetro. ¿Qué tiene que hacer antes?
+  en: A module allocates `n * 4` bytes, and `n` is a parameter. What must it do first?
+opciones:
+- texto:
+    es: 'Nada: root no se equivoca al escribirlo'
+    en: 'Nothing: root makes no mistakes when typing it'
+  porque:
+    es: Cualquiera se equivoca.
+    en: Anyone makes mistakes.
+- texto:
+    es: Multiplicarlo por 2 por si acaso
+    en: Multiply it by 2 just in case
+  porque:
+    es: No arregla nada.
+    en: That fixes nothing.
+- texto:
+    es: Copiarlo con `copy_from_user`
+    en: Copy it with `copy_from_user`
+  porque:
+    es: Ya está en el núcleo.
+    en: It is already in the kernel.
+- texto:
+    es: Comprobar que `n` está entre límites razonables
+    en: Check that `n` is within reasonable limits
+  correcta: true
+  porque:
+    es: Y si no, devolver `-EINVAL`.
+    en: And if not, return `-EINVAL`.
+pistas:
+- es: ¿Y si alguien pone −1?
+  en: What if someone gives −1?
+explicacion:
+  es: Ver [[parametros-de-un-modulo]].
+  en: See [[parametros-de-un-modulo]].

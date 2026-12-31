@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- licencia-y-marcas
+enunciado:
+  es: Un módulo dice `MODULE_LICENSE("Proprietary")` y usa una función de `EXPORT_SYMBOL_GPL`. ¿Qué pasa?
+  en: A module says `MODULE_LICENSE("Proprietary")` and uses a function from `EXPORT_SYMBOL_GPL`. What
+    happens?
+opciones:
+- texto:
+    es: El núcleo cambia la licencia
+    en: The kernel changes the licence
+  porque:
+    es: No puede.
+    en: It cannot.
+- texto:
+    es: No se puede usar esa función
+    en: That function cannot be used
+  correcta: true
+  porque:
+    es: Es para módulos con licencia GPL o compatible.
+    en: It is for modules with a GPL or compatible licence.
+- texto:
+    es: Se compila más despacio
+    en: It compiles more slowly
+  porque:
+    es: No tiene que ver.
+    en: It is unrelated.
+- texto:
+    es: Funciona, porque la licencia es un texto
+    en: It works, as the licence is just text
+  porque:
+    es: El núcleo la comprueba.
+    en: The kernel checks it.
+pistas:
+- es: ¿Qué quiere decir el final del nombre de la macro?
+  en: What does the end of the macro's name mean?
+explicacion:
+  es: Ver [[licencia-y-marcas]].
+  en: See [[licencia-y-marcas]].

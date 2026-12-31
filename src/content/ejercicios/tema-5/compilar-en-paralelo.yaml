@@ -1,0 +1,26 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- compilar-el-nucleo
+enunciado:
+  es: Compilar los archivos de un núcleo son 48 minutos de procesador, que se reparten bien. Unirlos al
+    final son 2 minutos, con un solo procesador. ¿Cuántos minutos tarda `make -j1`? ¿Y `make -j8` con
+    8 procesadores?
+  en: Compiling a kernel's files is 48 minutes of processor, which is shared well. Joining them at the
+    end is 2 minutes, on a single processor. How many minutes does `make -j1` take? And `make -j8` with
+    8 processors?
+casillas:
+- nombre:
+    es: '`-j1`'
+    en: '`-j1`'
+  respuesta: 50
+- nombre:
+    es: '`-j8`'
+    en: '`-j8`'
+  respuesta: 8
+pistas:
+- es: Solo se reparte la compilación.
+  en: Only the compiling is shared.
+explicacion:
+  es: 48 + 2 y 48 / 8 + 2. Ver [[compilar-el-nucleo]].
+  en: 48 + 2 and 48 / 8 + 2. See [[compilar-el-nucleo]].

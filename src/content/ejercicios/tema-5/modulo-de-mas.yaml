@@ -1,0 +1,27 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- dentro-o-modulo
+- compilar-el-nucleo
+enunciado:
+  es: Un núcleo con todo dentro ocupa 180 MB en el disco y se lee a 150 MB/s. Con módulos ocupa 15 MB,
+    más 12 módulos de 500 kB que se leen a 100 MB/s, y cargar cada uno añade 2 ms. ¿Cuántos ms tarda cada
+    opción en tenerlo todo en la memoria?
+  en: A kernel with everything built in takes 180 MB on disk and is read at 150 MB/s. With modules it
+    takes 15 MB, plus 12 modules of 500 kB read at 100 MB/s, and loading each one adds 2 ms. How many
+    ms does each option take to have everything in memory?
+casillas:
+- nombre:
+    es: Todo dentro
+    en: All built in
+  respuesta: 1200
+- nombre:
+    es: Con módulos
+    en: With modules
+  respuesta: 184
+pistas:
+- es: Los módulos son 6 MB en total.
+  en: The modules are 6 MB in total.
+explicacion:
+  es: 180 / 150 s; 15 / 150 s + 6 / 100 s + 24 ms = 100 + 60 + 24. Ver [[dentro-o-modulo]].
+  en: 180 / 150 s; 15 / 150 s + 6 / 100 s + 24 ms = 100 + 60 + 24. See [[dentro-o-modulo]].

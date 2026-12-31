@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- leer-un-oops
+enunciado:
+  es: Tras un oops, el ordenador sigue y la música suena. ¿Qué conviene?
+  en: After an oops, the computer goes on and the music plays. What is best?
+opciones:
+- texto:
+    es: Borrar los mensajes del núcleo
+    en: Deleting the kernel messages
+  porque:
+    es: Son la única pista.
+    en: They are the only clue.
+- texto:
+    es: Reiniciar en cuanto se pueda
+    en: Restarting as soon as possible
+  correcta: true
+  porque:
+    es: Ha podido quedar algo a medias.
+    en: Something may have been left half done.
+- texto:
+    es: 'Nada: si suena, está arreglado'
+    en: 'Nothing: if it plays, it is fixed'
+  porque:
+    es: No se ha arreglado nada.
+    en: Nothing has been fixed.
+- texto:
+    es: Volver a cargar el mismo módulo
+    en: Loading the same module again
+  porque:
+    es: Fallaría igual.
+    en: It would fail the same way.
+pistas:
+- es: ¿Te fiarías de las estructuras del núcleo?
+  en: Would you trust the kernel's structures?
+explicacion:
+  es: Ver [[leer-un-oops]].
+  en: See [[leer-un-oops]].

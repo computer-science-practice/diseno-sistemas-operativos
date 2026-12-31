@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- leer-un-oops
+enunciado:
+  es: Un oops dice que se ha leído la dirección 0x10. El código hace `p->n`, y la estructura es `struct
+    { long a; int b; int c; int n; }`. ¿Cuánto valía `p`?
+  en: An oops says that address 0x10 was read. The code does `p->n`, and the structure is `struct { long
+    a; int b; int c; int n; }`. What was `p`?
+casillas:
+- respuesta: 0
+pistas:
+- es: ¿A cuántos bytes del principio está `n`?
+  en: How many bytes from the start is `n`?
+explicacion:
+  es: '`n` está a 8 + 4 + 4 = 16 = 0x10 bytes: `p` era `NULL`. Ver [[leer-un-oops]].'
+  en: '`n` is 8 + 4 + 4 = 16 = 0x10 bytes in: `p` was `NULL`. See [[leer-un-oops]].'

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- primer-modulo
+enunciado:
+  es: Un módulo tiene `module_init`, pero no `module_exit`. Se ha cargado bien. ¿Qué dice `rmmod`?
+  en: A module has `module_init` but no `module_exit`. It loaded fine. What does `rmmod` say?
+opciones:
+- texto:
+    es: 'Nada: lo quita, y no hay que deshacer nada'
+    en: 'Nothing: it removes it, and nothing needs undoing'
+  porque:
+    es: El núcleo no se arriesga.
+    en: The kernel takes no chances.
+- texto:
+    es: Que hay que ejecutar otra vez `module_init`
+    en: That `module_init` must be run again
+  porque:
+    es: Eso no lo quita.
+    en: That does not remove it.
+- texto:
+    es: Que falta la licencia en el código del módulo
+    en: That the licence is missing from the module's code
+  porque:
+    es: No tiene que ver.
+    en: It is unrelated.
+- texto:
+    es: Que no se puede quitar
+    en: That it cannot be removed
+  correcta: true
+  porque:
+    es: No sabe cómo deshacer lo que hizo.
+    en: It does not know how to undo what it did.
+pistas:
+- es: ¿Quién suelta lo que pidió al empezar?
+  en: Who releases what it requested at the start?
+explicacion:
+  es: Ver [[primer-modulo]].
+  en: See [[primer-modulo]].

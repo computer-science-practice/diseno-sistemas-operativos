@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- configurar-el-nucleo
+enunciado:
+  es: Se pasa el `.config` de 6.6 a 6.12, que tiene 300 opciones nuevas. ¿Qué hace `make olddefconfig`?
+  en: The `.config` from 6.6 is moved to 6.12, which has 300 new options. What does `make olddefconfig`
+    do?
+opciones:
+- texto:
+    es: Pone todo por defecto, y se pierde lo que había
+    en: It sets everything to default, losing what was there
+  porque:
+    es: Eso lo hace `make defconfig`.
+    en: '`make defconfig` does that.'
+- texto:
+    es: Pregunta las 300 opciones, una detrás de otra
+    en: It asks about the 300 options, one after another
+  porque:
+    es: Eso lo hace `make oldconfig`.
+    en: '`make oldconfig` does that.'
+- texto:
+    es: Quita las opciones nuevas para que quede igual
+    en: It removes the new options so that it stays the same
+  porque:
+    es: Les da un valor.
+    en: It gives them a value.
+- texto:
+    es: Conserva lo que había y da a lo nuevo su valor por defecto
+    en: It keeps what was there and gives anything new its default value
+  correcta: true
+  porque:
+    es: Sin preguntar nada.
+    en: Without asking anything.
+pistas:
+- es: '"old" es lo viejo y "def", por defecto.'
+  en: '"old" is what was there and "def", default.'
+explicacion:
+  es: Ver [[configurar-el-nucleo]].
+  en: See [[configurar-el-nucleo]].

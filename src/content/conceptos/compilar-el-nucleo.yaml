@@ -1,0 +1,6 @@
+nombre: { es: "Compilar e instalar", en: "Compiling and installing" }
+tipo: metodo
+definicion:
+  es: "`make`, `make modules_install`, `make install` y reiniciar, dejando el núcleo anterior."
+  en: "`make`, `make modules_install`, `make install` and restart, keeping the previous kernel."
+relacionados: [configurar-el-nucleo]

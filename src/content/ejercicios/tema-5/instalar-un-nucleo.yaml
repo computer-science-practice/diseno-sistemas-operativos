@@ -1,0 +1,25 @@
+tipo: ordenar
+dificultad: baja
+conceptos:
+- compilar-el-nucleo
+- configurar-el-nucleo
+enunciado:
+  es: Ordena los pasos para usar un núcleo propio.
+  en: Put the steps for using your own kernel in order.
+pasos:
+- es: '`make menuconfig`'
+  en: '`make menuconfig`'
+- es: '`make -j8`'
+  en: '`make -j8`'
+- es: '`make modules_install`'
+  en: '`make modules_install`'
+- es: '`make install`'
+  en: '`make install`'
+- es: Reiniciar
+  en: Restart
+pistas:
+- es: Se configura antes de compilar.
+  en: You configure before compiling.
+explicacion:
+  es: Ver [[compilar-el-nucleo]].
+  en: See [[compilar-el-nucleo]].

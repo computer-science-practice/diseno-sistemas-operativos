@@ -1,0 +1,45 @@
+tipo: test
+dificultad: baja
+conceptos:
+- primer-modulo
+enunciado:
+  es: ¿Qué va en el hueco para que `empieza` se ejecute al cargar el módulo?
+  en: What goes in the gap so that `empieza` runs when the module is loaded?
+figura:
+  codigo:
+    es: "static int __init empieza(void)\n{\n    pr_info(\"hola\\n\");\n    return 0;\n}\n\n____\nMODULE_LICENSE(\"\
+      GPL\");"
+    en: "static int __init empieza(void)\n{\n    pr_info(\"hola\\n\");\n    return 0;\n}\n\n____\nMODULE_LICENSE(\"\
+      GPL\");"
+opciones:
+- texto:
+    es: '`module_init(empieza);`'
+    en: '`module_init(empieza);`'
+  correcta: true
+  porque:
+    es: Le dice al núcleo qué función es.
+    en: It tells the kernel which function it is.
+- texto:
+    es: '`module_exit(empieza);`'
+    en: '`module_exit(empieza);`'
+  porque:
+    es: Eso es para quitarlo.
+    en: That is for removing it.
+- texto:
+    es: '`empieza();`'
+    en: '`empieza();`'
+  porque:
+    es: Fuera de una función no se puede llamar.
+    en: It cannot be called outside a function.
+- texto:
+    es: '`main(empieza);`'
+    en: '`main(empieza);`'
+  porque:
+    es: Un módulo no tiene `main`.
+    en: A module has no `main`.
+pistas:
+- es: Es el principio, no el final.
+  en: It is the start, not the end.
+explicacion:
+  es: Ver [[primer-modulo]].
+  en: See [[primer-modulo]].

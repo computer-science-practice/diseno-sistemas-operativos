@@ -1,0 +1,30 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- deshacer-con-goto
+enunciado:
+  es: Este programa imita un módulo que pide 4 búferes y falla en el que hace el número 3. ¿Qué escribe?
+  en: This program imitates a module that requests 4 buffers and fails on number 3. What does it write?
+salida: 'suelta 1
+
+  suelta 0
+
+  -12 2'
+figura:
+  codigo:
+    es: "int hay = 2;\n\nint pide(int i) {\n    if (hay == 0)\n        return -12;\n    hay--;\n    return\
+      \ 0;\n}\n\nint main(void) {\n    int i, err = 0;\n    for (i = 0; i < 4; i++) {\n        err = pide(i);\n\
+      \        if (err)\n            goto suelta;\n    }\n    printf(\"bien\\n\");\n    return 0;\nsuelta:\n\
+      \    while (--i >= 0) {\n        printf(\"suelta %d\\n\", i);\n        hay++;\n    }\n    printf(\"\
+      %d %d\\n\", err, hay);\n    return 0;\n}"
+    en: "int hay = 2;\n\nint pide(int i) {\n    if (hay == 0)\n        return -12;\n    hay--;\n    return\
+      \ 0;\n}\n\nint main(void) {\n    int i, err = 0;\n    for (i = 0; i < 4; i++) {\n        err = pide(i);\n\
+      \        if (err)\n            goto suelta;\n    }\n    printf(\"bien\\n\");\n    return 0;\nsuelta:\n\
+      \    while (--i >= 0) {\n        printf(\"suelta %d\\n\", i);\n        hay++;\n    }\n    printf(\"\
+      %d %d\\n\", err, hay);\n    return 0;\n}"
+pistas:
+- es: Al fallar, `i` es el que no se ha conseguido.
+  en: On failing, `i` is the one not obtained.
+explicacion:
+  es: 'Falla con `i` = 2: se sueltan el 1 y el 0, y vuelve a haber 2. Ver [[deshacer-con-goto]].'
+  en: 'It fails with `i` = 2: 1 and 0 are released, and there are 2 again. See [[deshacer-con-goto]].'

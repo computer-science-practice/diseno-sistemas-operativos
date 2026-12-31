@@ -1,0 +1,29 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- primer-modulo
+- cargar-y-quitar
+enunciado:
+  es: Este programa imita cómo carga módulos el núcleo. ¿Qué escribe?
+  en: This program imitates how the kernel loads modules. What does it write?
+salida: 0 -17 -22 -22
+figura:
+  codigo:
+    es: "struct modulo {\n    int (*empieza)(void);\n    int cargado;\n};\n\nint bien(void) { return 0;\
+      \ }\nint mal(void) { return -22; }\n\nint carga(struct modulo *m) {\n    if (m->cargado)\n     \
+      \   return -17;\n    int r = m->empieza();\n    if (r == 0)\n        m->cargado = 1;\n    return\
+      \ r;\n}\n\nint main(void) {\n    struct modulo a = { bien, 0 }, z = { mal, 0 };\n    printf(\"%d\
+      \ \", carga(&a));\n    printf(\"%d \", carga(&a));\n    printf(\"%d \", carga(&z));\n    printf(\"\
+      %d\\n\", carga(&z));\n    return 0;\n}"
+    en: "struct modulo {\n    int (*empieza)(void);\n    int cargado;\n};\n\nint bien(void) { return 0;\
+      \ }\nint mal(void) { return -22; }\n\nint carga(struct modulo *m) {\n    if (m->cargado)\n     \
+      \   return -17;\n    int r = m->empieza();\n    if (r == 0)\n        m->cargado = 1;\n    return\
+      \ r;\n}\n\nint main(void) {\n    struct modulo a = { bien, 0 }, z = { mal, 0 };\n    printf(\"%d\
+      \ \", carga(&a));\n    printf(\"%d \", carga(&a));\n    printf(\"%d \", carga(&z));\n    printf(\"\
+      %d\\n\", carga(&z));\n    return 0;\n}"
+pistas:
+- es: El que falla no se queda cargado.
+  en: The one that fails does not stay loaded.
+explicacion:
+  es: 'La segunda vez, `a` ya está: −17. `z` falla siempre por lo mismo: −22. Ver [[primer-modulo]].'
+  en: 'The second time, `a` is already there: −17. `z` always fails for the same reason: −22. See [[primer-modulo]].'

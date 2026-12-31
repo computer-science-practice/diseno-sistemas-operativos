@@ -1,0 +1,33 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- configurar-el-nucleo
+- dentro-o-modulo
+enunciado:
+  es: La pieza `CAMARA` necesita a `VIDEO`. Escribe 1 si la combinación vale y 0 si no.
+  en: The part `CAMARA` needs `VIDEO`. Write 1 if the combination is valid and 0 if not.
+columnas:
+- '`CAMARA`, `VIDEO`'
+- es: ¿Vale?
+  en: Valid?
+filas:
+- - '`y`, `y`'
+  - ?1
+- - '`y`, `m`'
+  - ?0
+- - '`m`, `y`'
+  - ?1
+- - '`m`, `m`'
+  - ?1
+- - '`m`, `n`'
+  - ?0
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: Lo que está dentro no puede depender de algo que quizá no se cargue.
+  en: What is built in cannot depend on something that may not get loaded.
+explicacion:
+  es: Ver [[configurar-el-nucleo]].
+  en: See [[configurar-el-nucleo]].

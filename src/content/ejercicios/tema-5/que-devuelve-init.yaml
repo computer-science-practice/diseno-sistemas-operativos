@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- primer-modulo
+enunciado:
+  es: La función que empieza un módulo devuelve `-ENOMEM`. ¿Qué pasa?
+  en: A module's starting function returns `-ENOMEM`. What happens?
+opciones:
+- texto:
+    es: Se para el ordenador
+    en: The computer stops
+  porque:
+    es: Es un error normal.
+    en: It is a normal error.
+- texto:
+    es: Se carga, y avisa
+    en: It is loaded, with a warning
+  porque:
+    es: No se queda.
+    en: It does not stay.
+- texto:
+    es: El módulo no se carga
+    en: The module is not loaded
+  correcta: true
+  porque:
+    es: Solo se queda si devuelve 0.
+    en: It only stays if it returns 0.
+- texto:
+    es: Se prueba otra vez sola
+    en: It retries by itself
+  porque:
+    es: Hay que volver a cargarlo.
+    en: It must be loaded again.
+pistas:
+- es: ¿Qué quiere decir devolver 0?
+  en: What does returning 0 mean?
+explicacion:
+  es: Ver [[primer-modulo]].
+  en: See [[primer-modulo]].

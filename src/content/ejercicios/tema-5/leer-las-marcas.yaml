@@ -1,0 +1,38 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- licencia-y-marcas
+- leer-un-oops
+enunciado:
+  es: P vale 1, D vale 128, O vale 4096 y E vale 8192. Un núcleo tiene 12417 en `tainted`. Escribe 1 si
+    ha pasado y 0 si no.
+  en: P is 1, D is 128, O is 4096 and E is 8192. A kernel has 12417 in `tainted`. Write 1 if it has happened
+    and 0 if not.
+columnas:
+- es: Qué
+  en: What
+- es: ¿Ha pasado?
+  en: Happened?
+filas:
+- - es: Se cargó un módulo con licencia no libre
+    en: A module with a non-free licence was loaded
+  - ?1
+- - es: Ha habido un oops
+    en: There has been an oops
+  - ?1
+- - es: Se cargó un módulo sin firmar
+    en: An unsigned module was loaded
+  - ?1
+- - es: El módulo es de los que trae Linux
+    en: The module is one that comes with Linux
+  - ?0
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: 'Resta el mayor que quepa: 12417 − 8192…'
+  en: 'Subtract the largest that fits: 12417 − 8192…'
+explicacion:
+  es: 12417 = 8192 + 4096 + 128 + 1. Ver [[licencia-y-marcas]].
+  en: 12417 = 8192 + 4096 + 128 + 1. See [[licencia-y-marcas]].

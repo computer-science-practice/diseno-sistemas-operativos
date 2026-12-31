@@ -1,0 +1,47 @@
+tipo: test
+dificultad: baja
+conceptos:
+- parametros-de-un-modulo
+enunciado:
+  es: Cualquiera puede leer el volumen en `/sys`, pero solo root cambiarlo. ¿Qué va en el hueco?
+  en: Anyone can read the volume in `/sys`, but only root can change it. What goes in the gap?
+figura:
+  codigo:
+    es: 'static int volumen = 5;
+
+      module_param(volumen, int, ____);'
+    en: 'static int volumen = 5;
+
+      module_param(volumen, int, ____);'
+opciones:
+- texto:
+    es: '`0666`'
+    en: '`0666`'
+  porque:
+    es: Lo cambiaría cualquiera.
+    en: Anyone could change it.
+- texto:
+    es: '`0`'
+    en: '`0`'
+  porque:
+    es: No aparecería el archivo.
+    en: The file would not appear.
+- texto:
+    es: '`0444`'
+    en: '`0444`'
+  porque:
+    es: Ni root podría cambiarlo por ahí.
+    en: Not even root could change it that way.
+- texto:
+    es: '`0644`'
+    en: '`0644`'
+  correcta: true
+  porque:
+    es: El dueño, root, escribe; todos leen.
+    en: The owner, root, writes; everyone reads.
+pistas:
+- es: Son permisos como los de un archivo.
+  en: They are permissions like a file's.
+explicacion:
+  es: Ver [[parametros-de-un-modulo]].
+  en: See [[parametros-de-un-modulo]].

@@ -1,0 +1,34 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- parametros-de-un-modulo
+- archivo-en-proc
+enunciado:
+  es: El módulo del tema tiene `volumen = 5` y permisos 0644. root ejecuta estas órdenes. ¿Qué escriben?
+  en: The module in this topic has `volumen = 5` and permissions 0644. root runs these commands. What
+    do they write?
+salida: 'volumen 8
+
+  volumen 3'
+figura:
+  codigo:
+    es: 'insmod emisora.ko volumen=8
+
+      cat /proc/emisora
+
+      echo 3 > /sys/module/emisora/parameters/volumen
+
+      cat /proc/emisora'
+    en: 'insmod emisora.ko volumen=8
+
+      cat /proc/emisora
+
+      echo 3 > /sys/module/emisora/parameters/volumen
+
+      cat /proc/emisora'
+pistas:
+- es: El archivo escribe el valor de ese momento.
+  en: The file writes the value at that moment.
+explicacion:
+  es: 'El 5 no llega a verse: al cargar se ha dado un 8. Ver [[parametros-de-un-modulo]].'
+  en: 'The 5 is never seen: an 8 was given on loading. See [[parametros-de-un-modulo]].'

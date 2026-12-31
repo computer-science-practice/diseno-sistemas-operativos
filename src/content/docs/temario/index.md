@@ -14,7 +14,7 @@ Explicación completa de cada tema de la asignatura.
 2. [Lo que pone el procesador: privilegios, reloj y protección](tema-2/)
 3. [Entrar en el núcleo por dentro](tema-3/)
 4. [El arranque](tema-4/)
-5. Compilar Linux y escribir un módulo
+5. [Compilar Linux y escribir un módulo](tema-5/)
 
 ## Procesos
 

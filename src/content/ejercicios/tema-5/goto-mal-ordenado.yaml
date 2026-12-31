@@ -1,0 +1,28 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- deshacer-con-goto
+enunciado:
+  es: En este código las etiquetas están mal puestas. ¿Qué escribe?
+  en: In this code the labels are in the wrong order. What does it write?
+salida: +1 -1 -2 -12
+figura:
+  codigo:
+    es: "int falla;\n\nint pide(int n) {\n    if (n == falla)\n        return -12;\n    printf(\"+%d \"\
+      , n);\n    return 0;\n}\n\nvoid suelta(int n) { printf(\"-%d \", n); }\n\nint empieza(void) {\n\
+      \    int err;\n    err = pide(1);\n    if (err)\n        return err;\n    err = pide(2);\n    if\
+      \ (err)\n        goto uno;\n    err = pide(3);\n    if (err)\n        goto dos;\n    return 0;\n\
+      uno:\n    suelta(1);\ndos:\n    suelta(2);\n    return err;\n}\n\nint main(void) {\n    falla =\
+      \ 2;\n    int r = empieza();\n    printf(\"%d\\n\", r);\n    return 0;\n}"
+    en: "int falla;\n\nint pide(int n) {\n    if (n == falla)\n        return -12;\n    printf(\"+%d \"\
+      , n);\n    return 0;\n}\n\nvoid suelta(int n) { printf(\"-%d \", n); }\n\nint empieza(void) {\n\
+      \    int err;\n    err = pide(1);\n    if (err)\n        return err;\n    err = pide(2);\n    if\
+      \ (err)\n        goto uno;\n    err = pide(3);\n    if (err)\n        goto dos;\n    return 0;\n\
+      uno:\n    suelta(1);\ndos:\n    suelta(2);\n    return err;\n}\n\nint main(void) {\n    falla =\
+      \ 2;\n    int r = empieza();\n    printf(\"%d\\n\", r);\n    return 0;\n}"
+pistas:
+- es: Desde la etiqueta se sigue hasta el final.
+  en: From the label it goes on to the end.
+explicacion:
+  es: Suelta el 1 y también el 2, que nunca se llegó a pedir. Ver [[deshacer-con-goto]].
+  en: It releases 1 and also 2, which was never obtained. See [[deshacer-con-goto]].

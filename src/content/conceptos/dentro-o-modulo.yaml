@@ -1,0 +1,6 @@
+nombre: { es: "Dentro o como módulo", en: "Built in or as a module" }
+tipo: regla
+definicion:
+  es: "Dentro: siempre en la memoria y desde el principio. Módulo: se carga y se quita cuando hace falta."
+  en: "Built in: always in memory and from the start. Module: loaded and removed when needed."
+relacionados: [configurar-el-nucleo, cargar-y-quitar]

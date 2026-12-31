@@ -1,0 +1,46 @@
+tipo: test
+dificultad: alta
+conceptos:
+- deshacer-con-goto
+- archivo-en-proc
+enunciado:
+  es: El módulo creó primero el búfer y después el archivo de `/proc`, cuya función lee el búfer. ¿Qué
+    va en el hueco?
+  en: The module first created the buffer and then the `/proc` file, whose function reads the buffer.
+    What goes in the gap?
+figura:
+  codigo:
+    es: "static void __exit acaba(void)\n{\n    ____\n}"
+    en: "static void __exit acaba(void)\n{\n    ____\n}"
+opciones:
+- texto:
+    es: '`kfree(bufer);`'
+    en: '`kfree(bufer);`'
+  porque:
+    es: Queda un archivo que lleva a un código que no existe.
+    en: A file is left leading to code that does not exist.
+- texto:
+    es: '`kfree(bufer); remove_proc_entry("emisora", NULL);`'
+    en: '`kfree(bufer); remove_proc_entry("emisora", NULL);`'
+  porque:
+    es: Alguien podría leer el archivo entre medias.
+    en: Someone could read the file in between.
+- texto:
+    es: '`remove_proc_entry("emisora", NULL);`'
+    en: '`remove_proc_entry("emisora", NULL);`'
+  porque:
+    es: Se pierde la memoria del búfer.
+    en: The buffer's memory is lost.
+- texto:
+    es: '`remove_proc_entry("emisora", NULL); kfree(bufer);`'
+    en: '`remove_proc_entry("emisora", NULL); kfree(bufer);`'
+  correcta: true
+  porque:
+    es: Primero se cierra la puerta y luego se tira lo de dentro.
+    en: First the door is closed and then what is inside is thrown away.
+pistas:
+- es: Al revés de como se pidió.
+  en: In reverse of how it was requested.
+explicacion:
+  es: Ver [[deshacer-con-goto]].
+  en: See [[deshacer-con-goto]].

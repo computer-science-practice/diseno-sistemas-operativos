@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- dentro-o-modulo
+enunciado:
+  es: No se quiere usar initramfs. Escribe `y` si tiene que ir dentro y `m` si puede ser un módulo.
+  en: No initramfs is to be used. Write `y` if it must be built in and `m` if it can be a module.
+columnas:
+- es: Pieza
+  en: Part
+- es: '`y` o `m`'
+  en: '`y` or `m`'
+filas:
+- - es: El driver del disco donde está la raíz
+    en: The driver of the disk holding the root
+  - ?y
+- - es: El sistema de archivos de la raíz
+    en: The root's file system
+  - ?y
+- - es: El driver de la impresora
+    en: The printer driver
+  - ?m
+- - es: El driver de un mando de juegos
+    en: The driver of a game controller
+  - ?m
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: ¿Dónde están guardados los módulos?
+  en: Where are modules stored?
+explicacion:
+  es: Ver [[dentro-o-modulo]].
+  en: See [[dentro-o-modulo]].

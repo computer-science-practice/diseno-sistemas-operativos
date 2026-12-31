@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- compilar-el-nucleo
+enunciado:
+  es: Compilar un módulo de 12 archivos iguales tarda 24 s con `make -j1`. ¿Cuántos segundos tarda con
+    `make -j4`, si hay 4 procesadores libres?
+  en: Compiling a module of 12 equal files takes 24 s with `make -j1`. How many seconds does it take with
+    `make -j4`, if 4 processors are free?
+casillas:
+- respuesta: 6
+pistas:
+- es: Van de 4 en 4.
+  en: They go 4 at a time.
+explicacion:
+  es: 24 / 4 = 6. Ver [[compilar-el-nucleo]].
+  en: 24 / 4 = 6. See [[compilar-el-nucleo]].

@@ -1,0 +1,49 @@
+tipo: test
+dificultad: media
+conceptos:
+- deshacer-con-goto
+enunciado:
+  es: Si falla `crea_archivo`, ¿adónde hay que saltar?
+  en: If `crea_archivo` fails, where must it jump?
+figura:
+  codigo:
+    es: "int pide_memoria(void);\nint pide_reloj(void);\nint crea_archivo(void);\nvoid suelta_memoria(void);\n\
+      void suelta_reloj(void);\n\nint empieza(void) {\n    if (pide_memoria())\n        return -12;\n\
+      \    if (pide_reloj())\n        goto sin_reloj;\n    if (crea_archivo())\n        ____\n    return\
+      \ 0;\nsin_archivo:\n    suelta_reloj();\nsin_reloj:\n    suelta_memoria();\n    return -12;\n}"
+    en: "int pide_memoria(void);\nint pide_reloj(void);\nint crea_archivo(void);\nvoid suelta_memoria(void);\n\
+      void suelta_reloj(void);\n\nint empieza(void) {\n    if (pide_memoria())\n        return -12;\n\
+      \    if (pide_reloj())\n        goto sin_reloj;\n    if (crea_archivo())\n        ____\n    return\
+      \ 0;\nsin_archivo:\n    suelta_reloj();\nsin_reloj:\n    suelta_memoria();\n    return -12;\n}"
+opciones:
+- texto:
+    es: '`goto sin_archivo;`'
+    en: '`goto sin_archivo;`'
+  correcta: true
+  porque:
+    es: Suelta el reloj y luego la memoria.
+    en: It releases the clock and then the memory.
+- texto:
+    es: '`goto sin_reloj;`'
+    en: '`goto sin_reloj;`'
+  porque:
+    es: Se quedaría el reloj sin soltar.
+    en: The clock would not be released.
+- texto:
+    es: '`return 0;`'
+    en: '`return 0;`'
+  porque:
+    es: Diría que todo ha ido bien.
+    en: It would say that all went well.
+- texto:
+    es: '`return -12;`'
+    en: '`return -12;`'
+  porque:
+    es: No soltaría nada.
+    en: It would release nothing.
+pistas:
+- es: ¿Qué se ha conseguido ya en ese momento?
+  en: What has already been obtained at that point?
+explicacion:
+  es: Ver [[deshacer-con-goto]].
+  en: See [[deshacer-con-goto]].

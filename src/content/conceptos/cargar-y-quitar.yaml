@@ -1,0 +1,7 @@
+nombre: { es: "insmod, modprobe y rmmod", en: "insmod, modprobe and rmmod" }
+tipo: metodo
+definicion:
+  es: "`insmod` carga un archivo. `modprobe` carga también lo que necesita. `rmmod` lo quita si no se está usando."
+  en: "`insmod` loads a file. `modprobe` also loads what it needs. `rmmod` removes it if it is not in use."
+alias: { es: ["modprobe"], en: ["modprobe"] }
+relacionados: [primer-modulo, modulos-y-dependencias]

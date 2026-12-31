@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- dentro-o-modulo
+enunciado:
+  es: Una distribución tiene 4000 módulos de 60 KiB de media. Un ordenador carga 90. ¿Cuántos KiB ocupan
+    en la memoria?
+  en: A distribution has 4000 modules averaging 60 KiB. A computer loads 90. How many KiB do they take
+    up in memory?
+casillas:
+- respuesta: 5400
+pistas:
+- es: Solo cuentan los cargados.
+  en: Only the loaded ones count.
+explicacion:
+  es: 90 · 60 = 5400. Si fueran todos dentro, 240.000. Ver [[dentro-o-modulo]].
+  en: 90 · 60 = 5400. If all were built in, 240,000. See [[dentro-o-modulo]].

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- archivo-en-proc
+enunciado:
+  es: La función de acabar no quita `/proc/emisora`. Se hace `rmmod` y luego `cat /proc/emisora`. ¿Qué
+    peligro hay?
+  en: The ending function does not remove `/proc/emisora`. `rmmod` is run and then `cat /proc/emisora`.
+    What is the danger?
+opciones:
+- texto:
+    es: '`cat` dice que el archivo no existe'
+    en: '`cat` says the file does not exist'
+  porque:
+    es: El nombre sigue ahí.
+    en: The name is still there.
+- texto:
+    es: '`cat` escribe el último volumen, que estaba guardado'
+    en: '`cat` writes the last volume, which was stored'
+  porque:
+    es: No se guarda ningún texto.
+    en: No text is stored.
+- texto:
+    es: El núcleo salta a un código que ya no está
+    en: The kernel jumps to code that is no longer there
+  correcta: true
+  porque:
+    es: Lo normal es un oops.
+    en: An oops is the usual result.
+- texto:
+    es: El módulo se vuelve a cargar solo
+    en: The module loads itself again
+  porque:
+    es: No ocurre.
+    en: That does not happen.
+pistas:
+- es: ¿Dónde estaba la función que escribe el texto?
+  en: Where was the function that writes the text?
+explicacion:
+  es: Ver [[archivo-en-proc]].
+  en: See [[archivo-en-proc]].

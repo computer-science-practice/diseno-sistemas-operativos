@@ -1,0 +1,20 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- licencia-y-marcas
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 12416 1 0
+figura:
+  codigo:
+    es: "int main(void) {\n    int t = 12288;\n    t |= 1 << 7;\n    printf(\"%d \", t);\n    printf(\"\
+      %d \", (t >> 12) & 1);\n    printf(\"%d\\n\", t & 1);\n    return 0;\n}"
+    en: "int main(void) {\n    int t = 12288;\n    t |= 1 << 7;\n    printf(\"%d \", t);\n    printf(\"\
+      %d \", (t >> 12) & 1);\n    printf(\"%d\\n\", t & 1);\n    return 0;\n}"
+pistas:
+- es: '`1 << 7` es 128.'
+  en: '`1 << 7` is 128.'
+explicacion:
+  es: 12288 + 128 = 12416. El bit 12 está; el 0, no. Ver [[licencia-y-marcas]].
+  en: 12288 + 128 = 12416. Bit 12 is set; bit 0 is not. See [[licencia-y-marcas]].

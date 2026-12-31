@@ -1,0 +1,45 @@
+tipo: test
+dificultad: media
+conceptos:
+- archivo-en-proc
+enunciado:
+  es: ¿Qué va en el hueco para que `cat /proc/oyentes` escriba el número?
+  en: What goes in the gap so that `cat /proc/oyentes` writes the number?
+figura:
+  codigo:
+    es: "static int oyentes = 12;\n\nstatic int muestra(struct seq_file *s, void *v)\n{\n    ____\n  \
+      \  return 0;\n}"
+    en: "static int oyentes = 12;\n\nstatic int muestra(struct seq_file *s, void *v)\n{\n    ____\n  \
+      \  return 0;\n}"
+opciones:
+- texto:
+    es: '`pr_info("%d\n", oyentes);`'
+    en: '`pr_info("%d\n", oyentes);`'
+  porque:
+    es: Saldría en `dmesg`, no en el archivo.
+    en: It would come out in `dmesg`, not in the file.
+- texto:
+    es: '`return oyentes;`'
+    en: '`return oyentes;`'
+  porque:
+    es: Devolver 12 no escribe nada.
+    en: Returning 12 writes nothing.
+- texto:
+    es: '`seq_printf(s, "%d\n", oyentes);`'
+    en: '`seq_printf(s, "%d\n", oyentes);`'
+  correcta: true
+  porque:
+    es: Escribe en lo que recibirá quien lee.
+    en: It writes to what the reader will receive.
+- texto:
+    es: '`printf("%d\n", oyentes);`'
+    en: '`printf("%d\n", oyentes);`'
+  porque:
+    es: No hay biblioteca de C.
+    en: There is no C library.
+pistas:
+- es: ¿Adónde tiene que ir el texto?
+  en: Where must the text go?
+explicacion:
+  es: Ver [[archivo-en-proc]].
+  en: See [[archivo-en-proc]].

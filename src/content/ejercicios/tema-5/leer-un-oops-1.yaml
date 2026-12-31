@@ -1,0 +1,43 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- leer-un-oops
+enunciado:
+  es: Lee este oops.
+  en: Read this oops.
+figura:
+  codigo:
+    es: "Unable to handle kernel NULL pointer dereference at virtual address 0000000000000010\nCPU: 2\
+      \ PID: 811 Comm: cat Tainted: G\npc : cuenta+0x1c/0x90 [oyentes]\nCall trace:\n cuenta+0x1c/0x90\
+      \ [oyentes]\n muestra+0x30/0x60 [oyentes]\n seq_read_iter+0x11c/0x4b0\n vfs_read+0x258/0x328"
+    en: "Unable to handle kernel NULL pointer dereference at virtual address 0000000000000010\nCPU: 2\
+      \ PID: 811 Comm: cat Tainted: G\npc : cuenta+0x1c/0x90 [oyentes]\nCall trace:\n cuenta+0x1c/0x90\
+      \ [oyentes]\n muestra+0x30/0x60 [oyentes]\n seq_read_iter+0x11c/0x4b0\n vfs_read+0x258/0x328"
+columnas:
+- es: Pregunta
+  en: Question
+- es: Respuesta
+  en: Answer
+filas:
+- - es: Programa que se estaba ejecutando
+    en: Program that was running
+  - ?cat
+- - es: Módulo que falla
+    en: Module that fails
+  - ?oyentes
+- - es: Función que falla
+    en: Function that fails
+  - ?cuenta
+- - es: Función que la llamó
+    en: Function that called it
+  - ?muestra
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: '`Comm` es el programa; entre corchetes, el módulo.'
+  en: '`Comm` is the program; in brackets, the module.'
+explicacion:
+  es: Ver [[leer-un-oops]].
+  en: See [[leer-un-oops]].

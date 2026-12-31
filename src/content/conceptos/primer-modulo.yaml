@@ -1,0 +1,7 @@
+nombre: { es: "Las dos funciones de un módulo", en: "A module's two functions" }
+tipo: definicion
+definicion:
+  es: "`module_init`: al cargar; si no devuelve 0, no se carga. `module_exit`: al quitar."
+  en: "`module_init`: on loading; if it does not return 0, it is not loaded. `module_exit`: on removing."
+alias: { es: ["module_init"], en: ["module_init"] }
+relacionados: [compilar-un-modulo, cargar-y-quitar]

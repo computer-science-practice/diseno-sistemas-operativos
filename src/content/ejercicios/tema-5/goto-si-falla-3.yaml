@@ -1,0 +1,28 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- deshacer-con-goto
+enunciado:
+  es: Este programa imita el principio de un módulo. ¿Qué escribe?
+  en: This program imitates the start of a module. What does it write?
+salida: +1 +2 -2 -1 -12
+figura:
+  codigo:
+    es: "int falla;\n\nint pide(int n) {\n    if (n == falla)\n        return -12;\n    printf(\"+%d \"\
+      , n);\n    return 0;\n}\n\nvoid suelta(int n) { printf(\"-%d \", n); }\n\nint empieza(void) {\n\
+      \    int err;\n    err = pide(1);\n    if (err)\n        return err;\n    err = pide(2);\n    if\
+      \ (err)\n        goto uno;\n    err = pide(3);\n    if (err)\n        goto dos;\n    return 0;\n\
+      dos:\n    suelta(2);\nuno:\n    suelta(1);\n    return err;\n}\n\nint main(void) {\n    falla =\
+      \ 3;\n    int r = empieza();\n    printf(\"%d\\n\", r);\n    return 0;\n}"
+    en: "int falla;\n\nint pide(int n) {\n    if (n == falla)\n        return -12;\n    printf(\"+%d \"\
+      , n);\n    return 0;\n}\n\nvoid suelta(int n) { printf(\"-%d \", n); }\n\nint empieza(void) {\n\
+      \    int err;\n    err = pide(1);\n    if (err)\n        return err;\n    err = pide(2);\n    if\
+      \ (err)\n        goto uno;\n    err = pide(3);\n    if (err)\n        goto dos;\n    return 0;\n\
+      dos:\n    suelta(2);\nuno:\n    suelta(1);\n    return err;\n}\n\nint main(void) {\n    falla =\
+      \ 3;\n    int r = empieza();\n    printf(\"%d\\n\", r);\n    return 0;\n}"
+pistas:
+- es: '`+` es pedir y `-`, soltar. Después de una etiqueta se sigue hacia abajo.'
+  en: '`+` is requesting and `-`, releasing. After a label it carries on downwards.'
+explicacion:
+  es: 'Falla el tercero: se sueltan el 2 y el 1. Ver [[deshacer-con-goto]].'
+  en: 'The third fails: 2 and 1 are released. See [[deshacer-con-goto]].'

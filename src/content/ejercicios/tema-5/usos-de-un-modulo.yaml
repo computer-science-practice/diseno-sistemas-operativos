@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- cargar-y-quitar
+enunciado:
+  es: Cuatro módulos usan `video`, y tres programas tienen abierto un archivo de `video`. Se quitan dos
+    de los módulos y se cierra un programa. ¿Cuántos usos tiene `video` según `lsmod`?
+  en: Four modules use `video`, and three programs have a file of `video` open. Two of the modules are
+    removed and one program is closed. How many uses does `video` have according to `lsmod`?
+casillas:
+- respuesta: 4
+pistas:
+- es: Cuenta los módulos y los programas que quedan.
+  en: Count the modules and programs left.
+explicacion:
+  es: (4 − 2) + (3 − 1) = 4. Ver [[cargar-y-quitar]].
+  en: (4 − 2) + (3 − 1) = 4. See [[cargar-y-quitar]].

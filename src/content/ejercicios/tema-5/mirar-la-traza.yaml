@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- leer-un-oops
+enunciado:
+  es: ¿En qué orden están las funciones de un `Call trace`?
+  en: In which order are the functions in a `Call trace`?
+opciones:
+- texto:
+    es: La primera es la llamada al sistema; al final, el fallo
+    en: The first is the system call; the fault is at the end
+  porque:
+    es: Es justo al revés.
+    en: It is exactly the other way round.
+- texto:
+    es: Por orden alfabético, para buscar más deprisa
+    en: In alphabetical order, for faster searching
+  porque:
+    es: Es el orden de las llamadas.
+    en: It is the order of the calls.
+- texto:
+    es: La primera es la que ha fallado; debajo, quien la llamó
+    en: The first is the one that failed; below it, who called it
+  correcta: true
+  porque:
+    es: De dentro afuera.
+    en: From the inside out.
+- texto:
+    es: De la que más tarda a la que menos
+    en: From the slowest to the fastest
+  porque:
+    es: No mide tiempos.
+    en: It does not measure time.
+pistas:
+- es: Compara la primera línea con `pc`.
+  en: Compare the first line with `pc`.
+explicacion:
+  es: Ver [[leer-un-oops]].
+  en: See [[leer-un-oops]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- cargar-y-quitar
+enunciado:
+  es: '`insmod ./sonido.ko` falla con "símbolo desconocido", y `modprobe sonido` funciona. ¿Por qué?'
+  en: '`insmod ./sonido.ko` fails with "unknown symbol", and `modprobe sonido` works. Why?'
+opciones:
+- texto:
+    es: '`sonido` necesita otro módulo, y `modprobe` lo carga antes'
+    en: '`sonido` needs another module, and `modprobe` loads it first'
+  correcta: true
+  porque:
+    es: '`insmod` solo carga ese archivo.'
+    en: '`insmod` only loads that file.'
+- texto:
+    es: '`insmod` lo carga en modo usuario, sin permisos'
+    en: '`insmod` loads it in user mode, without permissions'
+  porque:
+    es: Un módulo va siempre en el núcleo.
+    en: A module is always in the kernel.
+- texto:
+    es: '`insmod` compila el módulo y le faltan las cabeceras'
+    en: '`insmod` compiles the module and lacks the headers'
+  porque:
+    es: No compila nada.
+    en: It compiles nothing.
+- texto:
+    es: '`modprobe` no comprueba si faltan funciones al cargarlo'
+    en: '`modprobe` does not check whether functions are missing on loading'
+  porque:
+    es: El núcleo lo comprueba siempre.
+    en: The kernel always checks it.
+pistas:
+- es: ¿Quién define ese símbolo?
+  en: Who defines that symbol?
+explicacion:
+  es: Ver [[cargar-y-quitar]].
+  en: See [[cargar-y-quitar]].

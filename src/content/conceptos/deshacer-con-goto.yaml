@@ -1,0 +1,6 @@
+nombre: { es: "Deshacer con goto", en: "Undoing with goto" }
+tipo: metodo
+definicion:
+  es: "Si falla un paso, se salta a la etiqueta que suelta, al revés, todo lo que ya se había pedido."
+  en: "If a step fails, jump to the label that releases, in reverse, everything already requested."
+relacionados: [primer-modulo]

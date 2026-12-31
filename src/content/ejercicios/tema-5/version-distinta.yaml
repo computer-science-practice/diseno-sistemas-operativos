@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- compilar-un-modulo
+enunciado:
+  es: Se compila un módulo para 6.12.90 y se intenta cargar en 6.12.95 de la misma distribución. Las estructuras
+    internas han cambiado. ¿Qué es lo normal?
+  en: A module is compiled for 6.12.90 and an attempt is made to load it on 6.12.95 of the same distribution.
+    The internal structures have changed. What is normal?
+opciones:
+- texto:
+    es: Se carga, porque los dos son de la serie 6.12
+    en: It loads, because both are from series 6.12
+  porque:
+    es: Lo de dentro puede cambiar.
+    en: The inside can change.
+- texto:
+    es: Se carga, y el núcleo traduce las estructuras
+    en: It loads, and the kernel translates the structures
+  porque:
+    es: No traduce nada.
+    en: It translates nothing.
+- texto:
+    es: 'El núcleo se niega: la versión no coincide'
+    en: 'The kernel refuses: the version does not match'
+  correcta: true
+  porque:
+    es: Basta con compilarlo otra vez.
+    en: Compiling it again is enough.
+- texto:
+    es: El núcleo se actualiza solo para que coincida
+    en: The kernel updates itself to match
+  porque:
+    es: No lo hace.
+    en: It does not.
+pistas:
+- es: El `.ko` lleva escrita la versión.
+  en: The `.ko` has the version written in it.
+explicacion:
+  es: Ver [[compilar-un-modulo]].
+  en: See [[compilar-un-modulo]].

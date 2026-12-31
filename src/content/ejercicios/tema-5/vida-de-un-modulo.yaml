@@ -1,0 +1,25 @@
+tipo: ordenar
+dificultad: media
+conceptos:
+- primer-modulo
+- compilar-un-modulo
+enunciado:
+  es: Ordena la vida de un módulo.
+  en: Put a module's life in order.
+pasos:
+- es: Compilarlo con las cabeceras del núcleo
+  en: Compile it with the kernel headers
+- es: '`insmod`, que ejecuta la función de empezar'
+  en: '`insmod`, which runs the starting function'
+- es: Un programa lee su archivo de `/proc`
+  en: A program reads its `/proc` file
+- es: '`rmmod`, que ejecuta la función de acabar'
+  en: '`rmmod`, which runs the ending function'
+- es: Se libera su memoria
+  en: Its memory is freed
+pistas:
+- es: La función de acabar aún necesita estar en la memoria.
+  en: The ending function still needs to be in memory.
+explicacion:
+  es: Ver [[primer-modulo]].
+  en: See [[primer-modulo]].

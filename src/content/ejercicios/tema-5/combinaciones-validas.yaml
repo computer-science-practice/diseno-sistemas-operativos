@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- configurar-el-nucleo
+enunciado:
+  es: La pieza A necesita a B, y B necesita a C. Cada una puede ser `y`, `m` o `n`, y ninguna puede estar
+    "más dentro" que la que necesita. ¿Cuántas configuraciones válidas hay?
+  en: Part A needs B, and B needs C. Each can be `y`, `m` or `n`, and none can be "more inside" than the
+    one it needs. How many valid configurations are there?
+casillas:
+- respuesta: 10
+pistas:
+- es: Ordena `n` < `m` < `y`, y cuenta con A ≤ B ≤ C.
+  en: Order `n` < `m` < `y`, and count with A ≤ B ≤ C.
+explicacion:
+  es: Si C es `y`, 6; si es `m`, 3; si es `n`, 1. Ver [[configurar-el-nucleo]].
+  en: If C is `y`, 6; if `m`, 3; if `n`, 1. See [[configurar-el-nucleo]].

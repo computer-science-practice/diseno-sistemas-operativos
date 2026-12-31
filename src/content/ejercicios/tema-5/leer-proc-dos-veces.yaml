@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- archivo-en-proc
+enunciado:
+  es: Un módulo escribe en `/proc/oyentes` cuántas personas escuchan. Dos programas lo leen a la vez y
+    obtienen 40 y 41. ¿Es un error?
+  en: A module writes in `/proc/oyentes` how many people are listening. Two programs read it at once and
+    get 40 and 41. Is it an error?
+opciones:
+- texto:
+    es: 'No: el segundo programa ha sumado uno al leerlo'
+    en: 'No: the second program added one by reading it'
+  porque:
+    es: Leer no cambia nada.
+    en: Reading changes nothing.
+- texto:
+    es: 'Sí: la caché de páginas está estropeada'
+    en: 'Yes: the page cache is broken'
+  porque:
+    es: No pasa por ella.
+    en: It does not go through it.
+- texto:
+    es: 'No: cada lectura ejecuta la función y ve ese momento'
+    en: 'No: each read runs the function and sees that moment'
+  correcta: true
+  porque:
+    es: Ha entrado alguien entre las dos.
+    en: Someone joined between the two.
+- texto:
+    es: 'Sí: un archivo tiene que dar siempre lo mismo a todos'
+    en: 'Yes: a file must always give everyone the same'
+  porque:
+    es: No es un archivo guardado.
+    en: It is not a stored file.
+pistas:
+- es: ¿Cuándo se escribe el contenido?
+  en: When is the content written?
+explicacion:
+  es: Ver [[archivo-en-proc]].
+  en: See [[archivo-en-proc]].

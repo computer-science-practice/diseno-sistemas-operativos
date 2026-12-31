@@ -15,3 +15,4 @@ número, las casillas de una tabla o lo que muestra un programa. Se corrigen al 
 2. [Lo que pone el procesador: privilegios, reloj y protección](tema-2/) · [examen](tema-2/examen/)
 3. [Entrar en el núcleo por dentro](tema-3/) · [examen](tema-3/examen/)
 4. [El arranque](tema-4/) · [examen](tema-4/examen/)
+5. [Compilar Linux y escribir un módulo](tema-5/) · [examen](tema-5/examen/)

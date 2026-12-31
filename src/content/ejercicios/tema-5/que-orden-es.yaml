@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- cargar-y-quitar
+enunciado:
+  es: ¿Con qué orden se hace cada cosa?
+  en: Which command does each thing?
+columnas:
+- es: Qué
+  en: What
+- es: Orden
+  en: Command
+filas:
+- - es: Ver los módulos cargados
+    en: See the loaded modules
+  - ?lsmod
+- - es: Quitar un módulo
+    en: Remove a module
+  - ?rmmod
+- - es: Cargar un módulo y los que necesita
+    en: Load a module and those it needs
+  - ?modprobe
+- - es: Ver los parámetros que admite
+    en: See the parameters it takes
+  - ?modinfo
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: Casi todas llevan "mod".
+  en: Nearly all contain "mod".
+explicacion:
+  es: Ver [[cargar-y-quitar]].
+  en: See [[cargar-y-quitar]].

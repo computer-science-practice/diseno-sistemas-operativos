@@ -1,0 +1,7 @@
+nombre: { es: "Parámetros de un módulo", en: "Module parameters" }
+tipo: metodo
+definicion:
+  es: "`module_param(nombre, tipo, permisos)`. Se dan al cargar y, si los permisos dejan, se cambian en `/sys`."
+  en: "`module_param(name, type, permissions)`. They are given on loading and, if the permissions allow, changed in `/sys`."
+alias: { es: ["module_param"], en: ["module_param"] }
+relacionados: [primer-modulo]

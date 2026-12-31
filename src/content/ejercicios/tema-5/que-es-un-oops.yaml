@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- leer-un-oops
+enunciado:
+  es: ¿Qué es un oops?
+  en: What is an oops?
+opciones:
+- texto:
+    es: Un programa que se cierra mal
+    en: A program that ends badly
+  porque:
+    es: Eso no es del núcleo.
+    en: That is not the kernel's.
+- texto:
+    es: Un fallo dentro del núcleo
+    en: A fault inside the kernel
+  correcta: true
+  porque:
+    es: El núcleo lo cuenta e intenta seguir.
+    en: The kernel reports it and tries to go on.
+- texto:
+    es: Una orden para quitar módulos
+    en: A command for removing modules
+  porque:
+    es: Esa es `rmmod`.
+    en: That is `rmmod`.
+- texto:
+    es: Un error de quien compila
+    en: A compiler error
+  porque:
+    es: Pasa en marcha.
+    en: It happens while running.
+pistas:
+- es: Sale en los mensajes del núcleo.
+  en: It shows up in the kernel messages.
+explicacion:
+  es: Ver [[leer-un-oops]].
+  en: See [[leer-un-oops]].

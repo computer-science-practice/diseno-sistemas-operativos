@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- leer-un-oops
+enunciado:
+  es: 'Un oops dice `pc : cuenta+0x1c/0x90`. `cuenta` empieza en la dirección 0x4000. ¿En qué dirección
+    está la instrucción que ha fallado y cuántos bytes ocupa la función? En decimal.'
+  en: 'An oops says `pc : cuenta+0x1c/0x90`. `cuenta` starts at address 0x4000. At which address is the
+    instruction that failed and how many bytes does the function take? In decimal.'
+casillas:
+- nombre:
+    es: Dirección
+    en: Address
+  respuesta: 16412
+- nombre:
+    es: Tamaño
+    en: Size
+  respuesta: 144
+pistas:
+- es: El primer número es lo que se ha avanzado; el segundo, el tamaño.
+  en: The first number is how far in; the second, the size.
+explicacion:
+  es: 0x4000 + 0x1C = 0x401C = 16412 y 0x90 = 144. Ver [[leer-un-oops]].
+  en: 0x4000 + 0x1C = 0x401C = 16412 and 0x90 = 144. See [[leer-un-oops]].
