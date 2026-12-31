@@ -1,0 +1,34 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- listas-del-nucleo
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '1 2 3 3 1 '
+figura:
+  codigo:
+    es: "struct lista { struct lista *sig, *ant; };\n\n#define ficha(p, t, c) ((t *)((char *)(p) - offsetof(t,\
+      \ c)))\n\nstruct tarea {\n    int pid;\n    struct lista todas, listas;\n};\n\nvoid mete(struct\
+      \ lista *c, struct lista *n) {\n    n->ant = c->ant;\n    n->sig = c;\n    c->ant->sig = n;\n  \
+      \  c->ant = n;\n}\n\nint main(void) {\n    struct lista T = {&T, &T}, L = {&L, &L};\n    struct\
+      \ tarea t[3] = {{.pid = 1}, {.pid = 2}, {.pid = 3}};\n    for (int i = 0; i < 3; i++)\n        mete(&T,\
+      \ &t[i].todas);\n    mete(&L, &t[2].listas);\n    mete(&L, &t[0].listas);\n    for (struct lista\
+      \ *p = T.sig; p != &T; p = p->sig)\n        printf(\"%d \", ficha(p, struct tarea, todas)->pid);\n\
+      \    for (struct lista *p = L.sig; p != &L; p = p->sig)\n        printf(\"%d \", ficha(p, struct\
+      \ tarea, listas)->pid);\n    printf(\"\\n\");\n    return 0;\n}"
+    en: "struct lista { struct lista *sig, *ant; };\n\n#define ficha(p, t, c) ((t *)((char *)(p) - offsetof(t,\
+      \ c)))\n\nstruct tarea {\n    int pid;\n    struct lista todas, listas;\n};\n\nvoid mete(struct\
+      \ lista *c, struct lista *n) {\n    n->ant = c->ant;\n    n->sig = c;\n    c->ant->sig = n;\n  \
+      \  c->ant = n;\n}\n\nint main(void) {\n    struct lista T = {&T, &T}, L = {&L, &L};\n    struct\
+      \ tarea t[3] = {{.pid = 1}, {.pid = 2}, {.pid = 3}};\n    for (int i = 0; i < 3; i++)\n        mete(&T,\
+      \ &t[i].todas);\n    mete(&L, &t[2].listas);\n    mete(&L, &t[0].listas);\n    for (struct lista\
+      \ *p = T.sig; p != &T; p = p->sig)\n        printf(\"%d \", ficha(p, struct tarea, todas)->pid);\n\
+      \    for (struct lista *p = L.sig; p != &L; p = p->sig)\n        printf(\"%d \", ficha(p, struct\
+      \ tarea, listas)->pid);\n    printf(\"\\n\");\n    return 0;\n}"
+pistas:
+- es: '`mete` pone al final. Cada lista tiene su orden.'
+  en: '`mete` puts at the end. Each list has its own order.'
+explicacion:
+  es: En `T` están 1, 2 y 3; en `L`, 3 y 1. Ver [[listas-del-nucleo]].
+  en: '`T` has 1, 2 and 3; `L`, 3 and 1. See [[listas-del-nucleo]].'

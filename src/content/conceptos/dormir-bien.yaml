@@ -1,0 +1,10 @@
+nombre: { es: "Dormir sin perder el aviso", en: "Sleeping without missing the notice" }
+tipo: metodo
+definicion:
+  es: "Apuntarse en la cola y cambiar de estado, después mirar la condición y solo entonces `schedule`, en un bucle."
+  en: "Sign up in the queue and change state, then check the condition and only then `schedule`, in a loop."
+alias: { es: ["cola de espera"], en: ["wait queue"] }
+relacionados: [estados-de-una-tarea, cuando-se-cambia]
+errores:
+  - es: "Mirar la condición antes de apuntarse."
+    en: "Checking the condition before signing up."

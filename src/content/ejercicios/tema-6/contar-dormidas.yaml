@@ -1,0 +1,24 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- estados-de-una-tarea
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '3'
+figura:
+  codigo:
+    es: "struct tarea {\n    char *nombre;\n    char estado;\n};\n\nint main(void) {\n    struct tarea\
+      \ t[5] = {{\"init\", 'S'}, {\"musica\", 'R'}, {\"copia\", 'D'}, {\"web\", 'S'}, {\"viejo\", 'Z'}};\n\
+      \    int n = 0;\n    for (int i = 0; i < 5; i++)\n        if (t[i].estado == 'S' || t[i].estado\
+      \ == 'D')\n            n++;\n    printf(\"%d\\n\", n);\n    return 0;\n}"
+    en: "struct tarea {\n    char *nombre;\n    char estado;\n};\n\nint main(void) {\n    struct tarea\
+      \ t[5] = {{\"init\", 'S'}, {\"musica\", 'R'}, {\"copia\", 'D'}, {\"web\", 'S'}, {\"viejo\", 'Z'}};\n\
+      \    int n = 0;\n    for (int i = 0; i < 5; i++)\n        if (t[i].estado == 'S' || t[i].estado\
+      \ == 'D')\n            n++;\n    printf(\"%d\\n\", n);\n    return 0;\n}"
+pistas:
+- es: S y D son las dos formas de dormir.
+  en: S and D are the two ways of sleeping.
+explicacion:
+  es: '`init`, `copia` y `web`. Ver [[estados-de-una-tarea]].'
+  en: '`init`, `copia` and `web`. See [[estados-de-una-tarea]].'

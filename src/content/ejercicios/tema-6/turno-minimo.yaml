@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- lo-que-cuesta-cambiar
+enunciado:
+  es: Un cambio cuesta 6 µs en total. ¿Cuántos µs tiene que trabajar una tarea entre cambio y cambio,
+    como mínimo, para que los cambios no pasen del 2 % del tiempo?
+  en: A switch costs 6 µs in total. How many µs must a task work between switches, at least, for the switches
+    not to exceed 2% of the time?
+casillas:
+- respuesta: 294
+pistas:
+- es: El tiempo total es el trabajo más el cambio.
+  en: The total time is the work plus the switch.
+explicacion:
+  es: 6 / 0,02 = 300 µs en total, y 300 − 6. Ver [[lo-que-cuesta-cambiar]].
+  en: 6 / 0.02 = 300 µs in total, and 300 − 6. See [[lo-que-cuesta-cambiar]].

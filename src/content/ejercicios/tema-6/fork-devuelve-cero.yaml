@@ -1,0 +1,24 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- primera-vez-de-una-tarea
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '7
+
+  1'
+figura:
+  codigo:
+    es: "int main(void) {\n    int n = 7;\n    pid_t p = fork();\n    if (p == 0) {\n        n = n + p;\n\
+      \        printf(\"%d\\n\", n);\n        return 0;\n    }\n    wait(NULL);\n    printf(\"%d\\n\"\
+      , p > 0);\n    return 0;\n}"
+    en: "int main(void) {\n    int n = 7;\n    pid_t p = fork();\n    if (p == 0) {\n        n = n + p;\n\
+      \        printf(\"%d\\n\", n);\n        return 0;\n    }\n    wait(NULL);\n    printf(\"%d\\n\"\
+      , p > 0);\n    return 0;\n}"
+pistas:
+- es: En el hijo, `rax` vale 0 al volver.
+  en: In the child, `rax` is 0 on return.
+explicacion:
+  es: El hijo suma 0; el padre recibe el número del hijo. Ver [[primera-vez-de-una-tarea]].
+  en: The child adds 0; the parent receives the child's number. See [[primera-vez-de-una-tarea]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- estados-de-una-tarea
+enunciado:
+  es: Un proceso está en D porque un disco de red no contesta. Se le hace `kill -9`. ¿Qué pasa?
+  en: A process is in D because a network disk is not answering. `kill -9` is sent to it. What happens?
+opciones:
+- texto:
+    es: Nada hasta que acabe la espera
+    en: Nothing until the wait ends
+  correcta: true
+  porque:
+    es: La señal queda pendiente.
+    en: The signal stays pending.
+- texto:
+    es: Pasa a zombi hasta que conteste
+    en: It becomes a zombie until it answers
+  porque:
+    es: No ha acabado.
+    en: It has not ended.
+- texto:
+    es: Acaba en el acto, como siempre
+    en: It ends at once, as usual
+  porque:
+    es: No se entera.
+    en: It does not find out.
+- texto:
+    es: El disco recibe la señal y contesta
+    en: The disk receives the signal and answers
+  porque:
+    es: Las señales son para procesos.
+    en: Signals are for processes.
+pistas:
+- es: ¿Qué diferencia a D de S?
+  en: What tells D from S?
+explicacion:
+  es: Ver [[estados-de-una-tarea]].
+  en: See [[estados-de-una-tarea]].

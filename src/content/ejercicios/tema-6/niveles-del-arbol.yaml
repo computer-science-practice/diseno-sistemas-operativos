@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- buscar-una-tarea
+enunciado:
+  es: Un árbol mira 6 bits del número en cada nivel. ¿Cuántos niveles hacen falta para números de hasta
+    4.194.304 (2²²)?
+  en: A tree looks at 6 bits of the number at each level. How many levels are needed for numbers up to
+    4,194,304 (2²²)?
+casillas:
+- respuesta: 4
+pistas:
+- es: Redondea hacia arriba.
+  en: Round up.
+explicacion:
+  es: 22 / 6 = 3,7. Ver [[buscar-una-tarea]].
+  en: 22 / 6 = 3.7. See [[buscar-una-tarea]].

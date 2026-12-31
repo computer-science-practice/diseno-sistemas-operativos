@@ -1,0 +1,233 @@
+---
+title: 'Tema 6. Cómo se guarda un proceso y el cambio de contexto'
+description: 'La estructura que guarda cada tarea, las listas del núcleo, los estados de verdad, dormir y despertar, y el cambio de contexto paso a paso.'
+sidebar:
+  label: '6. Cómo se guarda un proceso y el cambio de contexto'
+  order: 6
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+En Radio Marejada hay 200 procesos y 4 procesadores. Casi todos están parados, esperando algo. El núcleo tiene que recordar de cada uno todo lo necesario para que siga como si nada. Este tema mira cómo lo guarda y cómo cambia de uno a otro.
+
+## La ficha de cada tarea
+
+<Explica concepto="descriptor-de-tarea">
+
+
+[[sistemas-operativos/bloque-de-control|Cada proceso]] tiene su ficha en el núcleo. En Linux es una estructura, `struct task_struct`. Es grande: en el Linux 6.12 de Debian para ARM ocupa 4736 bytes. Algunos campos:
+
+| Campo | Qué guarda |
+|---|---|
+| `__state` | El estado: listo, dormido… |
+| `pid`, `tgid` | Los números de hilo y de proceso |
+| `stack` | Dónde está su pila del núcleo |
+| `mm` | Su memoria: páginas y zonas |
+| `files` | Sus archivos abiertos |
+| `cred` | De quién es y qué puede hacer |
+| `real_parent`, `children` | Su padre y sus hijos |
+| `thread` | Los registros, mientras no está en marcha |
+| `comm` | El nombre, de 15 letras como mucho |
+
+`mm`, `files` y `cred` son **punteros** a otras estructuras. Así se pueden compartir.
+
+La tarea que está usando el procesador se llama `current`. Cada procesador tiene la suya.
+
+
+</Explica>
+
+<Explica concepto="tarea-hilo-y-proceso">
+
+
+Linux no distingue por dentro entre procesos e hilos: todo son **tareas**, una ficha por cada hilo. La diferencia es qué comparten.
+
+- Con `fork`, la tarea nueva tiene su propia copia de la memoria y de la tabla de archivos.
+- Con `pthread_create`, sus punteros `mm` y `files` llevan **a las mismas** estructuras.
+
+Cada tarea tiene un `pid` distinto. El `tgid` (*thread group id*) es común a todos los hilos de un proceso, y es lo que devuelve `getpid`. En el hilo principal, los dos coinciden.
+
+**Ejemplo.** El reproductor es el proceso 500 y crea dos hilos. Hay tres tareas:
+
+| | `pid` | `tgid` |
+|---|---|---|
+| Principal | 500 | 500 |
+| Hilo 1 | 501 | 500 |
+| Hilo 2 | 502 | 500 |
+
+Las tres tienen el mismo `mm`.
+
+
+</Explica>
+
+<Explica concepto="listas-del-nucleo">
+
+
+Las fichas están enlazadas entre sí. El núcleo usa para todo la misma lista: doble y circular, con los enlaces **dentro** de cada estructura.
+
+```c
+struct lista { struct lista *sig, *ant; };
+
+struct tarea {
+    int pid;
+    struct lista nodo;
+};
+
+#define ficha(p) ((struct tarea *)((char *)(p) - offsetof(struct tarea, nodo)))
+
+int main(void) {
+    struct lista cabeza;
+    struct tarea a = { .pid = 10 }, b = { .pid = 20 };
+    cabeza.sig = &a.nodo;
+    a.nodo.sig = &b.nodo;
+    b.nodo.sig = &cabeza;
+    for (struct lista *p = cabeza.sig; p != &cabeza; p = p->sig)
+        printf("%d\n", ficha(p)->pid);
+    return 0;
+}
+```
+
+```text
+10
+20
+```
+
+El enlace no apunta a la ficha, sino al `nodo` que lleva dentro. Para llegar al principio de la ficha se **resta** la distancia a la que está `nodo`. En Linux, esa cuenta es la macro `container_of`.
+
+Una ficha puede estar en varias listas a la vez: basta con que tenga varios nodos.
+
+
+</Explica>
+
+<Explica concepto="buscar-una-tarea">
+
+
+`kill(812, SIGTERM)` obliga a encontrar la tarea 812. Recorrer la lista entera sería lento con miles. Linux guarda los números en un **árbol** en el que cada nivel mira unos bits del número. Con números de hasta 32768 se llega en 3 pasos de 6 bits.
+
+Los números se dan por orden. Al llegar al máximo se vuelve a empezar, saltándose los que están en uso.
+
+
+
+</Explica>
+
+## Dormir y despertar
+
+<Explica concepto="estados-de-una-tarea">
+
+
+[[sistemas-operativos/estados-de-un-proceso|Los tres estados]] de siempre son más en Linux. `ps` enseña una letra:
+
+| Letra | En el núcleo | Qué pasa |
+|---|---|---|
+| R | `TASK_RUNNING` | En ejecución **o lista** |
+| S | `TASK_INTERRUPTIBLE` | Dormida; una señal la despierta |
+| D | `TASK_UNINTERRUPTIBLE` | Dormida; las señales **no** la despiertan |
+| T | `TASK_STOPPED` | Parada, por ejemplo con Ctrl+Z |
+| Z | `EXIT_ZOMBIE` | Ha acabado y su padre no ha hecho `wait` |
+
+"En ejecución" y "lista" tienen el mismo valor: la diferencia es si algún procesador la tiene como `current`.
+
+El estado D se usa en esperas cortas que no se pueden dejar a medias, como leer un bloque del disco. Si el disco no contesta, la tarea se queda en D y **ni `kill -9` la quita**: la señal queda pendiente hasta que despierte. Por eso, en muchas esperas Linux usa una variante, `TASK_KILLABLE`: solo la despiertan las señales que matan.
+
+
+</Explica>
+
+<Explica concepto="dormir-bien">
+
+
+Una tarea que espera se apunta en una **cola de espera** y llama al planificador. El orden importa:
+
+```c
+for (;;) {
+    prepare_to_wait(&cola, &yo, TASK_INTERRUPTIBLE);
+    if (hay_datos)
+        break;
+    schedule();
+}
+finish_wait(&cola, &yo);
+```
+
+`prepare_to_wait` la apunta en la cola y **cambia su estado**. Después mira la condición. Solo si no se cumple, `schedule` cede el procesador.
+
+Si mirara primero y se apuntara después, el aviso podría llegar **justo en medio**: nadie lo oiría, y dormiría para siempre. Con este orden, si llega en medio, el aviso le devuelve el estado de lista y `schedule` no la deja dormida.
+
+El bucle vuelve a mirar porque otro ha podido llevarse los datos.
+
+
+</Explica>
+
+<Explica concepto="cuando-se-cambia">
+
+
+Hay dos formas de dejar el procesador:
+
+- **Por voluntad propia**: la tarea no puede seguir y llama a `schedule`, como arriba.
+- **A la fuerza**: el reloj o un despertar deciden que le toca a otro. No se cambia en ese instante. Se marca la tarea con "hay que cambiar" (`need_resched`), y el cambio se hace al salir del núcleo o en un punto seguro dentro de él.
+
+`/proc/PID/status` las cuenta por separado: `voluntary_ctxt_switches` y `nonvoluntary_ctxt_switches`. Muchas voluntarias son de una tarea que espera a menudo. Muchas forzadas, de una que calcula y compite por el procesador.
+
+
+</Explica>
+
+## El cambio
+
+<Explica concepto="cambio-paso-a-paso">
+
+
+El cambio de la tarea A a la B se hace siempre **dentro del núcleo**. Los registros del programa A ya están a salvo en su pila del núcleo, desde que entró. Quedan dos cosas:
+
+1. **Cambiar la memoria**: poner en `cr3` la tabla de páginas de B. Si comparten `mm`, no hace falta.
+2. **Cambiar la pila y los registros**:
+   - guardar en la pila de A los registros que el código de C espera conservar: `rbp`, `rbx` y `r12` a `r15`;
+   - guardar `rsp` en la ficha de A y **cargar el `rsp` de la ficha de B**;
+   - sacar de la pila de B sus seis registros;
+   - volver con `ret`.
+
+Ese `ret` usa la pila de B, así que vuelve adonde B se quedó. Para A, la función que hizo el cambio no termina hasta que alguien le devuelva el procesador.
+
+Solo se guardan seis porque es una llamada a función normal: los demás registros los ha guardado ya, si los quería, quien ha llamado.
+
+
+</Explica>
+
+<Explica concepto="primera-vez-de-una-tarea">
+
+
+Una tarea recién creada nunca ha dejado el procesador. ¿Qué hay entonces en su pila? Lo que `fork` ha **preparado a mano**, para que parezca que lo dejó:
+
+- una copia de los registros guardados del padre, con el `rax` a **0**;
+- debajo, una dirección de vuelta que lleva al código de salida del núcleo.
+
+El primer cambio hacia ella "vuelve" allí, repone los registros y aparece en el programa. Por eso el hijo ve que `fork` devuelve 0 y sigue en la misma línea que el padre.
+
+
+</Explica>
+
+<Explica concepto="tareas-sin-memoria">
+
+
+Un hilo del núcleo solo usa memoria del núcleo, que es igual en todas las tablas de páginas. Su `mm` es `NULL`. Cuando le toca, el núcleo **no cambia la tabla**: se queda con la de la tarea anterior, prestada.
+
+Así se ahorra el paso más caro dos veces, si después vuelve la misma tarea.
+
+
+</Explica>
+
+<Explica concepto="lo-que-cuesta-cambiar">
+
+
+Un cambio cuesta de dos maneras:
+
+- **Directo**: el código que lo hace, del orden de 1 µs.
+- **Indirecto**: la tarea nueva encuentra las cachés y la TLB llenas de cosas de otro. Sus primeros accesos son lentos.
+
+Lo indirecto suele ser mayor. Cambiar entre hilos del mismo proceso es más barato, porque la tabla de páginas y la TLB siguen valiendo.
+
+**Ejemplo.** 5000 cambios por segundo, con 1,2 µs directos y 4 µs indirectos: 26 ms por segundo, el 2,6 % del procesador.
+
+
+
+</Explica>
+
+## Para practicar
+
+Los ejercicios de este tema recorren listas, siguen estados y rehacen cambios de contexto. Está muy relacionado con los temas 6 y 7 de Sistemas Operativos.

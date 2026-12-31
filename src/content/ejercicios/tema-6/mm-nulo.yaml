@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tareas-sin-memoria
+enunciado:
+  es: ¿Qué tareas tienen `mm` igual a `NULL`?
+  en: Which tasks have `mm` equal to `NULL`?
+opciones:
+- texto:
+    es: El proceso 1
+    en: Process 1
+  porque:
+    es: Es un programa normal.
+    en: It is a normal program.
+- texto:
+    es: Las que esperan al disco
+    en: Those waiting for the disk
+  porque:
+    es: También la conservan.
+    en: They keep it too.
+- texto:
+    es: Los procesos parados
+    en: Stopped processes
+  porque:
+    es: Conservan su memoria.
+    en: They keep their memory.
+- texto:
+    es: Los hilos del núcleo
+    en: Kernel threads
+  correcta: true
+  porque:
+    es: No tienen memoria de usuario.
+    en: They have no user memory.
+pistas:
+- es: ¿Quién no ejecuta ningún programa?
+  en: Who runs no program?
+explicacion:
+  es: Ver [[tareas-sin-memoria]].
+  en: See [[tareas-sin-memoria]].

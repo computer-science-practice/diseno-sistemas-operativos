@@ -1,0 +1,7 @@
+nombre: { es: "task_struct", en: "task_struct" }
+tipo: definicion
+definicion:
+  es: "La ficha de cada tarea en Linux: estado, números, punteros a su memoria y sus archivos, y los registros guardados."
+  en: "Each task's record in Linux: state, numbers, pointers to its memory and files, and the saved registers."
+alias: { es: ["current"], en: ["current"] }
+relacionados: [tarea-hilo-y-proceso, listas-del-nucleo]

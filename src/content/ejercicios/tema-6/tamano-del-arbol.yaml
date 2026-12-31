@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- buscar-una-tarea
+enunciado:
+  es: Cada nodo del árbol tiene 64 casillas. Están en uso los números del 0 al 130, y el árbol tiene 2
+    niveles. ¿Cuántos nodos hay, contando el de arriba?
+  en: Each tree node has 64 slots. Numbers 0 to 130 are in use, and the tree has 2 levels. How many nodes
+    are there, counting the top one?
+casillas:
+- respuesta: 4
+pistas:
+- es: Cada nodo de abajo cubre 64 números seguidos.
+  en: Each bottom node covers 64 consecutive numbers.
+explicacion:
+  es: 'Abajo: 0-63, 64-127 y 128-191. Más el de arriba. Ver [[buscar-una-tarea]].'
+  en: 'At the bottom: 0-63, 64-127 and 128-191. Plus the top one. See [[buscar-una-tarea]].'

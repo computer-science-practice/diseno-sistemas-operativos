@@ -1,0 +1,39 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- estados-de-una-tarea
+enunciado:
+  es: Una tarea dormida despierta con un aviso si `estado & máscara` no es 0. `TASK_INTERRUPTIBLE` vale
+    1, `TASK_UNINTERRUPTIBLE`, 2 y `TASK_WAKEKILL`, 0x100. `TASK_KILLABLE` es la suma de los dos últimos.
+    Escribe 1 si despierta y 0 si no.
+  en: A sleeping task wakes with a notice if `state & mask` is not 0. `TASK_INTERRUPTIBLE` is 1, `TASK_UNINTERRUPTIBLE`,
+    2 and `TASK_WAKEKILL`, 0x100. `TASK_KILLABLE` is the sum of the last two. Write 1 if it wakes and
+    0 if not.
+columnas:
+- es: Estado y máscara
+  en: State and mask
+- es: ¿Despierta?
+  en: Does it wake?
+filas:
+- - es: '`TASK_KILLABLE`, 1'
+    en: '`TASK_KILLABLE`, 1'
+  - ?0
+- - es: '`TASK_KILLABLE`, 0x100'
+    en: '`TASK_KILLABLE`, 0x100'
+  - ?1
+- - es: '`TASK_UNINTERRUPTIBLE`, 0x101'
+    en: '`TASK_UNINTERRUPTIBLE`, 0x101'
+  - ?0
+- - es: '`TASK_INTERRUPTIBLE`, 3'
+    en: '`TASK_INTERRUPTIBLE`, 3'
+  - ?1
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: Haz el "y" bit a bit.
+  en: Do the bitwise "and".
+explicacion:
+  es: 0x100 es lo que usa una señal que mata; 1, una señal normal; 3, un aviso. Ver [[estados-de-una-tarea]].
+  en: 0x100 is what a signal that kills uses; 1, a normal signal; 3, a notice. See [[estados-de-una-tarea]].

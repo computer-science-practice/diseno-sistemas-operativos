@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- tareas-sin-memoria
+enunciado:
+  es: 'A y C son hilos del mismo proceso; B es de otro, y K es un hilo del núcleo. Usan el procesador
+    en este orden: A B K B C A K K C. ¿Cuántas veces cambia la tabla de páginas?'
+  en: 'A and C are threads of the same process; B is from another, and K is a kernel thread. They use
+    the processor in this order: A B K B C A K K C. How many times does the page table change?'
+casillas:
+- respuesta: 2
+pistas:
+- es: Quita las K y mira dónde cambia de proceso.
+  en: Remove the K and see where the process changes.
+explicacion:
+  es: 'Sin K queda A B B C A C: cambia de A a B y de B a C. Ver [[tareas-sin-memoria]].'
+  en: 'Without K it is A B B C A C: it changes from A to B and from B to C. See [[tareas-sin-memoria]].'

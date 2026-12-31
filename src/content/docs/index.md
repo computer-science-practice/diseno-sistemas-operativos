@@ -41,7 +41,7 @@ Cada tema se apoya en los anteriores, así que lo mejor es seguir el orden.
 
 ### Procesos
 
-6. Cómo se guarda un proceso y el cambio de contexto
+6. [Cómo se guarda un proceso y el cambio de contexto](temario/tema-6/) · [resumen](resumen/tema-6/) · [ejercicios](ejercicios/tema-6/) · [examen](ejercicios/tema-6/examen/)
 7. Planificar: medir y primeros algoritmos
 8. Prioridades, turnos y colas de varios niveles
 9. Varios procesadores y el planificador de Linux

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- cambio-paso-a-paso
+enunciado:
+  es: ¿Por qué el cambio de contexto solo guarda seis registros si el procesador tiene muchos más?
+  en: Why does the context switch only save six registers if the processor has many more?
+opciones:
+- texto:
+    es: Los demás no los usa nunca el núcleo
+    en: The kernel never uses the others
+  porque:
+    es: Los usa todos.
+    en: It uses them all.
+- texto:
+    es: Los demás ya los ha guardado quien ha llamado
+    en: The caller has already saved the others
+  correcta: true
+  porque:
+    es: Es una llamada a función normal.
+    en: It is a normal function call.
+- texto:
+    es: Los demás se pierden, y el programa los recalcula
+    en: The others are lost, and the program recomputes them
+  porque:
+    es: El programa no se entera de nada.
+    en: The program notices nothing.
+- texto:
+    es: Los demás los guarda el procesador al cambiar
+    en: The processor saves the others on switching
+  porque:
+    es: El procesador no sabe de tareas.
+    en: The processor knows nothing about tasks.
+pistas:
+- es: ¿Qué puede cambiar cualquier función de C?
+  en: What may any C function change?
+explicacion:
+  es: Ver [[cambio-paso-a-paso]].
+  en: See [[cambio-paso-a-paso]].

@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- descriptor-de-tarea
+enunciado:
+  es: Cada `task_struct` ocupa 4736 bytes y cada pila del núcleo, 16 KiB. ¿Cuántos KiB ocupan entre las
+    dos cosas 64 tareas?
+  en: Each `task_struct` takes 4736 bytes and each kernel stack, 16 KiB. How many KiB do both things take
+    for 64 tasks?
+casillas:
+- respuesta: 1320
+pistas:
+- es: Pasa los bytes a KiB.
+  en: Convert the bytes to KiB.
+explicacion:
+  es: 64 · 4736 / 1024 = 296 y 64 · 16 = 1024. Ver [[descriptor-de-tarea]].
+  en: 64 · 4736 / 1024 = 296 and 64 · 16 = 1024. See [[descriptor-de-tarea]].

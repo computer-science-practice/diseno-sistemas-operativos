@@ -1,0 +1,25 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- listas-del-nucleo
+- descriptor-de-tarea
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '172'
+figura:
+  codigo:
+    es: "struct tarea {\n    int pid;\n    struct tarea *padre;\n};\n\nint main(void) {\n    struct tarea\
+      \ t[5] = {{1, NULL}, {40, &t[0]}, {52, &t[1]}, {60, &t[1]}, {71, &t[3]}};\n    int n = 0;\n    for\
+      \ (struct tarea *p = &t[4]; p; p = p->padre)\n        n += p->pid;\n    printf(\"%d\\n\", n);\n\
+      \    return 0;\n}"
+    en: "struct tarea {\n    int pid;\n    struct tarea *padre;\n};\n\nint main(void) {\n    struct tarea\
+      \ t[5] = {{1, NULL}, {40, &t[0]}, {52, &t[1]}, {60, &t[1]}, {71, &t[3]}};\n    int n = 0;\n    for\
+      \ (struct tarea *p = &t[4]; p; p = p->padre)\n        n += p->pid;\n    printf(\"%d\\n\", n);\n\
+      \    return 0;\n}"
+pistas:
+- es: Sube de padre en padre desde la última.
+  en: Go up from parent to parent, starting from the last.
+explicacion:
+  es: 71 + 60 + 40 + 1 = 172. Ver [[descriptor-de-tarea]].
+  en: 71 + 60 + 40 + 1 = 172. See [[descriptor-de-tarea]].

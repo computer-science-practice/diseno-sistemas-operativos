@@ -1,0 +1,27 @@
+tipo: ordenar
+dificultad: alta
+conceptos:
+- cambio-paso-a-paso
+- cuando-se-cambia
+enunciado:
+  es: El programa A calcula y se le acaba el turno. Ordena todo hasta que el programa B sigue.
+  en: Program A is computing and its turn is over. Put everything in order until program B goes on.
+pasos:
+- es: El reloj interrumpe a A
+  en: The clock interrupts A
+- es: Los registros del programa A van a su pila del núcleo
+  en: Program A's registers go to its kernel stack
+- es: Se marca que hay que cambiar
+  en: It is marked that a switch is due
+- es: Al ir a salir, el núcleo cambia a la pila de B
+  en: On its way out, the kernel switches to B's stack
+- es: Se reponen los registros del programa B
+  en: Program B's registers are restored
+- es: B sigue en modo usuario
+  en: B goes on in user mode
+pistas:
+- es: El cambio se hace dentro del núcleo.
+  en: The switch is made inside the kernel.
+explicacion:
+  es: Ver [[cuando-se-cambia]].
+  en: See [[cuando-se-cambia]].

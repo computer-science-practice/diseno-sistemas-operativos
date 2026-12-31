@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- tarea-hilo-y-proceso
+enunciado:
+  es: Un proceso de un solo hilo hace `fork` dos veces seguidas, sin mirar lo que devuelve, y después
+    cada proceso crea un hilo. ¿Cuántas tareas hay?
+  en: A single-threaded process calls `fork` twice in a row, without checking what it returns, and then
+    each process creates a thread. How many tasks are there?
+casillas:
+- respuesta: 8
+pistas:
+- es: Dos `fork` dan 4 procesos.
+  en: Two `fork` calls give 4 processes.
+explicacion:
+  es: 4 procesos con 2 hilos. Ver [[tarea-hilo-y-proceso]].
+  en: 4 processes with 2 threads. See [[tarea-hilo-y-proceso]].

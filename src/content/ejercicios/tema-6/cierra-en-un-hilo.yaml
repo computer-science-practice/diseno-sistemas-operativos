@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tarea-hilo-y-proceso
+enunciado:
+  es: Un hilo hace `close(3)`, y otro hilo del mismo proceso intenta leer del 3. ¿Y si en lugar de un
+    hilo fuera un hijo creado con `fork`?
+  en: A thread calls `close(3)`, and another thread of the same process tries to read from 3. What if
+    it were a child created with `fork` instead of a thread?
+opciones:
+- texto:
+    es: 'No falla ninguno: `close` es de cada hilo'
+    en: 'Neither fails: `close` is per thread'
+  porque:
+    es: Los hilos comparten `files`.
+    en: Threads share `files`.
+- texto:
+    es: El hilo puede leer; el hijo falla
+    en: The thread can read; the child fails
+  porque:
+    es: Es al revés.
+    en: It is the other way round.
+- texto:
+    es: 'Fallan los dos: el archivo se ha cerrado'
+    en: 'Both fail: the file has been closed'
+  porque:
+    es: Sigue abierto en el hijo.
+    en: It is still open in the child.
+- texto:
+    es: El hilo falla; el hijo puede seguir leyendo
+    en: The thread fails; the child can go on reading
+  correcta: true
+  porque:
+    es: El hijo tiene su propia tabla de archivos.
+    en: The child has its own file table.
+pistas:
+- es: ¿Quién comparte el puntero `files`?
+  en: Who shares the `files` pointer?
+explicacion:
+  es: Ver [[tarea-hilo-y-proceso]].
+  en: See [[tarea-hilo-y-proceso]].

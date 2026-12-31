@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- dormir-bien
+enunciado:
+  es: ¿Quién está en una cola de espera?
+  en: Who is in a wait queue?
+opciones:
+- texto:
+    es: Las señales sin entregar
+    en: Undelivered signals
+  porque:
+    es: No son tareas.
+    en: They are not tasks.
+- texto:
+    es: Las tareas listas, por prioridad
+    en: Ready tasks, by priority
+  porque:
+    es: Esa es la del planificador.
+    en: That is the scheduler's.
+- texto:
+    es: Los procesos que han acabado
+    en: Processes that have ended
+  porque:
+    es: Esos son zombis.
+    en: Those are zombies.
+- texto:
+    es: Las tareas dormidas hasta que pase algo
+    en: Tasks asleep until something happens
+  correcta: true
+  porque:
+    es: Hay una cola por cada cosa que se espera.
+    en: There is one queue per thing waited for.
+pistas:
+- es: Alguien las despertará.
+  en: Someone will wake them.
+explicacion:
+  es: Ver [[dormir-bien]].
+  en: See [[dormir-bien]].

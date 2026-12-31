@@ -1,0 +1,34 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- tarea-hilo-y-proceso
+enunciado:
+  es: El proceso 300 crea un hilo (301). Ese hilo hace `fork` y sale la tarea 302. Escribe los campos
+    de cada tarea.
+  en: Process 300 creates a thread (301). That thread calls `fork` and task 302 comes out. Write the fields
+    of each task.
+columnas:
+- es: Tarea
+  en: Task
+- '`pid`'
+- '`tgid`'
+filas:
+- - es: El hilo
+    en: The thread
+  - ?301
+  - ?300
+- - es: La que sale de `fork`
+    en: The one from `fork`
+  - ?302
+  - ?302
+casillas:
+- texto
+- valor
+- valor
+titulos: true
+pistas:
+- es: '`fork` crea un proceso nuevo, con su propio `tgid`.'
+  en: '`fork` creates a new process, with its own `tgid`.'
+explicacion:
+  es: Ver [[tarea-hilo-y-proceso]].
+  en: See [[tarea-hilo-y-proceso]].

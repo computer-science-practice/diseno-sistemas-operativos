@@ -1,0 +1,6 @@
+nombre: { es: "Hilos del núcleo sin memoria propia", en: "Kernel threads with no memory of their own" }
+tipo: regla
+definicion:
+  es: "Su `mm` es `NULL`: se quedan con la tabla de páginas de la tarea anterior."
+  en: "Their `mm` is `NULL`: they stay on the previous task's page table."
+relacionados: [cambio-paso-a-paso]

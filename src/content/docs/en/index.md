@@ -41,7 +41,7 @@ Each topic builds on the previous ones, so it is best to follow the order.
 
 ### Processes
 
-6. How a process is stored and the context switch
+6. [How a process is stored and the context switch](temario/tema-6/) · [summary](resumen/tema-6/) · [exercises](ejercicios/tema-6/) · [exam](ejercicios/tema-6/examen/)
 7. Scheduling: measuring and first algorithms
 8. Priorities, time slices and multilevel queues
 9. Several processors and the Linux scheduler

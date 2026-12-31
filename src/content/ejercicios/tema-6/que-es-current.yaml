@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- descriptor-de-tarea
+enunciado:
+  es: ¿Qué es `current` en el código de Linux?
+  en: What is `current` in the Linux code?
+opciones:
+- texto:
+    es: La última tarea creada
+    en: The last task created
+  porque:
+    es: Puede ser cualquiera.
+    en: It may be any of them.
+- texto:
+    es: El primer proceso del sistema
+    en: The first process in the system
+  porque:
+    es: Ese es `init`.
+    en: That is `init`.
+- texto:
+    es: La hora actual
+    en: The current time
+  porque:
+    es: No es un reloj.
+    en: It is not a clock.
+- texto:
+    es: La tarea que usa este procesador
+    en: The task using this processor
+  correcta: true
+  porque:
+    es: Cada procesador tiene la suya.
+    en: Each processor has its own.
+pistas:
+- es: '*Current* es "actual".'
+  en: Which one is running right now?
+explicacion:
+  es: Ver [[descriptor-de-tarea]].
+  en: See [[descriptor-de-tarea]].

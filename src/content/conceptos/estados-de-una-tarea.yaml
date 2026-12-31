@@ -1,0 +1,7 @@
+nombre: { es: "Estados de una tarea en Linux", en: "States of a task in Linux" }
+tipo: definicion
+definicion:
+  es: "R: en ejecución o lista. S: dormida. D: dormida sin que la despierten las señales. T: parada. Z: zombi."
+  en: "R: running or ready. S: asleep. D: asleep without signals waking it. T: stopped. Z: zombie."
+alias: { es: ["TASK_UNINTERRUPTIBLE"], en: ["TASK_UNINTERRUPTIBLE"] }
+relacionados: [dormir-bien]

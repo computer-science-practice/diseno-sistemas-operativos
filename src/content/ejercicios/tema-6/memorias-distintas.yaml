@@ -1,0 +1,18 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- tarea-hilo-y-proceso
+- tareas-sin-memoria
+enunciado:
+  es: Un servidor tiene 8 procesos con 12 hilos cada uno, 40 procesos de un hilo y 90 hilos del núcleo.
+    ¿Cuántas estructuras `mm` distintas hay?
+  en: A server has 8 processes with 12 threads each, 40 single-threaded processes and 90 kernel threads.
+    How many different `mm` structures are there?
+casillas:
+- respuesta: 48
+pistas:
+- es: Los hilos de un proceso comparten la suya.
+  en: A process's threads share theirs.
+explicacion:
+  es: 8 + 40. Los del núcleo no tienen. Ver [[tarea-hilo-y-proceso]].
+  en: 8 + 40. Kernel ones have none. See [[tarea-hilo-y-proceso]].

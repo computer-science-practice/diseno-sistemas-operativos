@@ -16,3 +16,7 @@ number, the cells of a table or what a program shows. They are checked instantly
 3. [Entering the kernel, from the inside](tema-3/) · [exam](tema-3/examen/)
 4. [Booting](tema-4/) · [exam](tema-4/examen/)
 5. [Compiling Linux and writing a module](tema-5/) · [exam](tema-5/examen/)
+
+## Processes
+
+6. [How a process is stored and the context switch](tema-6/) · [exam](tema-6/examen/)

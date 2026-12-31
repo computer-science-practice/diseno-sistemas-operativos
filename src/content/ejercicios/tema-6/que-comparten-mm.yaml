@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tarea-hilo-y-proceso
+enunciado:
+  es: Dos tareas tienen el mismo puntero `mm`. ¿Qué son?
+  en: Two tasks have the same `mm` pointer. What are they?
+opciones:
+- texto:
+    es: Hilos del mismo proceso
+    en: Threads of the same process
+  correcta: true
+  porque:
+    es: Comparten la memoria.
+    en: They share memory.
+- texto:
+    es: Dos hilos del núcleo
+    en: Two kernel threads
+  porque:
+    es: No tienen `mm`.
+    en: They have no `mm`.
+- texto:
+    es: Dos procesos del mismo usuario
+    en: Two processes of the same user
+  porque:
+    es: No comparten la memoria por eso.
+    en: They do not share memory for that reason.
+- texto:
+    es: Padre e hijo tras un `fork`
+    en: Parent and child after a `fork`
+  porque:
+    es: Cada uno tiene su `mm`.
+    en: Each has its own `mm`.
+pistas:
+- es: ¿Quiénes ven las mismas variables globales?
+  en: Who sees the same global variables?
+explicacion:
+  es: Ver [[tarea-hilo-y-proceso]].
+  en: See [[tarea-hilo-y-proceso]].

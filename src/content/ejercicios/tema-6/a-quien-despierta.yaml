@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- estados-de-una-tarea
+enunciado:
+  es: Una tarea dormida recibe la señal. Escribe 1 si despierta por ella y 0 si no.
+  en: A sleeping task receives the signal. Write 1 if it wakes up because of it and 0 if not.
+columnas:
+- es: Estado y señal
+  en: State and signal
+- es: ¿Despierta?
+  en: Does it wake?
+filas:
+- - es: '`TASK_INTERRUPTIBLE`, `SIGTERM`'
+    en: '`TASK_INTERRUPTIBLE`, `SIGTERM`'
+  - ?1
+- - es: '`TASK_UNINTERRUPTIBLE`, `SIGTERM`'
+    en: '`TASK_UNINTERRUPTIBLE`, `SIGTERM`'
+  - ?0
+- - es: '`TASK_UNINTERRUPTIBLE`, `SIGKILL`'
+    en: '`TASK_UNINTERRUPTIBLE`, `SIGKILL`'
+  - ?0
+- - es: '`TASK_KILLABLE`, `SIGKILL`'
+    en: '`TASK_KILLABLE`, `SIGKILL`'
+  - ?1
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: Hay una variante que solo atiende a las que matan.
+  en: There is a variant that only heeds those that kill.
+explicacion:
+  es: Ver [[estados-de-una-tarea]].
+  en: See [[estados-de-una-tarea]].

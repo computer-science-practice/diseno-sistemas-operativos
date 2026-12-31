@@ -1,0 +1,233 @@
+---
+title: 'Topic 6. How a process is stored and the context switch'
+description: 'The structure that stores each task, the kernel''s lists, the real states, sleeping and waking, and the context switch step by step.'
+sidebar:
+  label: '6. How a process is stored and the context switch'
+  order: 6
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+Radio Marejada has 200 processes and 4 processors. Almost all of them are stopped, waiting for something. For each one the kernel must remember all that is needed for it to carry on as if nothing had happened. This topic looks at how it stores this and how it switches from one to another.
+
+## Each task's record
+
+<Explica concepto="descriptor-de-tarea">
+
+
+[[sistemas-operativos/bloque-de-control|Each process]] has its record in the kernel. In Linux it is a structure, `struct task_struct`. It is large: in Debian's Linux 6.12 for ARM it takes 4736 bytes. Some fields:
+
+| Field | What it stores |
+|---|---|
+| `__state` | The state: ready, asleep… |
+| `pid`, `tgid` | The thread and process numbers |
+| `stack` | Where its kernel stack is |
+| `mm` | Its memory: pages and areas |
+| `files` | Its open files |
+| `cred` | Who owns it and what it may do |
+| `real_parent`, `children` | Its parent and its children |
+| `thread` | The registers, while it is not running |
+| `comm` | The name, of 15 letters at most |
+
+`mm`, `files` and `cred` are **pointers** to other structures. That way they can be shared.
+
+The task using the processor is called `current`. Each processor has its own.
+
+
+</Explica>
+
+<Explica concepto="tarea-hilo-y-proceso">
+
+
+Inside, Linux does not tell processes from threads: they are all **tasks**, one record per thread. The difference is what they share.
+
+- With `fork`, the new task has its own copy of the memory and of the file table.
+- With `pthread_create`, its `mm` and `files` pointers lead **to the same** structures.
+
+Each task has a different `pid`. The `tgid` (thread group id) is common to all the threads of a process, and is what `getpid` returns. In the main thread, the two match.
+
+**Example.** The player is process 500 and creates two threads. There are three tasks:
+
+| | `pid` | `tgid` |
+|---|---|---|
+| Main | 500 | 500 |
+| Thread 1 | 501 | 500 |
+| Thread 2 | 502 | 500 |
+
+All three have the same `mm`.
+
+
+</Explica>
+
+<Explica concepto="listas-del-nucleo">
+
+
+The records are linked to each other. The kernel uses the same list for everything: double and circular, with the links **inside** each structure.
+
+```c
+struct lista { struct lista *sig, *ant; };
+
+struct tarea {
+    int pid;
+    struct lista nodo;
+};
+
+#define ficha(p) ((struct tarea *)((char *)(p) - offsetof(struct tarea, nodo)))
+
+int main(void) {
+    struct lista cabeza;
+    struct tarea a = { .pid = 10 }, b = { .pid = 20 };
+    cabeza.sig = &a.nodo;
+    a.nodo.sig = &b.nodo;
+    b.nodo.sig = &cabeza;
+    for (struct lista *p = cabeza.sig; p != &cabeza; p = p->sig)
+        printf("%d\n", ficha(p)->pid);
+    return 0;
+}
+```
+
+```text
+10
+20
+```
+
+The link does not point to the record, but to the `nodo` inside it. To reach the start of the record, the distance at which `nodo` lies is **subtracted**. In Linux, that sum is the `container_of` macro.
+
+A record can be in several lists at once: it only needs several nodes.
+
+
+</Explica>
+
+<Explica concepto="buscar-una-tarea">
+
+
+`kill(812, SIGTERM)` means finding task 812. Going through the whole list would be slow with thousands. Linux keeps the numbers in a **tree** in which each level looks at some bits of the number. With numbers up to 32768 it takes 3 steps of 6 bits.
+
+Numbers are handed out in order. On reaching the maximum it starts again, skipping those in use.
+
+
+
+</Explica>
+
+## Sleeping and waking
+
+<Explica concepto="estados-de-una-tarea">
+
+
+[[sistemas-operativos/estados-de-un-proceso|The usual three states]] are more in Linux. `ps` shows a letter:
+
+| Letter | In the kernel | What is happening |
+|---|---|---|
+| R | `TASK_RUNNING` | Running **or ready** |
+| S | `TASK_INTERRUPTIBLE` | Asleep; a signal wakes it |
+| D | `TASK_UNINTERRUPTIBLE` | Asleep; signals do **not** wake it |
+| T | `TASK_STOPPED` | Stopped, for example with Ctrl+Z |
+| Z | `EXIT_ZOMBIE` | It has ended and its parent has not called `wait` |
+
+"Running" and "ready" have the same value: the difference is whether some processor has it as `current`.
+
+State D is used for short waits that cannot be left half done, such as reading a disk block. If the disk does not answer, the task stays in D and **not even `kill -9` removes it**: the signal stays pending until it wakes. That is why, in many waits, Linux uses a variant, `TASK_KILLABLE`: only signals that kill wake it.
+
+
+</Explica>
+
+<Explica concepto="dormir-bien">
+
+
+A task that waits signs up in a **wait queue** and calls the scheduler. The order matters:
+
+```c
+for (;;) {
+    prepare_to_wait(&cola, &yo, TASK_INTERRUPTIBLE);
+    if (hay_datos)
+        break;
+    schedule();
+}
+finish_wait(&cola, &yo);
+```
+
+`prepare_to_wait` signs it up in the queue and **changes its state**. Then it checks the condition. Only if it does not hold does `schedule` give up the processor.
+
+If it checked first and signed up later, the notice could arrive **right in between**: nobody would hear it, and it would sleep for ever. With this order, if it arrives in between, the notice sets its state back to ready and `schedule` does not leave it asleep.
+
+The loop checks again because someone else may have taken the data.
+
+
+</Explica>
+
+<Explica concepto="cuando-se-cambia">
+
+
+There are two ways of leaving the processor:
+
+- **Of its own will**: the task cannot go on and calls `schedule`, as above.
+- **By force**: the clock or a wake-up decides that it is another's turn. The switch is not made at that instant. The task is marked with "a switch is due" (`need_resched`), and the switch is made on leaving the kernel or at a safe point inside it.
+
+`/proc/PID/status` counts them separately: `voluntary_ctxt_switches` and `nonvoluntary_ctxt_switches`. Many voluntary ones belong to a task that waits often. Many forced ones, to one that computes and competes for the processor.
+
+
+</Explica>
+
+## The switch
+
+<Explica concepto="cambio-paso-a-paso">
+
+
+The switch from task A to task B is always made **inside the kernel**. Program A's registers are already safe on its kernel stack, since it entered. Two things are left:
+
+1. **Switching the memory**: putting B's page table in `cr3`. If they share `mm`, there is no need.
+2. **Switching the stack and the registers**:
+   - save on A's stack the registers C code expects to keep: `rbp`, `rbx` and `r12` to `r15`;
+   - save `rsp` in A's record and **load the `rsp` from B's record**;
+   - take B's six registers off its stack;
+   - return with `ret`.
+
+That `ret` uses B's stack, so it returns to where B left off. For A, the function that made the switch does not end until someone gives it the processor back.
+
+Only six are saved because it is a normal function call: whoever called it has already saved the others, if it wanted them.
+
+
+</Explica>
+
+<Explica concepto="primera-vez-de-una-tarea">
+
+
+A newly created task has never left the processor. So what is on its stack? What `fork` has **set up by hand**, to make it look as if it had:
+
+- a copy of the parent's saved registers, with `rax` set to **0**;
+- below it, a return address that leads to the kernel's exit code.
+
+The first switch to it "returns" there, restores the registers and shows up in the program. That is why the child sees `fork` return 0 and goes on from the same line as the parent.
+
+
+</Explica>
+
+<Explica concepto="tareas-sin-memoria">
+
+
+A kernel thread only uses kernel memory, which is the same in all page tables. Its `mm` is `NULL`. When its turn comes, the kernel **does not switch the table**: it stays on the previous task's, on loan.
+
+This saves the most expensive step twice, if the same task then comes back.
+
+
+</Explica>
+
+<Explica concepto="lo-que-cuesta-cambiar">
+
+
+A switch has two costs:
+
+- **Direct**: the code that makes it, around 1 µs.
+- **Indirect**: the new task finds the caches and the TLB full of someone else's things. Its first accesses are slow.
+
+The indirect one is usually larger. Switching between threads of the same process is cheaper, because the page table and the TLB are still valid.
+
+**Example.** 5000 switches per second, with 1.2 µs direct and 4 µs indirect: 26 ms per second, 2.6% of the processor.
+
+
+
+</Explica>
+
+## Practice
+
+The exercises in this topic go through lists, follow states and redo context switches. It is closely related to topics 6 and 7 of Operating Systems.

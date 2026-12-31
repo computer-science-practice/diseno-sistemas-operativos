@@ -1,0 +1,7 @@
+nombre: { es: "Cambio voluntario y forzado", en: "Voluntary and forced switch" }
+tipo: regla
+definicion:
+  es: "Voluntario: la tarea llama a `schedule`. Forzado: se marca `need_resched` y se cambia al salir del núcleo."
+  en: "Voluntary: the task calls `schedule`. Forced: `need_resched` is marked and the switch is made on leaving the kernel."
+alias: { es: ["need_resched"], en: ["need_resched"] }
+relacionados: [cambio-paso-a-paso, dormir-bien]

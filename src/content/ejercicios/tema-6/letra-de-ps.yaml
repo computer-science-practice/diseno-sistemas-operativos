@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- estados-de-una-tarea
+enunciado:
+  es: ¿Qué letra enseña `ps` para cada tarea?
+  en: Which letter does `ps` show for each task?
+columnas:
+- es: Tarea
+  en: Task
+- es: Letra
+  en: Letter
+filas:
+- - es: Calcula sin parar
+    en: Computing nonstop
+  - ?R
+- - es: Espera a que se pulse una tecla
+    en: Waiting for a key press
+  - ?S
+- - es: Se ha pulsado Ctrl+Z
+    en: Ctrl+Z was pressed
+  - ?T
+- - es: Ha acabado y su padre no ha hecho `wait`
+    en: It has ended and its parent has not called `wait`
+  - ?Z
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: La lista también es R.
+  en: Ready is also R.
+explicacion:
+  es: Ver [[estados-de-una-tarea]].
+  en: See [[estados-de-una-tarea]].

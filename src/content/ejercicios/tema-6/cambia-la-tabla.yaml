@@ -1,0 +1,38 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- tareas-sin-memoria
+- cambio-paso-a-paso
+enunciado:
+  es: P1 y P2 son procesos; H1 y H2, hilos de P1, y K, un hilo del núcleo. Escribe 1 si hay que cambiar
+    la tabla de páginas y 0 si no.
+  en: P1 and P2 are processes; H1 and H2, threads of P1, and K, a kernel thread. Write 1 if the page table
+    must be changed and 0 if not.
+columnas:
+- es: Cambio
+  en: Switch
+- es: ¿Cambia?
+  en: Changed?
+filas:
+- - es: De P2 a H1
+    en: From P2 to H1
+  - ?1
+- - es: De H1 a H2
+    en: From H1 to H2
+  - ?0
+- - es: De H2 a K
+    en: From H2 to K
+  - ?0
+- - es: De K a H1, justo después
+    en: From K to H1, right after
+  - ?0
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: K usa la tabla que haya.
+  en: K uses whatever table is there.
+explicacion:
+  es: K se ha quedado con la de P1, que es la de H1. Ver [[tareas-sin-memoria]].
+  en: K has kept P1's, which is H1's. See [[tareas-sin-memoria]].

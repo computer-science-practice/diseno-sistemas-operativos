@@ -1,0 +1,47 @@
+tipo: test
+dificultad: alta
+conceptos:
+- dormir-bien
+enunciado:
+  es: Tres tareas duermen en la cola y llega **un** dato. El aviso las despierta a las tres. ¿Qué va en
+    el hueco para que cada una espere bien?
+  en: Three tasks sleep in the queue and **one** piece of data arrives. The notice wakes all three. What
+    goes in the gap so that each waits properly?
+figura:
+  codigo:
+    es: "for (;;) {\n    prepare_to_wait(&cola, &yo, TASK_INTERRUPTIBLE);\n    ____\n    schedule();\n\
+      }\nfinish_wait(&cola, &yo);"
+    en: "for (;;) {\n    prepare_to_wait(&cola, &yo, TASK_INTERRUPTIBLE);\n    ____\n    schedule();\n\
+      }\nfinish_wait(&cola, &yo);"
+opciones:
+- texto:
+    es: '`continue;`'
+    en: '`continue;`'
+  porque:
+    es: 'No dormiría nunca: gastaría el procesador.'
+    en: 'It would never sleep: it would waste the processor.'
+- texto:
+    es: '`break;`'
+    en: '`break;`'
+  porque:
+    es: Saldrían las tres, y no hay tres datos.
+    en: All three would leave, and there are not three pieces of data.
+- texto:
+    es: '`if (coge_dato(&d)) break;`'
+    en: '`if (coge_dato(&d)) break;`'
+  correcta: true
+  porque:
+    es: Solo una lo consigue; las otras vuelven a dormir.
+    en: Only one gets it; the others go back to sleep.
+- texto:
+    es: '`if (me_han_despertado) break;`'
+    en: '`if (me_han_despertado) break;`'
+  porque:
+    es: Que la despierten no quiere decir que haya datos.
+    en: Being woken does not mean that there is data.
+pistas:
+- es: ¿Qué hacen las dos que llegan tarde?
+  en: What do the two that arrive late do?
+explicacion:
+  es: Ver [[dormir-bien]].
+  en: See [[dormir-bien]].

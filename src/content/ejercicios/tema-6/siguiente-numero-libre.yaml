@@ -1,0 +1,26 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- buscar-una-tarea
+enunciado:
+  es: Este programa imita cómo se dan los números de tarea, con un máximo de 8. ¿Qué escribe?
+  en: This program imitates how task numbers are given out, with a maximum of 8. What does it write?
+salida: '6 7 2 3 5 -11 '
+figura:
+  codigo:
+    es: "int usado[8] = {1, 1, 0, 0, 1, 0, 0, 0};\nint ultimo = 5;\n\nint nuevo(void) {\n    for (int\
+      \ i = 1; i <= 8; i++) {\n        int n = (ultimo + i) % 8;\n        if (!usado[n]) {\n         \
+      \   usado[n] = 1;\n            ultimo = n;\n            return n;\n        }\n    }\n    return\
+      \ -11;\n}\n\nint main(void) {\n    for (int i = 0; i < 6; i++)\n        printf(\"%d \", nuevo());\n\
+      \    printf(\"\\n\");\n    return 0;\n}"
+    en: "int usado[8] = {1, 1, 0, 0, 1, 0, 0, 0};\nint ultimo = 5;\n\nint nuevo(void) {\n    for (int\
+      \ i = 1; i <= 8; i++) {\n        int n = (ultimo + i) % 8;\n        if (!usado[n]) {\n         \
+      \   usado[n] = 1;\n            ultimo = n;\n            return n;\n        }\n    }\n    return\
+      \ -11;\n}\n\nint main(void) {\n    for (int i = 0; i < 6; i++)\n        printf(\"%d \", nuevo());\n\
+      \    printf(\"\\n\");\n    return 0;\n}"
+pistas:
+- es: Sigue desde el último que se dio y da la vuelta.
+  en: It goes on from the last one given and wraps round.
+explicacion:
+  es: 6, 7, 2, 3, 5 y ya no queda ninguno. Ver [[buscar-una-tarea]].
+  en: 6, 7, 2, 3, 5 and none is left. See [[buscar-una-tarea]].

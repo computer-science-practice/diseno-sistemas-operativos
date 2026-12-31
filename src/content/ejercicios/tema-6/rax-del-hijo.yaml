@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- primera-vez-de-una-tarea
+enunciado:
+  es: ¿Cómo consigue Linux que `fork` devuelva 0 en el hijo?
+  en: How does Linux make `fork` return 0 in the child?
+opciones:
+- texto:
+    es: Pone a 0 el `rax` guardado en su pila
+    en: It sets the `rax` saved on its stack to 0
+  correcta: true
+  porque:
+    es: Se carga al volver.
+    en: It is loaded on return.
+- texto:
+    es: La biblioteca de C mira quién es
+    en: The C library checks who it is
+  porque:
+    es: Recibe ya el 0.
+    en: It already receives the 0.
+- texto:
+    es: El hijo pregunta su número y lo resta
+    en: The child asks its number and subtracts it
+  porque:
+    es: No hace nada especial.
+    en: It does nothing special.
+- texto:
+    es: Ejecuta `fork` dos veces
+    en: It runs `fork` twice
+  porque:
+    es: Solo se ejecuta una.
+    en: It only runs once.
+pistas:
+- es: ¿En qué registro vuelve el resultado?
+  en: Which register does the result come back in?
+explicacion:
+  es: Ver [[primera-vez-de-una-tarea]].
+  en: See [[primera-vez-de-una-tarea]].

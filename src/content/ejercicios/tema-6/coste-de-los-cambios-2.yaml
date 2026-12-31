@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- lo-que-cuesta-cambiar
+enunciado:
+  es: Un procesador hace 12000 cambios por segundo. Cada uno cuesta 1 µs directos y 4 µs indirectos. ¿Qué
+    porcentaje del tiempo se va en ellos?
+  en: A processor makes 12000 switches per second. Each costs 1 µs direct and 4 µs indirect. What percentage
+    of the time goes on them?
+casillas:
+- respuesta: 6
+pistas:
+- es: Un segundo son 1.000.000 µs.
+  en: A second is 1,000,000 µs.
+explicacion:
+  es: 12000 · 5 µs. Ver [[lo-que-cuesta-cambiar]].
+  en: 12000 · 5 µs. See [[lo-que-cuesta-cambiar]].

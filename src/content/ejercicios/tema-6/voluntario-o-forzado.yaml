@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- cuando-se-cambia
+enunciado:
+  es: Escribe V si el cambio es voluntario y F si es forzado.
+  en: Write V if the switch is voluntary and F if it is forced.
+columnas:
+- es: Por qué
+  en: Why
+- es: ¿V o F?
+  en: V or F?
+filas:
+- - es: Lee del teclado y no hay nada
+    en: It reads from the keyboard and there is nothing
+  - ?V
+- - es: Se le acaba el turno
+    en: Its turn runs out
+  - ?F
+- - es: Llama a `sleep(1)`
+    en: It calls `sleep(1)`
+  - ?V
+- - es: Despierta otra más urgente
+    en: A more urgent one wakes up
+  - ?F
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: ¿Podía seguir?
+  en: Could it have gone on?
+explicacion:
+  es: Ver [[cuando-se-cambia]].
+  en: See [[cuando-se-cambia]].

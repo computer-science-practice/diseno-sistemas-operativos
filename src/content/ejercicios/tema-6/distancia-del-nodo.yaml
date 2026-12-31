@@ -1,0 +1,22 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- listas-del-nucleo
+enunciado:
+  es: ¿A cuántos bytes del principio está cada campo?
+  en: How many bytes from the start is each field?
+salida: 4 8
+figura:
+  codigo:
+    es: "struct lista { struct lista *sig, *ant; };\n\nstruct tarea {\n    int pid;\n    int estado;\n\
+      \    struct lista nodo;\n};\n\nint main(void) {\n    printf(\"%zu %zu\\n\", offsetof(struct tarea,\
+      \ estado), offsetof(struct tarea, nodo));\n    return 0;\n}"
+    en: "struct lista { struct lista *sig, *ant; };\n\nstruct tarea {\n    int pid;\n    int estado;\n\
+      \    struct lista nodo;\n};\n\nint main(void) {\n    printf(\"%zu %zu\\n\", offsetof(struct tarea,\
+      \ estado), offsetof(struct tarea, nodo));\n    return 0;\n}"
+pistas:
+- es: Un `int` ocupa 4 bytes.
+  en: An `int` takes 4 bytes.
+explicacion:
+  es: 'Delante de `nodo` hay dos `int`: 8 bytes. Ver [[listas-del-nucleo]].'
+  en: 'There are two `int` before `nodo`: 8 bytes. See [[listas-del-nucleo]].'

@@ -1,0 +1,7 @@
+nombre: { es: "pid y tgid", en: "pid and tgid" }
+tipo: regla
+definicion:
+  es: "Cada hilo es una tarea con su `pid`. El `tgid` es el del proceso y es lo que devuelve `getpid`. Los hilos comparten `mm` y `files`."
+  en: "Each thread is a task with its own `pid`. The `tgid` is the process's and is what `getpid` returns. Threads share `mm` and `files`."
+alias: { es: ["tgid"], en: ["tgid"] }
+relacionados: [descriptor-de-tarea]

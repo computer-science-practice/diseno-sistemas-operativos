@@ -1,0 +1,6 @@
+nombre: { es: "Buscar una tarea por su número", en: "Finding a task by its number" }
+tipo: metodo
+definicion:
+  es: "Un árbol en el que cada nivel mira unos bits del número. Los números se dan por orden y se da la vuelta."
+  en: "A tree in which each level looks at some bits of the number. Numbers are given in order and wrap round."
+relacionados: [listas-del-nucleo]

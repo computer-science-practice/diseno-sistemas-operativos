@@ -1,0 +1,45 @@
+tipo: test
+dificultad: media
+conceptos:
+- dormir-bien
+enunciado:
+  es: ¿Qué va en el hueco para no perder el aviso?
+  en: What goes in the gap so as not to miss the notice?
+figura:
+  codigo:
+    es: "for (;;) {\n    ____\n    if (hay_datos)\n        break;\n    schedule();\n}\nfinish_wait(&cola,\
+      \ &yo);"
+    en: "for (;;) {\n    ____\n    if (hay_datos)\n        break;\n    schedule();\n}\nfinish_wait(&cola,\
+      \ &yo);"
+opciones:
+- texto:
+    es: '`prepare_to_wait(&cola, &yo, TASK_INTERRUPTIBLE);`'
+    en: '`prepare_to_wait(&cola, &yo, TASK_INTERRUPTIBLE);`'
+  correcta: true
+  porque:
+    es: Se apunta antes de mirar.
+    en: It signs up before checking.
+- texto:
+    es: '`finish_wait(&cola, &yo);`'
+    en: '`finish_wait(&cola, &yo);`'
+  porque:
+    es: Eso la borra de la cola.
+    en: That takes it off the queue.
+- texto:
+    es: '`schedule_timeout(TASK_INTERRUPTIBLE);`'
+    en: '`schedule_timeout(TASK_INTERRUPTIBLE);`'
+  porque:
+    es: Cedería el procesador sin apuntarse.
+    en: It would give up the processor without signing up.
+- texto:
+    es: '`wake_up(&cola);`'
+    en: '`wake_up(&cola);`'
+  porque:
+    es: Eso despierta a otras.
+    en: That wakes others.
+pistas:
+- es: Primero apuntarse, luego mirar.
+  en: Sign up first, then check.
+explicacion:
+  es: Ver [[dormir-bien]].
+  en: See [[dormir-bien]].

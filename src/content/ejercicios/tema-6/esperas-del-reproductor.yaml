@@ -1,0 +1,25 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- cuando-se-cambia
+enunciado:
+  es: El reproductor necesita datos 50 veces por segundo, y cada vez duerme hasta que llegan. Además,
+    el reloj le quita el procesador 3 veces por segundo. ¿Cuántos cambios de cada tipo suma en un minuto?
+  en: The player needs data 50 times per second, and each time it sleeps until it arrives. Also, the clock
+    takes the processor from it 3 times per second. How many switches of each type does it add up in a
+    minute?
+casillas:
+- nombre:
+    es: Voluntarios
+    en: Voluntary
+  respuesta: 3000
+- nombre:
+    es: Forzados
+    en: Forced
+  respuesta: 180
+pistas:
+- es: Dormir es cosa suya.
+  en: Sleeping is its own doing.
+explicacion:
+  es: 50 · 60 y 3 · 60. Ver [[cuando-se-cambia]].
+  en: 50 · 60 and 3 · 60. See [[cuando-se-cambia]].

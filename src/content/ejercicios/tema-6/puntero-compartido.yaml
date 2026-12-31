@@ -1,0 +1,26 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- tarea-hilo-y-proceso
+enunciado:
+  es: Este programa imita las fichas de tres tareas. ¿Qué escribe?
+  en: This program imitates the records of three tasks. What does it write?
+salida: 4 8
+figura:
+  codigo:
+    es: "struct archivos {\n    int abiertos;\n};\n\nstruct tarea {\n    int pid, tgid;\n    struct archivos\
+      \ *files;\n};\n\nint main(void) {\n    struct archivos a = {3}, copia = a;\n    struct tarea p =\
+      \ {10, 10, &a};\n    struct tarea hilo = {11, 10, p.files};\n    struct tarea hijo = {12, 12, &copia};\n\
+      \    hilo.files->abiertos++;\n    hijo.files->abiertos += 5;\n    printf(\"%d %d\\n\", p.files->abiertos,\
+      \ hijo.files->abiertos);\n    return 0;\n}"
+    en: "struct archivos {\n    int abiertos;\n};\n\nstruct tarea {\n    int pid, tgid;\n    struct archivos\
+      \ *files;\n};\n\nint main(void) {\n    struct archivos a = {3}, copia = a;\n    struct tarea p =\
+      \ {10, 10, &a};\n    struct tarea hilo = {11, 10, p.files};\n    struct tarea hijo = {12, 12, &copia};\n\
+      \    hilo.files->abiertos++;\n    hijo.files->abiertos += 5;\n    printf(\"%d %d\\n\", p.files->abiertos,\
+      \ hijo.files->abiertos);\n    return 0;\n}"
+pistas:
+- es: El hilo usa la misma estructura; el hijo, una copia.
+  en: The thread uses the same structure; the child, a copy.
+explicacion:
+  es: 'Lo que abre el hilo lo ve el proceso: 4. El hijo parte de 3: 8. Ver [[tarea-hilo-y-proceso]].'
+  en: 'What the thread opens is seen by the process: 4. The child starts from 3: 8. See [[tarea-hilo-y-proceso]].'

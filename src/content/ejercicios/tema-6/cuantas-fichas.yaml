@@ -1,0 +1,25 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- tarea-hilo-y-proceso
+- descriptor-de-tarea
+enunciado:
+  es: Hay 30 procesos de un solo hilo, 4 procesos con 25 hilos cada uno (contando el principal) y 66 hilos
+    del núcleo. ¿Cuántas `task_struct` hay? ¿Cuántas tienen `mm` igual a `NULL`?
+  en: There are 30 single-threaded processes, 4 processes with 25 threads each (counting the main one)
+    and 66 kernel threads. How many `task_struct` are there? How many have `mm` equal to `NULL`?
+casillas:
+- nombre:
+    es: Fichas
+    en: Records
+  respuesta: 196
+- nombre:
+    es: Sin `mm`
+    en: Without `mm`
+  respuesta: 66
+pistas:
+- es: Una por hilo, también los del núcleo.
+  en: One per thread, kernel ones included.
+explicacion:
+  es: 30 + 4 · 25 + 66 = 196. Ver [[tarea-hilo-y-proceso]].
+  en: 30 + 4 · 25 + 66 = 196. See [[tarea-hilo-y-proceso]].

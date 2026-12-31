@@ -1,0 +1,6 @@
+nombre: { es: "Coste de un cambio", en: "Cost of a switch" }
+tipo: regla
+definicion:
+  es: "Directo (el código) e indirecto (cachés y TLB frías), que suele ser mayor."
+  en: "Direct (the code) and indirect (cold caches and TLB), which is usually larger."
+relacionados: [cambio-paso-a-paso]

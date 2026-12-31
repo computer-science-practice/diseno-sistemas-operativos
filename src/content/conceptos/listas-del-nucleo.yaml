@@ -1,0 +1,7 @@
+nombre: { es: "Listas y container_of", en: "Lists and container_of" }
+tipo: metodo
+definicion:
+  es: "El enlace va dentro de cada estructura. `container_of` resta su distancia para llegar al principio."
+  en: "The link goes inside each structure. `container_of` subtracts its distance to reach the start."
+alias: { es: ["container_of"], en: ["container_of"] }
+relacionados: [descriptor-de-tarea]

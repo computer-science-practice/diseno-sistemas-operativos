@@ -1,0 +1,28 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- buscar-una-tarea
+enunciado:
+  es: Un árbol de 3 niveles busca la tarea 5000. En cada nivel usa 6 bits, empezando por los de más peso.
+    ¿Qué casilla elige en cada uno?
+  en: A 3-level tree looks for task 5000. At each level it uses 6 bits, starting from the highest ones.
+    Which slot does it pick at each?
+casillas:
+- nombre:
+    es: Primer nivel
+    en: First level
+  respuesta: 1
+- nombre:
+    es: Segundo
+    en: Second
+  respuesta: 14
+- nombre:
+    es: Tercero
+    en: Third
+  respuesta: 8
+pistas:
+- es: Divide entre 64 y quédate con los restos.
+  en: Divide by 64 and keep the remainders.
+explicacion:
+  es: 5000 = 1 · 4096 + 14 · 64 + 8. Ver [[buscar-una-tarea]].
+  en: 5000 = 1 · 4096 + 14 · 64 + 8. See [[buscar-una-tarea]].

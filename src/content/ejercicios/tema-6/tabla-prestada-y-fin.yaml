@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tareas-sin-memoria
+enunciado:
+  es: Un hilo del núcleo usa prestada la tabla del proceso P, y P acaba en otro procesador. ¿Qué tiene
+    que hacer el núcleo?
+  en: A kernel thread is using process P's table on loan, and P ends on another processor. What must the
+    kernel do?
+opciones:
+- texto:
+    es: Pasar el hilo del núcleo al modo usuario
+    en: Move the kernel thread to user mode
+  porque:
+    es: No tiene programa.
+    en: It has no program.
+- texto:
+    es: Parar el hilo del núcleo, que ya no tiene memoria
+    en: Stop the kernel thread, which has no memory left
+  porque:
+    es: Usa la memoria del núcleo.
+    en: It uses kernel memory.
+- texto:
+    es: No liberar la tabla hasta que el hilo deje de usarla
+    en: Not free the table until the thread stops using it
+  correcta: true
+  porque:
+    es: Por eso lleva una cuenta de usos.
+    en: That is why it keeps a use count.
+- texto:
+    es: 'Nada: la tabla se puede borrar aunque esté en uso'
+    en: 'Nothing: the table can be deleted while in use'
+  porque:
+    es: El procesador la sigue leyendo.
+    en: The processor keeps reading it.
+pistas:
+- es: ¿Qué lee el procesador en cada acceso?
+  en: What does the processor read on every access?
+explicacion:
+  es: Ver [[tareas-sin-memoria]].
+  en: See [[tareas-sin-memoria]].

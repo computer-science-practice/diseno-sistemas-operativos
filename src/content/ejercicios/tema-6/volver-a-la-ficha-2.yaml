@@ -1,0 +1,17 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- listas-del-nucleo
+enunciado:
+  es: 'Una estructura tiene estos campos: `int pid; struct lista nodo; char nombre[16];`. Un enlace de
+    la lista apunta a la dirección 0x7108, que es su `nodo`. ¿Dónde empieza la estructura? En hexadecimal.'
+  en: 'A structure has these fields: `int pid; struct lista nodo; char nombre[16];`. A list link points
+    to address 0x7108, which is its `nodo`. Where does the structure start? In hexadecimal.'
+base: 16
+solucion: '7100'
+pistas:
+- es: Cuenta los bytes que hay delante de `nodo`. Los punteros van en direcciones múltiplo de 8.
+  en: Count the bytes before `nodo`. Pointers go at addresses that are multiples of 8.
+explicacion:
+  es: '`nodo` está a 8 bytes: 0x7108 − 0x8. Ver [[listas-del-nucleo]].'
+  en: '`nodo` is 8 bytes in: 0x7108 − 0x8. See [[listas-del-nucleo]].'

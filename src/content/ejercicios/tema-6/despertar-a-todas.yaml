@@ -1,0 +1,32 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- dormir-bien
+enunciado:
+  es: Este programa imita a tres tareas dormidas a las que se despierta a la vez, con dos datos. ¿Qué
+    escribe?
+  en: This program imitates three sleeping tasks woken at once, with two pieces of data. What does it
+    write?
+salida: '2: si
+
+  0: si
+
+  1: no'
+figura:
+  codigo:
+    es: "int datos = 0;\nint dormida[3] = {1, 1, 1};\n\nvoid despierta(void) {\n    for (int i = 0; i\
+      \ < 3; i++)\n        dormida[i] = 0;\n}\n\nvoid sigue(int i) {\n    if (dormida[i])\n        return;\n\
+      \    if (datos > 0) {\n        datos--;\n        printf(\"%d: si\\n\", i);\n    } else {\n     \
+      \   dormida[i] = 1;\n        printf(\"%d: no\\n\", i);\n    }\n}\n\nint main(void) {\n    datos\
+      \ = 2;\n    despierta();\n    sigue(2);\n    sigue(0);\n    sigue(1);\n    return 0;\n}"
+    en: "int datos = 0;\nint dormida[3] = {1, 1, 1};\n\nvoid despierta(void) {\n    for (int i = 0; i\
+      \ < 3; i++)\n        dormida[i] = 0;\n}\n\nvoid sigue(int i) {\n    if (dormida[i])\n        return;\n\
+      \    if (datos > 0) {\n        datos--;\n        printf(\"%d: si\\n\", i);\n    } else {\n     \
+      \   dormida[i] = 1;\n        printf(\"%d: no\\n\", i);\n    }\n}\n\nint main(void) {\n    datos\
+      \ = 2;\n    despierta();\n    sigue(2);\n    sigue(0);\n    sigue(1);\n    return 0;\n}"
+pistas:
+- es: Siguen en el orden en que les toca el procesador.
+  en: They go on in the order in which they get the processor.
+explicacion:
+  es: La 2 y la 0 cogen un dato; la 1 vuelve a dormir. Ver [[dormir-bien]].
+  en: 2 and 0 take a piece of data; 1 goes back to sleep. See [[dormir-bien]].

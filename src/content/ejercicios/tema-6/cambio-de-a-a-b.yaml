@@ -1,0 +1,26 @@
+tipo: ordenar
+dificultad: baja
+conceptos:
+- cambio-paso-a-paso
+enunciado:
+  es: Ordena el cambio de la tarea A a la B, de procesos distintos.
+  en: Put the switch from task A to task B, of different processes, in order.
+pasos:
+- es: Poner la tabla de páginas de B
+  en: Set B's page table
+- es: Guardar los seis registros en la pila de A
+  en: Save the six registers on A's stack
+- es: Guardar el `rsp` de A en su ficha
+  en: Save A's `rsp` in its record
+- es: Cargar el `rsp` de la ficha de B
+  en: Load the `rsp` from B's record
+- es: Sacar los seis registros de la pila de B
+  en: Take the six registers off B's stack
+- es: '`ret`, adonde B se quedó'
+  en: '`ret`, to where B left off'
+pistas:
+- es: Lo de A se guarda antes de tocar `rsp`.
+  en: A's things are saved before touching `rsp`.
+explicacion:
+  es: Ver [[cambio-paso-a-paso]].
+  en: See [[cambio-paso-a-paso]].

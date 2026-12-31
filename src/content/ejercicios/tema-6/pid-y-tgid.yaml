@@ -1,0 +1,32 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- tarea-hilo-y-proceso
+enunciado:
+  es: El proceso 900 crea un hilo, que recibe el número 901. ¿Qué devuelven en cada uno?
+  en: Process 900 creates a thread, which gets number 901. What do they return in each?
+columnas:
+- es: Hilo
+  en: Thread
+- '`getpid()`'
+- '`gettid()`'
+filas:
+- - es: Principal
+    en: Main
+  - ?900
+  - ?900
+- - es: Nuevo
+    en: New
+  - ?900
+  - ?901
+casillas:
+- texto
+- valor
+- valor
+titulos: true
+pistas:
+- es: '`getpid` da el `tgid`.'
+  en: '`getpid` gives the `tgid`.'
+explicacion:
+  es: Ver [[tarea-hilo-y-proceso]].
+  en: See [[tarea-hilo-y-proceso]].

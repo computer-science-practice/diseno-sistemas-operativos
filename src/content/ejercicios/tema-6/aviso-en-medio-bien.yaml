@@ -1,0 +1,32 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- dormir-bien
+enunciado:
+  es: Ahora la tarea se apunta y cambia su estado antes de mirar. El aviso llega justo después de mirar.
+    ¿Qué escribe?
+  en: Now the task signs up and changes its state before checking. The notice arrives right after checking.
+    What does it write?
+salida: 'no duerme
+
+  2'
+figura:
+  codigo:
+    es: "enum { LISTA, DORMIDA } estado = LISTA;\nint datos = 0, apuntada = 0;\n\nvoid avisa(void) {\n\
+      \    datos = 1;\n    if (apuntada)\n        estado = LISTA;\n}\n\nint main(void) {\n    int vueltas\
+      \ = 0;\n    for (;;) {\n        vueltas++;\n        apuntada = 1;\n        estado = DORMIDA;\n \
+      \       int hay = datos;\n        if (vueltas == 1)\n            avisa();\n        if (hay)\n  \
+      \          break;\n        printf(estado == LISTA ? \"no duerme\\n\" : \"duerme\\n\");\n    }\n\
+      \    printf(\"%d\\n\", vueltas);\n    return 0;\n}"
+    en: "enum { LISTA, DORMIDA } estado = LISTA;\nint datos = 0, apuntada = 0;\n\nvoid avisa(void) {\n\
+      \    datos = 1;\n    if (apuntada)\n        estado = LISTA;\n}\n\nint main(void) {\n    int vueltas\
+      \ = 0;\n    for (;;) {\n        vueltas++;\n        apuntada = 1;\n        estado = DORMIDA;\n \
+      \       int hay = datos;\n        if (vueltas == 1)\n            avisa();\n        if (hay)\n  \
+      \          break;\n        printf(estado == LISTA ? \"no duerme\\n\" : \"duerme\\n\");\n    }\n\
+      \    printf(\"%d\\n\", vueltas);\n    return 0;\n}"
+pistas:
+- es: El aviso le devuelve el estado de lista.
+  en: The notice sets its state back to ready.
+explicacion:
+  es: '`schedule` la encuentra lista, y en la segunda vuelta ve los datos. Ver [[dormir-bien]].'
+  en: '`schedule` finds it ready, and on the second round it sees the data. See [[dormir-bien]].'

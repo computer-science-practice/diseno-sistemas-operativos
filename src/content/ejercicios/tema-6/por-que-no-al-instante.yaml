@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- cuando-se-cambia
+enunciado:
+  es: Una interrupción despierta a una tarea urgente. ¿Por qué no se cambia a ella dentro de la propia
+    interrupción?
+  en: An interrupt wakes an urgent task. Why is the switch not made inside the interrupt itself?
+opciones:
+- texto:
+    es: Hay que terminar de atenderla antes
+    en: It must first finish being served
+  correcta: true
+  porque:
+    es: Se marca, y se cambia al salir.
+    en: It is marked, and the switch is made on leaving.
+- texto:
+    es: El procesador no tiene bastantes registros
+    en: The processor does not have enough registers
+  porque:
+    es: No es por eso.
+    en: That is not why.
+- texto:
+    es: Solo puede cambiar el proceso 1
+    en: Only process 1 can switch
+  porque:
+    es: Cambia el núcleo.
+    en: The kernel does.
+- texto:
+    es: La tarea urgente aún no tiene ficha
+    en: The urgent task has no record yet
+  porque:
+    es: Existe desde que se creó.
+    en: It has had one since it was created.
+pistas:
+- es: ¿Qué pasaría con la interrupción a medias?
+  en: What would happen to the half-served interrupt?
+explicacion:
+  es: Ver [[cuando-se-cambia]].
+  en: See [[cuando-se-cambia]].

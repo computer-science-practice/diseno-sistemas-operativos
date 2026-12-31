@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- descriptor-de-tarea
+enunciado:
+  es: El programa `reproductor-de-la-emisora` sale en una lista del núcleo como `reproductor-de-`. ¿Por
+    qué?
+  en: The program `reproductor-de-la-emisora` appears in a kernel list as `reproductor-de-`. Why?
+opciones:
+- texto:
+    es: '`fork` acorta el nombre a la mitad'
+    en: '`fork` cuts the name in half'
+  porque:
+    es: Lo copia igual.
+    en: It copies it unchanged.
+- texto:
+    es: El guion corta el nombre en dos partes
+    en: The hyphen cuts the name in two
+  porque:
+    es: Hay guiones que sí salen.
+    en: There are hyphens that do show.
+- texto:
+    es: El disco no admite nombres más largos
+    en: The disk does not allow longer names
+  porque:
+    es: El archivo tiene el nombre entero.
+    en: The file has its full name.
+- texto:
+    es: El campo `comm` guarda 15 letras como mucho
+    en: The `comm` field stores 15 letters at most
+  correcta: true
+  porque:
+    es: Son 16 bytes, con el 0 del final.
+    en: It is 16 bytes, with the final 0.
+pistas:
+- es: Cuenta las letras.
+  en: Count the letters.
+explicacion:
+  es: Ver [[descriptor-de-tarea]].
+  en: See [[descriptor-de-tarea]].

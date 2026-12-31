@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- descriptor-de-tarea
+- cambio-paso-a-paso
+enunciado:
+  es: Una tarea lleva un segundo dormida. ¿Dónde están los registros de su programa?
+  en: A task has been asleep for a second. Where are its program's registers?
+opciones:
+- texto:
+    es: En el procesador
+    en: In the processor
+  porque:
+    es: Los usa otra.
+    en: Another is using them.
+- texto:
+    es: Se han perdido
+    en: They are lost
+  porque:
+    es: No podría seguir.
+    en: It could not go on.
+- texto:
+    es: En su pila del núcleo
+    en: On its kernel stack
+  correcta: true
+  porque:
+    es: Se guardaron al entrar.
+    en: They were saved on entry.
+- texto:
+    es: En el disco
+    en: On disk
+  porque:
+    es: No hace falta.
+    en: There is no need.
+pistas:
+- es: ¿Qué se hizo con ellos al entrar en el núcleo?
+  en: What was done with them on entering the kernel?
+explicacion:
+  es: Ver [[cambio-paso-a-paso]].
+  en: See [[cambio-paso-a-paso]].

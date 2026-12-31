@@ -1,0 +1,6 @@
+nombre: { es: "El cambio de contexto por dentro", en: "The context switch from the inside" }
+tipo: metodo
+definicion:
+  es: "Tabla de páginas (si cambia `mm`), guardar seis registros, cambiar `rsp`, sacar los seis de la otra pila y `ret`."
+  en: "Page table (if `mm` changes), save six registers, switch `rsp`, take the six off the other stack and `ret`."
+relacionados: [primera-vez-de-una-tarea, lo-que-cuesta-cambiar]

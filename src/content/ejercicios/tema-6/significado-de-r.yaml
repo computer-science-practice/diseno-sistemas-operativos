@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- estados-de-una-tarea
+enunciado:
+  es: Una tarea sale como R en `ps`. ¿Qué se sabe?
+  en: A task shows as R in `ps`. What is known?
+opciones:
+- texto:
+    es: Que está a punto de acabar
+    en: That it is about to end
+  porque:
+    es: No lo dice.
+    en: It does not say so.
+- texto:
+    es: Que está en ejecución o lista
+    en: That it is running or ready
+  correcta: true
+  porque:
+    es: Linux usa el mismo valor.
+    en: Linux uses the same value.
+- texto:
+    es: Que está leyendo un archivo
+    en: That it is reading a file
+  porque:
+    es: La R no es de *read*.
+    en: The R does not stand for "read".
+- texto:
+    es: Que está usando el procesador
+    en: That it is using the processor
+  porque:
+    es: Puede estar esperando turno.
+    en: It may be waiting its turn.
+pistas:
+- es: '`TASK_RUNNING` engaña un poco.'
+  en: '`TASK_RUNNING` is slightly misleading.'
+explicacion:
+  es: Ver [[estados-de-una-tarea]].
+  en: See [[estados-de-una-tarea]].

@@ -1,0 +1,28 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- dormir-bien
+enunciado:
+  es: Este programa imita a una tarea que mira la condición **antes** de apuntarse, con el aviso justo
+    en medio. ¿Qué escribe?
+  en: This program imitates a task that checks the condition **before** signing up, with the notice right
+    in between. What does it write?
+salida: 'duerme
+
+  1'
+figura:
+  codigo:
+    es: "enum { LISTA, DORMIDA } estado = LISTA;\nint datos = 0, apuntada = 0;\n\nvoid avisa(void) {\n\
+      \    datos = 1;\n    if (apuntada)\n        estado = LISTA;\n}\n\nint main(void) {\n    int hay\
+      \ = datos;\n    avisa();\n    apuntada = 1;\n    estado = DORMIDA;\n    if (!hay)\n        printf(estado\
+      \ == DORMIDA ? \"duerme\\n\" : \"sigue\\n\");\n    printf(\"%d\\n\", datos);\n    return 0;\n}"
+    en: "enum { LISTA, DORMIDA } estado = LISTA;\nint datos = 0, apuntada = 0;\n\nvoid avisa(void) {\n\
+      \    datos = 1;\n    if (apuntada)\n        estado = LISTA;\n}\n\nint main(void) {\n    int hay\
+      \ = datos;\n    avisa();\n    apuntada = 1;\n    estado = DORMIDA;\n    if (!hay)\n        printf(estado\
+      \ == DORMIDA ? \"duerme\\n\" : \"sigue\\n\");\n    printf(\"%d\\n\", datos);\n    return 0;\n}"
+pistas:
+- es: Cuando llega el aviso no hay nadie apuntado.
+  en: When the notice arrives nobody is signed up.
+explicacion:
+  es: 'Los datos están, pero se queda dormida: el aviso se ha perdido. Ver [[dormir-bien]].'
+  en: 'The data is there, but it stays asleep: the notice was lost. See [[dormir-bien]].'

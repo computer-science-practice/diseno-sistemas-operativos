@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- estados-de-una-tarea
+enunciado:
+  es: Un ordenador de 4 procesadores tiene 11 tareas en R, 230 en S y 2 en D. ¿Cuántas están en ejecución
+    y cuántas esperan el procesador?
+  en: A computer with 4 processors has 11 tasks in R, 230 in S and 2 in D. How many are running and how
+    many are waiting for the processor?
+casillas:
+- nombre:
+    es: En ejecución
+    en: Running
+  respuesta: 4
+- nombre:
+    es: Esperan
+    en: Waiting
+  respuesta: 7
+pistas:
+- es: R son las dos cosas.
+  en: R is both things.
+explicacion:
+  es: 4 usan los procesadores; 11 − 4 esperan. Ver [[estados-de-una-tarea]].
+  en: 4 use the processors; 11 − 4 wait. See [[estados-de-una-tarea]].

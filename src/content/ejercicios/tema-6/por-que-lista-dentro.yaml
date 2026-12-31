@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- listas-del-nucleo
+enunciado:
+  es: ¿Dónde están los punteros al siguiente y al anterior en las listas de Linux?
+  en: Where are the pointers to the next and previous in Linux lists?
+opciones:
+- texto:
+    es: En una tabla aparte
+    en: In a separate table
+  porque:
+    es: No hace falta reservar nada más.
+    en: Nothing else needs allocating.
+- texto:
+    es: Dentro de cada estructura
+    en: Inside each structure
+  correcta: true
+  porque:
+    es: En un campo, como `nodo`.
+    en: In a field, such as `nodo`.
+- texto:
+    es: En el disco
+    en: On disk
+  porque:
+    es: Son memoria del núcleo.
+    en: They are kernel memory.
+- texto:
+    es: En los registros
+    en: In the registers
+  porque:
+    es: No cabrían.
+    en: They would not fit.
+pistas:
+- es: Por eso hace falta `container_of`.
+  en: That is why `container_of` is needed.
+explicacion:
+  es: Ver [[listas-del-nucleo]].
+  en: See [[listas-del-nucleo]].

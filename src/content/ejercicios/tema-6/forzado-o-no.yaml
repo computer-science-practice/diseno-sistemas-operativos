@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- cuando-se-cambia
+enunciado:
+  es: Una tarea tiene 12 cambios voluntarios y 98.000 forzados. ¿Cómo es?
+  en: A task has 12 voluntary switches and 98,000 forced ones. What is it like?
+opciones:
+- texto:
+    es: Espera mucho al disco y a la red
+    en: It waits a lot for the disk and the network
+  porque:
+    es: Tendría muchos voluntarios.
+    en: It would have many voluntary ones.
+- texto:
+    es: Está casi siempre dormida
+    en: It is almost always asleep
+  porque:
+    es: No la podrían echar.
+    en: It could not be thrown out.
+- texto:
+    es: Es la única en marcha
+    en: It is the only one running
+  porque:
+    es: No habría a quién cambiar.
+    en: There would be nobody to switch to.
+- texto:
+    es: Calcula mucho y compite por el procesador
+    en: It computes a lot and competes for the processor
+  correcta: true
+  porque:
+    es: Casi nunca cede ella.
+    en: It hardly ever gives way itself.
+pistas:
+- es: ¿Quién decide en los forzados?
+  en: Who decides in the forced ones?
+explicacion:
+  es: Ver [[cuando-se-cambia]].
+  en: See [[cuando-se-cambia]].

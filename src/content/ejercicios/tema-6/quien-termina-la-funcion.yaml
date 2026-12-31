@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cambio-paso-a-paso
+enunciado:
+  es: La tarea A llama a `schedule()`, que cambia a B. ¿Cuándo vuelve esa llamada a `schedule()`?
+  en: Task A calls `schedule()`, which switches to B. When does that call to `schedule()` return?
+opciones:
+- texto:
+    es: Cuando otra tarea vuelva a cambiar a A
+    en: When another task switches back to A
+  correcta: true
+  porque:
+    es: Puede ser un segundo después.
+    en: It may be a second later.
+- texto:
+    es: Enseguida, y B sigue en otro procesador
+    en: At once, and B goes on in another processor
+  porque:
+    es: B usa este.
+    en: B uses this one.
+- texto:
+    es: 'Nunca: A empieza otra vez desde el principio'
+    en: 'Never: A starts again from the beginning'
+  porque:
+    es: Sigue donde estaba.
+    en: It goes on from where it was.
+- texto:
+    es: Cuando B termine del todo y acabe
+    en: When B finishes completely and ends
+  porque:
+    es: Basta con que B deje el procesador.
+    en: It is enough for B to leave the processor.
+pistas:
+- es: ¿De quién es la pila cuando se hace `ret`?
+  en: Whose stack is it when `ret` is run?
+explicacion:
+  es: Ver [[cambio-paso-a-paso]].
+  en: See [[cambio-paso-a-paso]].

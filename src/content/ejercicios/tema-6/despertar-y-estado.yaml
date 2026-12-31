@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- dormir-bien
+enunciado:
+  es: 'Una tarea hace, por este orden: mira que no hay datos, pone su estado a dormida, se apunta en la
+    cola y llama a `schedule`. ¿Cuándo se queda dormida para siempre?'
+  en: 'A task does, in this order: checks that there is no data, sets its state to asleep, signs up in
+    the queue and calls `schedule`. When does it sleep for ever?'
+opciones:
+- texto:
+    es: Si el único aviso llega después de mirar y antes de apuntarse
+    en: If the only notice arrives after checking and before signing up
+  correcta: true
+  porque:
+    es: 'No está en la cola: nadie la despierta.'
+    en: 'It is not in the queue: nobody wakes it.'
+- texto:
+    es: Si el aviso llega después de apuntarse, pero antes de `schedule`
+    en: If the notice arrives after signing up but before `schedule`
+  porque:
+    es: El aviso le devuelve el estado de lista.
+    en: The notice sets its state back to ready.
+- texto:
+    es: 'Nunca: `schedule` vuelve a mirar los datos por ella'
+    en: 'Never: `schedule` checks the data again for it'
+  porque:
+    es: '`schedule` no sabe qué espera.'
+    en: '`schedule` does not know what it waits for.'
+- texto:
+    es: 'Siempre: el orden correcto es mirar en último lugar'
+    en: 'Always: the right order is to check last of all'
+  porque:
+    es: Solo falla si el aviso cae en ese hueco.
+    en: It only fails if the notice falls in that gap.
+pistas:
+- es: Busca el momento en que nadie sabe que espera.
+  en: Look for the moment when nobody knows it is waiting.
+explicacion:
+  es: Ver [[dormir-bien]].
+  en: See [[dormir-bien]].

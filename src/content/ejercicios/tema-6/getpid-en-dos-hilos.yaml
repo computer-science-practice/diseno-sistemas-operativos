@@ -1,0 +1,22 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- tarea-hilo-y-proceso
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 1 1
+figura:
+  codigo:
+    es: "pid_t p;\n\nvoid *f(void *a) {\n    p = getpid();\n    return NULL;\n}\n\nint main(void) {\n\
+      \    pthread_t h;\n    pthread_create(&h, NULL, f, NULL);\n    pthread_join(h, NULL);\n    printf(\"\
+      %d %d\\n\", p == getpid(), gettid() == getpid());\n    return 0;\n}"
+    en: "pid_t p;\n\nvoid *f(void *a) {\n    p = getpid();\n    return NULL;\n}\n\nint main(void) {\n\
+      \    pthread_t h;\n    pthread_create(&h, NULL, f, NULL);\n    pthread_join(h, NULL);\n    printf(\"\
+      %d %d\\n\", p == getpid(), gettid() == getpid());\n    return 0;\n}"
+pistas:
+- es: Los dos hilos son del mismo proceso, y `main` es el principal.
+  en: Both threads are of the same process, and `main` is the main one.
+explicacion:
+  es: '`getpid` da el `tgid`, común; en el principal coincide con su `pid`. Ver [[tarea-hilo-y-proceso]].'
+  en: '`getpid` gives the `tgid`, shared; in the main one it matches its `pid`. See [[tarea-hilo-y-proceso]].'

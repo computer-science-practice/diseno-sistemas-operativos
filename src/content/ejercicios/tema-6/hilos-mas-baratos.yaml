@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- lo-que-cuesta-cambiar
+enunciado:
+  es: ¿Por qué cuesta menos cambiar entre dos hilos del mismo proceso?
+  en: Why does switching between two threads of the same process cost less?
+opciones:
+- texto:
+    es: Comparten también la pila y los registros
+    en: They also share the stack and the registers
+  porque:
+    es: Cada uno tiene los suyos.
+    en: Each has its own.
+- texto:
+    es: La TLB y la tabla de páginas siguen valiendo
+    en: The TLB and the page table are still valid
+  correcta: true
+  porque:
+    es: Tienen la misma memoria.
+    en: They have the same memory.
+- texto:
+    es: No hace falta entrar en el núcleo
+    en: There is no need to enter the kernel
+  porque:
+    es: Se cambia dentro de él.
+    en: The switch is made inside it.
+- texto:
+    es: Un hilo no tiene ficha
+    en: A thread has no record
+  porque:
+    es: Tiene su `task_struct`.
+    en: It has its `task_struct`.
+pistas:
+- es: ¿Qué es lo caro de cambiar?
+  en: What is expensive about switching?
+explicacion:
+  es: Ver [[lo-que-cuesta-cambiar]].
+  en: See [[lo-que-cuesta-cambiar]].

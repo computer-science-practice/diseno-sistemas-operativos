@@ -1,0 +1,6 @@
+nombre: { es: "La primera vez de una tarea", en: "A task's first time" }
+tipo: metodo
+definicion:
+  es: "`fork` prepara su pila como si hubiera dejado el procesador, con el `rax` guardado a 0."
+  en: "`fork` sets up its stack as if it had left the processor, with the saved `rax` at 0."
+relacionados: [cambio-paso-a-paso]

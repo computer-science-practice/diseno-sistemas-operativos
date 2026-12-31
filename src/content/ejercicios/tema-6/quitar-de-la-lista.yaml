@@ -1,0 +1,28 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- listas-del-nucleo
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '3
+
+  1'
+figura:
+  codigo:
+    es: "struct nodo {\n    int n;\n    struct nodo *sig, *ant;\n};\n\nvoid quita(struct nodo *p) {\n\
+      \    p->ant->sig = p->sig;\n    p->sig->ant = p->ant;\n}\n\nint main(void) {\n    struct nodo c\
+      \ = {0}, a = {1}, b = {2}, d = {3};\n    c.sig = &a; a.sig = &b; b.sig = &d; d.sig = &c;\n    d.ant\
+      \ = &b; b.ant = &a; a.ant = &c; c.ant = &d;\n    quita(&b);\n    for (struct nodo *p = c.ant; p\
+      \ != &c; p = p->ant)\n        printf(\"%d\\n\", p->n);\n    return 0;\n}"
+    en: "struct nodo {\n    int n;\n    struct nodo *sig, *ant;\n};\n\nvoid quita(struct nodo *p) {\n\
+      \    p->ant->sig = p->sig;\n    p->sig->ant = p->ant;\n}\n\nint main(void) {\n    struct nodo c\
+      \ = {0}, a = {1}, b = {2}, d = {3};\n    c.sig = &a; a.sig = &b; b.sig = &d; d.sig = &c;\n    d.ant\
+      \ = &b; b.ant = &a; a.ant = &c; c.ant = &d;\n    quita(&b);\n    for (struct nodo *p = c.ant; p\
+      \ != &c; p = p->ant)\n        printf(\"%d\\n\", p->n);\n    return 0;\n}"
+pistas:
+- es: Se recorre hacia atrás.
+  en: It is traversed backwards.
+explicacion:
+  es: Quedan 1 y 3, y se empieza por el último. Ver [[listas-del-nucleo]].
+  en: 1 and 3 are left, and it starts from the last. See [[listas-del-nucleo]].

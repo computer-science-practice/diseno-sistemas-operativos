@@ -1,0 +1,45 @@
+tipo: test
+dificultad: media
+conceptos:
+- listas-del-nucleo
+enunciado:
+  es: '`p` apunta al `nodo` de una `struct tarea`. ¿Qué va en el hueco?'
+  en: '`p` points to the `nodo` of a `struct tarea`. What goes in the gap?'
+figura:
+  codigo:
+    es: "struct lista { struct lista *sig, *ant; };\n\nstruct tarea {\n    int pid;\n    struct lista\
+      \ nodo;\n};\n\nstruct tarea *de(struct lista *p) {\n    return (struct tarea *) (____);\n}"
+    en: "struct lista { struct lista *sig, *ant; };\n\nstruct tarea {\n    int pid;\n    struct lista\
+      \ nodo;\n};\n\nstruct tarea *de(struct lista *p) {\n    return (struct tarea *) (____);\n}"
+opciones:
+- texto:
+    es: '`(char *) p + offsetof(struct tarea, nodo)`'
+    en: '`(char *) p + offsetof(struct tarea, nodo)`'
+  porque:
+    es: Iría hacia delante.
+    en: It would go forwards.
+- texto:
+    es: '`p - offsetof(struct tarea, nodo)`'
+    en: '`p - offsetof(struct tarea, nodo)`'
+  porque:
+    es: Restaría de 16 en 16 bytes.
+    en: It would subtract 16 bytes at a time.
+- texto:
+    es: '`(char *) p - offsetof(struct tarea, nodo)`'
+    en: '`(char *) p - offsetof(struct tarea, nodo)`'
+  correcta: true
+  porque:
+    es: Se retroceden los bytes que hay delante.
+    en: It goes back by the bytes that come before.
+- texto:
+    es: '`p->ant`'
+    en: '`p->ant`'
+  porque:
+    es: Es el nodo de otra tarea.
+    en: That is another task's node.
+pistas:
+- es: La resta tiene que ser en bytes.
+  en: The subtraction must be in bytes.
+explicacion:
+  es: Ver [[listas-del-nucleo]].
+  en: See [[listas-del-nucleo]].
