@@ -1,0 +1,14 @@
+/* Estilos propios de Diseño de Sistemas Operativos. */
+
+/* Paleta: el marrón de su logo (tono 36). Más claro en modo oscuro y más oscuro en modo claro, para que el texto de acento tenga contraste. Los grises son los de Starlight. */
+:root {
+	--sl-color-accent-low: hsl(36, 45%, 14%);
+	--sl-color-accent: hsl(36, 65%, 62%);
+	--sl-color-accent-high: hsl(37, 72%, 85%);
+}
+
+:root[data-theme='light'] {
+	--sl-color-accent-low: hsl(37, 65%, 89%);
+	--sl-color-accent: hsl(36, 75%, 29%);
+	--sl-color-accent-high: hsl(35, 72%, 16%);
+}
