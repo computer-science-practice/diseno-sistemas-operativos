@@ -1,0 +1,20 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- jiffies
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '2'
+figura:
+  codigo:
+    es: "int main(void) {\n    unsigned char t = 253;\n    for (int i = 0; i < 5; i++)\n        t++;\n\
+      \    printf(\"%d\\n\", t);\n    return 0;\n}"
+    en: "int main(void) {\n    unsigned char t = 253;\n    for (int i = 0; i < 5; i++)\n        t++;\n\
+      \    printf(\"%d\\n\", t);\n    return 0;\n}"
+pistas:
+- es: Un `unsigned char` va de 0 a 255.
+  en: An `unsigned char` goes from 0 to 255.
+explicacion:
+  es: 254, 255, 0, 1, 2. Ver [[jiffies]].
+  en: 254, 255, 0, 1, 2. See [[jiffies]].

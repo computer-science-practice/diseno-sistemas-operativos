@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- sin-ayuda-del-hardware
+enunciado:
+  es: Un procesador tiene dos niveles y temporizador, pero no protege la memoria. ¿Cómo podría un programa
+    saltarse los límites?
+  en: A processor has two levels and a timer, but does not protect memory. How could a program get round
+    the limits?
+opciones:
+- texto:
+    es: Escribiendo encima del código del núcleo
+    en: By writing over the kernel's code
+  correcta: true
+  porque:
+    es: El núcleo lo ejecutaría con todo su privilegio.
+    en: The kernel would run it with full privilege.
+- texto:
+    es: Con un bucle que no acabe nunca
+    en: With a loop that never ends
+  porque:
+    es: El temporizador lo corta.
+    en: The timer cuts it short.
+- texto:
+    es: Ejecutando `cli` directamente en el anillo 3
+    en: By running `cli` directly in ring 3
+  porque:
+    es: Los niveles lo impiden.
+    en: The levels prevent it.
+- texto:
+    es: 'No podría: con los niveles es suficiente'
+    en: 'It could not: the levels are enough'
+  porque:
+    es: Hacen falta las tres ayudas.
+    en: All three aids are needed.
+pistas:
+- es: ¿Dónde está el código del núcleo?
+  en: Where is the kernel's code?
+explicacion:
+  es: Ver [[sin-ayuda-del-hardware]].
+  en: See [[sin-ayuda-del-hardware]].

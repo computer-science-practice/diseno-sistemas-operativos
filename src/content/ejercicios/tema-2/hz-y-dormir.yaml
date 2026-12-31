@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- sin-tic
+- tic-y-hz
+enunciado:
+  es: En un núcleo con HZ = 100 y **sin** temporizadores de alta resolución, un programa pide dormir 1
+    ms. ¿Cuándo puede despertar?
+  en: On a kernel with HZ = 100 and **without** high-resolution timers, a program asks to sleep for 1
+    ms. When may it wake up?
+opciones:
+- texto:
+    es: Exactamente cuando pasa 1 ms
+    en: Exactly when 1 ms has gone by
+  porque:
+    es: No hay quien avise entonces.
+    en: Nothing gives notice then.
+- texto:
+    es: Con un tic, así que puede tardar 10 ms o más
+    en: On a tick, so it may take 10 ms or more
+  correcta: true
+  porque:
+    es: El núcleo solo mira los plazos en los tics.
+    en: The kernel only checks deadlines on ticks.
+- texto:
+    es: Antes de 1 ms, si hay poco trabajo
+    en: Before 1 ms, if there is little work
+  porque:
+    es: Dormir es siempre "al menos".
+    en: Sleeping is always "at least".
+- texto:
+    es: Nunca, porque 1 ms es menos que un tic
+    en: Never, because 1 ms is less than a tick
+  porque:
+    es: Se redondea hacia arriba.
+    en: It is rounded up.
+pistas:
+- es: ¿Cada cuánto se miran los plazos?
+  en: How often are deadlines checked?
+explicacion:
+  es: Ver [[sin-tic]].
+  en: See [[sin-tic]].

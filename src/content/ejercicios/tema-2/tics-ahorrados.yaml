@@ -1,0 +1,20 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- sin-tic
+- tic-y-hz
+enunciado:
+  es: Un portátil con HZ = 250 y un procesador está libre el 90 % del tiempo. Mientras está libre hay
+    20 avisos de verdad por segundo. ¿Cuántas interrupciones de reloj por segundo se ahorran al apagar
+    el tic cuando está libre?
+  en: A laptop with HZ = 250 and one processor is idle 90% of the time. While idle, there are 20 real
+    notices per second. How many clock interrupts per second are saved by switching the tick off when
+    idle?
+casillas:
+- respuesta: 207
+pistas:
+- es: Cuenta las de un segundo entero libre y quédate con el 90 %.
+  en: Count those of a whole idle second and keep 90%.
+explicacion:
+  es: (250 − 20) · 0,9 = 207. Ver [[sin-tic]].
+  en: (250 − 20) · 0.9 = 207. See [[sin-tic]].

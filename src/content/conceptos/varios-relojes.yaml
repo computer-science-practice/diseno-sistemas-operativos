@@ -1,0 +1,7 @@
+nombre: { es: "La hora y la duración", en: "Time of day and duration" }
+tipo: regla
+definicion:
+  es: "`CLOCK_REALTIME` puede dar saltos. Las duraciones se miden con `CLOCK_MONOTONIC`."
+  en: "`CLOCK_REALTIME` may jump. Durations are measured with `CLOCK_MONOTONIC`."
+alias: { es: ["CLOCK_MONOTONIC"], en: ["CLOCK_MONOTONIC"] }
+relacionados: [jiffies]

@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- jiffies
+enunciado:
+  es: Un contador de 8 bits vale 250. Un plazo vence 12 tics después. ¿Qué valor tendrá el contador en
+    ese momento? ¿Cuánto da (plazo − ahora), leído como entero de 8 bits con signo?
+  en: An 8-bit counter is at 250. A deadline is due 12 ticks later. What will the counter show at that
+    moment? What does (deadline − now) give, read as an 8-bit signed integer?
+casillas:
+- nombre:
+    es: Contador
+    en: Counter
+  respuesta: 6
+- nombre:
+    es: Resta
+    en: Difference
+  respuesta: 12
+pistas:
+- es: Después de 255 viene 0.
+  en: After 255 comes 0.
+explicacion:
+  es: 262 − 256 = 6, y 6 − 250 = −244, que con 8 bits es 12. Ver [[jiffies]].
+  en: 262 − 256 = 6, and 6 − 250 = −244, which with 8 bits is 12. See [[jiffies]].

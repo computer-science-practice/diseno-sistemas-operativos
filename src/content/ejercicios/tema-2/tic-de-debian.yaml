@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tic-y-hz
+enunciado:
+  es: ¿Qué se gana subiendo HZ de 100 a 1000?
+  en: What is gained by raising HZ from 100 to 1000?
+opciones:
+- texto:
+    es: Menos interrupciones
+    en: Fewer interrupts
+  porque:
+    es: Hay diez veces más.
+    en: There are ten times more.
+- texto:
+    es: Más procesadores
+    en: More processors
+  porque:
+    es: No tiene que ver.
+    en: It is unrelated.
+- texto:
+    es: Más precisión en los plazos
+    en: More precision in deadlines
+  correcta: true
+  porque:
+    es: Un tic cada 1 ms, no cada 10.
+    en: One tick every 1 ms, not every 10.
+- texto:
+    es: Un procesador más rápido
+    en: A faster processor
+  porque:
+    es: HZ no es su frecuencia.
+    en: HZ is not its frequency.
+pistas:
+- es: ¿Cuánto dura cada tic?
+  en: How long does each tick last?
+explicacion:
+  es: Ver [[tic-y-hz]].
+  en: See [[tic-y-hz]].

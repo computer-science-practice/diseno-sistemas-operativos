@@ -1,0 +1,227 @@
+---
+title: 'Topic 2. What the processor provides: privileges, clock and protection'
+description: 'Privilege levels, the permissions of each page, the timer that gives control back to the kernel and how time is measured.'
+sidebar:
+  label: '2. What the processor provides: privileges, clock and protection'
+  order: 2
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+A kernel could not be in charge if the processor did not help it. If one of Radio Marejada's programs could switch interrupts off, it would keep the computer for ever. This topic goes over what the hardware gives the kernel: levels, permissions and a clock.
+
+## Levels
+
+<Explica concepto="niveles-de-privilegio">
+
+
+For the processor, [[sistemas-operativos/modo-usuario-y-modo-nucleo|user mode and kernel mode]] are **privilege levels**. Each family names them its own way:
+
+| | x86-64 | 64-bit ARM |
+|---|---|---|
+| Programs | Ring 3 | EL0 |
+| Kernel | Ring 0 | EL1 |
+| Hypervisor | VMX root mode | EL2 |
+
+On x86, **a lower number is more privilege**. On ARM it is the other way round. Rings 1 and 2 of x86 exist, but Linux does not use them.
+
+The level is in the processor itself. On x86-64 it is the two lowest bits of the `cs` register. A program can read them, but not change them.
+
+**Example.** On Linux, `cs` is 0x33 inside a program and 0x10 inside the kernel. 0x33 ends in 11: ring 3. 0x10 ends in 00: ring 0.
+
+
+
+</Explica>
+
+<Explica concepto="que-es-privilegiado">
+
+
+An operation is privileged if a program could use it to get round the limits. The most important ones on x86-64:
+
+| Instruction | What it does |
+|---|---|
+| `cli` and `sti` | Stop serving interrupts and serve them again |
+| `hlt` | Put the processor to sleep until the next interrupt |
+| `mov` to `cr3` | Change the page table |
+| `lidt` | Say where the interrupt table is |
+| `wrmsr` | Write configuration registers |
+| `in` and `out` | Talk to devices through ports |
+
+If they are tried in ring 3, the processor causes an exception and Linux sends `SIGSEGV` to the process. With `in` and `out`, a given process can be granted permission.
+
+The rule for deciding: could a program damage another, or keep the processor? Then it must be privileged.
+
+
+</Explica>
+
+<Explica concepto="sin-ayuda-del-hardware">
+
+
+What if the processor had no levels, like many microcontrollers? An operating system can be made, but without protection: every program trusts the others. A bad pointer in one damages any of them.
+
+Three things are needed for real protection, and **none is any use without the others**:
+
+1. Two levels, so that a program cannot give just any order.
+2. Protected memory, so that it does not touch that of others.
+3. A timer, so that it does not keep the processor.
+
+**Example.** With no timer, a `while (1);` loop in Ana's mail program would leave the station silent, even with levels and protected memory.
+
+
+</Explica>
+
+## Memory permissions
+
+<Explica concepto="permisos-de-una-pagina">
+
+
+Each page table entry carries permission bits. On x86-64:
+
+| Bit | If it is 1 |
+|---|---|
+| P | The page is in memory |
+| W | It can be written |
+| U | It can be used in user mode |
+| NX | It **cannot** be executed |
+
+The processor checks them on every access. If they are not met, there is a page fault, and the processor tells the kernel the address and what was being tried.
+
+**Example.** A program's code: P = 1, W = 0, U = 1, NX = 0. Its stack: P = 1, W = 1, U = 1, NX = 1. That way, data put on the stack by an attacker cannot be executed.
+
+Linux tries to ensure that no page can be written **and** executed at the same time.
+
+
+</Explica>
+
+<Explica concepto="protegerse-del-usuario">
+
+
+It is also wise to protect the kernel from its own mistakes. If through a bug it follows a pointer prepared by an attacker, it would end up in the program's memory. Today's processors have two configuration bits to prevent this:
+
+- **SMEP**: the kernel cannot **execute** user pages.
+- **SMAP**: the kernel cannot **read or write** user pages, unless it asks for it on purpose beforehand.
+
+ARM has the same under other names: PXN and PAN.
+
+That is why, to read the data of a `write`, the kernel does not simply use the pointer. It uses a function, `copy_from_user`, which checks the address and opens the way only while copying. Topic 3 explains it.
+
+
+</Explica>
+
+<Explica concepto="proteger-de-los-dispositivos">
+
+
+A device with direct memory access (DMA) writes to memory without going through the processor, so **levels and page permissions do not affect it**. A driver with a bug could make the network card write on top of the kernel.
+
+The **IOMMU** is a page table for devices. In it, the kernel says which frames each one can reach. If it goes outside, the access is rejected.
+
+
+</Explica>
+
+## The clock
+
+<Explica concepto="temporizador">
+
+
+The **timer** is a device that causes an interrupt after some time. Each processor has its own. The kernel sets it **before** letting a program run. Whatever happens, it will get control back.
+
+Setting it is privileged. Otherwise, the program could switch it off.
+
+**Example.** A timer counts at 100 MHz and gives notice on reaching 0. For it to give notice in 4 ms, it must be set to 100,000,000 · 0.004 = 400,000.
+
+
+
+</Explica>
+
+<Explica concepto="tic-y-hz">
+
+
+The simplest thing is an interrupt at a fixed interval: the **tick**. **HZ** is how many there are per second. It is chosen when compiling the kernel; Debian uses 250, one tick every 4 ms.
+
+On each tick, the kernel adds time to the running process, checks whether it is someone else's turn and serves the notices that are due.
+
+| HZ | One tick every | For | Against |
+|---|---|---|---|
+| 100 | 10 ms | Fewer interrupts | Less precision |
+| 1000 | 1 ms | More precision | More interrupts |
+
+**Example.** With HZ = 250 and 2 µs per tick, 500 µs go every second: 0.05% of the processor.
+
+
+
+</Explica>
+
+<Explica concepto="jiffies">
+
+
+Linux counts the ticks since booting in a variable, `jiffies`. Many deadlines in the kernel are expressed with it: "in 2 seconds" is `jiffies + 2 * HZ`.
+
+A counter eventually wraps round. With 32 bits and HZ = 1000, after 49.7 days. That is why **two times are not compared with `<`**. They are subtracted, and the sign is checked:
+
+```c
+#define despues(a, b) ((int)((b) - (a)) < 0)
+
+int main(void) {
+    unsigned ahora = 4294967290u;
+    unsigned plazo = ahora + 10;
+    printf("%u\n", plazo);
+    printf("%d %d\n", plazo > ahora, despues(plazo, ahora));
+    return 0;
+}
+```
+
+```text
+4
+0 1
+```
+
+`plazo` has wrapped round and is 4. The direct comparison says it is not later (0). The subtraction gets it right (1), as long as the two times are less than half a turn apart.
+
+In Linux they are called `time_after` and `time_before`. On a 64-bit kernel, `jiffies` has 64 bits and takes millions of years to wrap round.
+
+
+
+</Explica>
+
+<Explica concepto="sin-tic">
+
+
+If there is nothing to do, a tick every 4 ms only serves to wake the processor and use up battery. Linux **switches it off when the processor is idle**: it sets the timer for the next real notice, however long that takes.
+
+There are also **high-resolution timers**, which do not wait for the tick. With them, `nanosleep` can wake a process with microsecond precision.
+
+
+</Explica>
+
+<Explica concepto="varios-relojes">
+
+
+Two questions must be told apart:
+
+- **What time is it?** The wall clock, `CLOCK_REALTIME`. It may jump: someone changes it or it is corrected over the network.
+- **How long has it been?** The monotonic clock, `CLOCK_MONOTONIC`. It never goes back.
+
+The second one is used to measure durations and set deadlines.
+
+**Example.** An advert starts at 10:00:00 and lasts 20 s. Halfway through, the computer corrects its time 5 s backwards. Measured with the wall clock, it seems to have been 15 s. With the monotonic one, 20 s.
+
+On x86-64 both come from a counter in the processor itself, the **TSC**, which is very fast to read.
+
+
+</Explica>
+
+<Explica concepto="cada-procesador-lo-suyo">
+
+
+With several processors, almost all of the above is repeated. Each one has its level, its page table in use, its timer and its permission to receive interrupts.
+
+`cli` only affects **the processor that runs it**. The others go on. That is why it is not enough to keep everyone else off some data (topic 21).
+
+When one needs another to do something, it sends it an **inter-processor interrupt** (IPI).
+
+
+</Explica>
+
+## Practice
+
+The exercises in this topic read page permissions, set timers and compare times that wrap round.

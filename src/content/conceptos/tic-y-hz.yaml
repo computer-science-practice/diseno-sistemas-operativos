@@ -1,0 +1,7 @@
+nombre: { es: "Tic y HZ", en: "Tick and HZ" }
+tipo: definicion
+definicion:
+  es: "HZ es el número de interrupciones de reloj por segundo. Cada tic dura 1/HZ."
+  en: "HZ is the number of clock interrupts per second. Each tick lasts 1/HZ."
+alias: { es: ["HZ"], en: ["HZ"] }
+relacionados: [jiffies, temporizador, sin-tic]

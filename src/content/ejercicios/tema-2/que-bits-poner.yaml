@@ -1,0 +1,46 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- permisos-de-una-pagina
+enunciado:
+  es: Escribe los bits de cada página de un programa.
+  en: Write the bits of each page of a program.
+columnas:
+- es: Página
+  en: Page
+- W
+- U
+- NX
+filas:
+- - es: Código
+    en: Code
+  - ?0
+  - ?1
+  - ?0
+- - es: Constantes
+    en: Constants
+  - ?0
+  - ?1
+  - ?1
+- - es: Pila
+    en: Stack
+  - ?1
+  - ?1
+  - ?1
+- - es: Datos del núcleo
+    en: Kernel data
+  - ?1
+  - ?0
+  - ?1
+casillas:
+- texto
+- bit
+- bit
+- bit
+titulos: true
+pistas:
+- es: Solo se ejecuta el código, y el código no se escribe.
+  en: Only code is executed, and code is not written.
+explicacion:
+  es: Ver [[permisos-de-una-pagina]].
+  en: See [[permisos-de-una-pagina]].

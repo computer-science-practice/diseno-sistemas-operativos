@@ -1,0 +1,24 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- jiffies
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 1 0
+figura:
+  codigo:
+    es: "int despues(unsigned char a, unsigned char b) {\n    return (signed char)(b - a) < 0;\n}\n\n\
+      int main(void) {\n    unsigned char ahora = 10;\n    unsigned char cerca = ahora + 100;\n    unsigned\
+      \ char lejos = ahora + 200;\n    printf(\"%d %d\\n\", despues(cerca, ahora), despues(lejos, ahora));\n\
+      \    return 0;\n}"
+    en: "int despues(unsigned char a, unsigned char b) {\n    return (signed char)(b - a) < 0;\n}\n\n\
+      int main(void) {\n    unsigned char ahora = 10;\n    unsigned char cerca = ahora + 100;\n    unsigned\
+      \ char lejos = ahora + 200;\n    printf(\"%d %d\\n\", despues(cerca, ahora), despues(lejos, ahora));\n\
+      \    return 0;\n}"
+pistas:
+- es: La resta solo acierta a menos de media vuelta.
+  en: The subtraction is only right within half a turn.
+explicacion:
+  es: '200 es más de 128: parece que `lejos` ya ha pasado. Ver [[jiffies]].'
+  en: '200 is more than 128: `lejos` looks as if it had already passed. See [[jiffies]].'

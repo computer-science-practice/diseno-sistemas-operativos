@@ -1,0 +1,22 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- jiffies
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 1 0 1
+figura:
+  codigo:
+    es: "int despues(unsigned char a, unsigned char b) {\n    return (signed char)(b - a) < 0;\n}\n\n\
+      int main(void) {\n    printf(\"%d \", despues(5, 250));\n    printf(\"%d \", despues(250, 5));\n\
+      \    printf(\"%d\\n\", despues(100, 40));\n    return 0;\n}"
+    en: "int despues(unsigned char a, unsigned char b) {\n    return (signed char)(b - a) < 0;\n}\n\n\
+      int main(void) {\n    printf(\"%d \", despues(5, 250));\n    printf(\"%d \", despues(250, 5));\n\
+      \    printf(\"%d\\n\", despues(100, 40));\n    return 0;\n}"
+pistas:
+- es: ¿Está `a` por delante de `b`, a menos de media vuelta (128)?
+  en: Is `a` ahead of `b`, by less than half a turn (128)?
+explicacion:
+  es: 5 está 11 por delante de 250, y 100 está 60 por delante de 40. Ver [[jiffies]].
+  en: 5 is 11 ahead of 250, and 100 is 60 ahead of 40. See [[jiffies]].

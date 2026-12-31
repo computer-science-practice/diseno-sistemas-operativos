@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- jiffies
+enunciado:
+  es: En Linux, los 32 bits bajos de `jiffies` no empiezan en 0, sino 5 minutos antes de dar la vuelta.
+    ¿Para qué?
+  en: In Linux, the low 32 bits of `jiffies` do not start at 0, but 5 minutes before wrapping round. What
+    for?
+opciones:
+- texto:
+    es: Para que quepan más tics en los mismos bits
+    en: So that more ticks fit in the same bits
+  porque:
+    es: Caben los mismos.
+    en: The same number fit.
+- texto:
+    es: Para que coincida con la hora del día
+    en: So that it matches the time of day
+  porque:
+    es: No es la hora.
+    en: It is not the time of day.
+- texto:
+    es: Para que el arranque parezca más corto
+    en: So that booting looks shorter
+  porque:
+    es: No se enseña a nadie.
+    en: Nobody is shown it.
+- texto:
+    es: Para que un código que compara mal falle pronto
+    en: So that code that compares wrongly fails early
+  correcta: true
+  porque:
+    es: Así se descubre al probarlo, no a los 50 días.
+    en: It is found while testing, not after 50 days.
+pistas:
+- es: ¿Cuándo se descubriría, si empezara en 0?
+  en: When would it be found, if it started at 0?
+explicacion:
+  es: Ver [[jiffies]].
+  en: See [[jiffies]].

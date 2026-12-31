@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- protegerse-del-usuario
+enunciado:
+  es: ¿De qué error protege SMAP?
+  en: Which mistake does SMAP protect against?
+opciones:
+- texto:
+    es: De que un programa lea la memoria del núcleo por error
+    en: A program reading the kernel's memory by mistake
+  porque:
+    es: Eso lo impide el bit U.
+    en: The U bit prevents that.
+- texto:
+    es: De que un dispositivo escriba en cualquier sitio de la memoria
+    en: A device writing anywhere in memory
+  porque:
+    es: Eso lo impide la IOMMU.
+    en: The IOMMU prevents that.
+- texto:
+    es: De que el núcleo use sin querer un puntero de un programa
+    en: The kernel using a program's pointer by accident
+  correcta: true
+  porque:
+    es: Tiene que pedir el paso a propósito.
+    en: It must ask for the way in on purpose.
+- texto:
+    es: De que dos programas usen la misma página a la vez
+    en: Two programs using the same page at once
+  porque:
+    es: Eso puede ser útil.
+    en: That can be useful.
+pistas:
+- es: ¿Quién es el que accede en este caso?
+  en: Who is making the access in this case?
+explicacion:
+  es: Ver [[protegerse-del-usuario]].
+  en: See [[protegerse-del-usuario]].

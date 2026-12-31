@@ -12,3 +12,4 @@ número, las casillas de una tabla o lo que muestra un programa. Se corrigen al 
 ## El núcleo
 
 1. [Cómo se organiza un núcleo](tema-1/) · [examen](tema-1/examen/)
+2. [Lo que pone el procesador: privilegios, reloj y protección](tema-2/) · [examen](tema-2/examen/)

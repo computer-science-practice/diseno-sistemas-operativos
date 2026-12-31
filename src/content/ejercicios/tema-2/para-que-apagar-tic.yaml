@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- sin-tic
+enunciado:
+  es: ¿Qué se gana apagando el tic cuando el procesador está libre?
+  en: What is gained by switching the tick off when the processor is idle?
+opciones:
+- texto:
+    es: Tener más memoria libre
+    en: More free memory
+  porque:
+    es: No tiene que ver.
+    en: It is unrelated.
+- texto:
+    es: Gastar menos energía
+    en: Less energy is used
+  correcta: true
+  porque:
+    es: El procesador duerme más tiempo seguido.
+    en: The processor sleeps for longer stretches.
+- texto:
+    es: Que los programas corran más
+    en: Programs run faster
+  porque:
+    es: No hay ninguno en marcha.
+    en: None is running.
+- texto:
+    es: Que la hora sea más exacta
+    en: A more exact time
+  porque:
+    es: No es para eso.
+    en: It is not for that.
+pistas:
+- es: ¿Para qué despertarlo si no hay nada que hacer?
+  en: Why wake it if there is nothing to do?
+explicacion:
+  es: Ver [[sin-tic]].
+  en: See [[sin-tic]].

@@ -1,0 +1,19 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- tic-y-hz
+- sin-tic
+enunciado:
+  es: Un ordenador tiene 8 procesadores y HZ = 1000, y cada tic cuesta 2,5 µs. 6 procesadores trabajan
+    siempre y 2 están siempre libres, con el tic apagado. ¿Cuántos µs de procesador se gastan en tics
+    cada segundo, entre todos?
+  en: A computer has 8 processors and HZ = 1000, and each tick costs 2.5 µs. 6 processors are always working
+    and 2 are always idle, with the tick off. How many µs of processor go on ticks each second, in total?
+casillas:
+- respuesta: 15000
+pistas:
+- es: Cada procesador tiene su temporizador.
+  en: Each processor has its own timer.
+explicacion:
+  es: 6 · 1000 · 2,5 = 15.000. Ver [[tic-y-hz]].
+  en: 6 · 1000 · 2.5 = 15,000. See [[tic-y-hz]].

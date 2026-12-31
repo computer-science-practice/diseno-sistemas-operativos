@@ -1,0 +1,24 @@
+tipo: ordenar
+dificultad: media
+conceptos:
+- temporizador
+enunciado:
+  es: Un programa tiene un bucle sin fin. Ordena cómo recupera el control el núcleo.
+  en: A program has an endless loop. Put in order how the kernel gets control back.
+pasos:
+- es: El núcleo programa el temporizador
+  en: The kernel sets the timer
+- es: El núcleo deja paso al programa
+  en: The kernel lets the program run
+- es: El temporizador llega a 0 e interrumpe
+  en: The timer reaches 0 and interrupts
+- es: El procesador pasa a modo núcleo
+  en: The processor goes to kernel mode
+- es: El núcleo elige a quién le toca
+  en: The kernel chooses who is next
+pistas:
+- es: Lo primero se hace antes de soltar el procesador.
+  en: The first thing is done before letting go of the processor.
+explicacion:
+  es: Ver [[temporizador]].
+  en: See [[temporizador]].

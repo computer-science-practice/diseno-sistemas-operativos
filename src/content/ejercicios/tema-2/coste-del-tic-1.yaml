@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- tic-y-hz
+enunciado:
+  es: Con HZ = 1000, atender cada tic cuesta 3 µs. ¿Qué porcentaje del procesador se va en tics?
+  en: With HZ = 1000, serving each tick costs 3 µs. What percentage of the processor goes on ticks?
+casillas:
+- respuesta: 0.3
+pistas:
+- es: Suma los de un segundo, que son 1.000.000 µs.
+  en: Add up those of one second, which is 1,000,000 µs.
+explicacion:
+  es: 1000 · 3 = 3000 µs por segundo. Ver [[tic-y-hz]].
+  en: 1000 · 3 = 3000 µs per second. See [[tic-y-hz]].

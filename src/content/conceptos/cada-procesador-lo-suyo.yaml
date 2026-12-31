@@ -1,0 +1,7 @@
+nombre: { es: "Cada procesador, lo suyo", en: "Each processor has its own" }
+tipo: regla
+definicion:
+  es: "Nivel, tabla de páginas en uso, temporizador e interrupciones son de cada procesador. `cli` no afecta a los demás."
+  en: "Level, page table in use, timer and interrupts belong to each processor. `cli` does not affect the others."
+alias: { es: ["IPI"], en: ["IPI"] }
+relacionados: [que-es-privilegiado]

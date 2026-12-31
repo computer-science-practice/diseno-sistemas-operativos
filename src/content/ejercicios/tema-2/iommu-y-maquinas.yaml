@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- proteger-de-los-dispositivos
+enunciado:
+  es: Se quiere dar una tarjeta de red real a una máquina virtual, para que la maneje su propio Linux.
+    ¿Por qué hace falta la IOMMU?
+  en: A real network card is to be given to a virtual machine, so that its own Linux handles it. Why is
+    the IOMMU needed?
+opciones:
+- texto:
+    es: Sin ella, la máquina virtual no tendría su propio anillo 0
+    en: Without it, the virtual machine would not have its own ring 0
+  porque:
+    es: Eso lo da la virtualización.
+    en: Virtualisation provides that.
+- texto:
+    es: Sin ella, la tarjeta no puede hacer DMA de ninguna forma
+    en: Without it, the card cannot do DMA at all
+  porque:
+    es: El DMA existe sin IOMMU.
+    en: DMA exists without an IOMMU.
+- texto:
+    es: Ese Linux podría mandar a la tarjeta escribir en la memoria de otros
+    en: That Linux could tell the card to write in others' memory
+  correcta: true
+  porque:
+    es: La IOMMU limita la tarjeta a sus marcos.
+    en: The IOMMU limits the card to its frames.
+- texto:
+    es: Porque una máquina virtual no puede usar interrupciones
+    en: Because a virtual machine cannot use interrupts
+  porque:
+    es: Sí puede.
+    en: It can.
+pistas:
+- es: ¿A qué direcciones podría pedir la tarjeta que se escriba?
+  en: Which addresses could the card be asked to write to?
+explicacion:
+  es: Ver [[proteger-de-los-dispositivos]].
+  en: See [[proteger-de-los-dispositivos]].

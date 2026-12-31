@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- proteger-de-los-dispositivos
+enunciado:
+  es: ¿Qué limita la IOMMU?
+  en: What does the IOMMU limit?
+opciones:
+- texto:
+    es: El tiempo de procesador de cada uno
+    en: Each one's processor time
+  porque:
+    es: Eso es del planificador.
+    en: That is for the scheduler.
+- texto:
+    es: La memoria a la que llega un dispositivo
+    en: The memory a device can reach
+  correcta: true
+  porque:
+    es: Es una tabla de páginas para dispositivos.
+    en: It is a page table for devices.
+- texto:
+    es: Los archivos que abre un usuario
+    en: The files a user opens
+  porque:
+    es: Eso son los permisos del archivo.
+    en: Those are file permissions.
+- texto:
+    es: Los programas que se pueden instalar
+    en: The programs that can be installed
+  porque:
+    es: No tiene que ver.
+    en: It is unrelated.
+pistas:
+- es: La MMU es para los programas. ¿Y con "IO" delante?
+  en: The MMU is for programs. What about with "IO" in front?
+explicacion:
+  es: Ver [[proteger-de-los-dispositivos]].
+  en: See [[proteger-de-los-dispositivos]].

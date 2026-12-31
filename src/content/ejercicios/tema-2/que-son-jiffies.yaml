@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- jiffies
+enunciado:
+  es: ¿Qué cuenta `jiffies`?
+  en: What does `jiffies` count?
+opciones:
+- texto:
+    es: Los procesos creados
+    en: The processes created
+  porque:
+    es: Eso no es un reloj.
+    en: That is not a clock.
+- texto:
+    es: Los ciclos del procesador
+    en: The processor's cycles
+  porque:
+    es: Eso se parece al TSC.
+    en: That is more like the TSC.
+- texto:
+    es: Los segundos desde 1970
+    en: The seconds since 1970
+  porque:
+    es: Esa es la hora.
+    en: That is the time of day.
+- texto:
+    es: Los tics desde el arranque
+    en: The ticks since booting
+  correcta: true
+  porque:
+    es: Dividido entre HZ, son segundos.
+    en: Divided by HZ, it is seconds.
+pistas:
+- es: Sube uno en cada interrupción periódica.
+  en: It goes up by one at each periodic interrupt.
+explicacion:
+  es: Ver [[jiffies]].
+  en: See [[jiffies]].

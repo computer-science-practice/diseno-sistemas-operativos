@@ -1,0 +1,45 @@
+tipo: test
+dificultad: media
+conceptos:
+- jiffies
+enunciado:
+  es: '`ahora` y `plazo` son contadores que pueden dar la vuelta. ¿Qué va en el hueco para saber si el
+    plazo ha pasado?'
+  en: '`ahora` and `plazo` are counters that may wrap round. What goes in the gap to know whether the
+    deadline has passed?'
+figura:
+  codigo:
+    es: "int vencido(unsigned ahora, unsigned plazo) {\n    return ____;\n}"
+    en: "int vencido(unsigned ahora, unsigned plazo) {\n    return ____;\n}"
+opciones:
+- texto:
+    es: '`plazo - ahora < 0`'
+    en: '`plazo - ahora < 0`'
+  porque:
+    es: Sin signo, nunca es menor que 0.
+    en: Unsigned, it is never below 0.
+- texto:
+    es: '`(int)(plazo - ahora) < 0`'
+    en: '`(int)(plazo - ahora) < 0`'
+  correcta: true
+  porque:
+    es: La resta aguanta la vuelta.
+    en: The subtraction survives the wrap.
+- texto:
+    es: '`ahora > plazo`'
+    en: '`ahora > plazo`'
+  porque:
+    es: Falla cuando uno ha dado la vuelta.
+    en: It fails when one has wrapped round.
+- texto:
+    es: '`(int)(ahora - plazo) < 0`'
+    en: '`(int)(ahora - plazo) < 0`'
+  porque:
+    es: Es justo lo contrario.
+    en: It is exactly the opposite.
+pistas:
+- es: Hay que restar y mirar el signo.
+  en: Subtract and check the sign.
+explicacion:
+  es: Ver [[jiffies]].
+  en: See [[jiffies]].

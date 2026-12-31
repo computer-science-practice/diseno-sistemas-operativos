@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- permisos-de-una-pagina
+enunciado:
+  es: ¿Para qué sirve poner NX a 1 en las páginas de la pila?
+  en: What is the point of setting NX to 1 on the stack pages?
+opciones:
+- texto:
+    es: Para que no se ejecute nada de ella
+    en: So that nothing on it is executed
+  correcta: true
+  porque:
+    es: Frena a quien mete código como si fueran datos.
+    en: It stops whoever slips in code as if it were data.
+- texto:
+    es: Para que otro proceso no la lea
+    en: So that another process cannot read it
+  porque:
+    es: Cada uno ve solo sus páginas.
+    en: Each one only sees its own pages.
+- texto:
+    es: Para que se lea más deprisa
+    en: So that it is read faster
+  porque:
+    es: No cambia la velocidad.
+    en: It does not change the speed.
+- texto:
+    es: Para que la pila no pueda crecer
+    en: So that the stack cannot grow
+  porque:
+    es: No limita el tamaño.
+    en: It does not limit the size.
+pistas:
+- es: La X es de ejecutar (*execute*).
+  en: The X stands for execute.
+explicacion:
+  es: Ver [[permisos-de-una-pagina]].
+  en: See [[permisos-de-una-pagina]].

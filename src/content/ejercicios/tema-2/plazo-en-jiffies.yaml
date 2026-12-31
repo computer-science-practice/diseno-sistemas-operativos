@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- jiffies
+enunciado:
+  es: '`jiffies` vale 90.000 y HZ = 250. ¿Cuánto valdrá dentro de 3 segundos?'
+  en: '`jiffies` is 90,000 and HZ = 250. What will it be in 3 seconds?'
+casillas:
+- respuesta: 90750
+pistas:
+- es: Suma 3 · HZ.
+  en: Add 3 · HZ.
+explicacion:
+  es: 90.000 + 3 · 250. Ver [[jiffies]].
+  en: 90,000 + 3 · 250. See [[jiffies]].

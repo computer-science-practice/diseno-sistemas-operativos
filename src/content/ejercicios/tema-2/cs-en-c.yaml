@@ -1,0 +1,22 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- niveles-de-privilegio
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '2'
+figura:
+  codigo:
+    es: "int anillo(unsigned cs) { return cs & 3; }\n\nint main(void) {\n    unsigned v[4] = {0x10, 0x33,\
+      \ 0x23, 0x18};\n    int prog = 0;\n    for (int i = 0; i < 4; i++)\n        if (anillo(v[i]) ==\
+      \ 3)\n            prog++;\n    printf(\"%d\\n\", prog);\n    return 0;\n}"
+    en: "int anillo(unsigned cs) { return cs & 3; }\n\nint main(void) {\n    unsigned v[4] = {0x10, 0x33,\
+      \ 0x23, 0x18};\n    int prog = 0;\n    for (int i = 0; i < 4; i++)\n        if (anillo(v[i]) ==\
+      \ 3)\n            prog++;\n    printf(\"%d\\n\", prog);\n    return 0;\n}"
+pistas:
+- es: Cuenta los que acaban en 11.
+  en: Count those ending in 11.
+explicacion:
+  es: 0x33 y 0x23 son del anillo 3. Ver [[niveles-de-privilegio]].
+  en: 0x33 and 0x23 are ring 3. See [[niveles-de-privilegio]].

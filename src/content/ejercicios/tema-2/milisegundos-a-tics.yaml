@@ -1,0 +1,19 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- jiffies
+- tic-y-hz
+enunciado:
+  es: Un driver tiene que esperar **al menos** 10 ms. El núcleo tiene HZ = 250 y solo cuenta tics enteros.
+    Al pedir la espera, el tic actual ya está empezado. ¿Cuántos tics hay que contar para estar seguro?
+  en: A driver must wait **at least** 10 ms. The kernel has HZ = 250 and only counts whole ticks. When
+    the wait is requested, the current tick is already under way. How many ticks must be counted to be
+    sure?
+casillas:
+- respuesta: 4
+pistas:
+- es: Redondea hacia arriba, y añade uno por el tic que ya estaba empezado.
+  en: Round up, and add one for the tick already under way.
+explicacion:
+  es: '10 / 4 = 2,5: 3 tics. El primero puede durar casi nada, así que 4. Ver [[jiffies]].'
+  en: '10 / 4 = 2.5: 3 ticks. The first may last almost nothing, so 4. See [[jiffies]].'

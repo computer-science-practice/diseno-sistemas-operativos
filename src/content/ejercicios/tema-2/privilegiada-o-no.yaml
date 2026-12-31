@@ -1,0 +1,38 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- que-es-privilegiado
+enunciado:
+  es: Escribe 1 si tiene que ser privilegiada y 0 si no.
+  en: Write 1 if it must be privileged and 0 if not.
+columnas:
+- es: Operación
+  en: Operation
+- es: ¿Privilegiada?
+  en: Privileged?
+filas:
+- - es: Apagar las interrupciones
+    en: Switching interrupts off
+  - ?1
+- - es: Sumar dos registros
+    en: Adding two registers
+  - ?0
+- - es: Cambiar la tabla de páginas
+    en: Changing the page table
+  - ?1
+- - es: Saltar a otra función
+    en: Jumping to another function
+  - ?0
+- - es: Programar el temporizador
+    en: Setting the timer
+  - ?1
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: ¿Podría estropear a otro o quedarse con el procesador?
+  en: Could it damage another or keep the processor?
+explicacion:
+  es: Ver [[que-es-privilegiado]].
+  en: See [[que-es-privilegiado]].

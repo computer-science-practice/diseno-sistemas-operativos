@@ -1,0 +1,38 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- permisos-de-una-pagina
+enunciado:
+  es: Escribe 1 si el procesador permite el acceso y 0 si no.
+  en: Write 1 if the processor allows the access and 0 if not.
+columnas:
+- es: Página y acceso
+  en: Page and access
+- es: ¿Permitido?
+  en: Allowed?
+filas:
+- - es: P=1 W=1 U=0 NX=1, programa, leer
+    en: P=1 W=1 U=0 NX=1, program, read
+  - ?0
+- - es: P=1 W=1 U=0 NX=1, núcleo, escribir
+    en: P=1 W=1 U=0 NX=1, kernel, write
+  - ?1
+- - es: P=1 W=0 U=0 NX=0, núcleo, ejecutar
+    en: P=1 W=0 U=0 NX=0, kernel, execute
+  - ?1
+- - es: P=1 W=0 U=1 NX=0, programa, ejecutar
+    en: P=1 W=0 U=1 NX=0, program, execute
+  - ?1
+- - es: P=1 W=0 U=0 NX=0, núcleo, escribir
+    en: P=1 W=0 U=0 NX=0, kernel, write
+  - ?0
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: U a 0 es una página del núcleo.
+  en: U set to 0 is a kernel page.
+explicacion:
+  es: Linux hace que el núcleo también respete W. Ver [[permisos-de-una-pagina]].
+  en: Linux makes the kernel respect W too. See [[permisos-de-una-pagina]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- niveles-de-privilegio
+enunciado:
+  es: En ARM, ¿qué se ejecuta en EL2?
+  en: On ARM, what runs in EL2?
+opciones:
+- texto:
+    es: La biblioteca de C
+    en: The C library
+  porque:
+    es: Va con los programas, en EL0.
+    en: It goes with programs, in EL0.
+- texto:
+    es: El hipervisor
+    en: The hypervisor
+  correcta: true
+  porque:
+    es: Está por encima del núcleo, que va en EL1.
+    en: It is above the kernel, which runs in EL1.
+- texto:
+    es: Los programas
+    en: The programs
+  porque:
+    es: Van en EL0.
+    en: They run in EL0.
+- texto:
+    es: Los dispositivos
+    en: The devices
+  porque:
+    es: No ejecutan código en esos niveles.
+    en: They do not run code in those levels.
+pistas:
+- es: En ARM, más número es más privilegio.
+  en: On ARM, a higher number is more privilege.
+explicacion:
+  es: Ver [[niveles-de-privilegio]].
+  en: See [[niveles-de-privilegio]].

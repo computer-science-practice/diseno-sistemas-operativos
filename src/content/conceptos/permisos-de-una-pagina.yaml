@@ -1,0 +1,7 @@
+nombre: { es: "Permisos de una página", en: "Permissions of a page" }
+tipo: definicion
+definicion:
+  es: "P: está en memoria. W: se puede escribir. U: modo usuario. NX: no se puede ejecutar."
+  en: "P: in memory. W: can be written. U: user mode. NX: cannot be executed."
+alias: { es: ["NX"], en: ["NX"] }
+relacionados: [protegerse-del-usuario]

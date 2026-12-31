@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- tic-y-hz
+enunciado:
+  es: Un núcleo tiene HZ = 500. ¿Cuántos ms dura un tic?
+  en: A kernel has HZ = 500. How many ms does a tick last?
+casillas:
+- respuesta: 2
+pistas:
+- es: Un segundo entre HZ.
+  en: One second divided by HZ.
+explicacion:
+  es: 1000 / 500 = 2. Ver [[tic-y-hz]].
+  en: 1000 / 500 = 2. See [[tic-y-hz]].

@@ -34,7 +34,7 @@ Each topic builds on the previous ones, so it is best to follow the order.
 ### The kernel
 
 1. [How a kernel is organised](temario/tema-1/) · [summary](resumen/tema-1/) · [exercises](ejercicios/tema-1/) · [exam](ejercicios/tema-1/examen/)
-2. What the processor provides: privileges, clock and protection
+2. [What the processor provides: privileges, clock and protection](temario/tema-2/) · [summary](resumen/tema-2/) · [exercises](ejercicios/tema-2/) · [exam](ejercicios/tema-2/examen/)
 3. Entering the kernel, from the inside
 4. Booting
 5. Compiling Linux and writing a module

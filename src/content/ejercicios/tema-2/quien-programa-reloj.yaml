@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- temporizador
+enunciado:
+  es: ¿Cuándo programa el núcleo el temporizador para no perder el control?
+  en: When does the kernel set the timer so as not to lose control?
+opciones:
+- texto:
+    es: Cuando lo pide el programa
+    en: When the program asks for it
+  porque:
+    es: Podría no pedirlo nunca.
+    en: It might never ask.
+- texto:
+    es: Al apagar el ordenador
+    en: When switching off
+  porque:
+    es: Es muy tarde.
+    en: That is far too late.
+- texto:
+    es: Cuando el programa lleva mucho
+    en: When the program has run for long
+  porque:
+    es: ¿Quién se daría cuenta?
+    en: Who would notice?
+- texto:
+    es: Antes de dejar paso al programa
+    en: Before letting the program run
+  correcta: true
+  porque:
+    es: Después ya no se ejecuta.
+    en: Afterwards it is no longer running.
+pistas:
+- es: Mientras se ejecuta el programa, el núcleo no.
+  en: While the program runs, the kernel does not.
+explicacion:
+  es: Ver [[temporizador]].
+  en: See [[temporizador]].

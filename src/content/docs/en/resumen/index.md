@@ -11,7 +11,7 @@ A condensed version of each topic, for revision.
 ## The kernel
 
 1. [How a kernel is organised](tema-1/)
-2. What the processor provides: privileges, clock and protection
+2. [What the processor provides: privileges, clock and protection](tema-2/)
 3. Entering the kernel, from the inside
 4. Booting
 5. Compiling Linux and writing a module

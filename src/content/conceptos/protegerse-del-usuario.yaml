@@ -1,0 +1,7 @@
+nombre: { es: "SMEP y SMAP", en: "SMEP and SMAP" }
+tipo: definicion
+definicion:
+  es: "SMEP impide que el núcleo ejecute páginas de usuario; SMAP, que las lea o escriba sin pedirlo antes."
+  en: "SMEP stops the kernel from executing user pages; SMAP, from reading or writing them without asking first."
+alias: { es: ["SMAP"], en: ["SMAP"] }
+relacionados: [permisos-de-una-pagina]

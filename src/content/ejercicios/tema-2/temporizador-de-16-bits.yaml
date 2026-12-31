@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- temporizador
+enunciado:
+  es: Un temporizador de 16 bits cuenta a 1 MHz, así que como mucho espera 65.536 µs. Hay que esperar
+    1 s. ¿Cuántas interrupciones hacen falta como mínimo, contando la última?
+  en: A 16-bit timer counts at 1 MHz, so it waits 65,536 µs at most. A 1 s wait is needed. How many interrupts
+    are needed at least, counting the last one?
+casillas:
+- respuesta: 16
+pistas:
+- es: Se vuelve a programar en cada aviso.
+  en: It is set again at each notice.
+explicacion:
+  es: '1.000.000 / 65.536 = 15,3: hacen falta 16. Ver [[temporizador]].'
+  en: '1,000,000 / 65,536 = 15.3: 16 are needed. See [[temporizador]].'

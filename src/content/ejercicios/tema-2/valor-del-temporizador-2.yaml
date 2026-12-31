@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- temporizador
+enunciado:
+  es: Un temporizador cuenta hacia atrás a 100 MHz y avisa al llegar a 0. ¿Qué valor hay que poner para
+    que avise en 2,5 ms?
+  en: A timer counts down at 100 MHz and gives notice on reaching 0. Which value must be set for it to
+    give notice in 2.5 ms?
+casillas:
+- respuesta: 250000
+pistas:
+- es: 100 MHz son 100 cuentas por µs.
+  en: 100 MHz is 100 counts per µs.
+explicacion:
+  es: 100 · 2500 µs = 250000. Ver [[temporizador]].
+  en: 100 · 2500 µs = 250000. See [[temporizador]].

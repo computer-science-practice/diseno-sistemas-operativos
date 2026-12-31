@@ -1,0 +1,41 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- que-es-privilegiado
+- temporizador
+enunciado:
+  es: Escribe 1 si tiene que ser privilegiada y 0 si no hace falta.
+  en: Write 1 if it must be privileged and 0 if there is no need.
+columnas:
+- es: Operación
+  en: Operation
+- es: ¿Privilegiada?
+  en: Privileged?
+filas:
+- - es: Leer el contador de tiempo del procesador
+    en: Reading the processor's time counter
+  - ?0
+- - es: Pedir una llamada al sistema
+    en: Requesting a system call
+  - ?0
+- - es: Volver al modo usuario desde el núcleo
+    en: Going back to user mode from the kernel
+  - ?1
+- - es: Decir dónde está la tabla de interrupciones
+    en: Saying where the interrupt table is
+  - ?1
+- - es: Volver a atender interrupciones
+    en: Serving interrupts again
+  - ?1
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: 'Pedir entrar no es peligroso: la puerta la ha puesto el núcleo.'
+  en: 'Asking to enter is not dangerous: the kernel set up the door.'
+explicacion:
+  es: 'Volver a modo usuario cambia registros que un programa no puede elegir. `sti` es como `cli`: decide
+    quién manda en las interrupciones. Ver [[que-es-privilegiado]].'
+  en: 'Going back to user mode changes registers a program may not choose. `sti` is like `cli`: it decides
+    who is in charge of interrupts. See [[que-es-privilegiado]].'

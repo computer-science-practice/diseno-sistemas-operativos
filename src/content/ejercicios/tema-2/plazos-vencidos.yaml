@@ -1,0 +1,22 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- jiffies
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '2'
+figura:
+  codigo:
+    es: "int main(void) {\n    unsigned plazo[4] = {100, 230, 175, 90};\n    unsigned ahora = 170;\n \
+      \   int n = 0;\n    for (int i = 0; i < 4; i++)\n        if ((int)(plazo[i] - ahora) <= 0)\n   \
+      \         n++;\n    printf(\"%d\\n\", n);\n    return 0;\n}"
+    en: "int main(void) {\n    unsigned plazo[4] = {100, 230, 175, 90};\n    unsigned ahora = 170;\n \
+      \   int n = 0;\n    for (int i = 0; i < 4; i++)\n        if ((int)(plazo[i] - ahora) <= 0)\n   \
+      \         n++;\n    printf(\"%d\\n\", n);\n    return 0;\n}"
+pistas:
+- es: Vence el que no está por delante de `ahora`.
+  en: One is due if it is not ahead of `ahora`.
+explicacion:
+  es: 100 y 90 ya han pasado. Ver [[jiffies]].
+  en: 100 and 90 have already passed. See [[jiffies]].

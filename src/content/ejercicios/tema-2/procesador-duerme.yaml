@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- que-es-privilegiado
+enunciado:
+  es: ¿Qué hace el núcleo cuando no hay ningún proceso listo?
+  en: What does the kernel do when no process is ready?
+opciones:
+- texto:
+    es: Crea un proceso nuevo para tener trabajo
+    en: It creates a new process to have work
+  porque:
+    es: No hace falta.
+    en: There is no need.
+- texto:
+    es: Apaga el ordenador para que no gaste energía
+    en: It turns the computer off so that it uses no energy
+  porque:
+    es: Puede llegar trabajo enseguida.
+    en: Work may arrive at once.
+- texto:
+    es: Duerme el procesador hasta la próxima interrupción
+    en: It puts the processor to sleep until the next interrupt
+  correcta: true
+  porque:
+    es: En x86-64, con `hlt`.
+    en: On x86-64, with `hlt`.
+- texto:
+    es: Repite el último programa que se ejecutó
+    en: It repeats the last program that ran
+  porque:
+    es: No tendría sentido.
+    en: That would make no sense.
+pistas:
+- es: Hay una instrucción para esperar sin gastar.
+  en: There is an instruction for waiting without wasting energy.
+explicacion:
+  es: Ver [[que-es-privilegiado]].
+  en: See [[que-es-privilegiado]].

@@ -1,0 +1,7 @@
+nombre: { es: "Niveles de privilegio", en: "Privilege levels" }
+tipo: definicion
+definicion:
+  es: "En x86-64, anillo 3 para los programas y 0 para el núcleo, en los dos bits bajos de `cs`. En ARM, EL0 y EL1."
+  en: "On x86-64, ring 3 for programs and 0 for the kernel, in the two low bits of `cs`. On ARM, EL0 and EL1."
+alias: { es: ["anillo 0"], en: ["ring 0"] }
+relacionados: [que-es-privilegiado, sin-ayuda-del-hardware]

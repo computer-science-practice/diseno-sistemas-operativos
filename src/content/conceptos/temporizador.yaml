@@ -1,0 +1,6 @@
+nombre: { es: "Temporizador", en: "Timer" }
+tipo: definicion
+definicion:
+  es: "Dispositivo que interrumpe pasado un tiempo. Devuelve el control al núcleo. Valor = frecuencia · tiempo."
+  en: "A device that interrupts after some time. It gives control back to the kernel. Value = frequency · time."
+relacionados: [tic-y-hz, sin-tic]

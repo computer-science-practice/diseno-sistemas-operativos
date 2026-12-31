@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- protegerse-del-usuario
+enunciado:
+  es: Un atacante consigue que el núcleo salte a una dirección de su programa, donde ha puesto código.
+    Hay SMEP. ¿Qué pasa?
+  en: An attacker gets the kernel to jump to an address in their program, where they have put code. SMEP
+    is on. What happens?
+opciones:
+- texto:
+    es: 'Un fallo al ir a ejecutarlo: es una página de usuario'
+    en: 'A fault on trying to run it: it is a user page'
+  correcta: true
+  porque:
+    es: El núcleo solo ejecuta páginas suyas.
+    en: The kernel only runs its own pages.
+- texto:
+    es: 'Nada: el bit NX de esa página vale 0'
+    en: 'Nothing: that page''s NX bit is 0'
+  porque:
+    es: NX lo permitiría; SMEP, no.
+    en: NX would allow it; SMEP does not.
+- texto:
+    es: El código se ejecuta, pero en el anillo 3
+    en: The code runs, but in ring 3
+  porque:
+    es: Un salto no cambia de anillo.
+    en: A jump does not change ring.
+- texto:
+    es: 'El código se ejecuta: SMEP solo mira las lecturas'
+    en: 'The code runs: SMEP only checks reads'
+  porque:
+    es: Eso es SMAP.
+    en: That is SMAP.
+pistas:
+- es: ¿De quién es la página?
+  en: Whose page is it?
+explicacion:
+  es: Ver [[protegerse-del-usuario]].
+  en: See [[protegerse-del-usuario]].

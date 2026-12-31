@@ -1,0 +1,6 @@
+nombre: { es: "Qué tiene que ser privilegiado", en: "What must be privileged" }
+tipo: regla
+definicion:
+  es: "Lo que permitiría a un programa estropear a otro o quedarse con el procesador: `cli`, `hlt`, cambiar `cr3`, `wrmsr`…"
+  en: "Whatever would let a program damage another or keep the processor: `cli`, `hlt`, changing `cr3`, `wrmsr`…"
+relacionados: [niveles-de-privilegio]

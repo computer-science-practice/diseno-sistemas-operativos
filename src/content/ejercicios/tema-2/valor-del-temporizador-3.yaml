@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- temporizador
+enunciado:
+  es: Un temporizador cuenta hacia atrás a 24 MHz y avisa al llegar a 0. ¿Qué valor hay que poner para
+    que avise en 4 ms?
+  en: A timer counts down at 24 MHz and gives notice on reaching 0. Which value must be set for it to
+    give notice in 4 ms?
+casillas:
+- respuesta: 96000
+pistas:
+- es: 24 MHz son 24 cuentas por µs.
+  en: 24 MHz is 24 counts per µs.
+explicacion:
+  es: 24 · 4000 µs = 96000. Ver [[temporizador]].
+  en: 24 · 4000 µs = 96000. See [[temporizador]].

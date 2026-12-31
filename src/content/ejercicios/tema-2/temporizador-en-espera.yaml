@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- varios-relojes
+enunciado:
+  es: Un cliente espera una respuesta "como mucho hasta las 10:00:30". La hora se retrasa 1 hora mientras
+    espera. ¿Qué pasa?
+  en: A client waits for an answer "until 10:00:30 at most". The time goes back 1 hour while it waits.
+    What happens?
+opciones:
+- texto:
+    es: 'Nada: el plazo se corrige solo'
+    en: 'Nothing: the deadline corrects itself'
+  porque:
+    es: Es una hora fija.
+    en: It is a fixed time.
+- texto:
+    es: Puede esperar más de una hora
+    en: It may wait for over an hour
+  correcta: true
+  porque:
+    es: El plazo tenía que ir con el monótono.
+    en: The deadline should have used the monotonic clock.
+- texto:
+    es: Deja de esperar en ese momento
+    en: It stops waiting at that moment
+  porque:
+    es: El plazo se ha alejado.
+    en: The deadline has moved away.
+- texto:
+    es: Espera justo 30 segundos más
+    en: It waits just 30 seconds more
+  porque:
+    es: Falta que la hora vuelva a llegar.
+    en: The time must come round again.
+pistas:
+- es: ¿Cuánto falta ahora para esa hora?
+  en: How long is it now until that time?
+explicacion:
+  es: Ver [[varios-relojes]].
+  en: See [[varios-relojes]].

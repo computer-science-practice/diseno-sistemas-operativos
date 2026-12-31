@@ -1,0 +1,18 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- jiffies
+- tic-y-hz
+enunciado:
+  es: Un contador de tics que empezó en 0 vale 45.000, con HZ = 250. ¿Cuántos segundos lleva encendido
+    el ordenador?
+  en: A tick counter that started at 0 is at 45,000, with HZ = 250. How many seconds has the computer
+    been on?
+casillas:
+- respuesta: 180
+pistas:
+- es: Divide entre HZ.
+  en: Divide by HZ.
+explicacion:
+  es: 45.000 / 250 = 180. Ver [[jiffies]].
+  en: 45,000 / 250 = 180. See [[jiffies]].

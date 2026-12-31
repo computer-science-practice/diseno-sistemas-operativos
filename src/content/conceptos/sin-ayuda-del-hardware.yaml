@@ -1,0 +1,6 @@
+nombre: { es: "Las tres ayudas", en: "The three aids" }
+tipo: regla
+definicion:
+  es: "Para proteger hacen falta a la vez dos niveles, memoria protegida y un temporizador."
+  en: "Protection needs two levels, protected memory and a timer all at once."
+relacionados: [temporizador, permisos-de-una-pagina, niveles-de-privilegio]

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- proteger-de-los-dispositivos
+enunciado:
+  es: Una tarjeta de red mal programada escribe por DMA sobre el núcleo. ¿Por qué no lo impide el bit
+    U de esas páginas?
+  en: A wrongly set up network card writes over the kernel by DMA. Why does the U bit of those pages not
+    prevent it?
+opciones:
+- texto:
+    es: El núcleo no usa páginas
+    en: The kernel does not use pages
+  porque:
+    es: Sí las usa.
+    en: It does.
+- texto:
+    es: La tarjeta está en el anillo 0
+    en: The card is in ring 0
+  porque:
+    es: Un dispositivo no tiene anillo.
+    en: A device has no ring.
+- texto:
+    es: El DMA no pasa por la MMU
+    en: DMA does not go through the MMU
+  correcta: true
+  porque:
+    es: Hace falta la IOMMU.
+    en: The IOMMU is needed.
+- texto:
+    es: El bit U solo sirve para leer
+    en: The U bit only works for reading
+  porque:
+    es: Sirve para todo acceso en modo usuario.
+    en: It works for any access in user mode.
+pistas:
+- es: ¿Quién comprueba ese bit?
+  en: Who checks that bit?
+explicacion:
+  es: Ver [[proteger-de-los-dispositivos]].
+  en: See [[proteger-de-los-dispositivos]].

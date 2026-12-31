@@ -1,0 +1,45 @@
+tipo: test
+dificultad: baja
+conceptos:
+- varios-relojes
+enunciado:
+  es: Se quiere medir cuánto tarda una función. ¿Qué va en el hueco?
+  en: We want to measure how long a function takes. What goes in the gap?
+figura:
+  codigo:
+    es: "#include <time.h>\n\nint main(void) {\n    struct timespec t;\n    clock_gettime(____, &t);\n\
+      \    return 0;\n}"
+    en: "#include <time.h>\n\nint main(void) {\n    struct timespec t;\n    clock_gettime(____, &t);\n\
+      \    return 0;\n}"
+opciones:
+- texto:
+    es: '`CLOCK_REALTIME`'
+    en: '`CLOCK_REALTIME`'
+  porque:
+    es: Puede dar saltos si se corrige la hora.
+    en: It may jump if the time is corrected.
+- texto:
+    es: '`&t`'
+    en: '`&t`'
+  porque:
+    es: Ese es el otro argumento.
+    en: That is the other argument.
+- texto:
+    es: '`time(NULL)`'
+    en: '`time(NULL)`'
+  porque:
+    es: No es un reloj de esta función.
+    en: It is not a clock for this function.
+- texto:
+    es: '`CLOCK_MONOTONIC`'
+    en: '`CLOCK_MONOTONIC`'
+  correcta: true
+  porque:
+    es: Nunca va hacia atrás.
+    en: It never goes back.
+pistas:
+- es: ¿Qué reloj no da saltos?
+  en: Which clock does not jump?
+explicacion:
+  es: Ver [[varios-relojes]].
+  en: See [[varios-relojes]].

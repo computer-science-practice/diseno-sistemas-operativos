@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cada-procesador-lo-suyo
+enunciado:
+  es: Un núcleo ejecuta `cli` en el procesador 0. ¿Qué procesadores dejan de atender interrupciones?
+  en: A kernel runs `cli` on processor 0. Which processors stop serving interrupts?
+opciones:
+- texto:
+    es: Solo el 0
+    en: Only 0
+  correcta: true
+  porque:
+    es: Cada uno tiene su permiso.
+    en: Each has its own permission.
+- texto:
+    es: Ninguno
+    en: None
+  porque:
+    es: El 0 sí.
+    en: 0 does.
+- texto:
+    es: Todos
+    en: All of them
+  porque:
+    es: Los demás siguen igual.
+    en: The others go on as before.
+- texto:
+    es: Todos menos el 0
+    en: All but 0
+  porque:
+    es: Es justo al revés.
+    en: It is exactly the other way round.
+pistas:
+- es: Cada procesador tiene lo suyo.
+  en: Each processor has its own.
+explicacion:
+  es: Ver [[cada-procesador-lo-suyo]].
+  en: See [[cada-procesador-lo-suyo]].

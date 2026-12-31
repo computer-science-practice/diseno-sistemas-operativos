@@ -1,0 +1,7 @@
+nombre: { es: "jiffies", en: "jiffies" }
+tipo: metodo
+definicion:
+  es: "Tics desde el arranque. Como puede dar la vuelta, dos tiempos se comparan restando y mirando el signo."
+  en: "Ticks since booting. As it can wrap round, two times are compared by subtracting and checking the sign."
+alias: { es: ["time_after"], en: ["time_after"] }
+relacionados: [tic-y-hz]

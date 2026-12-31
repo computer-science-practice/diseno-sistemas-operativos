@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- varios-relojes
+enunciado:
+  es: Una canción empieza a las 18:00:00 y dura 200 s. Mientras suena, la hora se corrige 12 s hacia delante.
+    ¿Cuántos segundos parece durar con cada reloj?
+  en: A song starts at 18:00:00 and lasts 200 s. While it plays, the time is corrected 12 s forwards.
+    How many seconds does it seem to last with each clock?
+casillas:
+- nombre:
+    es: '`CLOCK_REALTIME`'
+    en: '`CLOCK_REALTIME`'
+  respuesta: 212
+- nombre:
+    es: '`CLOCK_MONOTONIC`'
+    en: '`CLOCK_MONOTONIC`'
+  respuesta: 200
+pistas:
+- es: Solo uno nota la corrección.
+  en: Only one notices the correction.
+explicacion:
+  es: La hora final es 12 s mayor de lo que tocaba. Ver [[varios-relojes]].
+  en: The final time is 12 s later than it should be. See [[varios-relojes]].

@@ -1,0 +1,227 @@
+---
+title: 'Tema 2. Lo que pone el procesador: privilegios, reloj y protección'
+description: 'Niveles de privilegio, permisos de cada página, el temporizador que devuelve el control al núcleo y cómo se mide el tiempo.'
+sidebar:
+  label: '2. Lo que pone el procesador: privilegios, reloj y protección'
+  order: 2
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+Un núcleo no podría mandar si el procesador no le ayudara. Si un programa de Radio Marejada pudiera apagar las interrupciones, se quedaría con el ordenador para siempre. Este tema repasa lo que el hardware da al núcleo: niveles, permisos y un reloj.
+
+## Niveles
+
+<Explica concepto="niveles-de-privilegio">
+
+
+[[sistemas-operativos/modo-usuario-y-modo-nucleo|Modo usuario y modo núcleo]] son, para el procesador, **niveles de privilegio**. Cada familia los llama a su manera:
+
+| | x86-64 | ARM de 64 bits |
+|---|---|---|
+| Programas | Anillo 3 | EL0 |
+| Núcleo | Anillo 0 | EL1 |
+| Hipervisor | Modo raíz (*VMX root*) | EL2 |
+
+En x86, **menos número es más privilegio**. En ARM es al revés. Los anillos 1 y 2 de x86 existen, pero Linux no los usa.
+
+El nivel está en el propio procesador. En x86-64 son los dos bits de menos peso del registro `cs`. Un programa puede leerlos, pero no cambiarlos.
+
+**Ejemplo.** En Linux, `cs` vale 0x33 dentro de un programa y 0x10 dentro del núcleo. 0x33 acaba en 11: anillo 3. 0x10 acaba en 00: anillo 0.
+
+
+
+</Explica>
+
+<Explica concepto="que-es-privilegiado">
+
+
+Una operación es privilegiada si con ella un programa podría saltarse los límites. Las más importantes en x86-64:
+
+| Instrucción | Qué hace |
+|---|---|
+| `cli` y `sti` | Dejar de atender interrupciones y volver a atenderlas |
+| `hlt` | Dormir el procesador hasta la próxima interrupción |
+| `mov` a `cr3` | Cambiar la tabla de páginas |
+| `lidt` | Decir dónde está la tabla de interrupciones |
+| `wrmsr` | Escribir registros de configuración |
+| `in` y `out` | Hablar con los dispositivos por puertos |
+
+Si se intentan en el anillo 3, el procesador provoca una excepción y Linux manda `SIGSEGV` al proceso. Con `in` y `out` se puede dar permiso a un proceso concreto.
+
+La regla para decidir: ¿podría un programa estropear a otro, o quedarse con el procesador? Entonces tiene que ser privilegiada.
+
+
+</Explica>
+
+<Explica concepto="sin-ayuda-del-hardware">
+
+
+¿Y si el procesador no tuviera niveles, como muchos microcontroladores? Se puede hacer un sistema operativo, pero sin protección: todos los programas confían en los demás. Un puntero malo de uno estropea a cualquiera.
+
+Hacen falta tres cosas para proteger de verdad, y **ninguna sirve sin las otras**:
+
+1. Dos niveles, para que un programa no pueda dar cualquier orden.
+2. Memoria protegida, para que no toque la de otros.
+3. Un temporizador, para que no se quede con el procesador.
+
+**Ejemplo.** Sin temporizador, un bucle `while (1);` en el correo de Ana dejaría la emisora en silencio, aunque hubiera niveles y memoria protegida.
+
+
+</Explica>
+
+## Permisos de la memoria
+
+<Explica concepto="permisos-de-una-pagina">
+
+
+Cada entrada de la tabla de páginas lleva bits de permiso. En x86-64:
+
+| Bit | Si vale 1 |
+|---|---|
+| P | La página está en la memoria |
+| W | Se puede escribir |
+| U | Se puede usar en modo usuario |
+| NX | **No** se puede ejecutar |
+
+El procesador los comprueba en cada acceso. Si no se cumplen, hay un fallo de página, y el procesador le dice al núcleo la dirección y qué se intentaba.
+
+**Ejemplo.** El código de un programa: P = 1, W = 0, U = 1, NX = 0. Su pila: P = 1, W = 1, U = 1, NX = 1. Así, unos datos metidos en la pila por un atacante no se pueden ejecutar.
+
+Linux procura que ninguna página se pueda escribir **y** ejecutar a la vez.
+
+
+</Explica>
+
+<Explica concepto="protegerse-del-usuario">
+
+
+También conviene proteger al núcleo de sus propios errores. Si por un fallo sigue un puntero que ha preparado un atacante, acabaría en memoria del programa. Los procesadores actuales tienen dos bits de configuración para impedirlo:
+
+- **SMEP**: el núcleo no puede **ejecutar** páginas de usuario.
+- **SMAP**: el núcleo no puede **leer ni escribir** páginas de usuario, salvo que lo pida antes a propósito.
+
+ARM tiene lo mismo con otros nombres: PXN y PAN.
+
+Por eso, para leer los datos de un `write`, el núcleo no usa el puntero sin más. Usa una función, `copy_from_user`, que comprueba la dirección y abre el paso solo mientras copia. El tema 3 la explica.
+
+
+</Explica>
+
+<Explica concepto="proteger-de-los-dispositivos">
+
+
+Un dispositivo con acceso directo a la memoria (DMA) escribe en ella sin pasar por el procesador, así que **los niveles y los permisos de página no le afectan**. Un driver con un error podría hacer que la tarjeta de red escribiera encima del núcleo.
+
+La **IOMMU** es una tabla de páginas para los dispositivos. El núcleo dice en ella a qué marcos llega cada uno. Si se sale, el acceso se rechaza.
+
+
+</Explica>
+
+## El reloj
+
+<Explica concepto="temporizador">
+
+
+El **temporizador** es un dispositivo que provoca una interrupción pasado un tiempo. Cada procesador tiene el suyo. El núcleo lo programa **antes** de dejar paso a un programa. Pase lo que pase, recuperará el control.
+
+Programarlo es privilegiado. Si no, el programa podría apagarlo.
+
+**Ejemplo.** Un temporizador cuenta a 100 MHz y avisa al llegar a 0. Para que avise en 4 ms hay que poner 100.000.000 · 0,004 = 400.000.
+
+
+
+</Explica>
+
+<Explica concepto="tic-y-hz">
+
+
+Lo más sencillo es una interrupción cada cierto tiempo fijo: el **tic**. **HZ** es cuántos hay por segundo. Se elige al compilar el núcleo; Debian usa 250, un tic cada 4 ms.
+
+En cada tic, el núcleo suma tiempo al proceso en marcha, mira si ya le toca a otro y atiende los avisos que han vencido.
+
+| HZ | Un tic cada | A favor | En contra |
+|---|---|---|---|
+| 100 | 10 ms | Menos interrupciones | Menos precisión |
+| 1000 | 1 ms | Más precisión | Más interrupciones |
+
+**Ejemplo.** Con HZ = 250 y 2 µs por tic, se van 500 µs por segundo: el 0,05 % del procesador.
+
+
+
+</Explica>
+
+<Explica concepto="jiffies">
+
+
+Linux cuenta los tics desde el arranque en una variable, `jiffies`. Muchos plazos del núcleo se expresan con ella: "dentro de 2 segundos" es `jiffies + 2 * HZ`.
+
+Un contador acaba dando la vuelta. Con 32 bits y HZ = 1000, a los 49,7 días. Por eso **no se comparan dos tiempos con `<`**. Se restan, y se mira el signo:
+
+```c
+#define despues(a, b) ((int)((b) - (a)) < 0)
+
+int main(void) {
+    unsigned ahora = 4294967290u;
+    unsigned plazo = ahora + 10;
+    printf("%u\n", plazo);
+    printf("%d %d\n", plazo > ahora, despues(plazo, ahora));
+    return 0;
+}
+```
+
+```text
+4
+0 1
+```
+
+`plazo` ha dado la vuelta y vale 4. La comparación directa dice que no es posterior (0). La resta acierta (1), siempre que los dos tiempos estén a menos de media vuelta.
+
+En Linux se llaman `time_after` y `time_before`. En un núcleo de 64 bits, `jiffies` tiene 64 bits y tarda millones de años en dar la vuelta.
+
+
+
+</Explica>
+
+<Explica concepto="sin-tic">
+
+
+Si no hay nada que hacer, un tic cada 4 ms solo sirve para despertar al procesador y gastar batería. Linux lo **apaga cuando el procesador está libre**: programa el temporizador para el próximo aviso de verdad, tarde lo que tarde.
+
+Además hay **temporizadores de alta resolución**, que no esperan al tic. Con ellos, `nanosleep` puede despertar a un proceso con precisión de microsegundos.
+
+
+</Explica>
+
+<Explica concepto="varios-relojes">
+
+
+Hay que distinguir dos preguntas:
+
+- **¿Qué hora es?** El reloj de la hora, `CLOCK_REALTIME`. Puede dar saltos: alguien lo cambia o se corrige por la red.
+- **¿Cuánto ha pasado?** El reloj monótono, `CLOCK_MONOTONIC`. Nunca va hacia atrás.
+
+Para medir duraciones y poner plazos se usa el segundo.
+
+**Ejemplo.** Un anuncio empieza a las 10:00:00 y dura 20 s. A mitad, el ordenador corrige su hora 5 s hacia atrás. Medido con la hora, al acabar parecen 15 s. Con el monótono, 20 s.
+
+En x86-64 los dos salen de un contador del propio procesador, el **TSC**, que es muy rápido de leer.
+
+
+</Explica>
+
+<Explica concepto="cada-procesador-lo-suyo">
+
+
+Con varios procesadores, casi todo lo anterior está repetido. Cada uno tiene su nivel, su tabla de páginas en uso, su temporizador y su permiso para recibir interrupciones.
+
+`cli` solo afecta **al procesador que la ejecuta**. Los demás siguen. Por eso no basta para que nadie más toque un dato (tema 21).
+
+Cuando uno necesita que otro haga algo, le manda una **interrupción entre procesadores** (IPI).
+
+
+</Explica>
+
+## Para practicar
+
+Los ejercicios de este tema leen permisos de páginas, programan temporizadores y comparan tiempos que dan la vuelta.

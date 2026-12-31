@@ -1,0 +1,30 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- niveles-de-privilegio
+enunciado:
+  es: ¿En qué anillo está el procesador con cada valor de `cs`?
+  en: Which ring is the processor in with each value of `cs`?
+columnas:
+- cs
+- es: Anillo
+  en: Ring
+filas:
+- - '0x10'
+  - ?0
+- - '0x33'
+  - ?3
+- - '0x8'
+  - ?0
+- - '0x2B'
+  - ?3
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Pasa la última cifra a binario y quédate con los dos últimos bits.
+  en: Convert the last digit to binary and keep the last two bits.
+explicacion:
+  es: Ver [[niveles-de-privilegio]].
+  en: See [[niveles-de-privilegio]].

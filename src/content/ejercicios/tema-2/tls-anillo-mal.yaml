@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- niveles-de-privilegio
+enunciado:
+  es: ¿Por qué no puede un programa ponerse en el anillo 0 escribiendo en los dos bits bajos de `cs`?
+  en: Why can a program not put itself in ring 0 by writing the two low bits of `cs`?
+opciones:
+- texto:
+    es: El registro `cs` está guardado en el disco
+    en: The `cs` register is stored on disk
+  porque:
+    es: Está en el procesador.
+    en: It is in the processor.
+- texto:
+    es: Puede, pero el núcleo lo nota en el siguiente tic
+    en: It can, but the kernel notices on the next tick
+  porque:
+    es: No se puede ni un instante.
+    en: It cannot, not even for an instant.
+- texto:
+    es: El compilador de C no conoce el registro `cs`
+    en: The C compiler does not know the `cs` register
+  porque:
+    es: Se puede usar ensamblador.
+    en: Assembly can be used.
+- texto:
+    es: El procesador solo los baja al entrar por una puerta del núcleo
+    en: The processor only lowers them on entry through a kernel door
+  correcta: true
+  porque:
+    es: Y la puerta lleva a código del núcleo.
+    en: And the door leads to kernel code.
+pistas:
+- es: Leerlos sí se puede.
+  en: Reading them is allowed.
+explicacion:
+  es: Ver [[niveles-de-privilegio]].
+  en: See [[niveles-de-privilegio]].

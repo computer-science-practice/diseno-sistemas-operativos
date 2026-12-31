@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- jiffies
+enunciado:
+  es: Un contador de tics de 32 bits cuenta con HZ = 250. ¿Cada cuántos días da la vuelta? Con un decimal.
+  en: A 32-bit tick counter counts with HZ = 250. Every how many days does it wrap round? With one decimal.
+casillas:
+- respuesta: 198.8
+pistas:
+- es: Son 2³² tics, y un día tiene 86.400 s.
+  en: It is 2³² ticks, and a day has 86,400 s.
+explicacion:
+  es: 4.294.967.296 / 250 / 86.400. Ver [[jiffies]].
+  en: 4,294,967,296 / 250 / 86,400. See [[jiffies]].

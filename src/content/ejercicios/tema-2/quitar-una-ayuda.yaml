@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- sin-ayuda-del-hardware
+enunciado:
+  es: En un sistema sin temporizador, pero con lo demás, ¿cuál de estos programas deja sin procesador
+    a la emisora?
+  en: On a system with no timer, but with everything else, which of these programs leaves the station
+    without a processor?
+opciones:
+- texto:
+    es: El que lee mucho del disco, bloque a bloque
+    en: The one that reads a lot from disk, block by block
+  porque:
+    es: Cada lectura entra en el núcleo.
+    en: Each read enters the kernel.
+- texto:
+    es: El que ejecuta `hlt` para dormir el procesador
+    en: The one that runs `hlt` to put the processor to sleep
+  porque:
+    es: 'Es privilegiada: hay excepción.'
+    en: 'It is privileged: there is an exception.'
+- texto:
+    es: El que calcula sin parar y no llama nunca al sistema
+    en: The one that computes nonstop and never calls the system
+  correcta: true
+  porque:
+    es: No hay ocasión de recuperar el control.
+    en: There is no chance to get control back.
+- texto:
+    es: El que sigue un puntero malo nada más empezar
+    en: The one that follows a bad pointer right at the start
+  porque:
+    es: Hay una excepción.
+    en: There is an exception.
+pistas:
+- es: ¿Cuál no entra nunca en el núcleo?
+  en: Which one never enters the kernel?
+explicacion:
+  es: Ver [[sin-ayuda-del-hardware]].
+  en: See [[sin-ayuda-del-hardware]].

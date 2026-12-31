@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- temporizador
+enunciado:
+  es: Un temporizador de 16 bits cuenta hacia atrás desde 65.535 como mucho. ¿Cuál es la espera más larga,
+    en ms, si cuenta a 0,5 MHz?
+  en: A 16-bit timer counts down from 65,535 at most. What is the longest wait, in ms, if it counts at
+    0.5 MHz?
+casillas:
+- respuesta: 131.07
+pistas:
+- es: Cada cuenta dura 2 µs.
+  en: Each count lasts 2 µs.
+explicacion:
+  es: 65.535 · 2 µs = 131.070 µs. Ver [[temporizador]].
+  en: 65,535 · 2 µs = 131,070 µs. See [[temporizador]].

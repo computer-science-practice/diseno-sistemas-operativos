@@ -1,0 +1,27 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- tic-y-hz
+- jiffies
+enunciado:
+  es: Con HZ = 100 y sin alta resolución, un aviso a 25 ms vista se redondea a tics enteros hacia arriba
+    y se cuenta uno más por el que ya está empezado. ¿Entre qué dos valores, en ms, puede estar la espera
+    real?
+  en: With HZ = 100 and no high resolution, a notice 25 ms ahead is rounded up to whole ticks and one
+    more is counted for the tick already under way. Between which two values, in ms, may the real wait
+    be?
+casillas:
+- nombre:
+    es: Mínimo
+    en: Minimum
+  respuesta: 30
+- nombre:
+    es: Máximo
+    en: Maximum
+  respuesta: 40
+pistas:
+- es: Son 4 tics, y el primero puede durar entre 0 y 10 ms.
+  en: It is 4 ticks, and the first may last between 0 and 10 ms.
+explicacion:
+  es: 3 tics enteros son 30 ms, más lo que quedara del primero. Ver [[tic-y-hz]].
+  en: 3 whole ticks are 30 ms, plus whatever was left of the first. See [[tic-y-hz]].

@@ -12,3 +12,4 @@ number, the cells of a table or what a program shows. They are checked instantly
 ## The kernel
 
 1. [How a kernel is organised](tema-1/) · [exam](tema-1/examen/)
+2. [What the processor provides: privileges, clock and protection](tema-2/) · [exam](tema-2/examen/)

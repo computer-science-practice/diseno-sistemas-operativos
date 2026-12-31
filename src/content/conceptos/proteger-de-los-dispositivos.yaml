@@ -1,0 +1,6 @@
+nombre: { es: "IOMMU", en: "IOMMU" }
+tipo: definicion
+definicion:
+  es: "Tabla de páginas para los dispositivos: limita a qué marcos llega cada uno por DMA."
+  en: "A page table for devices: it limits which frames each one can reach by DMA."
+relacionados: [permisos-de-una-pagina]

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- permisos-de-una-pagina
+enunciado:
+  es: 'Un navegador compila código mientras funciona: lo escribe en una página y luego lo ejecuta. ¿Cómo
+    cumple la regla de no escribir y ejecutar a la vez?'
+  en: 'A browser compiles code as it runs: it writes it to a page and then runs it. How does it keep the
+    rule of not writing and executing at once?'
+opciones:
+- texto:
+    es: Pide W, escribe, y luego cambia W por ejecutar
+    en: It asks for W, writes, and then swaps W for execution
+  correcta: true
+  porque:
+    es: 'Con `mprotect`: nunca las dos cosas a la vez.'
+    en: 'With `mprotect`: never both at once.'
+- texto:
+    es: Escribe el código en la pila, que se ejecuta siempre
+    en: It writes the code on the stack, which always runs
+  porque:
+    es: La pila lleva NX.
+    en: The stack has NX.
+- texto:
+    es: Ejecuta la página en modo núcleo, que no mira NX
+    en: It runs the page in kernel mode, which ignores NX
+  porque:
+    es: El núcleo también lo respeta.
+    en: The kernel respects it too.
+- texto:
+    es: Pone P a 0 mientras la está ejecutando
+    en: It sets P to 0 while running it
+  porque:
+    es: Con P a 0 no hay página.
+    en: With P at 0 there is no page.
+pistas:
+- es: Los permisos se pueden cambiar con el tiempo.
+  en: Permissions can change over time.
+explicacion:
+  es: Ver [[permisos-de-una-pagina]].
+  en: See [[permisos-de-una-pagina]].

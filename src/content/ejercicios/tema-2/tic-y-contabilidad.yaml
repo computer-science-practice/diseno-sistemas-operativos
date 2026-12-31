@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tic-y-hz
+enunciado:
+  es: Un núcleo apunta un tic entero al proceso que encuentra en marcha en cada interrupción. Un proceso
+    trabaja siempre 3 ms justo después de cada tic de 4 ms y luego se bloquea. ¿Cuánto procesador se le
+    apunta?
+  en: A kernel charges a whole tick to the process it finds running at each interrupt. A process always
+    works for 3 ms right after each 4 ms tick and then blocks. How much processor is it charged?
+opciones:
+- texto:
+    es: El 25 %, que es lo que está bloqueado
+    en: 25%, which is the time it is blocked
+  porque:
+    es: No se apunta la espera.
+    en: Waiting is not charged.
+- texto:
+    es: El 75 %, que es lo que usa de verdad
+    en: 75%, which is what it really uses
+  porque:
+    es: Solo se mira en los tics.
+    en: It only looks on ticks.
+- texto:
+    es: El 100 %, porque se cuentan tics enteros
+    en: 100%, because whole ticks are counted
+  porque:
+    es: En el tic ya está bloqueado.
+    en: At the tick it is already blocked.
+- texto:
+    es: Nada, aunque usa el 75 %
+    en: Nothing, though it uses 75%
+  correcta: true
+  porque:
+    es: Nunca está en marcha cuando se mira.
+    en: It is never running when the kernel looks.
+pistas:
+- es: ¿Quién está en marcha en el instante del tic?
+  en: Who is running at the instant of the tick?
+explicacion:
+  es: Ver [[tic-y-hz]].
+  en: See [[tic-y-hz]].

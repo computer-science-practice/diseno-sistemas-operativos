@@ -1,0 +1,26 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- permisos-de-una-pagina
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 11 10 00 00 1
+figura:
+  codigo:
+    es: "#define P 1\n#define W 2\n#define U 4\n\nint puede(int e, int usuario, int escribe) {\n    if\
+      \ (!(e & P))\n        return 0;\n    if (usuario && !(e & U))\n        return 0;\n    return !escribe\
+      \ || (e & W) != 0;\n}\n\nint main(void) {\n    int e[4] = {7, 5, 3, 6};\n    for (int i = 0; i <\
+      \ 4; i++)\n        printf(\"%d%d \", puede(e[i], 1, 0), puede(e[i], 1, 1));\n    printf(\"%d\\n\"\
+      , puede(e[2], 0, 1));\n    return 0;\n}"
+    en: "#define P 1\n#define W 2\n#define U 4\n\nint puede(int e, int usuario, int escribe) {\n    if\
+      \ (!(e & P))\n        return 0;\n    if (usuario && !(e & U))\n        return 0;\n    return !escribe\
+      \ || (e & W) != 0;\n}\n\nint main(void) {\n    int e[4] = {7, 5, 3, 6};\n    for (int i = 0; i <\
+      \ 4; i++)\n        printf(\"%d%d \", puede(e[i], 1, 0), puede(e[i], 1, 1));\n    printf(\"%d\\n\"\
+      , puede(e[2], 0, 1));\n    return 0;\n}"
+pistas:
+- es: 'Pasa cada número a binario: U, W, P.'
+  en: 'Convert each number to binary: U, W, P.'
+explicacion:
+  es: 7 lo permite todo; 5, solo leer; 3 es del núcleo; 6 no está en la memoria. Ver [[permisos-de-una-pagina]].
+  en: 7 allows everything; 5, only reading; 3 is the kernel's; 6 is not in memory. See [[permisos-de-una-pagina]].

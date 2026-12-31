@@ -1,0 +1,6 @@
+nombre: { es: "Sin tic", en: "Tickless" }
+tipo: definicion
+definicion:
+  es: "Con el procesador libre, el temporizador se programa para el próximo aviso de verdad."
+  en: "With the processor idle, the timer is set for the next real notice."
+relacionados: [tic-y-hz, temporizador]

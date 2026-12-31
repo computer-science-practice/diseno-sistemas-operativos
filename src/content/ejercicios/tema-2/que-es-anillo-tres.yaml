@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- niveles-de-privilegio
+enunciado:
+  es: En x86-64, ¿en qué anillo se ejecuta un programa normal?
+  en: On x86-64, which ring does a normal program run in?
+opciones:
+- texto:
+    es: En el 1
+    en: In 1
+  porque:
+    es: Linux no lo usa.
+    en: Linux does not use it.
+- texto:
+    es: En el 0
+    en: In 0
+  porque:
+    es: Es el del núcleo.
+    en: That is the kernel's.
+- texto:
+    es: En el 3
+    en: In 3
+  correcta: true
+  porque:
+    es: Es el de menos privilegio.
+    en: It is the least privileged.
+- texto:
+    es: En el 2
+    en: In 2
+  porque:
+    es: Linux no lo usa.
+    en: Linux does not use it.
+pistas:
+- es: En x86, más número es menos privilegio.
+  en: On x86, a higher number is less privilege.
+explicacion:
+  es: Ver [[niveles-de-privilegio]].
+  en: See [[niveles-de-privilegio]].

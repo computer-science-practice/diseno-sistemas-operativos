@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- que-es-privilegiado
+enunciado:
+  es: Un programa ejecuta `cli` en modo usuario en Linux. ¿Qué pasa?
+  en: A program runs `cli` in user mode on Linux. What happens?
+opciones:
+- texto:
+    es: Se apagan las interrupciones
+    en: Interrupts are switched off
+  porque:
+    es: Es privilegiada.
+    en: It is privileged.
+- texto:
+    es: 'No pasa nada: se ignora'
+    en: 'Nothing: it is ignored'
+  porque:
+    es: El procesador avisa al núcleo.
+    en: The processor tells the kernel.
+- texto:
+    es: Una excepción, y el núcleo lo cierra
+    en: An exception, and the kernel ends it
+  correcta: true
+  porque:
+    es: Recibe `SIGSEGV`.
+    en: It receives `SIGSEGV`.
+- texto:
+    es: Se para el ordenador
+    en: The computer stops
+  porque:
+    es: Para eso está la protección.
+    en: That is what protection is for.
+pistas:
+- es: ¿A quién avisa el procesador?
+  en: Whom does the processor tell?
+explicacion:
+  es: Ver [[que-es-privilegiado]].
+  en: See [[que-es-privilegiado]].

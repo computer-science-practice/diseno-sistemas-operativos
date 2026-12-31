@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- temporizador
+enunciado:
+  es: Un temporizador cuenta hacia atrás a 50 MHz y avisa al llegar a 0. ¿Qué valor hay que poner para
+    que avise en 1 ms?
+  en: A timer counts down at 50 MHz and gives notice on reaching 0. Which value must be set for it to
+    give notice in 1 ms?
+casillas:
+- respuesta: 50000
+pistas:
+- es: 50 MHz son 50 cuentas por µs.
+  en: 50 MHz is 50 counts per µs.
+explicacion:
+  es: 50 · 1000 µs = 50000. Ver [[temporizador]].
+  en: 50 · 1000 µs = 50000. See [[temporizador]].

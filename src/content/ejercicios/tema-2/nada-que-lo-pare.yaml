@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cada-procesador-lo-suyo
+- temporizador
+enunciado:
+  es: Un driver con un error ejecuta `cli` en el procesador 3 y entra en un bucle sin fin. Hay 4 procesadores.
+    ¿Qué pasa?
+  en: A buggy driver runs `cli` on processor 3 and enters an endless loop. There are 4 processors. What
+    happens?
+opciones:
+- texto:
+    es: El núcleo cierra el driver, como a un programa
+    en: The kernel ends the driver, like a program
+  porque:
+    es: Es parte del núcleo.
+    en: It is part of the kernel.
+- texto:
+    es: El temporizador del 3 lo saca del bucle
+    en: Processor 3's timer takes it out of the loop
+  porque:
+    es: '`cli` también apaga ese aviso.'
+    en: '`cli` also switches that notice off.'
+- texto:
+    es: Se paran los cuatro en ese mismo instante
+    en: All four stop at that very instant
+  porque:
+    es: '`cli` solo afecta a uno.'
+    en: '`cli` only affects one.'
+- texto:
+    es: Se pierde el 3; los demás siguen mientras no lo necesiten
+    en: Processor 3 is lost; the rest go on while they do not need it
+  correcta: true
+  porque:
+    es: Su temporizador ya no le interrumpe.
+    en: Its timer no longer interrupts it.
+pistas:
+- es: ¿Quién interrumpe a quien no atiende interrupciones?
+  en: Who interrupts someone who does not serve interrupts?
+explicacion:
+  es: Ver [[cada-procesador-lo-suyo]].
+  en: See [[cada-procesador-lo-suyo]].

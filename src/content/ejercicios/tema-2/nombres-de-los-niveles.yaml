@@ -1,0 +1,40 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- niveles-de-privilegio
+enunciado:
+  es: Escribe el nivel de cada código. En x86-64, el número del anillo; en ARM, el número detrás de EL.
+  en: Write the level of each piece of code. On x86-64, the ring number; on ARM, the number after EL.
+columnas:
+- es: Código
+  en: Code
+- x86-64
+- ARM
+filas:
+- - es: El reproductor
+    en: The player
+  - ?3
+  - ?0
+- - es: El planificador de Linux
+    en: The Linux scheduler
+  - ?0
+  - ?1
+- - es: La biblioteca de C
+    en: The C library
+  - ?3
+  - ?0
+- - es: Un módulo de Linux
+    en: A Linux module
+  - ?0
+  - ?1
+casillas:
+- texto
+- valor
+- valor
+titulos: true
+pistas:
+- es: En los dos hay un número para programas y otro para el núcleo.
+  en: In both there is one number for programs and another for the kernel.
+explicacion:
+  es: Ver [[niveles-de-privilegio]].
+  en: See [[niveles-de-privilegio]].

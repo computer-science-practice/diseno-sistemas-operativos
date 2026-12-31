@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- cada-procesador-lo-suyo
+enunciado:
+  es: Un proceso que se ejecuta en el procesador 2 tiene que parar ya. El núcleo lo decide desde el procesador
+    0. ¿Cómo lo consigue?
+  en: A process running on processor 2 must stop now. The kernel decides so from processor 0. How does
+    it manage?
+opciones:
+- texto:
+    es: Cambia sus registros desde el 0
+    en: It changes its registers from 0
+  porque:
+    es: No se llega a los registros de otro.
+    en: Another's registers are out of reach.
+- texto:
+    es: Manda una interrupción al procesador 2
+    en: It sends an interrupt to processor 2
+  correcta: true
+  porque:
+    es: 'Es una IPI: el 2 entra en el núcleo.'
+    en: 'It is an IPI: 2 enters the kernel.'
+- texto:
+    es: Ejecuta `cli`, que afecta a los dos
+    en: It runs `cli`, which affects both
+  porque:
+    es: Solo afecta al suyo.
+    en: It only affects its own.
+- texto:
+    es: Espera a que el proceso haga una llamada
+    en: It waits for the process to make a call
+  porque:
+    es: Podría no hacerla nunca.
+    en: It might never make one.
+pistas:
+- es: Un procesador no puede tocar los registros de otro.
+  en: A processor cannot touch another's registers.
+explicacion:
+  es: Ver [[cada-procesador-lo-suyo]].
+  en: See [[cada-procesador-lo-suyo]].
