@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- trabajo-al-salir
+enunciado:
+  es: Al salir del núcleo hay un cambio de proceso pendiente. Se hace, y el proceso vuelve a tener el
+    procesador 80 ms después. ¿Por qué hay que mirar otra vez lo pendiente?
+  en: On leaving the kernel a process switch is pending. It is done, and the process gets the processor
+    back 80 ms later. Why must pending work be checked again?
+opciones:
+- texto:
+    es: La tabla de llamadas ha podido cambiar
+    en: The call table may have changed
+  porque:
+    es: No cambia.
+    en: It does not change.
+- texto:
+    es: Los registros guardados se han perdido
+    en: The saved registers have been lost
+  porque:
+    es: Siguen en su pila del núcleo.
+    en: They are still on its kernel stack.
+- texto:
+    es: En esos 80 ms ha podido llegarle una señal
+    en: A signal may have arrived in those 80 ms
+  correcta: true
+  porque:
+    es: Por eso es un bucle.
+    en: That is why it is a loop.
+- texto:
+    es: El procesador ha vuelto solo al anillo 3
+    en: The processor went back to ring 3 by itself
+  porque:
+    es: Sigue en el núcleo.
+    en: It is still in the kernel.
+pistas:
+- es: Pueden pasar cosas mientras otro usa el procesador.
+  en: Things can happen while another uses the processor.
+explicacion:
+  es: Ver [[trabajo-al-salir]].
+  en: See [[trabajo-al-salir]].

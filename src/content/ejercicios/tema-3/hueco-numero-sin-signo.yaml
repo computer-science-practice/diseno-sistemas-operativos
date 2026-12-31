@@ -1,0 +1,45 @@
+tipo: test
+dificultad: media
+conceptos:
+- tabla-de-llamadas
+enunciado:
+  es: El número de la llamada viene del programa. ¿Qué comprobación va en el hueco?
+  en: The call number comes from the program. Which check goes in the gap?
+figura:
+  codigo:
+    es: "long (*tabla[400])(void *);\n\nlong atiende(void *regs, int nr) {\n    if (____)\n        return\
+      \ -38;\n    return tabla[nr](regs);\n}"
+    en: "long (*tabla[400])(void *);\n\nlong atiende(void *regs, int nr) {\n    if (____)\n        return\
+      \ -38;\n    return tabla[nr](regs);\n}"
+opciones:
+- texto:
+    es: '`(unsigned) nr >= 400`'
+    en: '`(unsigned) nr >= 400`'
+  correcta: true
+  porque:
+    es: Los negativos se vuelven enormes.
+    en: Negatives become huge.
+- texto:
+    es: '`nr >= 400`'
+    en: '`nr >= 400`'
+  porque:
+    es: Un −5 pasaría y leería fuera de la tabla.
+    en: A −5 would pass and read outside the table.
+- texto:
+    es: '`nr > 400`'
+    en: '`nr > 400`'
+  porque:
+    es: Además, deja pasar el 400.
+    en: It also lets 400 through.
+- texto:
+    es: '`tabla[nr] == NULL`'
+    en: '`tabla[nr] == NULL`'
+  porque:
+    es: Eso ya lee fuera de la tabla.
+    en: That already reads outside the table.
+pistas:
+- es: ¿Y si `nr` es negativo?
+  en: What if `nr` is negative?
+explicacion:
+  es: Ver [[tabla-de-llamadas]].
+  en: See [[tabla-de-llamadas]].

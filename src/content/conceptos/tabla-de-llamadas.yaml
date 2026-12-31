@@ -1,0 +1,7 @@
+nombre: { es: "Tabla de llamadas", en: "System call table" }
+tipo: definicion
+definicion:
+  es: "Función de cada número de llamada. Antes se comprueba, sin signo, que el número existe; si no, `-ENOSYS`."
+  en: "The function for each call number. First it is checked, unsigned, that the number exists; if not, `-ENOSYS`."
+alias: { es: ["SYSCALL_DEFINE"], en: ["SYSCALL_DEFINE"] }
+relacionados: [instruccion-syscall, errores-dentro-del-nucleo]

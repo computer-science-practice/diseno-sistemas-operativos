@@ -1,0 +1,6 @@
+nombre: { es: "syscall", en: "syscall" }
+tipo: definicion
+definicion:
+  es: "Entra en el núcleo. Número en `rax`, argumentos en `rdi`, `rsi`, `rdx`, `r10`, `r8` y `r9`. Guarda la vuelta en `rcx` y los indicadores en `r11`."
+  en: "It enters the kernel. Number in `rax`, arguments in `rdi`, `rsi`, `rdx`, `r10`, `r8` and `r9`. It saves the return address in `rcx` and the flags in `r11`."
+relacionados: [tabla-de-llamadas, registros-guardados]

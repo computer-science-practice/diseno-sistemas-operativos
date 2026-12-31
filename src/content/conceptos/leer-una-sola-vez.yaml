@@ -1,0 +1,6 @@
+nombre: { es: "Leer una sola vez", en: "Read only once" }
+tipo: regla
+definicion:
+  es: "Se copia el dato al núcleo una vez, y se comprueba y se usa esa copia. Otro hilo podría cambiar el original."
+  en: "The data is copied to the kernel once, and that copy is checked and used. Another thread could change the original."
+relacionados: [copiar-del-usuario]

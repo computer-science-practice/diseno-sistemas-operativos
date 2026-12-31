@@ -1,0 +1,32 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- errores-dentro-del-nucleo
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '5
+
+  -2
+
+  -22'
+figura:
+  codigo:
+    es: "#define MAX 4095\n\nint es_error(void *p) {\n    return (unsigned long) p >= (unsigned long)\
+      \ -MAX;\n}\n\nvoid *busca(int id) {\n    static int dato = 5;\n    if (id < 0)\n        return (void\
+      \ *) -22L;\n    if (id > 9)\n        return (void *) -2L;\n    return &dato;\n}\n\nint main(void)\
+      \ {\n    int ids[3] = {3, 12, -1};\n    for (int i = 0; i < 3; i++) {\n        void *p = busca(ids[i]);\n\
+      \        if (es_error(p))\n            printf(\"%ld\\n\", (long) p);\n        else\n           \
+      \ printf(\"%d\\n\", *(int *) p);\n    }\n    return 0;\n}"
+    en: "#define MAX 4095\n\nint es_error(void *p) {\n    return (unsigned long) p >= (unsigned long)\
+      \ -MAX;\n}\n\nvoid *busca(int id) {\n    static int dato = 5;\n    if (id < 0)\n        return (void\
+      \ *) -22L;\n    if (id > 9)\n        return (void *) -2L;\n    return &dato;\n}\n\nint main(void)\
+      \ {\n    int ids[3] = {3, 12, -1};\n    for (int i = 0; i < 3; i++) {\n        void *p = busca(ids[i]);\n\
+      \        if (es_error(p))\n            printf(\"%ld\\n\", (long) p);\n        else\n           \
+      \ printf(\"%d\\n\", *(int *) p);\n    }\n    return 0;\n}"
+pistas:
+- es: Los últimos 4095 valores son errores.
+  en: The last 4095 values are errors.
+explicacion:
+  es: 3 existe y da 5; 12 da −2; −1 da −22. Ver [[errores-dentro-del-nucleo]].
+  en: 3 exists and gives 5; 12 gives −2; −1 gives −22. See [[errores-dentro-del-nucleo]].

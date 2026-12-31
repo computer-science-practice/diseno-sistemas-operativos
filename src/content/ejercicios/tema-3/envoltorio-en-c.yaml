@@ -1,0 +1,26 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- errores-dentro-del-nucleo
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 4 0 -1 9
+figura:
+  codigo:
+    es: "int error = 0;\n\nlong nucleo(int fd) { return fd > 2 ? -9 : 4; }\n\nlong escribe(int fd) {\n\
+      \    long r = nucleo(fd);\n    if (r < 0 && r >= -4095) {\n        error = -r;\n        return -1;\n\
+      \    }\n    return r;\n}\n\nint main(void) {\n    printf(\"%ld \", escribe(1));\n    printf(\"%d\
+      \ \", error);\n    printf(\"%ld \", escribe(7));\n    printf(\"%d\\n\", error);\n    return 0;\n\
+      }"
+    en: "int error = 0;\n\nlong nucleo(int fd) { return fd > 2 ? -9 : 4; }\n\nlong escribe(int fd) {\n\
+      \    long r = nucleo(fd);\n    if (r < 0 && r >= -4095) {\n        error = -r;\n        return -1;\n\
+      \    }\n    return r;\n}\n\nint main(void) {\n    printf(\"%ld \", escribe(1));\n    printf(\"%d\
+      \ \", error);\n    printf(\"%ld \", escribe(7));\n    printf(\"%d\\n\", error);\n    return 0;\n\
+      }"
+pistas:
+- es: Sigue las dos llamadas por orden.
+  en: Follow both calls in order.
+explicacion:
+  es: La primera va bien y no toca `error`. La segunda da −1 y deja 9. Ver [[errores-dentro-del-nucleo]].
+  en: The first goes well and does not touch `error`. The second gives −1 and leaves 9. See [[errores-dentro-del-nucleo]].

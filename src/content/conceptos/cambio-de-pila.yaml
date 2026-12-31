@@ -1,0 +1,6 @@
+nombre: { es: "La pila del núcleo", en: "The kernel stack" }
+tipo: regla
+definicion:
+  es: "Cada tarea tiene otra pila en el núcleo, de 16 KiB. Está vacía al entrar desde el programa."
+  en: "Each task has another stack in the kernel, of 16 KiB. It is empty when entered from the program."
+relacionados: [registros-guardados]

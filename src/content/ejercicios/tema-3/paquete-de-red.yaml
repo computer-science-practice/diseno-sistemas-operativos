@@ -1,0 +1,27 @@
+tipo: ordenar
+dificultad: alta
+conceptos:
+- dos-mitades
+- trabajo-al-salir
+enunciado:
+  es: El reproductor está bloqueado esperando música de la red. Ordena lo que pasa cuando llega.
+  en: The player is blocked waiting for music from the network. Put in order what happens when it arrives.
+pasos:
+- es: La tarjeta interrumpe
+  en: The card interrupts
+- es: La primera mitad apunta que hay datos
+  en: The first half notes that there is data
+- es: La segunda mitad deja los datos en el búfer
+  en: The second half leaves the data in the buffer
+- es: El reproductor pasa a listo
+  en: The player becomes ready
+- es: El planificador elige al reproductor
+  en: The scheduler picks the player
+- es: La llamada del reproductor copia los datos y vuelve
+  en: The player's call copies the data and returns
+pistas:
+- es: Primero se despierta y después se elige.
+  en: First it is woken and then it is picked.
+explicacion:
+  es: Ver [[dos-mitades]].
+  en: See [[dos-mitades]].

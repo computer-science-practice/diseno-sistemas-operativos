@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tabla-de-llamadas
+enunciado:
+  es: En el código de Linux, `lseek` se define con `SYSCALL_DEFINE3`. ¿Qué es el 3?
+  en: In the Linux code, `lseek` is defined with `SYSCALL_DEFINE3`. What is the 3?
+opciones:
+- texto:
+    es: Cuántos argumentos tiene
+    en: How many arguments it has
+  correcta: true
+  porque:
+    es: El descriptor, el desplazamiento y desde dónde.
+    en: The descriptor, the offset and from where.
+- texto:
+    es: El número de la llamada
+    en: The call number
+  porque:
+    es: Ese está en otra tabla.
+    en: That is in another table.
+- texto:
+    es: El anillo en el que se ejecuta
+    en: The ring it runs in
+  porque:
+    es: Va en el 0.
+    en: It runs in 0.
+- texto:
+    es: La versión de la llamada
+    en: The version of the call
+  porque:
+    es: Las llamadas no tienen versión.
+    en: Calls have no version.
+pistas:
+- es: '`getpid` usa `SYSCALL_DEFINE0`.'
+  en: '`getpid` uses `SYSCALL_DEFINE0`.'
+explicacion:
+  es: Ver [[tabla-de-llamadas]].
+  en: See [[tabla-de-llamadas]].

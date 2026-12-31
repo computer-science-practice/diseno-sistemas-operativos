@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- dos-mitades
+enunciado:
+  es: ¿Qué no puede hacer nunca la primera mitad de una interrupción?
+  en: What can the first half of an interrupt never do?
+opciones:
+- texto:
+    es: Apuntar trabajo para después
+    en: Note down work for later
+  porque:
+    es: Es justo lo que hace.
+    en: That is exactly what it does.
+- texto:
+    es: Quedarse esperando
+    en: Wait
+  correcta: true
+  porque:
+    es: No hay una tarea suya que dormir.
+    en: It has no task of its own to put to sleep.
+- texto:
+    es: Leer un registro del dispositivo
+    en: Read a device register
+  porque:
+    es: Es lo normal.
+    en: That is the usual thing.
+- texto:
+    es: Escribir en la memoria del núcleo
+    en: Write to kernel memory
+  porque:
+    es: Está en el anillo 0.
+    en: It is in ring 0.
+pistas:
+- es: Tiene que acabar pronto.
+  en: It must finish soon.
+explicacion:
+  es: Ver [[dos-mitades]].
+  en: See [[dos-mitades]].

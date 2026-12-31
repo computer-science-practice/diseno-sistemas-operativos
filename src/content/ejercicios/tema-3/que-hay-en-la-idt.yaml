@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tabla-de-interrupciones
+enunciado:
+  es: ¿Qué guarda cada entrada de la tabla de interrupciones?
+  en: What does each interrupt table entry hold?
+opciones:
+- texto:
+    es: La función del núcleo a la que saltar
+    en: The kernel function to jump to
+  correcta: true
+  porque:
+    es: La rellena el núcleo al arrancar.
+    en: The kernel fills it in when booting.
+- texto:
+    es: El proceso que ha causado la interrupción
+    en: The process that caused the interrupt
+  porque:
+    es: Eso cambia cada vez.
+    en: That changes every time.
+- texto:
+    es: La hora de la última interrupción
+    en: The time of the last interrupt
+  porque:
+    es: No la necesita.
+    en: It does not need it.
+- texto:
+    es: El programa del usuario que la atiende
+    en: The user program that serves it
+  porque:
+    es: La atiende el núcleo.
+    en: The kernel serves it.
+pistas:
+- es: El procesador la usa para saber dónde seguir.
+  en: The processor uses it to know where to go on.
+explicacion:
+  es: Ver [[tabla-de-interrupciones]].
+  en: See [[tabla-de-interrupciones]].

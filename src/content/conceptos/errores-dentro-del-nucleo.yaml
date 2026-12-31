@@ -1,0 +1,7 @@
+nombre: { es: "Errores dentro del núcleo", en: "Errors inside the kernel" }
+tipo: regla
+definicion:
+  es: "Se devuelven en negativo. La biblioteca los pasa a `errno` y devuelve −1."
+  en: "They are returned as negatives. The library moves them to `errno` and returns −1."
+alias: { es: ["IS_ERR"], en: ["IS_ERR"] }
+relacionados: [tabla-de-llamadas, copiar-del-usuario]

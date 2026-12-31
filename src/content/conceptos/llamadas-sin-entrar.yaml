@@ -1,0 +1,6 @@
+nombre: { es: "vDSO", en: "vDSO" }
+tipo: definicion
+definicion:
+  es: "Página que el núcleo comparte con cada proceso para, por ejemplo, dar la hora sin entrar en el núcleo."
+  en: "A page the kernel shares with each process so that, for example, it can give the time without entering the kernel."
+relacionados: [tablas-separadas]

@@ -1,0 +1,6 @@
+nombre: { es: "pt_regs", en: "pt_regs" }
+tipo: definicion
+definicion:
+  es: "Los registros del programa, guardados en la pila del núcleo: 21 valores, 168 bytes. El resultado se escribe en el `rax` guardado."
+  en: "The program's registers, saved on the kernel stack: 21 values, 168 bytes. The result is written to the saved `rax`."
+relacionados: [cambio-de-pila, instruccion-syscall]

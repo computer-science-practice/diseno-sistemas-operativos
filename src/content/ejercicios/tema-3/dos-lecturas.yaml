@@ -1,0 +1,30 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- leer-una-sola-vez
+enunciado:
+  es: La función `lee` imita una copia desde el programa, que cambia el dato entre una lectura y otra.
+    ¿Qué escribe?
+  en: The function `lee` imitates a copy from the program, which changes the data between one read and
+    the next. What does it write?
+salida: '500
+
+  10 -22'
+figura:
+  codigo:
+    es: "int valores[3] = {10, 500, 20};\nint k = 0;\nint lee(void) { return valores[k++ % 3]; }\n\nint\
+      \ mala(void) {\n    if (lee() > 64)\n        return -22;\n    return lee();\n}\n\nint buena(void)\
+      \ {\n    int n = lee();\n    if (n > 64)\n        return -22;\n    return n;\n}\n\nint main(void)\
+      \ {\n    printf(\"%d\\n\", mala());\n    k = 0;\n    printf(\"%d \", buena());\n    printf(\"%d\\\
+      n\", buena());\n    return 0;\n}"
+    en: "int valores[3] = {10, 500, 20};\nint k = 0;\nint lee(void) { return valores[k++ % 3]; }\n\nint\
+      \ mala(void) {\n    if (lee() > 64)\n        return -22;\n    return lee();\n}\n\nint buena(void)\
+      \ {\n    int n = lee();\n    if (n > 64)\n        return -22;\n    return n;\n}\n\nint main(void)\
+      \ {\n    printf(\"%d\\n\", mala());\n    k = 0;\n    printf(\"%d \", buena());\n    printf(\"%d\\\
+      n\", buena());\n    return 0;\n}"
+pistas:
+- es: '`mala` lee dos veces.'
+  en: '`mala` reads twice.'
+explicacion:
+  es: '`mala` comprueba 10 y usa 500. `buena` usa lo mismo que ha comprobado. Ver [[leer-una-sola-vez]].'
+  en: '`mala` checks 10 and uses 500. `buena` uses exactly what it checked. See [[leer-una-sola-vez]].'

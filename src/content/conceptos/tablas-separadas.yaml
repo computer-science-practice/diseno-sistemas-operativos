@@ -1,0 +1,7 @@
+nombre: { es: "Tablas separadas", en: "Separate tables" }
+tipo: regla
+definicion:
+  es: "Contra Meltdown: mientras se ejecuta el programa, el núcleo casi no está en su tabla de páginas. Entrar cuesta más."
+  en: "Against Meltdown: while the program runs, the kernel is hardly in its page table. Entering costs more."
+alias: { es: ["Meltdown"], en: ["Meltdown"] }
+relacionados: [cambio-de-pila, llamadas-sin-entrar]

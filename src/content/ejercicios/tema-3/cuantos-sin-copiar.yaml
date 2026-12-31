@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- copiar-del-usuario
+enunciado:
+  es: Un programa pasa un búfer de 6000 bytes que empieza en la dirección 0x5800. Las páginas son de 4 KiB,
+    y la página 6 no se puede leer; la 5, sí. ¿Cuántos bytes copia `copy_from_user` y qué devuelve?
+  en: A program passes a 6000-byte buffer that starts at address 0x5800. Pages are 4 KiB, and page 6 cannot
+    be read; page 5 can. How many bytes does `copy_from_user` copy and what does it return?
+casillas:
+- nombre:
+    es: Copiados
+    en: Copied
+  respuesta: 2048
+- nombre:
+    es: Devuelve
+    en: Returns
+  respuesta: 3952
+pistas:
+- es: La página 5 acaba en 0x5FFF.
+  en: Page 5 ends at 0x5FFF.
+explicacion:
+  es: 0x6000 − 0x5800 = 0x800 = 2048 copiados; quedan 3952. Ver [[copiar-del-usuario]].
+  en: 0x6000 − 0x5800 = 0x800 = 2048 copied; 3952 are left. See [[copiar-del-usuario]].

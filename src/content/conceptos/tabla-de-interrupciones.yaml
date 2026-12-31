@@ -1,0 +1,7 @@
+nombre: { es: "Tabla de interrupciones", en: "Interrupt table" }
+tipo: definicion
+definicion:
+  es: "Dice a qué función del núcleo saltar para cada vector. 0 división, 6 instrucción, 13 protección, 14 fallo de página; desde 32, dispositivos."
+  en: "It says which kernel function to jump to for each vector. 0 division, 6 instruction, 13 protection, 14 page fault; from 32, devices."
+alias: { es: ["vector"], en: ["vector"] }
+relacionados: [instruccion-syscall, dos-mitades]

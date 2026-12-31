@@ -1,0 +1,19 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- dos-mitades
+enunciado:
+  es: Un dispositivo avisa cada 50 µs y guarda como mucho 3 avisos sin atender; los demás se pierden.
+    Una interrupción mal hecha apaga las demás durante 400 µs, y el primer aviso llega a los 50 µs. ¿Cuántos
+    avisos se pierden, sin contar uno que llegue justo a los 400?
+  en: A device gives notice every 50 µs and keeps at most 3 unserved notices; the rest are lost. A badly
+    made interrupt keeps the others off for 400 µs, and the first notice arrives at 50 µs. How many notices
+    are lost, not counting one that arrives exactly at 400?
+casillas:
+- respuesta: 4
+pistas:
+- es: Llegan a los 50, 100, 150…
+  en: They arrive at 50, 100, 150…
+explicacion:
+  es: Llegan 7 antes de los 400 y caben 3. Ver [[dos-mitades]].
+  en: 7 arrive before 400 and 3 fit. See [[dos-mitades]].

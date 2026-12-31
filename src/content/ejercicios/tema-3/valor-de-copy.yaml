@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- copiar-del-usuario
+enunciado:
+  es: '`copy_from_user` devuelve 0. ¿Qué significa?'
+  en: '`copy_from_user` returns 0. What does it mean?'
+opciones:
+- texto:
+    es: Que lo ha copiado todo
+    en: That it copied everything
+  correcta: true
+  porque:
+    es: Devuelve lo que falta.
+    en: It returns what is missing.
+- texto:
+    es: Que el programa ha acabado
+    en: That the program has ended
+  porque:
+    es: No tiene que ver.
+    en: It is unrelated.
+- texto:
+    es: Que la dirección es mala
+    en: That the address is bad
+  porque:
+    es: Entonces no sería 0.
+    en: Then it would not be 0.
+- texto:
+    es: Que no ha copiado nada
+    en: That it copied nothing
+  porque:
+    es: Entonces devolvería `n`.
+    en: It would then return `n`.
+pistas:
+- es: Cuenta lo que ha quedado sin copiar.
+  en: It counts what was left uncopied.
+explicacion:
+  es: Ver [[copiar-del-usuario]].
+  en: See [[copiar-del-usuario]].

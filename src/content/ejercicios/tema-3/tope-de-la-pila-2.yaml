@@ -1,0 +1,18 @@
+tipo: numero
+dificultad: media
+conceptos:
+- registros-guardados
+- cambio-de-pila
+enunciado:
+  es: La pila del núcleo de una tarea empieza en la dirección 0xC000 y crece hacia abajo. Se guardan 21
+    valores de 8 bytes. ¿Qué vale `rsp` después? En hexadecimal.
+  en: A task's kernel stack starts at address 0xC000 and grows downwards. 21 values of 8 bytes are saved.
+    What is `rsp` afterwards? In hexadecimal.
+base: 16
+solucion: BF58
+pistas:
+- es: Son 168 bytes, 0xA8.
+  en: That is 168 bytes, 0xA8.
+explicacion:
+  es: 0xC000 − 0xA8 = 0xBF58. Ver [[registros-guardados]].
+  en: 0xC000 − 0xA8 = 0xBF58. See [[registros-guardados]].

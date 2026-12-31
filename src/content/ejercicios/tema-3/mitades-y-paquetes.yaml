@@ -1,0 +1,26 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- dos-mitades
+enunciado:
+  es: Atender un paquete de red son 12 µs. Solo los 2 µs primeros tienen que hacerse con las interrupciones
+    apagadas. Llegan 5000 paquetes por segundo. ¿Cuántos ms por segundo están apagadas, sin partir el
+    trabajo y partiéndolo?
+  en: Serving a network packet takes 12 µs. Only the first 2 µs must be done with interrupts off. 5000
+    packets arrive per second. How many ms per second are they off, without splitting the work and splitting
+    it?
+casillas:
+- nombre:
+    es: Sin partir
+    en: Not split
+  respuesta: 60
+- nombre:
+    es: Partido
+    en: Split
+  respuesta: 10
+pistas:
+- es: Multiplica por 5000.
+  en: Multiply by 5000.
+explicacion:
+  es: 5000 · 12 µs y 5000 · 2 µs. Ver [[dos-mitades]].
+  en: 5000 · 12 µs and 5000 · 2 µs. See [[dos-mitades]].

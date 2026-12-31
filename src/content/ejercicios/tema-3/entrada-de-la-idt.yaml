@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- tabla-de-interrupciones
+enunciado:
+  es: Cada entrada de la IDT ocupa 16 bytes en x86-64, y la tabla empieza en la dirección 40960. ¿En qué
+    dirección está la entrada del fallo de página? ¿Cuántos bytes ocupa la tabla entera?
+  en: Each IDT entry takes 16 bytes on x86-64, and the table starts at address 40960. At which address
+    is the page fault entry? How many bytes does the whole table take?
+casillas:
+- nombre:
+    es: Dirección
+    en: Address
+  respuesta: 41184
+- nombre:
+    es: Tamaño
+    en: Size
+  respuesta: 4096
+pistas:
+- es: Es el vector 14, de 256.
+  en: It is vector 14, out of 256.
+explicacion:
+  es: 40960 + 14 · 16 y 256 · 16. Ver [[tabla-de-interrupciones]].
+  en: 40960 + 14 · 16 and 256 · 16. See [[tabla-de-interrupciones]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- cambio-de-pila
+enunciado:
+  es: Un proceso entra en el núcleo mil veces. ¿Por qué no se llena su pila del núcleo?
+  en: A process enters the kernel a thousand times. Why does its kernel stack not fill up?
+opciones:
+- texto:
+    es: Crece sola cuando hace falta
+    en: It grows by itself when needed
+  porque:
+    es: Tiene un tamaño fijo.
+    en: It has a fixed size.
+- texto:
+    es: Los registros se guardan en el disco
+    en: The registers are saved to disk
+  porque:
+    es: Se guardan en la pila.
+    en: They are saved on the stack.
+- texto:
+    es: Cada entrada usa una pila nueva
+    en: Each entry uses a new stack
+  porque:
+    es: Es siempre la misma.
+    en: It is always the same one.
+- texto:
+    es: Al volver al programa queda vacía
+    en: It is left empty on going back to the program
+  correcta: true
+  porque:
+    es: Cada entrada empieza desde el principio.
+    en: Each entry starts from the beginning.
+pistas:
+- es: ¿Qué queda en ella cuando la llamada acaba?
+  en: What is left on it when the call ends?
+explicacion:
+  es: Ver [[cambio-de-pila]].
+  en: See [[cambio-de-pila]].

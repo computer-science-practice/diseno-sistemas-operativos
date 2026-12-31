@@ -1,0 +1,32 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- instruccion-syscall
+- registros-guardados
+enunciado:
+  es: La instrucción `syscall`, de 2 bytes, está en la dirección 5000. Antes de ejecutarla, `rax` = 39,
+    `rcx` = 7 y `rdi` = 8. ¿Qué valen estos registros al empezar el código del núcleo?
+  en: The `syscall` instruction, 2 bytes long, is at address 5000. Before running it, `rax` = 39, `rcx`
+    = 7 and `rdi` = 8. What are these registers when the kernel code starts?
+columnas:
+- es: Registro
+  en: Register
+- es: Valor
+  en: Value
+filas:
+- - '`rax`'
+  - ?39
+- - '`rcx`'
+  - ?5002
+- - '`rdi`'
+  - ?8
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: La dirección de vuelta es la de la instrucción siguiente.
+  en: The return address is that of the next instruction.
+explicacion:
+  es: '`syscall` guarda en `rcx` la dirección de vuelta: 5000 + 2. Ver [[instruccion-syscall]].'
+  en: '`syscall` saves the return address in `rcx`: 5000 + 2. See [[instruccion-syscall]].'

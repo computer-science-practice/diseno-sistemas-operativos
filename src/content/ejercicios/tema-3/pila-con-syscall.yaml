@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cambio-de-pila
+- instruccion-syscall
+enunciado:
+  es: Con `syscall`, el núcleo empieza con la pila del programa todavía en `rsp`. ¿Por qué no es un peligro
+    que `syscall` deje las interrupciones apagadas, sino una necesidad?
+  en: With `syscall`, the kernel starts with the program's stack still in `rsp`. Why is it a necessity
+    that `syscall` leaves interrupts off?
+opciones:
+- texto:
+    es: El reloj borraría el número de la llamada en `rax`
+    en: The clock would erase the call number in `rax`
+  porque:
+    es: Los registros se guardan.
+    en: Registers are saved.
+- texto:
+    es: Las interrupciones tardan más con la pila del programa
+    en: Interrupts take longer with the program's stack
+  porque:
+    es: No es cuestión de tiempo.
+    en: It is not about time.
+- texto:
+    es: Una interrupción guardaría cosas en una pila que no es de fiar
+    en: An interrupt would save things on a stack that cannot be trusted
+  correcta: true
+  porque:
+    es: En el anillo 0 el procesador no cambia de pila él solo.
+    en: In ring 0 the processor does not switch stack by itself.
+- texto:
+    es: Sin ellas el programa no puede volver a pedir la llamada
+    en: Without them the program cannot ask for the call again
+  porque:
+    es: El programa está parado.
+    en: The program is stopped.
+pistas:
+- es: ¿Dónde se guardan los cinco valores si llega una?
+  en: Where are the five values saved if one arrives?
+explicacion:
+  es: Ver [[cambio-de-pila]].
+  en: See [[cambio-de-pila]].

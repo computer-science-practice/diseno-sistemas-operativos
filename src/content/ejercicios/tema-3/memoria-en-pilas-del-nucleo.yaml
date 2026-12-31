@@ -1,0 +1,16 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- cambio-de-pila
+enunciado:
+  es: El servidor de la emisora tiene 2000 hilos. ¿Cuántos MiB ocupan sus pilas del núcleo, de 16 KiB
+    cada una?
+  en: The station's server has 2000 threads. How many MiB do their kernel stacks take up, at 16 KiB each?
+casillas:
+- respuesta: 31.25
+pistas:
+- es: 1 MiB son 1024 KiB.
+  en: 1 MiB is 1024 KiB.
+explicacion:
+  es: 2000 · 16 / 1024 = 31,25. Ver [[cambio-de-pila]].
+  en: 2000 · 16 / 1024 = 31.25. See [[cambio-de-pila]].

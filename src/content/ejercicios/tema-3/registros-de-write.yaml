@@ -1,0 +1,31 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- instruccion-syscall
+enunciado:
+  es: Un programa hace `write(1, 0x4000, 12)` en x86-64. ¿Qué hay en cada registro justo antes de `syscall`?
+  en: A program does `write(1, 0x4000, 12)` on x86-64. What is in each register right before `syscall`?
+columnas:
+- es: Registro
+  en: Register
+- es: Valor
+  en: Value
+filas:
+- - '`rax`'
+  - ?1
+- - '`rdi`'
+  - ?1
+- - '`rsi`'
+  - ?16384
+- - '`rdx`'
+  - ?12
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: '`write` es la llamada 1. 0x4000 es 16384.'
+  en: '`write` is call 1. 0x4000 is 16384.'
+explicacion:
+  es: Ver [[instruccion-syscall]].
+  en: See [[instruccion-syscall]].

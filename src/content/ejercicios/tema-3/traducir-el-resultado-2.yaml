@@ -1,0 +1,38 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- errores-dentro-del-nucleo
+enunciado:
+  es: El núcleo deja este valor en `rax`. ¿Qué devuelve la función de la biblioteca y qué deja en `errno`,
+    que valía 0?
+  en: The kernel leaves this value in `rax`. What does the library function return and what does it leave
+    in `errno`, which was 0?
+columnas:
+- rax
+- es: Devuelve
+  en: Returns
+- '`errno`'
+filas:
+- - −14
+  - ?-1
+  - ?14
+- - '4096'
+  - ?4096
+  - ?0
+- - −4095
+  - ?-1
+  - ?4095
+- - −11
+  - ?-1
+  - ?11
+casillas:
+- texto
+- valor
+- valor
+titulos: true
+pistas:
+- es: Los errores van de −4095 a −1.
+  en: Errors go from −4095 to −1.
+explicacion:
+  es: Ver [[errores-dentro-del-nucleo]].
+  en: See [[errores-dentro-del-nucleo]].

@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- errores-dentro-del-nucleo
+enunciado:
+  es: El núcleo deja este valor en `rax`. ¿Qué devuelve la función de la biblioteca y qué deja en `errno`,
+    que valía 0?
+  en: The kernel leaves this value in `rax`. What does the library function return and what does it leave
+    in `errno`, which was 0?
+columnas:
+- rax
+- es: Devuelve
+  en: Returns
+- '`errno`'
+filas:
+- - −4096
+  - ?-4096
+  - ?0
+- - −1
+  - ?-1
+  - ?1
+- - −4095
+  - ?-1
+  - ?4095
+casillas:
+- texto
+- valor
+- valor
+titulos: true
+pistas:
+- es: Mira bien el límite.
+  en: Look closely at the limit.
+explicacion:
+  es: '−4096 ya no es un error: puede ser una dirección muy alta, y se devuelve tal cual. Ver [[errores-dentro-del-nucleo]].'
+  en: '−4096 is no longer an error: it may be a very high address, and is returned as it is. See [[errores-dentro-del-nucleo]].'

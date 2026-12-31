@@ -1,0 +1,24 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- tabla-de-llamadas
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 14 -38 -38
+figura:
+  codigo:
+    es: "long uno(long a) { return a + 1; }\nlong dos(long a) { return a * 2; }\nlong (*tabla[2])(long)\
+      \ = { uno, dos };\n\nlong atiende(unsigned nr, long a) {\n    if (nr >= 2)\n        return -38;\n\
+      \    return tabla[nr](a);\n}\n\nint main(void) {\n    printf(\"%ld %ld %ld\\n\", atiende(1, 7),\
+      \ atiende(2, 7), atiende(-1, 7));\n    return 0;\n}"
+    en: "long uno(long a) { return a + 1; }\nlong dos(long a) { return a * 2; }\nlong (*tabla[2])(long)\
+      \ = { uno, dos };\n\nlong atiende(unsigned nr, long a) {\n    if (nr >= 2)\n        return -38;\n\
+      \    return tabla[nr](a);\n}\n\nint main(void) {\n    printf(\"%ld %ld %ld\\n\", atiende(1, 7),\
+      \ atiende(2, 7), atiende(-1, 7));\n    return 0;\n}"
+pistas:
+- es: −1 sin signo es un número enorme.
+  en: −1 unsigned is a huge number.
+explicacion:
+  es: 7 · 2 = 14; el 2 y el −1 no existen. Ver [[tabla-de-llamadas]].
+  en: 7 · 2 = 14; 2 and −1 do not exist. See [[tabla-de-llamadas]].

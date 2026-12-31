@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- tablas-separadas
+enunciado:
+  es: Un servidor hace 300.000 llamadas por segundo en un procesador. Separar las tablas añade 120 ns
+    a cada una. ¿Qué porcentaje del procesador se va en eso?
+  en: A server makes 300,000 calls per second on one processor. Separating the tables adds 120 ns to each.
+    What percentage of the processor goes on that?
+casillas:
+- respuesta: 3.6
+pistas:
+- es: Un segundo son 10⁹ ns.
+  en: A second is 10⁹ ns.
+explicacion:
+  es: 300.000 · 120 = 36 millones de ns por segundo. Ver [[tablas-separadas]].
+  en: 300,000 · 120 = 36 million ns per second. See [[tablas-separadas]].

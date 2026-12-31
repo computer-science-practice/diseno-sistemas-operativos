@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- instruccion-syscall
+enunciado:
+  es: ¿Por qué el cuarto argumento de una llamada no va en `rcx`?
+  en: Why does the fourth argument of a call not go in `rcx`?
+opciones:
+- texto:
+    es: El núcleo no puede leer `rcx`
+    en: The kernel cannot read `rcx`
+  porque:
+    es: Puede leerlo.
+    en: It can read it.
+- texto:
+    es: '`syscall` guarda ahí la dirección de vuelta'
+    en: '`syscall` saves the return address there'
+  correcta: true
+  porque:
+    es: Se perdería el argumento.
+    en: The argument would be lost.
+- texto:
+    es: '`rcx` no existe en x86-64'
+    en: '`rcx` does not exist on x86-64'
+  porque:
+    es: Sí existe.
+    en: It does.
+- texto:
+    es: '`rcx` solo admite 32 bits'
+    en: '`rcx` only takes 32 bits'
+  porque:
+    es: Tiene 64.
+    en: It has 64.
+pistas:
+- es: ¿Qué escribe `syscall` él solo?
+  en: What does `syscall` write by itself?
+explicacion:
+  es: Ver [[instruccion-syscall]].
+  en: See [[instruccion-syscall]].

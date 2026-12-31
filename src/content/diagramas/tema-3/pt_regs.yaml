@@ -1,0 +1,9 @@
+tipo: pila
+titulo: Pila del núcleo de la tarea|The task's kernel stack
+ancho: 330
+celdas:
+  - { texto: 'ss, rsp, flags, cs, rip|ss, rsp, flags, cs, rip', nota: '5', tono: 1 }
+  - { texto: 'orig_ax: número de la llamada|orig_ax: call number', nota: '1', tono: 2 }
+  - { texto: 'Los otros 15 registros|The other 15 registers', nota: '15', tono: 3 }
+  - { texto: 'Funciones del núcleo|Kernel functions', tono: 0 }
+descripcion: 'Pila del núcleo de arriba abajo: cinco valores de vuelta, el número de la llamada, quince registros y las funciones del núcleo|Kernel stack from top to bottom: five return values, the call number, fifteen registers and the kernel functions'

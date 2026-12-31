@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- errores-dentro-del-nucleo
+enunciado:
+  es: ¿Cómo avisa de un error una función del núcleo que devuelve un entero?
+  en: How does a kernel function that returns an integer report an error?
+opciones:
+- texto:
+    es: Con una excepción de C
+    en: With a C exception
+  porque:
+    es: C no tiene.
+    en: C has none.
+- texto:
+    es: Mandando una señal
+    en: By sending a signal
+  porque:
+    es: No para esto.
+    en: Not for this.
+- texto:
+    es: Escribiendo en `errno`
+    en: By writing to `errno`
+  porque:
+    es: '`errno` es de la biblioteca de C.'
+    en: '`errno` belongs to the C library.'
+- texto:
+    es: Devolviendo el número en negativo
+    en: By returning the number as a negative
+  correcta: true
+  porque:
+    es: Por ejemplo, `-ENOMEM`.
+    en: For example, `-ENOMEM`.
+pistas:
+- es: '`return -EINVAL;`'
+  en: '`return -EINVAL;`'
+explicacion:
+  es: Ver [[errores-dentro-del-nucleo]].
+  en: See [[errores-dentro-del-nucleo]].

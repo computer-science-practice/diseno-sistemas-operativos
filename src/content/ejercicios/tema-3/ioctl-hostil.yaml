@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- copiar-del-usuario
+enunciado:
+  es: Un programa pasa a un driver un puntero a la memoria del núcleo. El driver usa `copy_from_user`.
+    ¿Qué pasa?
+  en: A program passes a driver a pointer to the kernel's memory. The driver uses `copy_from_user`. What
+    happens?
+opciones:
+- texto:
+    es: Devuelve 0, porque la página existe
+    en: It returns 0, because the page exists
+  porque:
+    es: No basta con que exista.
+    en: Existing is not enough.
+- texto:
+    es: No copia nada y devuelve `n`
+    en: It copies nothing and returns `n`
+  correcta: true
+  porque:
+    es: La dirección no es de usuario.
+    en: The address is not a user one.
+- texto:
+    es: El ordenador se para
+    en: The computer stops
+  porque:
+    es: La función lo evita.
+    en: The function prevents it.
+- texto:
+    es: Copia la memoria del núcleo al driver
+    en: It copies kernel memory to the driver
+  porque:
+    es: Eso haría `memcpy`.
+    en: '`memcpy` would do that.'
+pistas:
+- es: Antes de copiar mira de quién es la dirección.
+  en: Before copying it checks whose address it is.
+explicacion:
+  es: Ver [[copiar-del-usuario]].
+  en: See [[copiar-del-usuario]].

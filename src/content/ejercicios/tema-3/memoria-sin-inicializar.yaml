@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- copiar-del-usuario
+enunciado:
+  es: Un driver rellena 3 de los 5 campos de una estructura local y la manda entera al programa con `copy_to_user`.
+    ¿Qué problema hay?
+  en: A driver fills in 3 of the 5 fields of a local structure and sends all of it to the program with
+    `copy_to_user`. What is the problem?
+opciones:
+- texto:
+    es: Los otros 2 llevan restos de la pila del núcleo
+    en: The other 2 carry leftovers from the kernel stack
+  correcta: true
+  porque:
+    es: 'Podrían ser secretos: hay que ponerla a 0.'
+    en: 'They could be secrets: it must be zeroed.'
+- texto:
+    es: 'Ninguno: las variables locales empiezan a 0'
+    en: 'None: local variables start at 0'
+  porque:
+    es: En C no.
+    en: Not in C.
+- texto:
+    es: El programa recibe solo 3 campos y se confunde
+    en: The program receives only 3 fields and gets confused
+  porque:
+    es: Recibe los 5.
+    en: It receives all 5.
+- texto:
+    es: '`copy_to_user` falla si hay campos sin rellenar'
+    en: '`copy_to_user` fails if fields are unfilled'
+  porque:
+    es: No sabe qué son.
+    en: It does not know what they are.
+pistas:
+- es: ¿Qué hay en una variable local sin dar valor?
+  en: What is in a local variable with no value given?
+explicacion:
+  es: Ver [[copiar-del-usuario]].
+  en: See [[copiar-del-usuario]].

@@ -1,0 +1,6 @@
+nombre: { es: "Antes de volver al programa", en: "Before going back to the program" }
+tipo: metodo
+definicion:
+  es: "Se mira si hay que cambiar de proceso o entregar una señal, en un bucle, hasta que no queda nada."
+  en: "It is checked whether to switch process or deliver a signal, in a loop, until nothing is left."
+relacionados: [registros-guardados]

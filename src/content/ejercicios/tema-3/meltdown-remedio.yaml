@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- tablas-separadas
+enunciado:
+  es: ¿En qué consiste el remedio contra Meltdown?
+  en: What is the remedy against Meltdown?
+opciones:
+- texto:
+    es: En quitar casi todo el núcleo de la tabla del programa
+    en: Taking almost all of the kernel out of the program's table
+  correcta: true
+  porque:
+    es: No se puede leer lo que no está.
+    en: What is not there cannot be read.
+- texto:
+    es: En poner el bit U a 0 en todas las páginas del núcleo
+    en: Setting the U bit to 0 on all the kernel's pages
+  porque:
+    es: Ya estaba, y no bastaba.
+    en: It already was, and was not enough.
+- texto:
+    es: En cifrar la memoria del núcleo con una clave
+    en: Encrypting the kernel's memory with a key
+  porque:
+    es: No es ese el remedio.
+    en: That is not the remedy.
+- texto:
+    es: En prohibir a los programas leer la hora
+    en: Forbidding programs to read the time
+  porque:
+    es: No bastaría.
+    en: It would not be enough.
+pistas:
+- es: El permiso se comprobaba demasiado tarde.
+  en: The permission was checked too late.
+explicacion:
+  es: Ver [[tablas-separadas]].
+  en: See [[tablas-separadas]].

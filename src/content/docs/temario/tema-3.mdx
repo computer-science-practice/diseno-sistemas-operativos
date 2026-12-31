@@ -1,0 +1,228 @@
+---
+title: 'Tema 3. Entrar en el núcleo por dentro'
+description: 'Qué pasa entre la instrucción de un programa y la función del núcleo: vectores, cambio de pila, registros guardados, copias seguras y vuelta.'
+sidebar:
+  label: '3. Entrar en el núcleo por dentro'
+  order: 3
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Cuando el reproductor de Radio Marejada llama a `read`, pasan muchas cosas antes de que el núcleo toque un archivo. En [[sistemas-operativos/pasos-de-una-llamada|Sistemas Operativos]] se vieron desde fuera. Aquí se sigue el camino por dentro, en x86-64.
+
+## La puerta
+
+<Explica concepto="tabla-de-interrupciones">
+
+
+Cada motivo para entrar tiene un número, el **vector**. El procesador lo usa como índice en la **tabla de interrupciones** (IDT), de 256 entradas. Cada entrada dice a qué función del núcleo hay que saltar. El núcleo la rellena al arrancar.
+
+| Vector | Motivo |
+|---|---|
+| 0 | División entre 0 |
+| 3 | Punto de parada (`int3`) |
+| 6 | Instrucción que no existe |
+| 13 | Protección: por ejemplo, una instrucción privilegiada |
+| 14 | Fallo de página |
+| 32 a 255 | Interrupciones de dispositivos, reloj y otros procesadores |
+
+Del 0 al 31 los ha fijado el fabricante. Los demás los reparte el núcleo.
+
+En un fallo de página, el procesador deja además la dirección que lo ha causado en el registro `cr2`.
+
+
+</Explica>
+
+<Explica concepto="instruccion-syscall">
+
+
+Las llamadas al sistema no usan la tabla en x86-64. Tienen una instrucción propia, `syscall`, más rápida. Solo hace lo imprescindible:
+
+1. Guarda la dirección de vuelta en `rcx` y los indicadores (*flags*) en `r11`.
+2. Pasa al anillo 0 y deja las interrupciones apagadas.
+3. Salta a la dirección que el núcleo apuntó al arrancar en un registro privilegiado.
+
+El programa ha puesto antes el número de la llamada en `rax` y los argumentos en `rdi`, `rsi`, `rdx`, `r10`, `r8` y `r9`. El cuarto va en `r10`, y no en `rcx` como en una función normal, **porque `syscall` machaca `rcx`**.
+
+El resultado vuelve en `rax`.
+
+
+</Explica>
+
+<Explica concepto="cambio-de-pila">
+
+
+El núcleo **no puede usar la pila del programa**. Podría apuntar a cualquier sitio, o estar llena. Cada tarea tiene por eso dos pilas: la suya y otra en el núcleo, de 16 KiB.
+
+- En una interrupción o excepción, **el procesador** cambia de pila él solo y guarda en la nueva cinco valores: `ss`, `rsp`, los indicadores, `cs` y `rip`.
+- Con `syscall`, el procesador no toca la pila. La cambia **el código del núcleo**, en sus primeras instrucciones.
+
+La pila del núcleo está vacía cada vez que se entra desde el programa: lo de la vez anterior ya acabó.
+
+
+</Explica>
+
+<Explica concepto="registros-guardados">
+
+
+Lo siguiente es guardar todos los registros del programa en la pila del núcleo, para devolvérselos igual que estaban. Quedan en una estructura que Linux llama `pt_regs`:
+
+<Diagrama nombre="tema-3/pt_regs" />
+
+Son 21 valores de 8 bytes: 168 bytes. La pila crece hacia abajo.
+
+Leer un argumento de la llamada es leer un campo de esa estructura. Para devolver un resultado, el núcleo **escribe en el `rax` guardado**: al salir, se cargará en el registro.
+
+
+
+</Explica>
+
+## Dentro
+
+<Explica concepto="tabla-de-llamadas">
+
+
+Con el número en la mano, el núcleo elige la función. Primero comprueba que el número existe, porque lo ha puesto el programa:
+
+```c
+long atiende(struct pt_regs *regs, unsigned nr)
+{
+    if (nr >= NUM_LLAMADAS)
+        return -ENOSYS;
+    return tabla[nr](regs);
+}
+```
+
+`nr` no tiene signo a propósito. Así, un −1 se convierte en un número enorme y tampoco pasa.
+
+En x86-64, `read` es la 0, `write` la 1, `getpid` la 39 y `fork` la 57. En ARM los números son otros.
+
+En el código de Linux, la función que atiende `getpid` se escribe con la macro `SYSCALL_DEFINE0(getpid)`. El número del final es cuántos argumentos tiene: `write` se escribe con `SYSCALL_DEFINE3`.
+
+
+</Explica>
+
+<Explica concepto="errores-dentro-del-nucleo">
+
+
+Dentro del núcleo no hay [[sistemas-operativos/errores-y-errno|`errno`]]. Una función devuelve el error **como número negativo**: `-EBADF`, `-ENOMEM`…
+
+La biblioteca de C hace la traducción: si el resultado está entre −4095 y −1, lo cambia de signo, lo guarda en `errno` y devuelve −1.
+
+```c
+if (r < 0 && r >= -4095) {
+    errno = -r;
+    return -1;
+}
+return r;
+```
+
+**Ejemplo.** `write` con un descriptor cerrado: el núcleo devuelve −9 en `rax`. El programa ve −1, y `errno` vale 9, que es `EBADF`.
+
+Hay funciones del núcleo que devuelven un puntero. Meten el error en el propio puntero, porque los últimos 4095 valores no son direcciones válidas. `IS_ERR(p)` lo comprueba.
+
+
+</Explica>
+
+<Explica concepto="copiar-del-usuario">
+
+
+`write(1, buf, n)` trae un puntero del programa. El núcleo no se puede fiar de él: podría apuntar a la memoria del núcleo, o a ningún sitio. Para usarlo hay dos funciones:
+
+- `copy_from_user(destino, origen, n)` trae datos del programa.
+- `copy_to_user(destino, origen, n)` se los lleva.
+
+Comprueban que todas las direcciones son de la parte del usuario. Si durante la copia hay un fallo de página de verdad, no se para el núcleo: la función acaba y **devuelve cuántos bytes ha dejado sin copiar**. 0 es que todo ha ido bien.
+
+```c
+if (copy_from_user(texto, buf, n))
+    return -EFAULT;
+```
+
+`EFAULT` significa "dirección mala". Olvidarse de esta comprobación es uno de los fallos de seguridad más graves en un driver.
+
+
+</Explica>
+
+<Explica concepto="leer-una-sola-vez">
+
+
+Comprobar y luego volver a leer también es peligroso. Entre las dos cosas, **otro hilo del programa puede cambiar el dato**:
+
+```c
+if (copy_from_user(&n, &p->n, 4) || n > 64)
+    return -EINVAL;
+if (copy_from_user(&n, &p->n, 4))
+    return -EFAULT;
+if (copy_from_user(buf, p->datos, n))
+    return -EFAULT;
+```
+
+La primera vez, `n` vale 10 y pasa. En la segunda lectura ya puede ser 100000, y la copia se sale de `buf`.
+
+La regla: se copia **una vez** a la memoria del núcleo, se comprueba esa copia y se usa esa copia.
+
+
+</Explica>
+
+## La vuelta
+
+<Explica concepto="trabajo-al-salir">
+
+
+Antes de volver al programa, el núcleo mira si ha quedado algo pendiente. Lo apunta en unos indicadores de cada tarea:
+
+- **Hay que cambiar de proceso**: se ha acabado su turno, o ha despertado otro más urgente.
+- **Hay una señal**: se prepara la llamada a su función.
+
+Lo hace en un bucle, porque atender una cosa puede dejar pendiente otra. Solo cuando no queda nada, repone los registros y vuelve.
+
+Por eso una señal no llega "en cualquier instante". Llega **cuando su proceso vuelve del núcleo al programa**. Si estaba calculando, la siguiente interrupción del reloj le hace entrar y salir.
+
+
+</Explica>
+
+<Explica concepto="dos-mitades">
+
+
+Mientras se atiende una interrupción, ese dispositivo y quizá otros esperan. Conviene acabar pronto. El trabajo se parte en dos:
+
+| | Primera mitad | Segunda mitad |
+|---|---|---|
+| Cuándo | Enseguida | Un poco después |
+| Qué | Lo urgente: recoger el aviso | El resto: procesar los datos |
+| ¿Puede bloquearse? | No | Depende de cómo se haga |
+
+Linux tiene varias formas de hacer la segunda. Una **softirq** se ejecuta al acabar la interrupción, y no puede bloquearse. Una **cola de trabajo** (*workqueue*) la ejecuta un hilo del núcleo, y sí puede.
+
+**Ejemplo.** Llega un paquete con música. La primera mitad avisa de que hay algo. La segunda lo comprueba, lo pone en el búfer del programa y lo despierta.
+
+
+</Explica>
+
+<Explica concepto="tablas-separadas">
+
+
+La memoria del núcleo está en la tabla de páginas de todos los procesos, protegida con el bit U. Así, entrar no obliga a cambiar de tabla.
+
+En 2018 se publicó **Meltdown**: en muchos procesadores, un programa podía deducir el contenido de páginas del núcleo, porque el procesador las leía por adelantado antes de comprobar el permiso.
+
+El remedio es que, mientras se ejecuta el programa, el núcleo **casi no esté en la tabla**. Solo queda lo justo para entrar. Eso obliga a cambiar `cr3` al entrar y al salir, y cada llamada cuesta más. Los procesadores nuevos no tienen el fallo y no lo necesitan.
+
+
+</Explica>
+
+<Explica concepto="llamadas-sin-entrar">
+
+
+Si entrar cuesta, lo mejor es no entrar. Para preguntar la hora, el núcleo comparte con cada proceso una página de solo lectura con los datos del reloj y un poco de código: la **vDSO**. `clock_gettime` lo ejecuta en modo usuario, sin entrar.
+
+**Ejemplo.** Una llamada cuesta 200 ns y la versión sin entrar, 25 ns. Un programa que pregunta la hora 1000 veces por segundo pasa de 200 µs a 25 µs.
+
+
+</Explica>
+
+## Para practicar
+
+Los ejercicios de este tema siguen los registros, traducen errores y buscan el fallo en funciones que reciben punteros.

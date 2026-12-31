@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- tabla-de-interrupciones
+enunciado:
+  es: Hay un fallo de página. ¿Cómo sabe el núcleo qué dirección lo ha causado?
+  en: There is a page fault. How does the kernel know which address caused it?
+opciones:
+- texto:
+    es: El procesador la deja en `cr2`
+    en: The processor leaves it in `cr2`
+  correcta: true
+  porque:
+    es: El núcleo la lee nada más entrar.
+    en: The kernel reads it as soon as it enters.
+- texto:
+    es: Se lo pregunta a la biblioteca
+    en: It asks the library
+  porque:
+    es: No sabe nada.
+    en: It knows nothing.
+- texto:
+    es: Está en `rax`, como en una llamada
+    en: It is in `rax`, as in a call
+  porque:
+    es: Ahí está lo que tuviera el programa.
+    en: That holds whatever the program had.
+- texto:
+    es: Vuelve a ejecutar el programa
+    en: It runs the program again
+  porque:
+    es: No hace falta.
+    en: There is no need.
+pistas:
+- es: Hay un registro para eso.
+  en: There is a register for that.
+explicacion:
+  es: Ver [[tabla-de-interrupciones]].
+  en: See [[tabla-de-interrupciones]].

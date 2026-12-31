@@ -1,0 +1,25 @@
+tipo: ordenar
+dificultad: baja
+conceptos:
+- instruccion-syscall
+- registros-guardados
+enunciado:
+  es: Ordena lo que pasa en una llamada al sistema.
+  en: Put in order what happens in a system call.
+pasos:
+- es: El programa pone el número en `rax`
+  en: The program puts the number in `rax`
+- es: Ejecuta `syscall`
+  en: It runs `syscall`
+- es: El núcleo cambia de pila
+  en: The kernel switches stack
+- es: El núcleo guarda los registros
+  en: The kernel saves the registers
+- es: El núcleo llama a la función de la tabla
+  en: The kernel calls the function in the table
+pistas:
+- es: Sin una pila buena no se puede guardar nada.
+  en: Nothing can be saved without a good stack.
+explicacion:
+  es: Ver [[registros-guardados]].
+  en: See [[registros-guardados]].

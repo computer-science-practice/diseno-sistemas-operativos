@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- dos-mitades
+enunciado:
+  es: La segunda mitad de un driver tiene que esperar a que el dispositivo conteste. ¿Dónde se hace?
+  en: The second half of a driver must wait for the device to answer. Where is it done?
+opciones:
+- texto:
+    es: En la vDSO
+    en: In the vDSO
+  porque:
+    es: Es código para programas.
+    en: That is code for programs.
+- texto:
+    es: En la primera mitad
+    en: In the first half
+  porque:
+    es: Tampoco se puede bloquear.
+    en: It cannot block either.
+- texto:
+    es: En una softirq
+    en: In a softirq
+  porque:
+    es: No se puede bloquear.
+    en: It cannot block.
+- texto:
+    es: En una cola de trabajo
+    en: In a workqueue
+  correcta: true
+  porque:
+    es: La ejecuta un hilo, que se puede bloquear.
+    en: A thread runs it, and it can block.
+pistas:
+- es: ¿Quién tiene una tarea a la que dormir?
+  en: Which one has a task to put to sleep?
+explicacion:
+  es: Ver [[dos-mitades]].
+  en: See [[dos-mitades]].

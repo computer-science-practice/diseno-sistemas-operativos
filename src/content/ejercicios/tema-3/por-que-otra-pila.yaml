@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cambio-de-pila
+enunciado:
+  es: ¿Por qué el núcleo no usa la pila del programa?
+  en: Why does the kernel not use the program's stack?
+opciones:
+- texto:
+    es: Es de solo lectura
+    en: It is read-only
+  porque:
+    es: Se puede escribir.
+    en: It can be written.
+- texto:
+    es: Es más lenta
+    en: It is slower
+  porque:
+    es: Es la misma memoria.
+    en: It is the same memory.
+- texto:
+    es: No se puede fiar de ella
+    en: It cannot trust it
+  correcta: true
+  porque:
+    es: '`rsp` podría apuntar a cualquier sitio.'
+    en: '`rsp` might point anywhere.'
+- texto:
+    es: Está en otro procesador
+    en: It is on another processor
+  porque:
+    es: Está en la memoria del proceso.
+    en: It is in the process's memory.
+pistas:
+- es: ¿Quién ha puesto el valor de `rsp`?
+  en: Who set the value of `rsp`?
+explicacion:
+  es: Ver [[cambio-de-pila]].
+  en: See [[cambio-de-pila]].

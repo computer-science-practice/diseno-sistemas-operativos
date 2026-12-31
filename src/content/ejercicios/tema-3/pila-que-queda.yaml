@@ -1,0 +1,18 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- cambio-de-pila
+- registros-guardados
+enunciado:
+  es: La pila del núcleo tiene 16 KiB. Tras guardar los registros (168 bytes), cada función del camino
+    usa 144 bytes. ¿Cuántas funciones anidadas caben?
+  en: The kernel stack has 16 KiB. After saving the registers (168 bytes), each function on the path uses
+    144 bytes. How many nested functions fit?
+casillas:
+- respuesta: 112
+pistas:
+- es: 16 KiB son 16.384 bytes.
+  en: 16 KiB is 16,384 bytes.
+explicacion:
+  es: (16.384 − 168) / 144 = 112,6. Ver [[cambio-de-pila]].
+  en: (16,384 − 168) / 144 = 112.6. See [[cambio-de-pila]].

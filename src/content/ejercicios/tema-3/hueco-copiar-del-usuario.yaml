@@ -1,0 +1,47 @@
+tipo: test
+dificultad: baja
+conceptos:
+- copiar-del-usuario
+enunciado:
+  es: La función atiende un `write` de un driver. `buf` viene del programa. ¿Qué va en el hueco?
+  en: The function serves a driver's `write`. `buf` comes from the program. What goes in the gap?
+figura:
+  codigo:
+    es: "long copy_from_user(void *d, const void *o, unsigned long n);\nlong copy_to_user(void *d, const\
+      \ void *o, unsigned long n);\n\nchar texto[64];\n\nlong escribe(const char *buf, unsigned long n)\
+      \ {\n    if (n > 64)\n        n = 64;\n    if (____)\n        return -14;\n    return n;\n}"
+    en: "long copy_from_user(void *d, const void *o, unsigned long n);\nlong copy_to_user(void *d, const\
+      \ void *o, unsigned long n);\n\nchar texto[64];\n\nlong escribe(const char *buf, unsigned long n)\
+      \ {\n    if (n > 64)\n        n = 64;\n    if (____)\n        return -14;\n    return n;\n}"
+opciones:
+- texto:
+    es: '`memcpy(texto, buf, n) == NULL`'
+    en: '`memcpy(texto, buf, n) == NULL`'
+  porque:
+    es: No comprueba la dirección.
+    en: It does not check the address.
+- texto:
+    es: '`copy_to_user(texto, buf, n)`'
+    en: '`copy_to_user(texto, buf, n)`'
+  porque:
+    es: Va en el otro sentido.
+    en: It goes the other way.
+- texto:
+    es: '`copy_from_user(texto, buf, n)`'
+    en: '`copy_from_user(texto, buf, n)`'
+  correcta: true
+  porque:
+    es: Trae los datos y dice si algo ha fallado.
+    en: It brings the data and says whether something failed.
+- texto:
+    es: '`!copy_from_user(texto, buf, n)`'
+    en: '`!copy_from_user(texto, buf, n)`'
+  porque:
+    es: 0 es que ha ido bien.
+    en: 0 means it went well.
+pistas:
+- es: Del programa al núcleo, y falla si no da 0.
+  en: From the program to the kernel, and it fails if not 0.
+explicacion:
+  es: Ver [[copiar-del-usuario]].
+  en: See [[copiar-del-usuario]].

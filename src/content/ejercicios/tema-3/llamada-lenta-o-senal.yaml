@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- trabajo-al-salir
+- errores-dentro-del-nucleo
+enunciado:
+  es: Un proceso está bloqueado en `read` esperando al teclado y le llega una señal con su función. ¿Qué
+    camino sigue?
+  en: A process is blocked in `read` waiting for the keyboard and receives a signal with its own function.
+    Which path does it follow?
+opciones:
+- texto:
+    es: Sigue bloqueado y la función se ejecuta cuando llegue una tecla
+    en: It stays blocked and the function runs when a key arrives
+  porque:
+    es: La señal lo despierta.
+    en: The signal wakes it.
+- texto:
+    es: La función se ejecuta dentro del núcleo, en el anillo 0
+    en: The function runs inside the kernel, in ring 0
+  porque:
+    es: 'Es código del programa: anillo 3.'
+    en: 'It is the program''s code: ring 3.'
+- texto:
+    es: El núcleo cambia `rcx` para que vuelva a la función
+    en: The kernel changes `rcx` so that it returns to the function
+  porque:
+    es: Cambia lo guardado, no el registro en ese momento.
+    en: It changes what is saved, not the register at that moment.
+- texto:
+    es: Despierta, `read` deja `-EINTR`, y al salir se prepara la función
+    en: It wakes up, `read` leaves `-EINTR`, and the function is prepared on leaving
+  correcta: true
+  porque:
+    es: Salvo que se haya pedido repetir la llamada.
+    en: Unless repeating the call was requested.
+pistas:
+- es: Las señales se atienden al salir del núcleo.
+  en: Signals are dealt with on leaving the kernel.
+explicacion:
+  es: Ver [[trabajo-al-salir]].
+  en: See [[trabajo-al-salir]].

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- leer-una-sola-vez
+enunciado:
+  es: Un driver copia una estructura entera a `k` con `copy_from_user`, comprueba `k.n <= 64` y luego
+    hace `copy_from_user(buf, k.datos, p->n)`, donde `p` es el puntero del programa. ¿Qué falla?
+  en: A driver copies a whole structure to `k` with `copy_from_user`, checks `k.n <= 64` and then does
+    `copy_from_user(buf, k.datos, p->n)`, where `p` is the program's pointer. What is wrong?
+opciones:
+- texto:
+    es: Copia dos veces, y solo se permite una por llamada
+    en: It copies twice, and only once per call is allowed
+  porque:
+    es: Son datos distintos.
+    en: It is different data.
+- texto:
+    es: Usa `p->n`, que puede haber cambiado, y no `k.n`
+    en: It uses `p->n`, which may have changed, and not `k.n`
+  correcta: true
+  porque:
+    es: Y además lee del programa sin protección.
+    en: And it also reads from the program unprotected.
+- texto:
+    es: 'Nada: el tamaño ya se ha comprobado'
+    en: 'Nothing: the size has already been checked'
+  porque:
+    es: Se ha comprobado otro.
+    en: A different one was checked.
+- texto:
+    es: '`k.datos` tenía que estar en la memoria del núcleo'
+    en: '`k.datos` had to be in kernel memory'
+  porque:
+    es: Es del programa, y se copia bien.
+    en: It is the program's, and it is copied properly.
+pistas:
+- es: ¿Es el mismo número el que se comprueba y el que se usa?
+  en: Is the number checked the same as the number used?
+explicacion:
+  es: Ver [[leer-una-sola-vez]].
+  en: See [[leer-una-sola-vez]].

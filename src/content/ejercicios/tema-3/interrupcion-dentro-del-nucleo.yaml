@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cambio-de-pila
+- registros-guardados
+enunciado:
+  es: Mientras el núcleo atiende un `read`, con la pila del núcleo ya en uso, llega una excepción. ¿Qué
+    hace el procesador con la pila?
+  en: While the kernel is serving a `read`, with the kernel stack already in use, an exception arrives.
+    What does the processor do with the stack?
+opciones:
+- texto:
+    es: Usa la pila del programa por un momento
+    en: It uses the program's stack for a moment
+  porque:
+    es: No sería seguro.
+    en: It would not be safe.
+- texto:
+    es: Espera a que el `read` termine del todo
+    en: It waits for the `read` to finish completely
+  porque:
+    es: Una excepción no espera.
+    en: An exception does not wait.
+- texto:
+    es: Vuelve al principio de la pila del núcleo
+    en: It goes back to the start of the kernel stack
+  porque:
+    es: Pisaría el `read` a medias.
+    en: It would overwrite the half-done `read`.
+- texto:
+    es: Sigue en la misma, debajo de lo que ya había
+    en: It stays on the same one, below what was already there
+  correcta: true
+  porque:
+    es: Ya es una pila de fiar.
+    en: It is already a trusted stack.
+pistas:
+- es: ¿Hay que cambiar de anillo?
+  en: Does the ring need to change?
+explicacion:
+  es: Ver [[cambio-de-pila]].
+  en: See [[cambio-de-pila]].

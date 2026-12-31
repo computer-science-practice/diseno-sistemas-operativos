@@ -1,0 +1,39 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- cambio-de-pila
+- instruccion-syscall
+enunciado:
+  es: Escribe P si lo hace el procesador solo y N si lo hace el código del núcleo.
+  en: Write P if the processor does it by itself and N if the kernel's code does (N is for "núcleo").
+columnas:
+- es: Qué
+  en: What
+- es: ¿P o N?
+  en: P or N?
+filas:
+- - es: Cambiar de pila en una interrupción
+    en: Switching stack on an interrupt
+  - ?P
+- - es: Cambiar de pila con `syscall`
+    en: Switching stack with `syscall`
+  - ?N
+- - es: Guardar `rbx`
+    en: Saving `rbx`
+  - ?N
+- - es: Pasar al anillo 0
+    en: Going to ring 0
+  - ?P
+- - es: Guardar en `rcx` la dirección de vuelta
+    en: Saving the return address in `rcx`
+  - ?P
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: '`syscall` hace lo mínimo.'
+  en: '`syscall` does the bare minimum.'
+explicacion:
+  es: Ver [[cambio-de-pila]].
+  en: See [[cambio-de-pila]].

@@ -1,0 +1,48 @@
+tipo: test
+dificultad: alta
+conceptos:
+- copiar-del-usuario
+- leer-una-sola-vez
+enunciado:
+  es: '`n` lo ha elegido el programa. ¿Qué va en el hueco?'
+  en: '`n` was chosen by the program. What goes in the gap?'
+figura:
+  codigo:
+    es: "long copy_from_user(void *d, const void *o, unsigned long n);\nlong copy_to_user(void *d, const\
+      \ void *o, unsigned long n);\n\nchar texto[64];\n\nlong escribe(const char *buf, unsigned long n)\
+      \ {\n    ____\n    if (copy_from_user(texto, buf, n))\n        return -14;\n    return n;\n}"
+    en: "long copy_from_user(void *d, const void *o, unsigned long n);\nlong copy_to_user(void *d, const\
+      \ void *o, unsigned long n);\n\nchar texto[64];\n\nlong escribe(const char *buf, unsigned long n)\
+      \ {\n    ____\n    if (copy_from_user(texto, buf, n))\n        return -14;\n    return n;\n}"
+opciones:
+- texto:
+    es: '`if (n > sizeof(buf)) return -22;`'
+    en: '`if (n > sizeof(buf)) return -22;`'
+  porque:
+    es: '`buf` es un puntero: siempre 8 bytes.'
+    en: '`buf` is a pointer: always 8 bytes.'
+- texto:
+    es: '`if (n > strlen(buf)) return -22;`'
+    en: '`if (n > strlen(buf)) return -22;`'
+  porque:
+    es: Lee memoria del programa sin comprobarla.
+    en: It reads the program's memory without checking it.
+- texto:
+    es: '`if (n == 0) return -22;`'
+    en: '`if (n == 0) return -22;`'
+  porque:
+    es: No evita que se pase.
+    en: It does not prevent overflowing.
+- texto:
+    es: '`if (n > sizeof(texto)) return -22;`'
+    en: '`if (n > sizeof(texto)) return -22;`'
+  correcta: true
+  porque:
+    es: Se comprueba antes, contra el tamaño del destino.
+    en: It is checked first, against the size of the destination.
+pistas:
+- es: ¿Qué hay que proteger, el origen o el destino?
+  en: What must be protected, the source or the destination?
+explicacion:
+  es: Ver [[copiar-del-usuario]].
+  en: See [[copiar-del-usuario]].

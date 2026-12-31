@@ -1,0 +1,228 @@
+---
+title: 'Topic 3. Entering the kernel, from the inside'
+description: 'What happens between a program''s instruction and the kernel''s function: vectors, stack switch, saved registers, safe copies and return.'
+sidebar:
+  label: '3. Entering the kernel, from the inside'
+  order: 3
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+When Radio Marejada's player calls `read`, a lot happens before the kernel touches a file. [[sistemas-operativos/pasos-de-una-llamada|Operating Systems]] showed it from the outside. Here we follow the path on the inside, on x86-64.
+
+## The door
+
+<Explica concepto="tabla-de-interrupciones">
+
+
+Each reason for entering has a number, the **vector**. The processor uses it as an index into the **interrupt table** (IDT), with 256 entries. Each entry says which kernel function to jump to. The kernel fills it in when booting.
+
+| Vector | Reason |
+|---|---|
+| 0 | Division by 0 |
+| 3 | Breakpoint (`int3`) |
+| 6 | Instruction that does not exist |
+| 13 | Protection: for example, a privileged instruction |
+| 14 | Page fault |
+| 32 to 255 | Interrupts from devices, the clock and other processors |
+
+0 to 31 were fixed by the manufacturer. The kernel hands out the rest.
+
+On a page fault, the processor also leaves the address that caused it in the `cr2` register.
+
+
+</Explica>
+
+<Explica concepto="instruccion-syscall">
+
+
+System calls do not use the table on x86-64. They have an instruction of their own, `syscall`, which is faster. It does only what is essential:
+
+1. It saves the return address in `rcx` and the flags in `r11`.
+2. It goes to ring 0 and leaves interrupts off.
+3. It jumps to the address the kernel wrote down in a privileged register when booting.
+
+Beforehand, the program has put the call number in `rax` and the arguments in `rdi`, `rsi`, `rdx`, `r10`, `r8` and `r9`. The fourth goes in `r10`, and not in `rcx` as in a normal function, **because `syscall` overwrites `rcx`**.
+
+The result comes back in `rax`.
+
+
+</Explica>
+
+<Explica concepto="cambio-de-pila">
+
+
+The kernel **cannot use the program's stack**. It might point anywhere, or be full. That is why each task has two stacks: its own and another in the kernel, of 16 KiB.
+
+- On an interrupt or exception, **the processor** switches stack by itself and saves five values on the new one: `ss`, `rsp`, the flags, `cs` and `rip`.
+- With `syscall`, the processor does not touch the stack. **The kernel's code** switches it, in its first instructions.
+
+The kernel stack is empty each time it is entered from the program: whatever was there last time has finished.
+
+
+</Explica>
+
+<Explica concepto="registros-guardados">
+
+
+The next thing is to save all the program's registers on the kernel stack, to give them back just as they were. They end up in a structure Linux calls `pt_regs`:
+
+<Diagrama nombre="tema-3/pt_regs" />
+
+That is 21 values of 8 bytes: 168 bytes. The stack grows downwards.
+
+Reading an argument of the call means reading a field of that structure. To return a result, the kernel **writes to the saved `rax`**: on leaving, it will be loaded into the register.
+
+
+
+</Explica>
+
+## Inside
+
+<Explica concepto="tabla-de-llamadas">
+
+
+With the number in hand, the kernel picks the function. First it checks that the number exists, because the program supplied it:
+
+```c
+long atiende(struct pt_regs *regs, unsigned nr)
+{
+    if (nr >= NUM_LLAMADAS)
+        return -ENOSYS;
+    return tabla[nr](regs);
+}
+```
+
+`nr` is unsigned on purpose. That way, a −1 becomes a huge number and does not get through either.
+
+On x86-64, `read` is 0, `write` 1, `getpid` 39 and `fork` 57. On ARM the numbers are different.
+
+In the Linux code, the function that serves `getpid` is written with the macro `SYSCALL_DEFINE0(getpid)`. The number at the end is how many arguments it has: `write` is written with `SYSCALL_DEFINE3`.
+
+
+</Explica>
+
+<Explica concepto="errores-dentro-del-nucleo">
+
+
+Inside the kernel there is no [[sistemas-operativos/errores-y-errno|`errno`]]. A function returns the error **as a negative number**: `-EBADF`, `-ENOMEM`…
+
+The C library does the translation: if the result is between −4095 and −1, it changes its sign, stores it in `errno` and returns −1.
+
+```c
+if (r < 0 && r >= -4095) {
+    errno = -r;
+    return -1;
+}
+return r;
+```
+
+**Example.** `write` with a closed descriptor: the kernel returns −9 in `rax`. The program sees −1, and `errno` is 9, which is `EBADF`.
+
+Some kernel functions return a pointer. They put the error in the pointer itself, because the last 4095 values are not valid addresses. `IS_ERR(p)` checks this.
+
+
+</Explica>
+
+<Explica concepto="copiar-del-usuario">
+
+
+`write(1, buf, n)` brings a pointer from the program. The kernel cannot trust it: it might point to the kernel's memory, or nowhere. There are two functions for using it:
+
+- `copy_from_user(to, from, n)` brings data from the program.
+- `copy_to_user(to, from, n)` takes it there.
+
+They check that all the addresses are in the user's part. If there is a real page fault during the copy, the kernel does not stop: the function ends and **returns how many bytes it left uncopied**. 0 means that all went well.
+
+```c
+if (copy_from_user(texto, buf, n))
+    return -EFAULT;
+```
+
+`EFAULT` means "bad address". Forgetting this check is one of the most serious security flaws in a driver.
+
+
+</Explica>
+
+<Explica concepto="leer-una-sola-vez">
+
+
+Checking and then reading again is also dangerous. Between the two, **another thread of the program may change the data**:
+
+```c
+if (copy_from_user(&n, &p->n, 4) || n > 64)
+    return -EINVAL;
+if (copy_from_user(&n, &p->n, 4))
+    return -EFAULT;
+if (copy_from_user(buf, p->datos, n))
+    return -EFAULT;
+```
+
+The first time, `n` is 10 and passes. On the second read it may already be 100000, and the copy goes past the end of `buf`.
+
+The rule: copy it **once** to kernel memory, check that copy and use that copy.
+
+
+</Explica>
+
+## The way back
+
+<Explica concepto="trabajo-al-salir">
+
+
+Before going back to the program, the kernel checks whether anything is pending. It notes it down in flags that each task has:
+
+- **A process switch is due**: its turn is over, or a more urgent one has woken up.
+- **There is a signal**: the call to its function is prepared.
+
+It does this in a loop, because dealing with one thing may leave another pending. Only when nothing is left does it restore the registers and go back.
+
+That is why a signal does not arrive "at any instant". It arrives **when its process goes back from the kernel to the program**. If it was computing, the next clock interrupt makes it enter and leave.
+
+
+</Explica>
+
+<Explica concepto="dos-mitades">
+
+
+While an interrupt is being served, that device and maybe others are waiting. It is best to finish soon. The work is split in two:
+
+| | First half | Second half |
+|---|---|---|
+| When | At once | A little later |
+| What | The urgent part: taking the notice | The rest: processing the data |
+| Can it block? | No | It depends on how it is done |
+
+Linux has several ways of doing the second one. A **softirq** runs when the interrupt ends, and cannot block. A **workqueue** is run by a kernel thread, and can.
+
+**Example.** A packet with music arrives. The first half reports that there is something. The second checks it, puts it in the program's buffer and wakes it up.
+
+
+</Explica>
+
+<Explica concepto="tablas-separadas">
+
+
+The kernel's memory is in the page table of every process, protected with the U bit. That way, entering does not require a change of table.
+
+In 2018 **Meltdown** was published: on many processors, a program could work out the contents of kernel pages, because the processor read them ahead of time before checking the permission.
+
+The remedy is that, while the program runs, the kernel is **hardly in the table at all**. Only what is needed for entering stays. This means changing `cr3` on entering and on leaving, and each call costs more. Newer processors do not have the flaw and do not need it.
+
+
+</Explica>
+
+<Explica concepto="llamadas-sin-entrar">
+
+
+If entering is expensive, the best thing is not to enter. For asking the time, the kernel shares with each process a read-only page with the clock data and a little code: the **vDSO**. `clock_gettime` runs it in user mode, without entering.
+
+**Example.** A call costs 200 ns and the version without entering, 25 ns. A program that asks the time 1000 times per second goes from 200 µs to 25 µs.
+
+
+</Explica>
+
+## Practice
+
+The exercises in this topic follow the registers, translate errors and look for the flaw in functions that receive pointers.

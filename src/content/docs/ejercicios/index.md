@@ -13,3 +13,4 @@ número, las casillas de una tabla o lo que muestra un programa. Se corrigen al 
 
 1. [Cómo se organiza un núcleo](tema-1/) · [examen](tema-1/examen/)
 2. [Lo que pone el procesador: privilegios, reloj y protección](tema-2/) · [examen](tema-2/examen/)
+3. [Entrar en el núcleo por dentro](tema-3/) · [examen](tema-3/examen/)

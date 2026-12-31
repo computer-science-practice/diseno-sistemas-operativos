@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- trabajo-al-salir
+enunciado:
+  es: Un proceso calcula sin hacer llamadas al sistema y otro le manda una señal. ¿Cuándo se ejecuta su
+    función?
+  en: A process computes without making system calls and another sends it a signal. When does its function
+    run?
+opciones:
+- texto:
+    es: Cuando el proceso acabe de calcular
+    en: When the process finishes computing
+  porque:
+    es: Podría no acabar nunca.
+    en: It might never finish.
+- texto:
+    es: Cuando haga su próxima llamada
+    en: When it makes its next call
+  porque:
+    es: 'No hace falta: el reloj le interrumpe.'
+    en: 'No need: the clock interrupts it.'
+- texto:
+    es: Al volver de la siguiente interrupción
+    en: On returning from the next interrupt
+  correcta: true
+  porque:
+    es: Al salir del núcleo se miran las señales.
+    en: Signals are checked on leaving the kernel.
+- texto:
+    es: En la instrucción siguiente a la señal
+    en: On the instruction after the signal
+  porque:
+    es: Tiene que entrar antes en el núcleo.
+    en: It must first enter the kernel.
+pistas:
+- es: ¿Quién lo mete en el núcleo de todas formas?
+  en: What takes it into the kernel anyway?
+explicacion:
+  es: Ver [[trabajo-al-salir]].
+  en: See [[trabajo-al-salir]].

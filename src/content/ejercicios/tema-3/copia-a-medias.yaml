@@ -1,0 +1,26 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- copiar-del-usuario
+enunciado:
+  es: 'Esta función imita a `copy_from_user`: solo los primeros `validos` bytes del origen se pueden leer.
+    ¿Qué escribe?'
+  en: 'This function imitates `copy_from_user`: only the first `validos` bytes of the source can be read.
+    What does it write?'
+salida: 0 4
+figura:
+  codigo:
+    es: "long copia(char *d, const char *o, long n, long validos) {\n    long i = 0;\n    while (i < n\
+      \ && i < validos) {\n        d[i] = o[i];\n        i++;\n    }\n    return n - i;\n}\n\nint main(void)\
+      \ {\n    char d[8] = {0};\n    printf(\"%ld \", copia(d, \"emisora\", 7, 100));\n    printf(\"%ld\\\
+      n\", copia(d, \"emisora\", 7, 3));\n    return 0;\n}"
+    en: "long copia(char *d, const char *o, long n, long validos) {\n    long i = 0;\n    while (i < n\
+      \ && i < validos) {\n        d[i] = o[i];\n        i++;\n    }\n    return n - i;\n}\n\nint main(void)\
+      \ {\n    char d[8] = {0};\n    printf(\"%ld \", copia(d, \"emisora\", 7, 100));\n    printf(\"%ld\\\
+      n\", copia(d, \"emisora\", 7, 3));\n    return 0;\n}"
+pistas:
+- es: Devuelve los que han quedado sin copiar.
+  en: It returns those left uncopied.
+explicacion:
+  es: 7 − 7 = 0 y 7 − 3 = 4. Ver [[copiar-del-usuario]].
+  en: 7 − 7 = 0 and 7 − 3 = 4. See [[copiar-del-usuario]].

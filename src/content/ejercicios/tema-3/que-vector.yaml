@@ -1,0 +1,34 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- tabla-de-interrupciones
+enunciado:
+  es: ¿Con qué vector entra el procesador en el núcleo en cada caso?
+  en: Which vector does the processor enter the kernel with in each case?
+columnas:
+- es: Qué pasa
+  en: What happens
+- Vector
+filas:
+- - es: Un programa divide entre 0
+    en: A program divides by 0
+  - ?0
+- - es: Un programa lee una página que no está
+    en: A program reads a page that is not there
+  - ?14
+- - es: Un programa ejecuta `cli`
+    en: A program runs `cli`
+  - ?13
+- - es: Un depurador ha puesto un punto de parada
+    en: A debugger has set a breakpoint
+  - ?3
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Mira la tabla del tema.
+  en: Look at the topic's table.
+explicacion:
+  es: Ver [[tabla-de-interrupciones]].
+  en: See [[tabla-de-interrupciones]].

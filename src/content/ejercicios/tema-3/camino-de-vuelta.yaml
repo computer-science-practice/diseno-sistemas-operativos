@@ -1,0 +1,25 @@
+tipo: ordenar
+dificultad: media
+conceptos:
+- trabajo-al-salir
+- registros-guardados
+enunciado:
+  es: La función del núcleo ha acabado. Ordena la vuelta.
+  en: The kernel function has ended. Put the way back in order.
+pasos:
+- es: Se escribe el resultado en el `rax` guardado
+  en: The result is written to the saved `rax`
+- es: Se mira si hay señales o cambio de proceso pendientes
+  en: It is checked whether signals or a process switch are pending
+- es: Se reponen los registros
+  en: The registers are restored
+- es: Se vuelve al anillo 3
+  en: It goes back to ring 3
+- es: La biblioteca traduce el error, si lo hay
+  en: The library translates the error, if any
+pistas:
+- es: La biblioteca trabaja ya en modo usuario.
+  en: The library already works in user mode.
+explicacion:
+  es: Ver [[trabajo-al-salir]].
+  en: See [[trabajo-al-salir]].

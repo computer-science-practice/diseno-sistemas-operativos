@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- dos-mitades
+enunciado:
+  es: Escribe 1 si va en la primera mitad y 2 si va en la segunda.
+  en: Write 1 if it goes in the first half and 2 if it goes in the second.
+columnas:
+- es: Trabajo
+  en: Work
+- es: Mitad
+  en: Half
+filas:
+- - es: Decir al dispositivo que ya se ha recibido el aviso
+    en: Telling the device its notice was received
+  - ?1
+- - es: Descifrar 4 KiB de datos
+    en: Decrypting 4 KiB of data
+  - ?2
+- - es: Pedir memoria esperando si no hay
+    en: Asking for memory, waiting if there is none
+  - ?2
+- - es: Apuntar que hay trabajo pendiente
+    en: Noting that there is work pending
+  - ?1
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: La primera, corta y sin esperar.
+  en: The first, short and without waiting.
+explicacion:
+  es: Ver [[dos-mitades]].
+  en: See [[dos-mitades]].

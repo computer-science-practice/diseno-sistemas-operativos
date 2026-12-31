@@ -1,0 +1,7 @@
+nombre: { es: "copy_from_user", en: "copy_from_user" }
+tipo: metodo
+definicion:
+  es: "Trae datos del programa comprobando la dirección. Devuelve los bytes que no ha copiado: 0 si todo va bien."
+  en: "It brings data from the program, checking the address. It returns the bytes it did not copy: 0 if all is well."
+alias: { es: ["copy_to_user"], en: ["copy_to_user"] }
+relacionados: [leer-una-sola-vez, errores-dentro-del-nucleo]

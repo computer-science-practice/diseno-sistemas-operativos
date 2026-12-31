@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- llamadas-sin-entrar
+enunciado:
+  es: ¿Cómo da la hora la vDSO tan deprisa?
+  en: How does the vDSO give the time so fast?
+opciones:
+- texto:
+    es: Usa otro procesador
+    en: It uses another processor
+  porque:
+    es: Usa el mismo.
+    en: It uses the same one.
+- texto:
+    es: Guarda la hora en el disco
+    en: It keeps the time on disk
+  porque:
+    es: Sería mucho más lento.
+    en: That would be much slower.
+- texto:
+    es: No entra en el núcleo
+    en: It does not enter the kernel
+  correcta: true
+  porque:
+    es: Lee una página compartida.
+    en: It reads a shared page.
+- texto:
+    es: Se salta los permisos
+    en: It skips the permissions
+  porque:
+    es: La página se puede leer.
+    en: The page may be read.
+pistas:
+- es: ¿Qué es lo caro de una llamada?
+  en: What is expensive about a call?
+explicacion:
+  es: Ver [[llamadas-sin-entrar]].
+  en: See [[llamadas-sin-entrar]].

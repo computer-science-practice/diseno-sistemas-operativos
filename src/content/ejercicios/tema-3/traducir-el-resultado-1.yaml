@@ -1,0 +1,38 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- errores-dentro-del-nucleo
+enunciado:
+  es: El núcleo deja este valor en `rax`. ¿Qué devuelve la función de la biblioteca y qué deja en `errno`,
+    que valía 0?
+  en: The kernel leaves this value in `rax`. What does the library function return and what does it leave
+    in `errno`, which was 0?
+columnas:
+- rax
+- es: Devuelve
+  en: Returns
+- '`errno`'
+filas:
+- - −2
+  - ?-1
+  - ?2
+- - '5'
+  - ?5
+  - ?0
+- - −9
+  - ?-1
+  - ?9
+- - '0'
+  - ?0
+  - ?0
+casillas:
+- texto
+- valor
+- valor
+titulos: true
+pistas:
+- es: Un valor negativo pequeño es un error.
+  en: A small negative value is an error.
+explicacion:
+  es: Ver [[errores-dentro-del-nucleo]].
+  en: See [[errores-dentro-del-nucleo]].

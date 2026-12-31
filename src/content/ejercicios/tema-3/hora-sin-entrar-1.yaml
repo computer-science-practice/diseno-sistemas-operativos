@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- llamadas-sin-entrar
+enunciado:
+  es: Un programa pregunta la hora 5000 veces por segundo. Entrando en el núcleo son 200 ns cada vez;
+    con la vDSO, 20 ns. ¿Cuántos µs por segundo se ahorran?
+  en: A program asks for the time 5000 times per second. Entering the kernel takes 200 ns each time; with
+    the vDSO, 20 ns. How many µs per second are saved?
+casillas:
+- respuesta: 900
+pistas:
+- es: Calcula el ahorro de una vez.
+  en: Work out the saving for one time.
+explicacion:
+  es: 5000 · 180 ns. Ver [[llamadas-sin-entrar]].
+  en: 5000 · 180 ns. See [[llamadas-sin-entrar]].

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tabla-de-llamadas
+enunciado:
+  es: Un núcleo comprueba `if (nr > 400) return -ENOSYS;` con `int nr` y una tabla de 400 funciones, de
+    la 0 a la 399. ¿Qué valores malos deja pasar?
+  en: A kernel checks `if (nr > 400) return -ENOSYS;` with `int nr` and a table of 400 functions, from
+    0 to 399. Which bad values get through?
+opciones:
+- texto:
+    es: 'Ninguno: la tabla devuelve `NULL`'
+    en: 'None: the table returns `NULL`'
+  porque:
+    es: Fuera de la tabla hay cualquier cosa.
+    en: Outside the table there may be anything.
+- texto:
+    es: Solo los negativos, porque hay signo
+    en: Only the negatives, as it is signed
+  porque:
+    es: También el 400.
+    en: 400 too.
+- texto:
+    es: Solo el 400, por un error de uno
+    en: Only 400, by an off-by-one error
+  porque:
+    es: También los negativos.
+    en: The negatives too.
+- texto:
+    es: El 400 y todos los negativos
+    en: 400 and all the negatives
+  correcta: true
+  porque:
+    es: Hacía falta `(unsigned) nr >= 400`.
+    en: '`(unsigned) nr >= 400` was needed.'
+pistas:
+- es: Prueba con 400 y con −1.
+  en: Try 400 and −1.
+explicacion:
+  es: Ver [[tabla-de-llamadas]].
+  en: See [[tabla-de-llamadas]].

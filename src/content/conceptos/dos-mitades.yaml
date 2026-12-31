@@ -1,0 +1,7 @@
+nombre: { es: "Las dos mitades de una interrupción", en: "The two halves of an interrupt" }
+tipo: definicion
+definicion:
+  es: "La primera hace lo urgente y no se bloquea. La segunda, el resto: con una softirq (sin bloquearse) o una cola de trabajo (sí puede)."
+  en: "The first does the urgent part and does not block. The second, the rest: with a softirq (no blocking) or a workqueue (it can)."
+alias: { es: ["softirq"], en: ["softirq"] }
+relacionados: [tabla-de-interrupciones]

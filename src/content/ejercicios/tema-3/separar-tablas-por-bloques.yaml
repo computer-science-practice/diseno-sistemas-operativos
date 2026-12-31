@@ -1,0 +1,19 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- tablas-separadas
+enunciado:
+  es: Leer un archivo de 1 MiB de 4 en 4 KiB cuesta 256 llamadas. Cada una son 0,3 µs fijos, más 0,1 µs
+    por separar las tablas, más 0,5 µs de copiar los datos. ¿Cuántos µs se ahorran leyendo de 64 en 64 KiB,
+    si copiar cuesta lo mismo por byte?
+  en: Reading a 1 MiB file 4 KiB at a time takes 256 calls. Each is 0.3 µs fixed, plus 0.1 µs for separating
+    the tables, plus 0.5 µs for copying the data. How many µs are saved by reading 64 KiB at a time, if
+    copying costs the same per byte?
+casillas:
+- respuesta: 96
+pistas:
+- es: 'Lo que se copia no cambia: solo se ahorran entradas.'
+  en: 'What is copied does not change: only entries are saved.'
+explicacion:
+  es: 'De 256 llamadas a 16: 240 · 0,4 = 96. Ver [[tablas-separadas]].'
+  en: 'From 256 calls to 16: 240 · 0.4 = 96. See [[tablas-separadas]].'
