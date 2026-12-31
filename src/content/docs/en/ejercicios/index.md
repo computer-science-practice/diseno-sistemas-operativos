@@ -27,3 +27,4 @@ number, the cells of a table or what a program shows. They are checked instantly
 ## Memory
 
 10. [Page tables and the TLB](tema-10/) · [exam](tema-10/examen/)
+11. [Replacement algorithms](tema-11/) · [exam](tema-11/examen/)

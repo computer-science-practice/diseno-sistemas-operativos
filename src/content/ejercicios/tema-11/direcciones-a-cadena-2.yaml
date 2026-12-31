@@ -1,0 +1,26 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- cadena-de-referencias
+enunciado:
+  es: Un programa toca `0x10ffc`, `0x11000`, `0x11ffc`, `0x12000`, `0x10abc`, `0x10ac0`, con páginas de
+    4 KiB. ¿Cuántas referencias tiene la cadena, sin repeticiones seguidas? ¿Cuántas páginas distintas
+    usa?
+  en: A program touches `0x10ffc`, `0x11000`, `0x11ffc`, `0x12000`, `0x10abc`, `0x10ac0`, with 4 KiB pages.
+    How many references does the string have, without consecutive repeats? How many different pages does
+    it use?
+casillas:
+- nombre:
+    es: Referencias
+    en: References
+  respuesta: 4
+- nombre:
+    es: Páginas
+    en: Pages
+  respuesta: 3
+pistas:
+- es: Quita las tres últimas cifras de cada una.
+  en: Remove the last three digits of each.
+explicacion:
+  es: 'En hexadecimal: 10, 11, 12, 10. Ver [[cadena-de-referencias]].'
+  en: 'In hexadecimal: 10, 11, 12, 10. See [[cadena-de-referencias]].'

@@ -1,0 +1,32 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- distancia-de-uso
+enunciado:
+  es: LRU con 3 marcos. Escribe 1 si hay fallo y 0 si no.
+  en: LRU with 3 frames. Write 1 if there is a fault and 0 if not.
+columnas:
+- es: Distancia
+  en: Distance
+- es: ¿Fallo?
+  en: Fault?
+filas:
+- - '1'
+  - ?0
+- - '3'
+  - ?0
+- - '4'
+  - ?1
+- - es: Primera vez
+    en: First time
+  - ?1
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: La 3.ª de la pila todavía está.
+  en: The 3rd in the stack is still there.
+explicacion:
+  es: Ver [[distancia-de-uso]].
+  en: See [[distancia-de-uso]].

@@ -49,7 +49,7 @@ Cada tema se apoya en los anteriores, así que lo mejor es seguir el orden.
 ### Memoria
 
 10. [Tablas de páginas y TLB](temario/tema-10/) · [resumen](resumen/tema-10/) · [ejercicios](ejercicios/tema-10/) · [examen](ejercicios/tema-10/examen/)
-11. Algoritmos de reemplazo
+11. [Algoritmos de reemplazo](temario/tema-11/) · [resumen](resumen/tema-11/) · [ejercicios](ejercicios/tema-11/) · [examen](ejercicios/tema-11/examen/)
 12. Cuánta memoria dar a cada proceso
 13. La memoria del propio núcleo
 

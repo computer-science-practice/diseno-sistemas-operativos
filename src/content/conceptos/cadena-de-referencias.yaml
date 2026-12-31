@@ -1,0 +1,6 @@
+nombre: { es: "Cadena de referencias", en: "Reference string" }
+tipo: definicion
+definicion:
+  es: "Las páginas que toca un programa, en orden y sin repeticiones seguidas."
+  en: "The pages a program touches, in order and without consecutive repeats."
+relacionados: [reemplazo-optimo, distancia-de-uso]

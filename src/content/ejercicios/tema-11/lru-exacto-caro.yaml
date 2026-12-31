@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- algoritmo-del-reloj
+enunciado:
+  es: ¿Qué haría falta para un LRU exacto?
+  en: What would an exact LRU need?
+opciones:
+- texto:
+    es: Tener el doble de marcos
+    en: Having twice as many frames
+  porque:
+    es: No cambia el problema.
+    en: It does not change the problem.
+- texto:
+    es: Conocer las páginas que se van a pedir
+    en: Knowing the pages that will be requested
+  porque:
+    es: Eso es el óptimo.
+    en: That is the optimal one.
+- texto:
+    es: Guardar todas las páginas en el disco
+    en: Keeping all the pages on disk
+  porque:
+    es: No tiene que ver.
+    en: It has nothing to do with it.
+- texto:
+    es: Apuntar algo en cada acceso a la memoria
+    en: Noting something on every memory access
+  correcta: true
+  porque:
+    es: Por eso se usa solo un bit.
+    en: That is why just one bit is used.
+pistas:
+- es: ¿Cuándo cambia el orden de uso?
+  en: When does the order of use change?
+explicacion:
+  es: Ver [[algoritmo-del-reloj]].
+  en: See [[algoritmo-del-reloj]].

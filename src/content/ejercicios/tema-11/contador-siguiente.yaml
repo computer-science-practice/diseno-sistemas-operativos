@@ -1,0 +1,16 @@
+tipo: numero
+dificultad: media
+conceptos:
+- contar-los-usos
+enunciado:
+  es: El contador de envejecimiento de una página, de 8 bits, vale `0x6c`. En el tic siguiente, R vale
+    1. ¿Cuánto vale ahora el contador, en hexadecimal?
+  en: A page's 8-bit ageing counter is `0x6c`. At the next tick, R is 1. What is the counter now, in hexadecimal?
+base: 16
+solucion: b6
+pistas:
+- es: Mitad, y el bit de más valor a 1.
+  en: Half, and the highest bit at 1.
+explicacion:
+  es: 0x36 + 0x80. Ver [[contar-los-usos]].
+  en: 0x36 + 0x80. See [[contar-los-usos]].

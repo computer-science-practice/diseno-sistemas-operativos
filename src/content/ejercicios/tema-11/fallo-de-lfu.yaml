@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- contar-los-usos
+enunciado:
+  es: ¿Qué problema tiene echar la página menos usada en total?
+  en: What is the problem with throwing out the page used least in total?
+opciones:
+- texto:
+    es: Necesita conocer el futuro
+    en: It needs to know the future
+  porque:
+    es: Eso es el óptimo.
+    en: That is the optimal one.
+- texto:
+    es: Echa siempre la más nueva
+    en: It always throws out the newest
+  porque:
+    es: No siempre.
+    en: Not always.
+- texto:
+    es: No funciona con 4 marcos
+    en: It does not work with 4 frames
+  porque:
+    es: Funciona con los que sea.
+    en: It works with any number.
+- texto:
+    es: No olvida lo que pasó hace mucho
+    en: It does not forget what happened long ago
+  correcta: true
+  porque:
+    es: Una cuenta vieja la protege.
+    en: An old count protects it.
+pistas:
+- es: Una página se usó mucho al arrancar.
+  en: A page was used a lot at start-up.
+explicacion:
+  es: Ver [[contar-los-usos]].
+  en: See [[contar-los-usos]].

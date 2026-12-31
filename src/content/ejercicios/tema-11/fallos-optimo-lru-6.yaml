@@ -1,0 +1,27 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- reemplazo-optimo
+- distancia-de-uso
+enunciado:
+  es: 'Páginas pedidas: 2, 5, 3, 2, 1, 5, 3, 2. Hay 3 marcos. Los marcos empiezan vacíos. Si varias no
+    vuelven a usarse, sale la que entró antes. ¿Cuántos fallos hay con cada uno?'
+  en: 'Pages requested: 2, 5, 3, 2, 1, 5, 3, 2. There are 3 frames. The frames start empty. If several
+    are never used again, the one that came in first leaves. How many faults are there with each?'
+casillas:
+- nombre:
+    es: Óptimo
+    en: Optimal
+  respuesta: 5
+- nombre:
+    es: LRU
+    en: LRU
+  respuesta: 7
+pistas:
+- es: Haz una tabla para cada uno.
+  en: Draw a table for each.
+explicacion:
+  es: 'El algoritmo óptimo: fallan los accesos 1, 2, 3, 5, 8; LRU: fallan los accesos 1, 2, 3, 5, 6, 7,
+    8. Ver [[reemplazo-optimo]].'
+  en: 'The optimal algorithm: accesses 1, 2, 3, 5, 8 fault; LRU: accesses 1, 2, 3, 5, 6, 7, 8 fault. See
+    [[reemplazo-optimo]].'

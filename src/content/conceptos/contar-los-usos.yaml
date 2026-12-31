@@ -1,0 +1,6 @@
+nombre: { es: "LFU y envejecimiento", en: "LFU and ageing" }
+tipo: metodo
+definicion:
+  es: "LFU echa la menos usada, y no olvida. El envejecimiento desplaza el contador a la derecha en cada tic y mete R por la izquierda."
+  en: "LFU throws out the least used, and does not forget. Ageing shifts the counter right at each tick and puts R in on the left."
+relacionados: [generaciones]

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- algoritmos-de-pila
+enunciado:
+  es: ¿Qué asegura un algoritmo de pila?
+  en: What does a stack algorithm guarantee?
+opciones:
+- texto:
+    es: Que no necesita el bit R
+    en: That it does not need bit R
+  porque:
+    es: No tiene que ver.
+    en: It has nothing to do with it.
+- texto:
+    es: Que más marcos no dan más fallos
+    en: That more frames do not give more faults
+  correcta: true
+  porque:
+    es: No tiene la anomalía de Belady.
+    en: It does not have Belady's anomaly.
+- texto:
+    es: Que tiene los menos fallos posibles
+    en: That it has the fewest possible faults
+  porque:
+    es: Eso es el óptimo.
+    en: That is the optimal one.
+- texto:
+    es: Que usa una pila de C
+    en: That it uses a C stack
+  porque:
+    es: Es solo el nombre.
+    en: It is just the name.
+pistas:
+- es: Lo que hay con 3 está con 4.
+  en: What is there with 3 is there with 4.
+explicacion:
+  es: Ver [[algoritmos-de-pila]].
+  en: See [[algoritmos-de-pila]].

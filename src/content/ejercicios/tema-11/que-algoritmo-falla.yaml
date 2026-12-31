@@ -1,0 +1,37 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- bucle-que-no-cabe
+- una-pasada-por-un-archivo
+- activa-e-inactiva
+enunciado:
+  es: Escribe S si la frase es cierta y N si no.
+  en: Write S if the statement is true ("sí") and N if not.
+columnas:
+- es: Frase
+  en: Statement
+- es: S o N
+  en: S or N
+filas:
+- - es: En un bucle que no cabe por una página, LRU falla siempre
+    en: In a loop that does not fit by one page, LRU always faults
+  - ?S
+- - es: El óptimo también falla siempre en ese bucle
+    en: The optimal one also always faults in that loop
+  - ?N
+- - es: Con dos listas, leer un archivo grande una vez echa a las activas
+    en: With two lists, reading a large file once drives out the active ones
+  - ?N
+- - es: El óptimo puede tener más fallos si se añade un marco
+    en: The optimal one may have more faults if a frame is added
+  - ?N
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: El óptimo es un algoritmo de pila.
+  en: The optimal one is a stack algorithm.
+explicacion:
+  es: Ver [[bucle-que-no-cabe]].
+  en: See [[bucle-que-no-cabe]].

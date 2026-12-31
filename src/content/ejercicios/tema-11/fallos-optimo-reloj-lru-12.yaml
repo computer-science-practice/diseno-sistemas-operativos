@@ -1,0 +1,34 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- reemplazo-optimo
+- algoritmo-del-reloj
+- distancia-de-uso
+enunciado:
+  es: 'Páginas pedidas: 2, 1, 4, 2, 3, 2, 4, 1, 2, 5. Hay 3 marcos. Los marcos empiezan vacíos. Si varias
+    no vuelven a usarse, sale la que entró antes. Una página nueva entra con R a 1 y la mano queda en
+    el marco siguiente. ¿Cuántos fallos hay con cada uno?'
+  en: 'Pages requested: 2, 1, 4, 2, 3, 2, 4, 1, 2, 5. There are 3 frames. The frames start empty. If several
+    are never used again, the one that came in first leaves. A new page comes in with R at 1 and the hand
+    is left on the next frame. How many faults are there with each?'
+casillas:
+- nombre:
+    es: Óptimo
+    en: Optimal
+  respuesta: 6
+- nombre:
+    es: Reloj
+    en: Clock
+  respuesta: 7
+- nombre:
+    es: LRU
+    en: LRU
+  respuesta: 6
+pistas:
+- es: Haz una tabla para cada uno.
+  en: Draw a table for each.
+explicacion:
+  es: 'El algoritmo óptimo: fallan los accesos 1, 2, 3, 5, 8, 10; el reloj: fallan los accesos 1, 2, 3,
+    5, 6, 8, 10; LRU: fallan los accesos 1, 2, 3, 5, 8, 10. Ver [[reemplazo-optimo]].'
+  en: 'The optimal algorithm: accesses 1, 2, 3, 5, 8, 10 fault; the clock: accesses 1, 2, 3, 5, 6, 8,
+    10 fault; LRU: accesses 1, 2, 3, 5, 8, 10 fault. See [[reemplazo-optimo]].'

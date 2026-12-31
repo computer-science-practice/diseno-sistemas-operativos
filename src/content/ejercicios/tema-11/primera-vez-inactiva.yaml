@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- activa-e-inactiva
+enunciado:
+  es: ¿Dónde entra una página la primera vez que se usa?
+  en: Where does a page go the first time it is used?
+opciones:
+- texto:
+    es: En el área de intercambio
+    en: In the swap area
+  porque:
+    es: Eso está en el disco.
+    en: That is on the disk.
+- texto:
+    es: En la lista activa
+    en: In the active list
+  porque:
+    es: Solo si se usa otra vez.
+    en: Only if used again.
+- texto:
+    es: En las dos
+    en: In both
+  porque:
+    es: Está en una.
+    en: It is in one.
+- texto:
+    es: En la lista inactiva
+    en: In the inactive list
+  correcta: true
+  porque:
+    es: Tiene que demostrar que vuelve.
+    en: It has to prove that it comes back.
+pistas:
+- es: Piensa en un archivo leído una vez.
+  en: Think of a file read once.
+explicacion:
+  es: Ver [[activa-e-inactiva]].
+  en: See [[activa-e-inactiva]].

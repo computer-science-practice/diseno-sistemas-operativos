@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- contar-los-usos
+enunciado:
+  es: Con contadores de 8 bits, dos páginas valen 0. Una se usó hace 9 tics y la otra, hace 1000. ¿Qué
+    sabe el núcleo?
+  en: With 8-bit counters, two pages are at 0. One was used 9 ticks ago and the other, 1000. What does
+    the kernel know?
+opciones:
+- texto:
+    es: Que la segunda es más vieja, por su contador
+    en: That the second is older, from its counter
+  porque:
+    es: Son iguales.
+    en: They are equal.
+- texto:
+    es: Que las dos se han usado el mismo número de veces
+    en: That both have been used the same number of times
+  porque:
+    es: No se sabe.
+    en: It is not known.
+- texto:
+    es: Que las dos están modificadas
+    en: That both are modified
+  porque:
+    es: Eso lo dice M.
+    en: M says that.
+- texto:
+    es: Que ninguna se ha usado en 8 tics, y nada más
+    en: That neither has been used in 8 ticks, and nothing more
+  correcta: true
+  porque:
+    es: Lo anterior ya se ha perdido.
+    en: What came before has been lost.
+pistas:
+- es: ¿Cuántos tics caben en 8 bits?
+  en: How many ticks fit in 8 bits?
+explicacion:
+  es: Ver [[contar-los-usos]].
+  en: See [[contar-los-usos]].

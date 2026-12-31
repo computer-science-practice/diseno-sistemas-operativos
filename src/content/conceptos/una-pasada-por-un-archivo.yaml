@@ -1,0 +1,6 @@
+nombre: { es: "Lecturas de una sola vez", en: "One-off reads" }
+tipo: regla
+definicion:
+  es: "Leer entero un archivo grande llena la memoria de páginas que no vuelven a usarse. LRU no lo distingue."
+  en: "Reading a large file whole fills memory with pages that are never used again. LRU cannot tell."
+relacionados: [activa-e-inactiva]

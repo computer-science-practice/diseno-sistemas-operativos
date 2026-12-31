@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- algoritmos-de-pila
+enunciado:
+  es: 'Páginas pedidas: 1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5. Los marcos empiezan vacíos. ¿Cuántos fallos
+    **más** tiene cada algoritmo con 4 marcos que con 3? Usa el signo menos si tiene menos.'
+  en: 'Pages requested: 1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5. The frames start empty. How many **more**
+    faults does each algorithm have with 4 frames than with 3? Use the minus sign if it has fewer.'
+casillas:
+- nombre:
+    es: FIFO
+    en: FIFO
+  respuesta: 1
+- nombre:
+    es: LRU
+    en: LRU
+  respuesta: -2
+pistas:
+- es: Uno de los dos no es un algoritmo de pila.
+  en: One of the two is not a stack algorithm.
+explicacion:
+  es: FIFO, de 9 a 10; LRU, de 10 a 8. Ver [[algoritmos-de-pila]].
+  en: FIFO, from 9 to 10; LRU, from 10 to 8. See [[algoritmos-de-pila]].

@@ -1,0 +1,235 @@
+---
+title: 'Topic 11. Replacement algorithms'
+description: 'Which page to throw out when there is no room left: the best possible result, the ways of getting close to it and what Linux does.'
+sidebar:
+  label: '11. Replacement algorithms'
+  order: 11
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+[[sistemas-operativos/reemplazo-de-paginas|Operating Systems]] covered FIFO and LRU. One is bad and the other, too expensive. This topic looks for something in between, and for that we first need to know how far one can get.
+
+As there, frames start empty and filling them also counts as a fault.
+
+## Measuring
+
+<Explica concepto="cadena-de-referencias">
+
+
+To compare algorithms, the pages a program touches are noted, in order. This is the **reference string**. They are taken from the addresses, and consecutive repeats are removed: they cannot cause another fault.
+
+**Example.** With 4 KiB pages, addresses `0x1a10`, `0x1a14`, `0x3008`, `0x3f00`, `0x1000` give the string 1, 3, 1.
+
+
+</Explica>
+
+<Explica concepto="reemplazo-optimo">
+
+
+The **optimal** algorithm throws out the page that **will take longest to be used again**. No other has fewer faults.
+
+With 1, 2, 3, 1, 4, 1, 2, 3 and 3 frames:
+
+<Diagrama nombre="tema-11/optimo" />
+
+That is 5 faults. LRU has 6 and FIFO, 7.
+
+It cannot really be done: it would mean knowing the future. It is useful for knowing **how much** another algorithm **can be improved**. LRU does the same looking backwards.
+
+
+</Explica>
+
+<Explica concepto="distancia-de-uso">
+
+
+The **distance** of an access is the number of different pages used since the previous time, counting itself. It is found with a stack: the page used goes right to the top, and its distance is the place where it was.
+
+**Example.** 1, 2, 3, 1, 4, 1, 2:
+
+| Access | 1 | 2 | 3 | 1 | 4 | 1 | 2 |
+|---|---|---|---|---|---|---|---|
+| Distance | – | – | – | 3 | – | 2 | 4 |
+
+With $n$ frames, LRU faults if the distance is **greater than $n$** or if it is the first time. So a single pass tells how many faults there would be with any number of frames: here, 5 with 3 frames and 4 with 4.
+
+
+</Explica>
+
+<Explica concepto="algoritmos-de-pila">
+
+
+With LRU, what is in 3 frames is always in 4 too: the last 3 used are among the last 4. Algorithms that satisfy this are called **stack algorithms**, and with them more frames **never** give more faults. LRU and the optimal one are such.
+
+FIFO does not satisfy it, which is why it has [[sistemas-operativos/anomalia-de-belady|Belady's anomaly]].
+
+
+</Explica>
+
+## Getting close to LRU
+
+<Explica concepto="algoritmo-del-reloj">
+
+
+The processor sets to 1 the **accessed** bit (R) of each page touched. The **clock** puts the frames in a circle, with a hand pointing to one. When room is needed:
+
+1. If the page pointed to has R at 1, it is set to 0 and the hand moves on: it has a **second chance**.
+2. If it is at 0, it is thrown out. The new one takes its place, with R at 1, and the hand moves on.
+
+**Example.** With 3 frames, 1, 2, 3, 2 have been used: all with R at 1 and the hand on frame 0.
+
+| Arrives | Frames (with their R) afterwards | Hand | Leaves |
+|---|---|---|---|
+| 4 | 4 (1), 2 (0), 3 (0) | 1 | 1 |
+| 2 | 4 (1), 2 (**1**), 3 (0) | 1 | – |
+| 1 | 4 (1), 2 (0), 1 (1) | 0 | 3 |
+
+FIFO would have thrown out 2, which had just been used. If all have R at 1, the hand goes all the way round and the clock does the same as FIFO.
+
+
+</Explica>
+
+<Explica concepto="reloj-con-modificada">
+
+
+Throwing out a **modified** page means writing it first. With bit M the others can be preferred. There are four classes:
+
+| R | M | What it is |
+|---|---|---|
+| 0 | 0 | Neither used nor modified: **the best to throw out** |
+| 0 | 1 | It must be written, but it is not in use |
+| 1 | 0 | In use |
+| 1 | 1 | In use and modified: the last one |
+
+The hand goes round up to four times:
+
+1. It looks for a (0, 0), without touching anything.
+2. It looks for a (0, 1), setting to 0 the R of those it passes.
+3. It repeats both rounds. Now they all have R at 0: it is certain to find one.
+
+
+</Explica>
+
+<Explica concepto="contar-los-usos">
+
+
+Another idea is to throw out the one used the **fewest times** (LFU). It has a flaw: a page used a lot at the start keeps a high count and never leaves, even if it is no longer useful.
+
+**Ageing** fixes it. Each page has a counter of a few bits. At each tick:
+
+1. It is shifted right: everything earlier is worth half.
+2. R is put in on the left.
+3. R is set to 0.
+
+The one with the lowest counter is thrown out.
+
+**Example.** With 4 bits, R at four ticks in a row:
+
+| Page | Ticks 1 to 4 | Counter |
+|---|---|---|
+| A | 1, 1, 1, 0 | 0111 |
+| B | 0, 0, 0, 1 | 1000 |
+
+A is thrown out: it has been used more times, but longer ago.
+
+
+</Explica>
+
+## When LRU gets it wrong
+
+<Explica concepto="bucle-que-no-cabe">
+
+
+A program goes round 5 pages and has 4 frames: 1, 2, 3, 4, 5, 1, 2, 3, 4, 5… LRU always throws out exactly the one that comes next. **It faults on every access.** So do FIFO and the clock.
+
+In 15 accesses, LRU has 15 faults and the optimal one, 7. With one more frame, both would have 5.
+
+
+</Explica>
+
+<Explica concepto="una-pasada-por-un-archivo">
+
+
+The backup reads a 20 GB file. Each page is used **once** and never again. With LRU, those pages are the most recent: they drive out of memory those of the broadcaster, which are in use.
+
+What is used **once** must be told apart from what is used **several times**.
+
+
+</Explica>
+
+<Explica concepto="activa-e-inactiva">
+
+
+Linux's classic solution is **two lists**:
+
+- What is new goes into the **inactive** one.
+- If it is used again while there, it moves up to the **active** one.
+- Victims are taken only from the end of the inactive one.
+- If the active one grows too much, its last ones go down to the inactive one: they get another chance.
+
+**Example.** Two places in each list. 1, 2, 1, 2 are used and both move up. Then a file is read: 3, 4, 5, 6. They go through the inactive list and leave, and when 1 and 2 are requested again they are still there: 6 faults in 10 accesses. LRU, with the same 4 frames, would have 8.
+
+`grep Active /proc/meminfo` tells how much there is in each.
+
+
+</Explica>
+
+<Explica concepto="generaciones">
+
+
+Since version 6.1, Linux can use **generations** (MGLRU) instead. Debian 13's kernel comes with it switched on.
+
+- Instead of two lists there are up to four, from the youngest to the oldest.
+- Every so often the kernel goes through the page tables looking at the accessed bits. Those that have been used move to the young generation.
+- Pages are thrown out from the oldest.
+
+It is the same idea as ageing: separating what was used recently from what was used long ago, without noting each access.
+
+
+</Explica>
+
+## Really throwing out a page
+
+<Explica concepto="mapa-inverso">
+
+
+The kernel chooses a **frame**. But to throw it out it has to remove it from **all** the tables that point to it, and the table goes the other way, from page to frame.
+
+For that it keeps the opposite path, the **reverse map**: from each frame it can reach the areas that may have it, and from them, the rows of the tables. The same is needed to read the accessed bits: a shared page is in use if **anyone** has used it.
+
+
+</Explica>
+
+<Explica concepto="que-se-puede-echar">
+
+
+| Page | Not modified | Modified |
+|---|---|---|
+| From a file | It is simply released | It is written to the file |
+| With no file (heap, stack) | – | It is written to the swap area |
+
+A frame of the kernel itself is not thrown out, nor are pages that a program has pinned with `mlock`. The broadcaster can pin its own: a major fault halfway through a song is heard.
+
+`vm.swappiness` says how much the kernel prefers to throw out pages with no file rather than those from files. It goes from 0 to 200 and is usually 60: it prefers those from files.
+
+
+</Explica>
+
+<Explica concepto="donde-va-una-pagina-echada">
+
+
+The swap area is divided into slots of one page. On throwing one out, the kernel gives it a slot and notes it in the [[fila-de-64-bits|row]], with P at 0. When it is needed again, it reads the slot number from there.
+
+If it is brought in and not modified, the slot is still good: it can be thrown out again **without writing it**.
+
+Linux can also keep thrown-out pages **compressed in memory itself** (zram or zswap). It takes some processor, but it is far faster than a disk.
+
+**Example.** 1000 pages of 4 KiB are compressed to a third of their size. They take up 1333 KiB instead of 4000 and leave 2667 free.
+
+
+</Explica>
+
+## Practice
+
+In the exercises, frames start empty and are filled in order. In the clock, a new page comes in with bit R at 1 and the hand is left on the next frame.

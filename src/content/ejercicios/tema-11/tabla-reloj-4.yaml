@@ -1,0 +1,82 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- algoritmo-del-reloj
+enunciado:
+  es: Un proceso con 3 marcos pide estas páginas, en orden. Los marcos empiezan vacíos. Una página nueva
+    entra con R a 1 y la mano queda en el marco siguiente. Con el reloj, escribe qué hay en cada marco
+    tras cada acceso (- si está vacío) y si hay fallo (1) o no (0). La página nueva entra en el marco
+    vacío de número más bajo o en el de la que sale.
+  en: A process with 3 frames requests these pages, in order. The frames start empty. A new page comes
+    in with R at 1 and the hand is left on the next frame. With the clock, write what is in each frame
+    after each access (- if it is empty) and whether there is a fault (1) or not (0). The new page goes
+    into the lowest-numbered empty frame or into that of the one leaving.
+columnas:
+- es: Acceso
+  en: Access
+- '5'
+- '6'
+- '7'
+- '8'
+- '7'
+- '6'
+- '5'
+- '7'
+filas:
+- - es: Marco 0
+    en: Frame 0
+  - ?5
+  - ?5
+  - ?5
+  - ?8
+  - ?8
+  - ?8
+  - ?8
+  - ?8
+- - es: Marco 1
+    en: Frame 1
+  - ?-
+  - ?6
+  - ?6
+  - ?6
+  - ?6
+  - ?6
+  - ?5
+  - ?5
+- - es: Marco 2
+    en: Frame 2
+  - ?-
+  - ?-
+  - ?7
+  - ?7
+  - ?7
+  - ?7
+  - ?7
+  - ?7
+- - es: ¿Fallo?
+    en: Fault?
+  - ?1
+  - ?1
+  - ?1
+  - ?1
+  - ?0
+  - ?0
+  - ?1
+  - ?0
+casillas:
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+titulos: true
+pistas:
+- es: La mano solo se mueve al buscar víctima.
+  en: The hand only moves when looking for a victim.
+explicacion:
+  es: Hay 5 fallos. Ver [[algoritmo-del-reloj]].
+  en: There are 5 faults. See [[algoritmo-del-reloj]].

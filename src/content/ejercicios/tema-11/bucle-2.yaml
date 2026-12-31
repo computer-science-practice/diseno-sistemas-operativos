@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- bucle-que-no-cabe
+enunciado:
+  es: Un programa da 10 vueltas por 6 páginas, siempre en el mismo orden, con LRU y los marcos vacíos
+    al empezar. ¿Cuántos fallos hay con 5 marcos? ¿Y con 6?
+  en: A program goes round 6 pages 10 times, always in the same order, with LRU and the frames empty at
+    the start. How many faults are there with 5 frames? And with 6?
+casillas:
+- nombre:
+    es: Con 5 marcos
+    en: With 5 frames
+  respuesta: 60
+- nombre:
+    es: Con 6 marcos
+    en: With 6 frames
+  respuesta: 6
+pistas:
+- es: Con un marco de menos, siempre sale la que toca.
+  en: With one frame too few, the one coming next always leaves.
+explicacion:
+  es: 6 · 10 y 6. Ver [[bucle-que-no-cabe]].
+  en: 6 · 10 and 6. See [[bucle-que-no-cabe]].

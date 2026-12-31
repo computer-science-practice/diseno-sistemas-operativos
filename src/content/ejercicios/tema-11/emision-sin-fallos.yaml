@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- que-se-puede-echar
+enunciado:
+  es: ¿Cómo evita el emisor que el núcleo eche sus páginas?
+  en: How does the broadcaster keep the kernel from throwing out its pages?
+opciones:
+- texto:
+    es: Las fija con `mlock`
+    en: It pins them with `mlock`
+  correcta: true
+  porque:
+    es: Se quedan en la memoria.
+    en: They stay in memory.
+- texto:
+    es: Las lee una sola vez
+    en: It reads them only once
+  porque:
+    es: Eso las hace buenas víctimas.
+    en: That makes them good victims.
+- texto:
+    es: Con `nice -n -20`
+    en: With `nice -n -20`
+  porque:
+    es: Eso es el procesador.
+    en: That is the processor.
+- texto:
+    es: Las marca como modificadas
+    en: It marks them as modified
+  porque:
+    es: Se escriben y se echan.
+    en: They are written and thrown out.
+pistas:
+- es: Hay una llamada para eso.
+  en: There is a call for that.
+explicacion:
+  es: Ver [[que-se-puede-echar]].
+  en: See [[que-se-puede-echar]].

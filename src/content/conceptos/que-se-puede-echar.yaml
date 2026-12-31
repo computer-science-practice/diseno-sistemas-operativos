@@ -1,0 +1,6 @@
+nombre: { es: "Qué cuesta echar cada página", en: "What throwing out each page costs" }
+tipo: regla
+definicion:
+  es: "De archivo sin modificar: nada. De archivo modificada: escribir en él. Sin archivo: al área de intercambio. Las del núcleo y las fijadas con `mlock` no se echan."
+  en: "From a file, not modified: nothing. From a file, modified: writing to it. With no file: to the swap area. The kernel's and those pinned with `mlock` are not thrown out."
+relacionados: [donde-va-una-pagina-echada]

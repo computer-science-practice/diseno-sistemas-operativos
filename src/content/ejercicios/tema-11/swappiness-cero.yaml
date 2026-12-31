@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- que-se-puede-echar
+enunciado:
+  es: Un servidor de archivos guarda miles de canciones en la caché de disco. Se baja mucho `vm.swappiness`.
+    ¿Qué efecto tiene?
+  en: A file server keeps thousands of songs in the disk cache. `vm.swappiness` is set much lower. What
+    effect does it have?
+opciones:
+- texto:
+    es: Los programas pueden pedir menos memoria al núcleo
+    en: Programs can ask the kernel for less memory
+  porque:
+    es: No pone un límite.
+    en: It sets no limit.
+- texto:
+    es: Se echan antes las páginas del montón y crece la caché
+    en: Heap pages are thrown out sooner and the cache grows
+  porque:
+    es: Es al revés.
+    en: It is the other way round.
+- texto:
+    es: Los archivos modificados dejan de escribirse
+    en: Modified files are no longer written
+  porque:
+    es: Siguen escribiéndose.
+    en: They still are.
+- texto:
+    es: Se echan antes páginas de archivos y se leen más del disco
+    en: Pages from files are thrown out sooner and read more from disk
+  correcta: true
+  porque:
+    es: Las del montón se quedan.
+    en: Those of the heap stay.
+pistas:
+- es: Un valor bajo es "no quiero usar el intercambio".
+  en: A low value means "I do not want to use swap".
+explicacion:
+  es: Ver [[que-se-puede-echar]].
+  en: See [[que-se-puede-echar]].

@@ -1,0 +1,10 @@
+nombre: { es: "Algoritmo del reloj", en: "Clock algorithm" }
+tipo: metodo
+definicion:
+  es: "La mano recorre los marcos en círculo: si R vale 1, lo pone a 0 y sigue; si vale 0, echa esa página. La nueva entra con R a 1."
+  en: "The hand goes round the frames: if R is 1, it sets it to 0 and moves on; if it is 0, it throws out that page. The new one comes in with R at 1."
+alias: { es: ["segunda oportunidad"], en: ["second chance"] }
+relacionados: [reloj-con-modificada]
+errores:
+  - es: "Mover la mano en un acierto: solo se mueve al buscar víctima."
+    en: "Moving the hand on a hit: it only moves when looking for a victim."

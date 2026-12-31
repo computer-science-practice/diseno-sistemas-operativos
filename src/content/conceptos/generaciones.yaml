@@ -1,0 +1,6 @@
+nombre: { es: "Generaciones (MGLRU)", en: "Generations (MGLRU)" }
+tipo: regla
+definicion:
+  es: "Hasta cuatro grupos de páginas, de jóvenes a viejas. Las usadas pasan a la joven y se echa de la más vieja."
+  en: "Up to four groups of pages, from young to old. Those used move to the young one and pages are thrown out from the oldest."
+relacionados: [activa-e-inactiva, contar-los-usos]

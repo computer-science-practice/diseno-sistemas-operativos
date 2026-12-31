@@ -1,0 +1,26 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- reloj-con-modificada
+- que-se-puede-echar
+enunciado:
+  es: Leer o escribir una página cuesta 5 ms. El reloj normal tiene 400 fallos y echa 160 modificadas.
+    El que mira M tiene 430 fallos y echa 60. ¿Cuántos segundos gasta cada uno en el disco?
+  en: Reading or writing a page takes 5 ms. The plain clock has 400 faults and throws out 160 modified
+    ones. The one that looks at M has 430 faults and throws out 60. How many seconds does each spend on
+    the disk?
+casillas:
+- nombre:
+    es: Normal
+    en: Plain
+  respuesta: 2.8
+- nombre:
+    es: Con M
+    en: With M
+  respuesta: 2.45
+pistas:
+- es: Fallos más escrituras.
+  en: Faults plus writes.
+explicacion:
+  es: '560 · 5 ms y 490 · 5 ms: más fallos y menos tiempo. Ver [[reloj-con-modificada]].'
+  en: '560 · 5 ms and 490 · 5 ms: more faults and less time. See [[reloj-con-modificada]].'

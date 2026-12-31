@@ -1,0 +1,36 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- reemplazo-optimo
+- algoritmo-del-reloj
+enunciado:
+  es: '¿Qué algoritmo es? F: FIFO. L: LRU. O: óptimo. R: reloj.'
+  en: 'Which algorithm is it? F: FIFO. L: LRU. O: optimal. R: clock ("reloj").'
+columnas:
+- es: Echa…
+  en: It throws out…
+- es: Letra
+  en: Letter
+filas:
+- - es: La que entró antes
+    en: The one that came in first
+  - ?F
+- - es: La que más tardará en usarse
+    en: The one that will take longest to be used
+  - ?O
+- - es: La primera con el bit a 0 desde la mano
+    en: The first with its bit at 0 from the hand
+  - ?R
+- - es: La que lleva más sin usarse
+    en: The one unused for longest
+  - ?L
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: Uno mira al futuro.
+  en: One looks to the future.
+explicacion:
+  es: Ver [[reemplazo-optimo]].
+  en: See [[reemplazo-optimo]].

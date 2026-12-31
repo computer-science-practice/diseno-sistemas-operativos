@@ -1,0 +1,6 @@
+nombre: { es: "El bucle que no cabe", en: "The loop that does not fit" }
+tipo: regla
+definicion:
+  es: "Al dar vueltas por más páginas que marcos, LRU, FIFO y el reloj fallan en cada acceso."
+  en: "On going round more pages than frames, LRU, FIFO and the clock fault on every access."
+relacionados: [reemplazo-optimo, una-pasada-por-un-archivo]

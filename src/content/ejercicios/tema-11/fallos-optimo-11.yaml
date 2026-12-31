@@ -1,0 +1,19 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- reemplazo-optimo
+enunciado:
+  es: 'Páginas pedidas: 7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2, 1, 2. Hay 4 marcos. Los marcos empiezan
+    vacíos. Si varias no vuelven a usarse, sale la que entró antes. ¿Cuántos fallos hay con el algoritmo
+    óptimo?'
+  en: 'Pages requested: 7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2, 1, 2. There are 4 frames. The frames start
+    empty. If several are never used again, the one that came in first leaves. How many faults are there
+    with the optimal algorithm?'
+casillas:
+- respuesta: 7
+pistas:
+- es: 'Mira hacia delante: ¿cuál tarda más en volver?'
+  en: 'Look ahead: which takes longest to come back?'
+explicacion:
+  es: 'El algoritmo óptimo: fallan los accesos 1, 2, 3, 4, 6, 8, 14. Ver [[reemplazo-optimo]].'
+  en: 'The optimal algorithm: accesses 1, 2, 3, 4, 6, 8, 14 fault. See [[reemplazo-optimo]].'

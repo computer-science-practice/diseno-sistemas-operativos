@@ -27,3 +27,4 @@ número, las casillas de una tabla o lo que muestra un programa. Se corrigen al 
 ## Memoria
 
 10. [Tablas de páginas y TLB](tema-10/) · [examen](tema-10/examen/)
+11. [Algoritmos de reemplazo](tema-11/) · [examen](tema-11/examen/)

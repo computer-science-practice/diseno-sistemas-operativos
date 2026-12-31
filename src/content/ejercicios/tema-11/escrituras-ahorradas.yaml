@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- que-se-puede-echar
+enunciado:
+  es: 'Se echan 500 páginas: 200 de archivos sin modificar, 50 de archivos modificadas y 250 del montón,
+    modificadas y que no tienen copia. ¿Cuántas se escriben en los archivos? ¿Y en el área de intercambio?'
+  en: '500 pages are thrown out: 200 from files, not modified; 50 from files, modified, and 250 from the
+    heap, modified and with no copy. How many are written to the files? And to the swap area?'
+casillas:
+- nombre:
+    es: Archivos
+    en: Files
+  respuesta: 50
+- nombre:
+    es: Intercambio
+    en: Swap
+  respuesta: 250
+pistas:
+- es: Lo que ya está igual en el disco no se escribe.
+  en: What is already the same on disk is not written.
+explicacion:
+  es: Ver [[que-se-puede-echar]].
+  en: See [[que-se-puede-echar]].

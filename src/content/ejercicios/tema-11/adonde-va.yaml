@@ -1,0 +1,37 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- que-se-puede-echar
+enunciado:
+  es: Al echar cada página, escribe N si no se escribe nada, A si se escribe en su archivo e I si va al
+    área de intercambio.
+  en: On throwing out each page, write N if nothing is written, A if it is written to its file ("archivo")
+    and I if it goes to the swap area.
+columnas:
+- es: Página
+  en: Page
+- es: Letra
+  en: Letter
+filas:
+- - es: El código de un programa
+    en: A program's code
+  - ?N
+- - es: Un vector del montón, recién escrito
+    en: A heap array, just written
+  - ?I
+- - es: Un archivo leído y no cambiado
+    en: A file read and not changed
+  - ?N
+- - es: Un archivo cambiado con `mmap` compartido
+    en: A file changed with a shared `mmap`
+  - ?A
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: ¿Hay ya una copia igual en el disco?
+  en: Is there already an identical copy on disk?
+explicacion:
+  es: Ver [[que-se-puede-echar]].
+  en: See [[que-se-puede-echar]].

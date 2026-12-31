@@ -1,0 +1,6 @@
+nombre: { es: "Huecos de intercambio", en: "Swap slots" }
+tipo: regla
+definicion:
+  es: "La fila de la tabla guarda el número de hueco, con P a 0. Si la página vuelve y no cambia, no hay que escribirla otra vez."
+  en: "The table row keeps the slot number, with P at 0. If the page comes back and does not change, it need not be written again."
+relacionados: [que-se-puede-echar]

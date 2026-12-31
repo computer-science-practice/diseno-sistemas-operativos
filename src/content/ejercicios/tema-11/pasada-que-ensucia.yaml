@@ -1,0 +1,19 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- una-pasada-por-un-archivo
+enunciado:
+  es: Hay 2 GiB para páginas, y con LRU todos los programas usan juntos 1,5 GiB. La copia lee sin parar
+    un archivo a 500 MiB por segundo. ¿Cuántos segundos tarda en pasar por la memoria tanto como cabe
+    en ella? Con un decimal.
+  en: There are 2 GiB for pages, and with LRU all the programs together use 1.5 GiB. The backup reads
+    a file without stopping at 500 MiB per second. How many seconds does it take for as much as fits in
+    memory to go through it? With one decimal.
+casillas:
+- respuesta: 4.1
+pistas:
+- es: Pasa los GiB a MiB.
+  en: Turn the GiB into MiB.
+explicacion:
+  es: 2048 / 500. Lo que no se use en ese rato, sale. Ver [[una-pasada-por-un-archivo]].
+  en: 2048 / 500. Whatever is not used in that while leaves. See [[una-pasada-por-un-archivo]].

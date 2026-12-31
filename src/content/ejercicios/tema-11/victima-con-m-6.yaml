@@ -1,0 +1,26 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- reloj-con-modificada
+enunciado:
+  es: 'Reloj con bits R y M. La mano está en el marco 2. marco 0: página 61, R = 1, M = 1; marco 1: página
+    62, R = 0, M = 0; marco 2: página 63, R = 0, M = 0. ¿Qué página sale? ¿Hay que escribirla antes (1)
+    o no (0)?'
+  en: 'Clock with bits R and M. The hand is on frame 2. frame 0: page 61, R = 1, M = 1; frame 1: page
+    62, R = 0, M = 0; frame 2: page 63, R = 0, M = 0. Which page leaves? Does it have to be written first
+    (1) or not (0)?'
+casillas:
+- nombre:
+    es: Sale
+    en: Leaves
+  respuesta: 63
+- nombre:
+    es: ¿Escribir?
+    en: Write?
+  respuesta: 0
+pistas:
+- es: 'Primera vuelta: (0, 0). Segunda: (0, 1).'
+  en: 'First round: (0, 0). Second: (0, 1).'
+explicacion:
+  es: Es la primera de la clase (0, 0) desde la mano. Ver [[reloj-con-modificada]].
+  en: It is the first in class (0, 0) from the hand. See [[reloj-con-modificada]].

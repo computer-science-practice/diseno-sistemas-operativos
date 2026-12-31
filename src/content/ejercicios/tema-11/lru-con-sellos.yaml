@@ -1,0 +1,26 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- distancia-de-uso
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: DB 6
+figura:
+  codigo:
+    es: "int main(void) {\n    char *ref = \"ABCADB\";\n    char pag[2] = {'-', '-'};\n    int uso[2]\
+      \ = {-1, -1}, fallos = 0;\n    for (int t = 0; ref[t]; t++) {\n        int i = pag[0] == ref[t]\
+      \ ? 0 : pag[1] == ref[t] ? 1 : -1;\n        if (i < 0) {\n            i = uso[1] < uso[0];\n   \
+      \         pag[i] = ref[t];\n            fallos++;\n        }\n        uso[i] = t;\n    }\n    printf(\"\
+      %c%c %d\\n\", pag[0], pag[1], fallos);\n    return 0;\n}"
+    en: "int main(void) {\n    char *ref = \"ABCADB\";\n    char pag[2] = {'-', '-'};\n    int uso[2]\
+      \ = {-1, -1}, fallos = 0;\n    for (int t = 0; ref[t]; t++) {\n        int i = pag[0] == ref[t]\
+      \ ? 0 : pag[1] == ref[t] ? 1 : -1;\n        if (i < 0) {\n            i = uso[1] < uso[0];\n   \
+      \         pag[i] = ref[t];\n            fallos++;\n        }\n        uso[i] = t;\n    }\n    printf(\"\
+      %c%c %d\\n\", pag[0], pag[1], fallos);\n    return 0;\n}"
+pistas:
+- es: uso guarda cuándo se tocó cada marco por última vez.
+  en: uso keeps when each frame was last touched.
+explicacion:
+  es: Con 2 marcos, ninguna distancia es menor que 3. Ver [[distancia-de-uso]].
+  en: With 2 frames, no distance is less than 3. See [[distancia-de-uso]].

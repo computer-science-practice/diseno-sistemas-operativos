@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- reemplazo-optimo
+enunciado:
+  es: En la memoria están 4, 6, 9, sin sitio libre. Se pide la 1, y después vendrán 9, 1, 4, 6, 9. ¿Cuál
+    echa el algoritmo óptimo?
+  en: In memory are 4, 6, 9, with no free room. 1 is requested, and then 9, 1, 4, 6, 9 will come. Which
+    does the optimal algorithm throw out?
+casillas:
+- respuesta: 6
+pistas:
+- es: Busca cada una en lo que viene.
+  en: Look for each in what comes next.
+explicacion:
+  es: Es la que aparece más tarde, o no aparece. Ver [[reemplazo-optimo]].
+  en: It is the one that appears latest, or does not appear. See [[reemplazo-optimo]].

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- generaciones
+- contar-los-usos
+enunciado:
+  es: ¿Por qué recorre el núcleo las tablas de vez en cuando, y no en cada acceso?
+  en: Why does the kernel go through the tables every so often, and not on every access?
+opciones:
+- texto:
+    es: Las tablas cambian solo una vez por segundo
+    en: The tables change only once per second
+  porque:
+    es: Cambian cuando sea.
+    en: They change at any time.
+- texto:
+    es: El procesador no deja leer las tablas más a menudo
+    en: The processor does not let the tables be read more often
+  porque:
+    es: Están en la memoria.
+    en: They are in memory.
+- texto:
+    es: Enterarse de cada acceso costaría demasiado
+    en: Being told of every access would cost too much
+  correcta: true
+  porque:
+    es: El bit R resume un rato entero.
+    en: Bit R sums up a whole while.
+- texto:
+    es: Así las páginas viejas pasan a ser jóvenes
+    en: That way old pages become young
+  porque:
+    es: Solo si se usan.
+    en: Only if they are used.
+pistas:
+- es: Piensa en cuántos accesos hay por segundo.
+  en: Think of how many accesses there are per second.
+explicacion:
+  es: Ver [[generaciones]].
+  en: See [[generaciones]].

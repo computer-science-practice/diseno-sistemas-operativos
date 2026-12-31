@@ -1,0 +1,6 @@
+nombre: { es: "Reloj con bits R y M", en: "Clock with bits R and M" }
+tipo: metodo
+definicion:
+  es: "Se prefiere echar (R, M) = (0,0); después (0,1), (1,0) y (1,1). La segunda vuelta va poniendo R a 0."
+  en: "Throwing out (R, M) = (0,0) is preferred; then (0,1), (1,0) and (1,1). The second round sets R to 0 along the way."
+relacionados: [algoritmo-del-reloj, que-se-puede-echar]

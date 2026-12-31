@@ -1,0 +1,51 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- reloj-con-modificada
+- algoritmo-del-reloj
+enunciado:
+  es: Reloj con bits R y M y 3 marcos vacíos. Una w detrás de la página dice que se escribe en ella. ¿Quién
+    sale en cada acceso (- si nadie) y hay que escribir la que sale (1) o no (0)?
+  en: Clock with bits R and M and 3 empty frames. A w after the page means it is written to. Who leaves
+    at each access (- if no one), and does the one leaving have to be written (1) or not (0)?
+columnas:
+- es: Acceso
+  en: Access
+- 1w
+- '2'
+- '3'
+- '4'
+- '3'
+- '5'
+filas:
+- - es: Sale
+    en: Leaves
+  - ?-
+  - ?-
+  - ?-
+  - ?2
+  - ?-
+  - ?1
+- - es: ¿Escribir?
+    en: Write?
+  - ?0
+  - ?0
+  - ?0
+  - ?0
+  - ?0
+  - ?1
+casillas:
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+titulos: true
+pistas:
+- es: Apunta R, M y la mano después de cada fallo.
+  en: Note R, M and the hand after each fault.
+explicacion:
+  es: 5 fallos y 1 escrituras. Ver [[reloj-con-modificada]].
+  en: 5 faults and 1 writes. See [[reloj-con-modificada]].

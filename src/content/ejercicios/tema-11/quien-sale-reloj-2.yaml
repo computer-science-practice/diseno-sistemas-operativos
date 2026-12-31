@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- algoritmo-del-reloj
+enunciado:
+  es: Con 3 marcos vacíos al empezar se han pedido 1, 2, 3, 4, 2. Una página nueva entra con R a 1 y la
+    mano queda en el marco siguiente. Ahora se pide la 5. ¿Qué página sale con el reloj?
+  en: With 3 frames, empty at the start, 1, 2, 3, 4, 2 have been requested. A new page comes in with R
+    at 1 and the hand is left on the next frame. Now 5 is requested. Which page leaves with the clock?
+casillas:
+- respuesta: 3
+pistas:
+- es: La mano solo se mueve al buscar víctima.
+  en: The hand only moves when looking for a victim.
+explicacion:
+  es: Antes había 2, 3, 4. Ver [[algoritmo-del-reloj]].
+  en: Before there were 2, 3, 4. See [[algoritmo-del-reloj]].

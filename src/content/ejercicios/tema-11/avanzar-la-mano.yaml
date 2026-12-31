@@ -1,0 +1,45 @@
+tipo: test
+dificultad: media
+conceptos:
+- algoritmo-del-reloj
+enunciado:
+  es: Completa para que la mano dé la vuelta a los 4 marcos y escriba 3012.
+  en: Complete so that the hand goes round the 4 frames and writes 3012.
+figura:
+  codigo:
+    es: "int main(void) {\n    int mano = 3;\n    for (int i = 0; i < 4; i++) {\n        printf(\"%d\"\
+      , mano);\n        mano = ____;\n    }\n    printf(\"\\n\");\n    return 0;\n}"
+    en: "int main(void) {\n    int mano = 3;\n    for (int i = 0; i < 4; i++) {\n        printf(\"%d\"\
+      , mano);\n        mano = ____;\n    }\n    printf(\"\\n\");\n    return 0;\n}"
+opciones:
+- texto:
+    es: '`mano % 4 + 1`'
+    en: '`mano % 4 + 1`'
+  porque:
+    es: No pasa nunca por el 0.
+    en: It never goes through 0.
+- texto:
+    es: '`(mano + 1) % 4`'
+    en: '`(mano + 1) % 4`'
+  correcta: true
+  porque:
+    es: Tras el 3 viene el 0.
+    en: After 3 comes 0.
+- texto:
+    es: '`(mano + 1) % 3`'
+    en: '`(mano + 1) % 3`'
+  porque:
+    es: Se salta el 3 al volver.
+    en: It skips 3 on coming back.
+- texto:
+    es: '`mano + 1`'
+    en: '`mano + 1`'
+  porque:
+    es: 'Se sale: 3456.'
+    en: 'It goes out of range: 3456.'
+pistas:
+- es: Los marcos están en círculo.
+  en: The frames are in a circle.
+explicacion:
+  es: Ver [[algoritmo-del-reloj]].
+  en: See [[algoritmo-del-reloj]].

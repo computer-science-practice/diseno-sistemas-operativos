@@ -1,0 +1,6 @@
+nombre: { es: "Distancia en la pila LRU", en: "LRU stack distance" }
+tipo: definicion
+definicion:
+  es: "Páginas distintas usadas desde la vez anterior, contándola a ella. LRU con $n$ marcos falla si es mayor que $n$ o si es la primera vez."
+  en: "Different pages used since the previous time, counting itself. LRU with $n$ frames faults if it is greater than $n$ or if it is the first time."
+relacionados: [algoritmos-de-pila]

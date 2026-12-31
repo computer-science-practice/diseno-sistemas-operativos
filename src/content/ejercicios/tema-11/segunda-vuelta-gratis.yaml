@@ -1,0 +1,22 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- algoritmo-del-reloj
+enunciado:
+  es: La mano da una vuelta y nadie toca las páginas entretanto. ¿Qué escribe?
+  en: The hand goes round and no one touches the pages meanwhile. What does it write?
+salida: 2 4
+figura:
+  codigo:
+    es: "int main(void) {\n    int r[4] = {1, 1, 1, 1}, mano = 2, pasos = 0;\n    while (r[mano]) {\n\
+      \        r[mano] = 0;\n        mano = (mano + 1) % 4;\n        pasos++;\n    }\n    printf(\"%d\
+      \ %d\\n\", mano, pasos);\n    return 0;\n}"
+    en: "int main(void) {\n    int r[4] = {1, 1, 1, 1}, mano = 2, pasos = 0;\n    while (r[mano]) {\n\
+      \        r[mano] = 0;\n        mano = (mano + 1) % 4;\n        pasos++;\n    }\n    printf(\"%d\
+      \ %d\\n\", mano, pasos);\n    return 0;\n}"
+pistas:
+- es: Todas tienen R a 1.
+  en: They all have R at 1.
+explicacion:
+  es: Si todas están usadas, sale la que señalaba la mano. Ver [[algoritmo-del-reloj]].
+  en: If all are in use, the one the hand pointed to leaves. See [[algoritmo-del-reloj]].

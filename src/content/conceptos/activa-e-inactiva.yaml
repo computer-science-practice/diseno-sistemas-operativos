@@ -1,0 +1,6 @@
+nombre: { es: "Lista activa y lista inactiva", en: "Active list and inactive list" }
+tipo: metodo
+definicion:
+  es: "Lo nuevo entra en la inactiva y sube a la activa si se vuelve a usar. Las víctimas salen de la inactiva."
+  en: "What is new goes into the inactive one and moves up to the active one if used again. Victims come from the inactive one."
+relacionados: [generaciones, una-pasada-por-un-archivo]

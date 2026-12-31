@@ -1,0 +1,6 @@
+nombre: { es: "Algoritmos de pila", en: "Stack algorithms" }
+tipo: regla
+definicion:
+  es: "Lo que hay con $n$ marcos está también con $n + 1$. Nunca tienen la anomalía de Belady. LRU y el óptimo lo son; FIFO, no."
+  en: "What is there with $n$ frames is also there with $n + 1$. They never have Belady's anomaly. LRU and the optimal one are such; FIFO is not."
+relacionados: [distancia-de-uso]

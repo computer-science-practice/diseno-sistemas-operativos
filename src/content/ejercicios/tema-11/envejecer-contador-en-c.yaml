@@ -1,0 +1,22 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- contar-los-usos
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 3 10
+figura:
+  codigo:
+    es: "int main(void) {\n    unsigned c[2] = {0, 0};\n    int r[4][2] = {{1, 0}, {1, 1}, {0, 0}, {0,\
+      \ 1}};\n    for (int t = 0; t < 4; t++)\n        for (int i = 0; i < 2; i++)\n            c[i] =\
+      \ c[i] / 2 + 8 * r[t][i];\n    printf(\"%u %u\\n\", c[0], c[1]);\n    return 0;\n}"
+    en: "int main(void) {\n    unsigned c[2] = {0, 0};\n    int r[4][2] = {{1, 0}, {1, 1}, {0, 0}, {0,\
+      \ 1}};\n    for (int t = 0; t < 4; t++)\n        for (int i = 0; i < 2; i++)\n            c[i] =\
+      \ c[i] / 2 + 8 * r[t][i];\n    printf(\"%u %u\\n\", c[0], c[1]);\n    return 0;\n}"
+pistas:
+- es: Son contadores de 4 bits, escritos en decimal.
+  en: They are 4-bit counters, written in decimal.
+explicacion:
+  es: 'A: 0011; B: 1010. Ver [[contar-los-usos]].'
+  en: 'A: 0011; B: 1010. See [[contar-los-usos]].'

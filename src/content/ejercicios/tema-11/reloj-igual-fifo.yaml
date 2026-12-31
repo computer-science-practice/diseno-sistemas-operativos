@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- algoritmo-del-reloj
+enunciado:
+  es: ¿Cuándo hace el reloj exactamente lo mismo que FIFO?
+  en: When does the clock do exactly the same as FIFO?
+opciones:
+- texto:
+    es: Siempre que haya más de tres marcos
+    en: Whenever there are more than three frames
+  porque:
+    es: No depende de eso.
+    en: It does not depend on that.
+- texto:
+    es: Si cada página se usa una sola vez y nunca más
+    en: Only if each page is used once and never again
+  porque:
+    es: Es un caso, pero no el único.
+    en: That is one case, but not the only one.
+- texto:
+    es: Nunca, porque FIFO no mira ningún bit
+    en: Never, as FIFO looks at no bit
+  porque:
+    es: El resultado puede coincidir.
+    en: The result may be the same.
+- texto:
+    es: Si al buscar víctima todas tienen siempre el mismo R
+    en: If on looking for a victim they always all have the same R
+  correcta: true
+  porque:
+    es: No hay nada que las distinga.
+    en: Nothing tells them apart.
+pistas:
+- es: ¿Cuándo no sirve de nada el bit?
+  en: When is the bit of no use?
+explicacion:
+  es: Ver [[algoritmo-del-reloj]].
+  en: See [[algoritmo-del-reloj]].

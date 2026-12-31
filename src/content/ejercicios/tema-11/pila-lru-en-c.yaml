@@ -1,0 +1,24 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- distancia-de-uso
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '---33-3 ADBC'
+figura:
+  codigo:
+    es: "int main(void) {\n    char pila[8] = \"\";\n    for (char *r = \"ABCABDA\"; *r; r++) {\n    \
+      \    int n = strlen(pila), i = 0;\n        while (i < n && pila[i] != *r)\n            i++;\n  \
+      \      putchar(i < n ? '1' + i : '-');\n        memmove(pila + 1, pila, i);\n        pila[0] = *r;\n\
+      \    }\n    printf(\" %s\\n\", pila);\n    return 0;\n}"
+    en: "int main(void) {\n    char pila[8] = \"\";\n    for (char *r = \"ABCABDA\"; *r; r++) {\n    \
+      \    int n = strlen(pila), i = 0;\n        while (i < n && pila[i] != *r)\n            i++;\n  \
+      \      putchar(i < n ? '1' + i : '-');\n        memmove(pila + 1, pila, i);\n        pila[0] = *r;\n\
+      \    }\n    printf(\" %s\\n\", pila);\n    return 0;\n}"
+pistas:
+- es: La página usada sube arriba del todo.
+  en: The page used goes right to the top.
+explicacion:
+  es: Al final escribe la pila, con la más reciente primero. Ver [[distancia-de-uso]].
+  en: At the end it writes the stack, with the most recent first. See [[distancia-de-uso]].

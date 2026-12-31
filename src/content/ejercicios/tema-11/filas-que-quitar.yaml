@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- mapa-inverso
+enunciado:
+  es: Una página de una biblioteca la tienen en su tabla 14 procesos. El núcleo decide echar ese marco.
+    ¿Cuántas filas tiene que cambiar? ¿Cuántas escrituras en disco hacen falta, si nadie la ha modificado?
+  en: A page from a library is in the tables of 14 processes. The kernel decides to throw out that frame.
+    How many rows does it have to change? How many disk writes are needed, if no one has modified it?
+casillas:
+- nombre:
+    es: Filas
+    en: Rows
+  respuesta: 14
+- nombre:
+    es: Escrituras
+    en: Writes
+  respuesta: 0
+pistas:
+- es: Está en un archivo.
+  en: It is in a file.
+explicacion:
+  es: Ver [[mapa-inverso]].
+  en: See [[mapa-inverso]].

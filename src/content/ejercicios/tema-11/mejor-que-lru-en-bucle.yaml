@@ -1,0 +1,25 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- bucle-que-no-cabe
+- reemplazo-optimo
+enunciado:
+  es: Un programa da 4 vueltas por las páginas 1, 2, 3 y 4, con 3 marcos vacíos. ¿Cuántos fallos hay con
+    LRU? ¿Y con el óptimo?
+  en: A program goes round pages 1, 2, 3 and 4 four times, with 3 empty frames. How many faults are there
+    with LRU? And with the optimal one?
+casillas:
+- nombre:
+    es: LRU
+    en: LRU
+  respuesta: 16
+- nombre:
+    es: Óptimo
+    en: Optimal
+  respuesta: 8
+pistas:
+- es: El óptimo echa la que se acaba de usar.
+  en: The optimal one throws out the one just used.
+explicacion:
+  es: Ver [[bucle-que-no-cabe]].
+  en: See [[bucle-que-no-cabe]].

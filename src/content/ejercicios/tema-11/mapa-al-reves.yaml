@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- mapa-inverso
+enunciado:
+  es: ¿Qué dice el mapa inverso?
+  en: What does the reverse map say?
+opciones:
+- texto:
+    es: En qué marco está una página
+    en: Which frame a page is in
+  porque:
+    es: Eso es la tabla normal.
+    en: That is the normal table.
+- texto:
+    es: Cuál es la víctima
+    en: Which one is the victim
+  porque:
+    es: Eso lo decide el algoritmo.
+    en: The algorithm decides that.
+- texto:
+    es: Qué filas señalan un marco
+    en: Which rows point to a frame
+  correcta: true
+  porque:
+    es: La tabla va de página a marco.
+    en: The table goes from page to frame.
+- texto:
+    es: Qué páginas hay en el disco
+    en: Which pages are on disk
+  porque:
+    es: No es eso.
+    en: That is not it.
+pistas:
+- es: Se parte del marco.
+  en: It starts from the frame.
+explicacion:
+  es: Ver [[mapa-inverso]].
+  en: See [[mapa-inverso]].

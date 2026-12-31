@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- algoritmos-de-pila
+enunciado:
+  es: Un servidor usa FIFO y se le pone más memoria. ¿Qué se puede asegurar sobre los fallos?
+  en: A server uses FIFO and is given more memory. What can be guaranteed about the faults?
+opciones:
+- texto:
+    es: Que bajan o se quedan igual
+    en: That they go down or stay the same
+  porque:
+    es: Eso vale para los de pila.
+    en: That holds for stack algorithms.
+- texto:
+    es: 'Nada: suelen bajar, pero pueden subir'
+    en: 'Nothing: they usually go down, but may go up'
+  correcta: true
+  porque:
+    es: No es un algoritmo de pila.
+    en: It is not a stack algorithm.
+- texto:
+    es: Que bajan justo en proporción
+    en: That they go down exactly in proportion
+  porque:
+    es: No hay esa regla.
+    en: There is no such rule.
+- texto:
+    es: Que suben siempre, por la anomalía
+    en: That they always go up, because of the anomaly
+  porque:
+    es: Solo a veces.
+    en: Only sometimes.
+pistas:
+- es: ¿Lo que hay con 3 marcos está siempre con 4?
+  en: Is what is there with 3 frames always there with 4?
+explicacion:
+  es: Ver [[algoritmos-de-pila]].
+  en: See [[algoritmos-de-pila]].

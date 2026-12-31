@@ -1,0 +1,6 @@
+nombre: { es: "Mapa inverso", en: "Reverse map" }
+tipo: definicion
+definicion:
+  es: "El camino de un marco a todas las filas de las tablas que lo señalan. Hace falta para echarlo y para saber si alguien lo usa."
+  en: "The path from a frame to all the table rows that point to it. It is needed to throw it out and to know whether anyone uses it."
+relacionados: [que-se-puede-echar]

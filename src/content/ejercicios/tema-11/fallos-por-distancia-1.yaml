@@ -1,0 +1,28 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- distancia-de-uso
+enunciado:
+  es: 'Las distancias de los accesos de un programa son: –, –, 2, –, 3, 1, –, 4, 2, 4 (– es la primera
+    vez). ¿Cuántos fallos tiene LRU con 2, 3 y 4 marcos?'
+  en: 'The distances of a program''s accesses are: –, –, 2, –, 3, 1, –, 4, 2, 4 (– is the first time).
+    How many faults does LRU have with 2, 3 and 4 frames?'
+casillas:
+- nombre:
+    es: Con 2
+    en: With 2
+  respuesta: 7
+- nombre:
+    es: Con 3
+    en: With 3
+  respuesta: 6
+- nombre:
+    es: Con 4
+    en: With 4
+  respuesta: 4
+pistas:
+- es: Falla si la distancia es mayor que los marcos, o la primera vez.
+  en: It faults if the distance is greater than the frames, or the first time.
+explicacion:
+  es: Ver [[distancia-de-uso]].
+  en: See [[distancia-de-uso]].

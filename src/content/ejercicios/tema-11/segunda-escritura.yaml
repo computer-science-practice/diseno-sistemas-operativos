@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- donde-va-una-pagina-echada
+enunciado:
+  es: Una página del montón se echó, volvió, solo se ha leído y se echa otra vez. ¿Qué cuesta?
+  en: A heap page was thrown out, came back, has only been read and is thrown out again. What does it
+    cost?
+opciones:
+- texto:
+    es: No se puede echar dos veces
+    en: It cannot be thrown out twice
+  porque:
+    es: Sí se puede.
+    en: Yes, it can.
+- texto:
+    es: Una lectura y una escritura
+    en: One read and one write
+  porque:
+    es: Nada de eso.
+    en: None of that.
+- texto:
+    es: 'Nada: la copia de su hueco sigue valiendo'
+    en: 'Nothing: the copy in its slot is still good'
+  correcta: true
+  porque:
+    es: M vale 0.
+    en: M is 0.
+- texto:
+    es: Una escritura, como la primera vez
+    en: One write, like the first time
+  porque:
+    es: No ha cambiado.
+    en: It has not changed.
+pistas:
+- es: ¿Es igual lo que hay en el disco?
+  en: Is what is on the disk the same?
+explicacion:
+  es: Ver [[donde-va-una-pagina-echada]].
+  en: See [[donde-va-una-pagina-echada]].

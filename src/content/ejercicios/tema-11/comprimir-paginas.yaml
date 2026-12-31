@@ -1,0 +1,16 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- donde-va-una-pagina-echada
+enunciado:
+  es: Linux comprime 3000 páginas de 4 KiB, que se quedan de media en 1,2 KiB cada una. ¿Cuántos KiB libera?
+  en: Linux compresses 3000 pages of 4 KiB, which end up at 1.2 KiB each on average. How many KiB does
+    it free?
+casillas:
+- respuesta: 8400
+pistas:
+- es: Las comprimidas siguen en la memoria.
+  en: The compressed ones stay in memory.
+explicacion:
+  es: 3000 · (4 − 1,2). Ver [[donde-va-una-pagina-echada]].
+  en: 3000 · (4 − 1.2). See [[donde-va-una-pagina-echada]].

@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- algoritmo-del-reloj
+enunciado:
+  es: 'Páginas pedidas: 4, 3, 2, 1, 5, 4, 3, 5, 6. Hay 4 marcos. Los marcos empiezan vacíos. Una página
+    nueva entra con R a 1 y la mano queda en el marco siguiente. ¿Cuántos fallos hay con el reloj?'
+  en: 'Pages requested: 4, 3, 2, 1, 5, 4, 3, 5, 6. There are 4 frames. The frames start empty. A new page
+    comes in with R at 1 and the hand is left on the next frame. How many faults are there with the clock?'
+casillas:
+- respuesta: 8
+pistas:
+- es: La mano solo se mueve al buscar víctima.
+  en: The hand only moves when looking for a victim.
+explicacion:
+  es: 'El reloj: fallan los accesos 1, 2, 3, 4, 5, 6, 7, 9. Ver [[algoritmo-del-reloj]].'
+  en: 'The clock: accesses 1, 2, 3, 4, 5, 6, 7, 9 fault. See [[algoritmo-del-reloj]].'

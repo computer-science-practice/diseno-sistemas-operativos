@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- bucle-que-no-cabe
+enunciado:
+  es: Un programa da 5 vueltas por 4 páginas, siempre en el mismo orden, con LRU y los marcos vacíos al
+    empezar. ¿Cuántos fallos hay con 3 marcos? ¿Y con 4?
+  en: A program goes round 4 pages 5 times, always in the same order, with LRU and the frames empty at
+    the start. How many faults are there with 3 frames? And with 4?
+casillas:
+- nombre:
+    es: Con 3 marcos
+    en: With 3 frames
+  respuesta: 20
+- nombre:
+    es: Con 4 marcos
+    en: With 4 frames
+  respuesta: 4
+pistas:
+- es: Con un marco de menos, siempre sale la que toca.
+  en: With one frame too few, the one coming next always leaves.
+explicacion:
+  es: 4 · 5 y 4. Ver [[bucle-que-no-cabe]].
+  en: 4 · 5 and 4. See [[bucle-que-no-cabe]].

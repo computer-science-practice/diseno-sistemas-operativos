@@ -1,0 +1,25 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- contar-los-usos
+enunciado:
+  es: Envejecimiento con contadores de 8 bits y un tic cada 20 ms. Una página usada en todos los tics
+    deja de usarse. ¿Cuántos ms pasan hasta que su contador vale 0? ¿Cuánto valía, en decimal, antes de
+    empezar a bajar?
+  en: Ageing with 8-bit counters and a tick every 20 ms. A page used at every tick stops being used. How
+    many ms go by until its counter is 0? What was its value, in decimal, before starting to go down?
+casillas:
+- nombre:
+    es: ms
+    en: ms
+  respuesta: 160
+- nombre:
+    es: Valor
+    en: Value
+  respuesta: 255
+pistas:
+- es: Cada tic saca un bit por la derecha.
+  en: Each tick pushes one bit out on the right.
+explicacion:
+  es: 8 tics · 20 ms. Ver [[contar-los-usos]].
+  en: 8 ticks · 20 ms. See [[contar-los-usos]].

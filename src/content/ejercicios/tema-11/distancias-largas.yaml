@@ -1,0 +1,66 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- distancia-de-uso
+enunciado:
+  es: Escribe la distancia de cada acceso en la pila LRU (- si es la primera vez) y si LRU falla con 3
+    marcos (1) o no (0).
+  en: Write the distance of each access in the LRU stack (- if it is the first time) and whether LRU faults
+    with 3 frames (1) or not (0).
+columnas:
+- es: Página
+  en: Page
+- '7'
+- '0'
+- '1'
+- '2'
+- '0'
+- '3'
+- '0'
+- '4'
+- '2'
+- '3'
+filas:
+- - es: Distancia
+    en: Distance
+  - ?-
+  - ?-
+  - ?-
+  - ?-
+  - ?3
+  - ?-
+  - ?2
+  - ?-
+  - ?4
+  - ?4
+- - es: ¿Fallo?
+    en: Fault?
+  - ?1
+  - ?1
+  - ?1
+  - ?1
+  - ?0
+  - ?1
+  - ?0
+  - ?1
+  - ?1
+  - ?1
+casillas:
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+titulos: true
+pistas:
+- es: Con distancia 3 todavía está.
+  en: At distance 3 it is still there.
+explicacion:
+  es: Ver [[distancia-de-uso]].
+  en: See [[distancia-de-uso]].

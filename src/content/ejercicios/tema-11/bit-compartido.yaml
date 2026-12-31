@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- mapa-inverso
+enunciado:
+  es: Una página la comparten A y B. En la tabla de A, R vale 0; en la de B, 1. ¿Está en uso?
+  en: A page is shared by A and B. In A's table, R is 0; in B's, 1. Is it in use?
+opciones:
+- texto:
+    es: No se puede saber
+    en: There is no way to know
+  porque:
+    es: Se llega a las dos con el mapa inverso.
+    en: Both are reached with the reverse map.
+- texto:
+    es: 'Sí: hay que mirar todas las filas'
+    en: 'Yes: all the rows must be looked at'
+  correcta: true
+  porque:
+    es: Basta con que la use uno.
+    en: It is enough for one to use it.
+- texto:
+    es: 'No: manda la del primer proceso'
+    en: 'No: the first process''s rules'
+  porque:
+    es: Ninguna manda.
+    en: None rules.
+- texto:
+    es: 'No: tendrían que valer 1 las dos'
+    en: 'No: both would have to be 1'
+  porque:
+    es: Basta una.
+    en: One is enough.
+pistas:
+- es: Cada tabla tiene su propio bit.
+  en: Each table has its own bit.
+explicacion:
+  es: Ver [[mapa-inverso]].
+  en: See [[mapa-inverso]].

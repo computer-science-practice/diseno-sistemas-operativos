@@ -1,0 +1,38 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- contar-los-usos
+enunciado:
+  es: 'Envejecimiento con contadores de 4 bits que empiezan a 0. En los tics 1 a 4, el bit R ha valido:
+    A: 1, 1, 0, 0; B: 0, 1, 1, 0; C: 1, 0, 0, 1. Escribe el contador de cada página, en binario, y la
+    que se echaría.'
+  en: 'Ageing with 4-bit counters starting at 0. At ticks 1 to 4, bit R was: A: 1, 1, 0, 0; B: 0, 1, 1,
+    0; C: 1, 0, 0, 1. Write each page''s counter, in binary, and the one that would be thrown out.'
+columnas:
+- es: Página
+  en: Page
+- es: Contador
+  en: Counter
+filas:
+- - es: A
+    en: A
+  - ?0011
+- - es: B
+    en: B
+  - ?0110
+- - es: C
+    en: C
+  - ?1001
+- - es: Se echa
+    en: Thrown out
+  - ?A
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: El último tic queda a la izquierda.
+  en: The last tick is on the left.
+explicacion:
+  es: Ver [[contar-los-usos]].
+  en: See [[contar-los-usos]].

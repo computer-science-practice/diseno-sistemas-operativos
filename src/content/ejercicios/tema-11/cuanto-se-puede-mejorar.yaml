@@ -1,0 +1,26 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- reemplazo-optimo
+enunciado:
+  es: Con la misma cadena de 2000 referencias, un algoritmo tiene 480 fallos; LRU, 300, y el óptimo, 240.
+    ¿Qué porcentaje de fallos tiene el óptimo? ¿Cuántos fallos más que el óptimo tiene el primero, en
+    porcentaje?
+  en: With the same string of 2000 references, one algorithm has 480 faults; LRU, 300, and the optimal
+    one, 240. What percentage of faults does the optimal one have? By what percentage does the first have
+    more faults than the optimal one?
+casillas:
+- nombre:
+    es: Fallos del óptimo
+    en: Optimal faults
+  respuesta: 12
+- nombre:
+    es: El primero, de más
+    en: The first, extra
+  respuesta: 100
+pistas:
+- es: Compara con 240.
+  en: Compare with 240.
+explicacion:
+  es: 240 / 2000 y (480 − 240) / 240. Ver [[reemplazo-optimo]].
+  en: 240 / 2000 and (480 − 240) / 240. See [[reemplazo-optimo]].

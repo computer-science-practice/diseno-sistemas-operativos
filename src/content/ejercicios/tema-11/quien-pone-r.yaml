@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- algoritmo-del-reloj
+enunciado:
+  es: ¿Quién pone a 1 el bit R? ¿Y a 0?
+  en: Who sets bit R to 1? And to 0?
+opciones:
+- texto:
+    es: El núcleo las dos cosas
+    en: The kernel, both
+  porque:
+    es: No se entera de cada acceso.
+    en: It is not told of each access.
+- texto:
+    es: El procesador las dos cosas
+    en: The processor, both
+  porque:
+    es: No lo borra.
+    en: It does not clear it.
+- texto:
+    es: El núcleo y el procesador
+    en: The kernel and the processor
+  porque:
+    es: Es al revés.
+    en: It is the other way round.
+- texto:
+    es: El procesador y el núcleo
+    en: The processor and the kernel
+  correcta: true
+  porque:
+    es: Uno al usarla; el otro al buscar víctima.
+    en: One on use; the other when looking for a victim.
+pistas:
+- es: ¿Quién ve todos los accesos?
+  en: Who sees every access?
+explicacion:
+  es: Ver [[algoritmo-del-reloj]].
+  en: See [[algoritmo-del-reloj]].

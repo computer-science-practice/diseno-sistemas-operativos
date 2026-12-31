@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- donde-va-una-pagina-echada
+enunciado:
+  es: Traer una página del disco cuesta 100 µs y descomprimirla, 4 µs. De 1000 fallos, el 85 % encuentra
+    la página comprimida en la memoria y el resto va al disco. ¿Cuántos µs cuesta de media un fallo?
+  en: Bringing in a page from disk takes 100 µs and decompressing it, 4 µs. Out of 1000 faults, 85% find
+    the page compressed in memory and the rest go to disk. How many µs does a fault cost on average?
+casillas:
+- respuesta: 18.4
+pistas:
+- es: Media según la parte de cada uno.
+  en: Average by the share of each.
+explicacion:
+  es: 0,85 · 4 + 0,15 · 100. Ver [[donde-va-una-pagina-echada]].
+  en: 0.85 · 4 + 0.15 · 100. See [[donde-va-una-pagina-echada]].

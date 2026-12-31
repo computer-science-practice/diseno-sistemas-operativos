@@ -1,0 +1,9 @@
+nombre: { es: "Reemplazo óptimo", en: "Optimal replacement" }
+tipo: metodo
+definicion:
+  es: "Echa la página que más tardará en volver a usarse. Tiene los menos fallos posibles, pero hace falta conocer el futuro."
+  en: "It throws out the page that will take longest to be used again. It has the fewest possible faults, but needs to know the future."
+relacionados: [distancia-de-uso, bucle-que-no-cabe]
+errores:
+  - es: "Mirar cuál se usó hace más tiempo: eso es LRU."
+    en: "Looking at which was used longest ago: that is LRU."

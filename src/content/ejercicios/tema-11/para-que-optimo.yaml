@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- reemplazo-optimo
+enunciado:
+  es: ¿Para qué sirve el algoritmo óptimo, si no se puede hacer?
+  en: What is the optimal algorithm for, if it cannot be done?
+opciones:
+- texto:
+    es: Para usarlo en servidores
+    en: To use it in servers
+  porque:
+    es: Tampoco conocen el futuro.
+    en: They do not know the future either.
+- texto:
+    es: Para llenar los marcos vacíos
+    en: To fill the empty frames
+  porque:
+    es: Eso no hace falta elegirlo.
+    en: That needs no choice.
+- texto:
+    es: Para comparar los demás con él
+    en: To compare the others with it
+  correcta: true
+  porque:
+    es: Dice hasta dónde se puede llegar.
+    en: It tells how far one can get.
+- texto:
+    es: Para gastar menos memoria
+    en: To use less memory
+  porque:
+    es: Usa los mismos marcos.
+    en: It uses the same frames.
+pistas:
+- es: Es el que menos fallos tiene.
+  en: It is the one with fewest faults.
+explicacion:
+  es: Ver [[reemplazo-optimo]].
+  en: See [[reemplazo-optimo]].

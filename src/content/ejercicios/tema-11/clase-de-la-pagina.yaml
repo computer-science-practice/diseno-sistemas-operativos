@@ -1,0 +1,31 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- reloj-con-modificada
+enunciado:
+  es: 'Ordena para echar: escribe 1 en la que se echaría antes y 4 en la última.'
+  en: 'Order for throwing out: write 1 in the one that would be thrown out first and 4 in the last.'
+columnas:
+- es: R y M
+  en: R and M
+- es: Orden
+  en: Order
+filas:
+- - R = 1, M = 0
+  - ?3
+- - R = 0, M = 0
+  - ?1
+- - R = 1, M = 1
+  - ?4
+- - R = 0, M = 1
+  - ?2
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Manda R; M desempata.
+  en: R rules; M breaks the tie.
+explicacion:
+  es: Ver [[reloj-con-modificada]].
+  en: See [[reloj-con-modificada]].

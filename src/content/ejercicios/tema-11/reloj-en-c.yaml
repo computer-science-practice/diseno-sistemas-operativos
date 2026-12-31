@@ -1,0 +1,26 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- algoritmo-del-reloj
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 546 879
+figura:
+  codigo:
+    es: "int pag[3] = {4, 5, 6}, r[3] = {1, 0, 1}, mano = 0;\n\nint echa(int nueva) {\n    while (r[mano])\
+      \ {\n        r[mano] = 0;\n        mano = (mano + 1) % 3;\n    }\n    int sale = pag[mano];\n  \
+      \  pag[mano] = nueva;\n    r[mano] = 1;\n    mano = (mano + 1) % 3;\n    return sale;\n}\n\nint\
+      \ main(void) {\n    printf(\"%d\", echa(7));\n    printf(\"%d\", echa(8));\n    printf(\"%d\", echa(9));\n\
+      \    printf(\" %d%d%d\\n\", pag[0], pag[1], pag[2]);\n    return 0;\n}"
+    en: "int pag[3] = {4, 5, 6}, r[3] = {1, 0, 1}, mano = 0;\n\nint echa(int nueva) {\n    while (r[mano])\
+      \ {\n        r[mano] = 0;\n        mano = (mano + 1) % 3;\n    }\n    int sale = pag[mano];\n  \
+      \  pag[mano] = nueva;\n    r[mano] = 1;\n    mano = (mano + 1) % 3;\n    return sale;\n}\n\nint\
+      \ main(void) {\n    printf(\"%d\", echa(7));\n    printf(\"%d\", echa(8));\n    printf(\"%d\", echa(9));\n\
+      \    printf(\" %d%d%d\\n\", pag[0], pag[1], pag[2]);\n    return 0;\n}"
+pistas:
+- es: Apunta r y mano después de cada llamada.
+  en: Note r and mano after each call.
+explicacion:
+  es: Ver [[algoritmo-del-reloj]].
+  en: See [[algoritmo-del-reloj]].

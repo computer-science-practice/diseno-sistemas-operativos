@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- una-pasada-por-un-archivo
+- activa-e-inactiva
+enunciado:
+  es: De noche, la copia de seguridad lee todo el disco, y por la mañana los programas van lentos un rato.
+    ¿Por qué?
+  en: At night the backup reads the whole disk, and in the morning programs are slow for a while. Why?
+opciones:
+- texto:
+    es: La copia ha gastado los inodos del disco
+    en: The backup has used up the disk's inodes
+  porque:
+    es: Leer no gasta inodos.
+    en: Reading does not use up inodes.
+- texto:
+    es: La TLB tarda horas en volver a llenarse
+    en: The TLB takes hours to fill up again
+  porque:
+    es: Tarda un instante.
+    en: It takes an instant.
+- texto:
+    es: La copia sigue en marcha por ser un proceso largo
+    en: The backup is still running because it is a long process
+  porque:
+    es: Ya ha acabado.
+    en: It has ended.
+- texto:
+    es: Sus páginas han salido y vuelven con fallos graves
+    en: Their pages have been driven out and come back with major faults
+  correcta: true
+  porque:
+    es: La copia llenó la memoria.
+    en: The backup filled memory.
+pistas:
+- es: ¿Qué hay en la memoria tras la copia?
+  en: What is in memory after the backup?
+explicacion:
+  es: Ver [[una-pasada-por-un-archivo]].
+  en: See [[una-pasada-por-un-archivo]].

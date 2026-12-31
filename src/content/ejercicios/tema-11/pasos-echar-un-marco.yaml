@@ -1,0 +1,25 @@
+tipo: ordenar
+dificultad: media
+conceptos:
+- mapa-inverso
+- que-se-puede-echar
+enunciado:
+  es: El núcleo echa un marco del montón, modificado. Ordena lo que hace.
+  en: The kernel throws out a heap frame that has been modified. Order what it does.
+pasos:
+- es: Elige el marco de la lista más vieja
+  en: It chooses the frame from the oldest list
+- es: Busca con el mapa inverso las filas que lo señalan
+  en: It uses the reverse map to find the rows that point to it
+- es: Pone en ellas P a 0 y el número de hueco
+  en: It sets P to 0 in them and the slot number
+- es: Escribe la página en el área de intercambio
+  en: It writes the page to the swap area
+- es: Da el marco por libre
+  en: It treats the frame as free
+pistas:
+- es: Nadie debe poder modificarla mientras se escribe.
+  en: No one must be able to modify it while it is being written.
+explicacion:
+  es: Ver [[mapa-inverso]].
+  en: See [[mapa-inverso]].
