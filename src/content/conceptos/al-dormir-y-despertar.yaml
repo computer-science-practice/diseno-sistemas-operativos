@@ -1,0 +1,6 @@
+nombre: { es: "Dormir no da ventaja", en: "Sleeping gives no advantage" }
+tipo: regla
+definicion:
+  es: "Al despertar, la tarea se coloca a la misma distancia de la media que al dormirse, con un límite."
+  en: "On waking, the task is placed at the same distance from the average as when it went to sleep, within a limit."
+relacionados: [tareas-elegibles, plazo-virtual]

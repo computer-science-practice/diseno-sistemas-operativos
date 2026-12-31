@@ -1,0 +1,9 @@
+nombre: { es: "EEVDF", en: "EEVDF" }
+tipo: metodo
+definicion:
+  es: "De las elegibles, va la de menor plazo virtual, $v$ + trozo / peso. Un trozo pequeño hace que toque antes, no más."
+  en: "Of the eligible ones, the one with the lowest virtual deadline goes, $v$ + slice / weight. A small slice means going sooner, not more."
+relacionados: [tareas-elegibles, al-dormir-y-despertar]
+errores:
+  - es: "Elegir el menor plazo sin mirar si la tarea es elegible."
+    en: "Choosing the lowest deadline without checking that the task is eligible."

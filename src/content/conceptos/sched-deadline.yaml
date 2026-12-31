@@ -1,0 +1,6 @@
+nombre: { es: "SCHED_DEADLINE", en: "SCHED_DEADLINE" }
+tipo: regla
+definicion:
+  es: "EDF en Linux. La tarea dice cuánto, en qué plazo y cada cuánto. Se rechaza si no cabe, y se para si se pasa."
+  en: "EDF on Linux. The task says how much, within what time and how often. It is turned down if it does not fit, and stopped if it overruns."
+relacionados: [el-plazo-mas-cercano, politicas-de-linux]

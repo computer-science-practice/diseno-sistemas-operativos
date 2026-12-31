@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- sched-deadline
+enunciado:
+  es: Un procesador admite tareas `SCHED_DEADLINE` hasta el 95 %. Ya hay una de 6 ms cada 20 y otra de
+    10 ms cada 40. ¿Cuántos ms cada 50 puede pedir como mucho otra más?
+  en: A processor accepts `SCHED_DEADLINE` tasks up to 95%. There is already one of 6 ms every 20 and
+    another of 10 ms every 40. How many ms every 50 can another one ask for at most?
+casillas:
+- respuesta: 20
+pistas:
+- es: Resta de 0,95 lo que ya hay.
+  en: Subtract what is already there from 0.95.
+explicacion:
+  es: 0,95 − 0,3 − 0,25 = 0,4, y 0,4 · 50. Ver [[sched-deadline]].
+  en: 0.95 − 0.3 − 0.25 = 0.4, and 0.4 · 50. See [[sched-deadline]].

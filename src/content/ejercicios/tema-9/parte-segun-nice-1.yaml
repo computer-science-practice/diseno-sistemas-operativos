@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- peso-de-una-tarea
+enunciado:
+  es: 'Estas tareas calculan sin parar en un procesador, en la clase `fair`: A con nice 0 (peso 1024),
+    B con nice 1 (peso 820). ¿Qué porcentaje recibe A? Con un decimal.'
+  en: 'These tasks compute without stopping on one processor, in the `fair` class: A with nice 0 (weight
+    1024), B with nice 1 (weight 820). What percentage does A get? With one decimal.'
+casillas:
+- respuesta: 55.5
+pistas:
+- es: Su peso entre la suma.
+  en: Its weight divided by the sum.
+explicacion:
+  es: 1024 / 1844. Ver [[peso-de-una-tarea]].
+  en: 1024 / 1844. See [[peso-de-una-tarea]].

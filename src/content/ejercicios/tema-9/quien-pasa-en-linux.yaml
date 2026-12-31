@@ -1,0 +1,32 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- clases-de-linux
+- politicas-de-linux
+enunciado:
+  es: En un procesador de Linux están listas las dos tareas. ¿Cuál se pone en marcha?
+  en: On a Linux processor both tasks are ready. Which one is set running?
+columnas:
+- es: A y B
+  en: A and B
+- es: Va
+  en: Goes
+filas:
+- - 'A: SCHED_OTHER nice −20; B: SCHED_FIFO 1'
+  - ?B
+- - 'A: SCHED_FIFO 80; B: SCHED_FIFO 20'
+  - ?A
+- - 'A: SCHED_DEADLINE; B: SCHED_FIFO 99'
+  - ?A
+- - 'A: SCHED_IDLE; B: SCHED_RR 5'
+  - ?B
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: Primero la clase; después, la prioridad de `chrt`.
+  en: First the class; then the `chrt` priority.
+explicacion:
+  es: Ver [[clases-de-linux]].
+  en: See [[clases-de-linux]].

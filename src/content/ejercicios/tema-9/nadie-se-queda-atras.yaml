@@ -1,0 +1,25 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- grupos-de-tareas
+- peso-de-una-tarea
+enunciado:
+  es: Ana tiene 1 tarea y Teo, 9, todas con nice 0, en un procesador. ¿Qué porcentaje recibe Ana sin grupos?
+    ¿Y con un grupo para cada persona, los dos de peso 100?
+  en: Ana has 1 task and Teo, 9, all with nice 0, on one processor. What percentage does Ana get without
+    groups? And with one group for each person, both of weight 100?
+casillas:
+- nombre:
+    es: Sin grupos
+    en: Without groups
+  respuesta: 10
+- nombre:
+    es: Con grupos
+    en: With groups
+  respuesta: 50
+pistas:
+- es: Con grupos, primero se reparte entre personas.
+  en: With groups, sharing is first between people.
+explicacion:
+  es: 1 de 10 tareas; 1 de 2 grupos. Ver [[grupos-de-tareas]].
+  en: 1 of 10 tasks; 1 of 2 groups. See [[grupos-de-tareas]].

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- politicas-de-linux
+enunciado:
+  es: Una tarea `SCHED_FIFO` entra en un bucle sin fin en el único procesador. ¿Qué pasa con las normales
+    en Linux 6.12?
+  en: A `SCHED_FIFO` task enters an endless loop on the only processor. What happens to the normal ones
+    on Linux 6.12?
+opciones:
+- texto:
+    es: Reciben 50 ms de cada segundo
+    en: They get 50 ms of every second
+  correcta: true
+  porque:
+    es: Basta para entrar y arreglarlo.
+    en: Enough to get in and fix it.
+- texto:
+    es: No reciben nada hasta reiniciar
+    en: They get nothing until a reboot
+  porque:
+    es: Hay una reserva.
+    en: There is a reserve.
+- texto:
+    es: Se reparten la mitad del procesador
+    en: They share half the processor
+  porque:
+    es: Mucho menos.
+    en: Far less.
+- texto:
+    es: Pasan delante al cabo de un trozo
+    en: They go ahead after one slice
+  porque:
+    es: '`rt` va siempre antes que `fair`.'
+    en: '`rt` always goes before `fair`.'
+pistas:
+- es: El núcleo guarda algo para ellas.
+  en: The kernel keeps something for them.
+explicacion:
+  es: Ver [[politicas-de-linux]].
+  en: See [[politicas-de-linux]].

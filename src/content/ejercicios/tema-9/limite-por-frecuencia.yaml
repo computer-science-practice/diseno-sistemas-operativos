@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- el-plazo-mas-cercano
+enunciado:
+  es: Por frecuencia, n tareas cumplen seguro si U ≤ n · (ⁿ√2 − 1). ¿Cuánto vale el límite con 2 tareas?
+    ¿Y con 3? Con tres decimales.
+  en: By frequency, n tasks are certain to meet their deadlines if U ≤ n · (ⁿ√2 − 1). What is the limit
+    with 2 tasks? And with 3? With three decimals.
+casillas:
+- nombre:
+    es: 2 tareas
+    en: 2 tasks
+  respuesta: 0.828
+- nombre:
+    es: 3 tareas
+    en: 3 tasks
+  respuesta: 0.78
+pistas:
+- es: Raíz cuadrada de 2 y raíz cúbica de 2.
+  en: Square root of 2 and cube root of 2.
+explicacion:
+  es: Por encima puede que cumplan o puede que no. EDF llega hasta 1. Ver [[el-plazo-mas-cercano]].
+  en: Above it they may or may not meet them. EDF goes up to 1. See [[el-plazo-mas-cercano]].

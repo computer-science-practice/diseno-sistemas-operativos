@@ -1,0 +1,38 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- tareas-con-plazo
+- el-plazo-mas-cercano
+enunciado:
+  es: Un procesador reparte con EDF y los plazos coinciden con los periodos. Escribe S si se cumplen todos
+    y N si no.
+  en: One processor shares with EDF and deadlines match periods. Write S if they are all met ("sí") and
+    N if not.
+columnas:
+- es: Tareas
+  en: Tasks
+- es: ¿Cumplen?
+  en: Met?
+filas:
+- - es: 5 cada 10; 4 cada 8
+    en: 5 every 10; 4 every 8
+  - ?S
+- - es: 3 cada 4; 2 cada 6
+    en: 3 every 4; 2 every 6
+  - ?N
+- - es: 1 cada 2; 1 cada 4; 1 cada 8
+    en: 1 every 2; 1 every 4; 1 every 8
+  - ?S
+- - es: 6 cada 10; 5 cada 10
+    en: 6 every 10; 5 every 10
+  - ?N
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: Suma las utilizaciones.
+  en: Add up the utilisations.
+explicacion:
+  es: Cumplen si no pasan de 1. Ver [[tareas-con-plazo]].
+  en: They are met if they do not go over 1. See [[tareas-con-plazo]].

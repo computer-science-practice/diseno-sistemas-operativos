@@ -1,0 +1,15 @@
+tipo: numero
+dificultad: media
+conceptos:
+- afinidad
+enunciado:
+  es: Una tarea solo puede usar los procesadores 4, 5 y 6. ¿Qué máscara de bits le corresponde, en hexadecimal?
+  en: A task can only use processors 4, 5 and 6. What bit mask does it get, in hexadecimal?
+base: 16
+solucion: '70'
+pistas:
+- es: El procesador 0 es el bit 0.
+  en: Processor 0 is bit 0.
+explicacion:
+  es: 0b1110000. Ver [[afinidad]].
+  en: 0b1110000. See [[afinidad]].

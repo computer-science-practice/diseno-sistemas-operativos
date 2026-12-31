@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- tiempo-virtual
+enunciado:
+  es: Una tarea de peso 2 (nice 0 cuenta como 1) va por el tiempo virtual 0 y usa 8 ms de procesador.
+    ¿Por cuál va ahora?
+  en: A task of weight 2 (nice 0 counts as 1) is at virtual time 0 and uses 8 ms of processor. Where is
+    it now?
+casillas:
+- respuesta: 4
+pistas:
+- es: Tiempo usado entre peso.
+  en: Time used divided by weight.
+explicacion:
+  es: 0 + 8 / 2. Ver [[tiempo-virtual]].
+  en: 0 + 8 / 2. See [[tiempo-virtual]].

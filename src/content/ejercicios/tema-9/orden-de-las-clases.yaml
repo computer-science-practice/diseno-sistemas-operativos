@@ -1,0 +1,31 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- clases-de-linux
+enunciado:
+  es: Numera estas clases por el orden en que Linux les pregunta (1, la primera).
+  en: Number these classes in the order Linux asks them (1, the first).
+columnas:
+- es: Clase
+  en: Class
+- es: Orden
+  en: Order
+filas:
+- - fair
+  - ?3
+- - dl
+  - ?1
+- - idle
+  - ?4
+- - rt
+  - ?2
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Lo que tiene plazo, antes que nada.
+  en: What has a deadline, before anything else.
+explicacion:
+  es: Ver [[clases-de-linux]].
+  en: See [[clases-de-linux]].

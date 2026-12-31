@@ -1,0 +1,6 @@
+nombre: { es: "Clases del planificador de Linux", en: "Linux scheduler classes" }
+tipo: regla
+definicion:
+  es: "En orden: `stop`, `dl`, `rt`, `fair`, `ext` e `idle`. Elige la primera que tenga una tarea lista."
+  en: "In order: `stop`, `dl`, `rt`, `fair`, `ext` and `idle`. The first with a ready task chooses."
+relacionados: [politicas-de-linux]

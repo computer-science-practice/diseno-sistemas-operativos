@@ -1,0 +1,30 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- igualar-las-colas
+enunciado:
+  es: Hay 2 procesadores y 3 tareas iguales que solo calculan. Si nadie las mueve, ¿qué porcentaje de
+    un procesador recibe la que está sola? ¿Y cada una de las que comparten? ¿Y si se mueven de forma
+    que el reparto sea justo? Sin decimales.
+  en: There are 2 processors and 3 equal tasks that only compute. If nobody moves them, what percentage
+    of a processor does the one on its own get? And each of those sharing? And if they are moved so that
+    the sharing is fair? No decimals.
+casillas:
+- nombre:
+    es: La que está sola
+    en: The one on its own
+  respuesta: 100
+- nombre:
+    es: Las que comparten
+    en: Those sharing
+  respuesta: 50
+- nombre:
+    es: Reparto justo
+    en: Fair sharing
+  respuesta: 67
+pistas:
+- es: Dos procesadores entre tres tareas.
+  en: Two processors among three tasks.
+explicacion:
+  es: 2 / 3 = 67 %. Ver [[igualar-las-colas]].
+  en: 2 / 3 = 67%. See [[igualar-las-colas]].

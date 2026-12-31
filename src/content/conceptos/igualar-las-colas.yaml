@@ -1,0 +1,6 @@
+nombre: { es: "Igualar las colas", en: "Evening out the queues" }
+tipo: regla
+definicion:
+  es: "Al quedarse vacía una cola, al despertar una tarea y cada cierto tiempo."
+  en: "When a queue becomes empty, when a task wakes and every so often."
+relacionados: [una-cola-o-varias, afinidad]

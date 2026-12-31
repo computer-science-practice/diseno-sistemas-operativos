@@ -1,0 +1,25 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- tareas-elegibles
+enunciado:
+  es: El núcleo no divide para saber si una tarea es elegible. ¿Qué escribe esta versión sencilla?
+  en: The kernel does not divide to find out whether a task is eligible. What does this simple version
+    write?
+salida: 101 13
+figura:
+  codigo:
+    es: "int main(void) {\n    int w[] = {2, 1, 1}, v[] = {3, 5, 2};\n    int suma = 0, pesos = 0;\n \
+      \   for (int i = 0; i < 3; i++) {\n        suma += w[i] * v[i];\n        pesos += w[i];\n    }\n\
+      \    for (int i = 0; i < 3; i++)\n        printf(\"%d\", v[i] * pesos <= suma);\n    printf(\" %d\\\
+      n\", suma);\n    return 0;\n}"
+    en: "int main(void) {\n    int w[] = {2, 1, 1}, v[] = {3, 5, 2};\n    int suma = 0, pesos = 0;\n \
+      \   for (int i = 0; i < 3; i++) {\n        suma += w[i] * v[i];\n        pesos += w[i];\n    }\n\
+      \    for (int i = 0; i < 3; i++)\n        printf(\"%d\", v[i] * pesos <= suma);\n    printf(\" %d\\\
+      n\", suma);\n    return 0;\n}"
+pistas:
+- es: v ≤ suma / pesos es lo mismo que v · pesos ≤ suma.
+  en: v ≤ sum / weights is the same as v · weights ≤ sum.
+explicacion:
+  es: 12, 20 y 8 frente a 13. Ver [[tareas-elegibles]].
+  en: 12, 20 and 8 against 13. See [[tareas-elegibles]].

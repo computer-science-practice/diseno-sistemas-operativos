@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- grupos-de-tareas
+enunciado:
+  es: 'Comparten un procesador y calculan sin parar: el grupo 1, peso 100 y 2 tareas; el grupo 2, peso
+    100 y 5 tareas. ¿Qué porcentaje recibe **cada tarea** de cada grupo?'
+  en: 'They share a processor and compute without stopping: group 1, weight 100 and 2 tasks; group 2,
+    weight 100 and 5 tasks. What percentage does **each task** in each group get?'
+casillas:
+- nombre:
+    es: Grupo 1
+    en: Group 1
+  respuesta: 25
+- nombre:
+    es: Grupo 2
+    en: Group 2
+  respuesta: 10
+pistas:
+- es: Primero entre grupos y después dentro.
+  en: First between groups and then within.
+explicacion:
+  es: 100/200 / 2; 100/200 / 5. Ver [[grupos-de-tareas]].
+  en: 100/200 / 2; 100/200 / 5. See [[grupos-de-tareas]].

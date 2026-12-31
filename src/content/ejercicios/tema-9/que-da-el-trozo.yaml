@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- plazo-virtual
+enunciado:
+  es: En el reparto justo de Linux, ¿qué consigue una tarea al pedir trozos más pequeños?
+  en: In Linux's fair sharing, what does a task achieve by asking for smaller slices?
+opciones:
+- texto:
+    es: No perder nunca el turno
+    en: Never losing its turn
+  porque:
+    es: Lo pierde al acabar el trozo.
+    en: It loses it at the end of the slice.
+- texto:
+    es: Cambiar de clase
+    en: Changing class
+  porque:
+    es: Sigue en `fair`.
+    en: It stays in `fair`.
+- texto:
+    es: Que le toque antes
+    en: Going sooner
+  correcta: true
+  porque:
+    es: Su plazo virtual está más cerca.
+    en: Its virtual deadline is nearer.
+- texto:
+    es: Más procesador en total
+    en: More processor in total
+  porque:
+    es: Eso depende del peso.
+    en: That depends on the weight.
+pistas:
+- es: Mira la fórmula del plazo.
+  en: Look at the deadline formula.
+explicacion:
+  es: Ver [[plazo-virtual]].
+  en: See [[plazo-virtual]].

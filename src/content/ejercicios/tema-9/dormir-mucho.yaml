@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- al-dormir-y-despertar
+enunciado:
+  es: Un emisor duerme una hora y despierta. ¿Dónde lo coloca el reparto justo de Linux?
+  en: A broadcaster sleeps for an hour and wakes. Where does Linux's fair sharing place it?
+opciones:
+- texto:
+    es: Una hora por delante, porque no ha trabajado
+    en: An hour ahead, because it has not worked
+  porque:
+    es: Tardaría mucho en pasar.
+    en: It would take long to run.
+- texto:
+    es: A la distancia de la media que tenía al dormirse
+    en: At the distance from the average it had when it went to sleep
+  correcta: true
+  porque:
+    es: La hora dormida no cuenta.
+    en: The hour asleep does not count.
+- texto:
+    es: Una hora por detrás, para que recupere todo lo suyo
+    en: An hour behind, so it recovers all its share
+  porque:
+    es: Pararía a las demás.
+    en: It would stop the others.
+- texto:
+    es: En tiempo virtual 0, como si fuera nuevo
+    en: At virtual time 0, as if it were new
+  porque:
+    es: Ni los nuevos empiezan en 0.
+    en: Not even new ones start at 0.
+pistas:
+- es: ¿Qué se guarda al dormirse?
+  en: What is kept when it goes to sleep?
+explicacion:
+  es: Ver [[al-dormir-y-despertar]].
+  en: See [[al-dormir-y-despertar]].

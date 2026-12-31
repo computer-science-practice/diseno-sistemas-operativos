@@ -44,7 +44,7 @@ Each topic builds on the previous ones, so it is best to follow the order.
 6. [How a process is stored and the context switch](temario/tema-6/) · [summary](resumen/tema-6/) · [exercises](ejercicios/tema-6/) · [exam](ejercicios/tema-6/examen/)
 7. [Scheduling: measuring and first algorithms](temario/tema-7/) · [summary](resumen/tema-7/) · [exercises](ejercicios/tema-7/) · [exam](ejercicios/tema-7/examen/)
 8. [Priorities, time slices and multilevel queues](temario/tema-8/) · [summary](resumen/tema-8/) · [exercises](ejercicios/tema-8/) · [exam](ejercicios/tema-8/examen/)
-9. Several processors and the Linux scheduler
+9. [Several processors and the Linux scheduler](temario/tema-9/) · [summary](resumen/tema-9/) · [exercises](ejercicios/tema-9/) · [exam](ejercicios/tema-9/examen/)
 
 ### Memory
 

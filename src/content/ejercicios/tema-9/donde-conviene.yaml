@@ -1,0 +1,36 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- procesadores-que-no-son-iguales
+- afinidad
+enunciado:
+  es: Escribe S si conviene y N si no.
+  en: Write S if it is a good idea ("sí") and N if not.
+columnas:
+- es: Decisión
+  en: Decision
+- es: ¿Conviene?
+  en: Good idea?
+filas:
+- - es: Dejar una tarea donde ha estado hace un momento
+    en: Leaving a task where it was a moment ago
+  - ?S
+- - es: Dos cálculos en los dos hilos del mismo núcleo, con otros núcleos libres
+    en: Two computations on the two threads of the same core, with other cores free
+  - ?N
+- - es: Mover cada poco tareas entre dos chips con su propia memoria
+    en: Moving tasks every so often between two chips with their own memory
+  - ?N
+- - es: La copia de seguridad, en un núcleo lento
+    en: The backup, on a slow core
+  - ?S
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: ¿Dónde están sus datos? ¿Qué comparten?
+  en: Where are its data? What do they share?
+explicacion:
+  es: Ver [[procesadores-que-no-son-iguales]].
+  en: See [[procesadores-que-no-son-iguales]].

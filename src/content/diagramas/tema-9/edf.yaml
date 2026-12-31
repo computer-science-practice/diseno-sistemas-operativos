@@ -1,0 +1,6 @@
+tipo: ciclos
+desde: 0
+filas:
+  - { nombre: A, v: 'E E . . . - E E . .' }
+  - { nombre: B, v: '- - E E E E . - E E' }
+descripcion: 'Con EDF, A usa el procesador de 0 a 2 y de 6 a 8; B de 2 a 6 y desde 8|With EDF, A uses the processor from 0 to 2 and from 6 to 8; B from 2 to 6 and from 8'

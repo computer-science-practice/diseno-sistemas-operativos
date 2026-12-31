@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tiempo-virtual
+enunciado:
+  es: Dos tareas de distinto peso van por el mismo tiempo virtual. ¿Qué significa?
+  en: Two tasks of different weight are at the same virtual time. What does that mean?
+opciones:
+- texto:
+    es: Que llegaron a la vez
+    en: That they arrived together
+  porque:
+    es: No lo dice.
+    en: It does not say so.
+- texto:
+    es: Que han usado los mismos ms
+    en: That they have used the same ms
+  porque:
+    es: La de más peso ha usado más.
+    en: The heavier one has used more.
+- texto:
+    es: Que cada una ha recibido su parte
+    en: That each has received its share
+  correcta: true
+  porque:
+    es: El reparto va siendo justo.
+    en: The sharing is being fair.
+- texto:
+    es: Que acabarán a la vez
+    en: That they will end together
+  porque:
+    es: No depende de eso.
+    en: It does not depend on that.
+pistas:
+- es: Tiempo usado entre peso.
+  en: Time used divided by weight.
+explicacion:
+  es: Ver [[tiempo-virtual]].
+  en: See [[tiempo-virtual]].

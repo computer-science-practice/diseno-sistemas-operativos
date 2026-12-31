@@ -21,7 +21,7 @@ A condensed version of each topic, for revision.
 6. [How a process is stored and the context switch](tema-6/)
 7. [Scheduling: measuring and first algorithms](tema-7/)
 8. [Priorities, time slices and multilevel queues](tema-8/)
-9. Several processors and the Linux scheduler
+9. [Several processors and the Linux scheduler](tema-9/)
 
 ## Memory
 

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- afinidad
+enunciado:
+  es: ¿Por qué conviene que una tarea siga en el mismo procesador?
+  en: Why is it best for a task to go on in the same processor?
+opciones:
+- texto:
+    es: Porque pierde sus archivos abiertos
+    en: Because it loses its open files
+  porque:
+    es: Los conserva.
+    en: It keeps them.
+- texto:
+    es: Porque su caché tiene ya sus datos
+    en: Because its cache already has its data
+  correcta: true
+  porque:
+    es: En otro empezaría con fallos.
+    en: In another it would start with misses.
+- texto:
+    es: Porque los demás no tienen su código
+    en: Because the others do not have its code
+  porque:
+    es: La memoria es la misma.
+    en: Memory is the same.
+- texto:
+    es: Porque moverla es imposible
+    en: Because moving it is impossible
+  porque:
+    es: Se puede, pero cuesta.
+    en: It can be done, at a cost.
+pistas:
+- es: ¿Qué hay cerca de cada procesador?
+  en: What is near each processor?
+explicacion:
+  es: Ver [[afinidad]].
+  en: See [[afinidad]].

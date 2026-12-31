@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- grupos-de-tareas
+enunciado:
+  es: El grupo de las conversiones tiene `cpu.max` a `25000 100000`. Una conversión necesita 3 s de procesador
+    y no hay nadie más. ¿Cuántos segundos tarda?
+  en: The conversions group has `cpu.max` set to `25000 100000`. A conversion needs 3 s of processor and
+    there is no one else. How many seconds does it take?
+casillas:
+- respuesta: 12
+pistas:
+- es: Es un tope, aunque el procesador esté libre.
+  en: It is a cap, even if the processor is free.
+explicacion:
+  es: 25 000 / 100 000 = 0,25. 3 / 0,25. Ver [[grupos-de-tareas]].
+  en: 25,000 / 100,000 = 0.25. 3 / 0.25. See [[grupos-de-tareas]].

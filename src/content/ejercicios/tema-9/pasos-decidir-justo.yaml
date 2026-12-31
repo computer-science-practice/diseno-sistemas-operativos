@@ -1,0 +1,23 @@
+tipo: ordenar
+dificultad: media
+conceptos:
+- plazo-virtual
+- tareas-elegibles
+enunciado:
+  es: Ordena lo que hace el reparto justo para elegir.
+  en: Order what fair sharing does to choose.
+pasos:
+- es: Suma lo que ha usado la que estaba en marcha
+  en: It adds what the running one has used
+- es: Calcula la media de los tiempos virtuales
+  en: It works out the average of the virtual times
+- es: Descarta las que van por delante de la media
+  en: It rules out those ahead of the average
+- es: Elige la de menor plazo virtual
+  en: It chooses the one with the lowest virtual deadline
+pistas:
+- es: Primero se pone al día; después se filtra.
+  en: First it brings things up to date; then it filters.
+explicacion:
+  es: Ver [[plazo-virtual]].
+  en: See [[plazo-virtual]].

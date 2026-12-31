@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- el-plazo-mas-cercano
+enunciado:
+  es: A necesita 3 cada 6 y B, 4 cada 9. Todo empieza en 0. Con prioridad fija por frecuencia, ¿cuánto
+    le falta a B cuando vence su primer plazo? ¿Y con EDF?
+  en: A needs 3 every 6 and B, 4 every 9. Everything starts at 0. With fixed priority by frequency, how
+    much is B missing when its first deadline comes? And with EDF?
+casillas:
+- nombre:
+    es: Por frecuencia
+    en: By frequency
+  respuesta: 1
+- nombre:
+    es: EDF
+    en: EDF
+  respuesta: 0
+pistas:
+- es: Mira quién va en el instante 6.
+  en: See who goes at moment 6.
+explicacion:
+  es: 'Por frecuencia, en las 9 primeras unidades: AAABBBAAA. Con EDF: AAABBBBAA. Ver [[el-plazo-mas-cercano]].'
+  en: 'By frequency, in the first 9 units: AAABBBAAA. With EDF: AAABBBBAA. See [[el-plazo-mas-cercano]].'

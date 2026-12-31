@@ -1,0 +1,6 @@
+nombre: { es: "Políticas de Linux", en: "Linux policies" }
+tipo: regla
+definicion:
+  es: "`SCHED_OTHER` es la normal. `SCHED_FIFO` y `SCHED_RR` son de tiempo real, con prioridad de 1 a 99 (99 la mayor). `SCHED_DEADLINE` va por plazos."
+  en: "`SCHED_OTHER` is the normal one. `SCHED_FIFO` and `SCHED_RR` are real-time, with priority from 1 to 99 (99 the highest). `SCHED_DEADLINE` goes by deadlines."
+relacionados: [clases-de-linux, sched-deadline]

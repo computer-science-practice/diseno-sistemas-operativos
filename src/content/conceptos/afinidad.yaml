@@ -1,0 +1,6 @@
+nombre: { es: "Afinidad", en: "Affinity" }
+tipo: definicion
+definicion:
+  es: "Conviene que una tarea siga en el mismo procesador, donde tiene sus datos en la caché. Con `taskset` se limita a unos pocos."
+  en: "It is best for a task to go on in the same processor, where its data are in the cache. `taskset` limits it to a few."
+relacionados: [una-cola-o-varias, procesadores-que-no-son-iguales]

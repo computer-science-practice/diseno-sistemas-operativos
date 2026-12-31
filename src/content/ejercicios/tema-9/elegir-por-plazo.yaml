@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- plazo-virtual
+enunciado:
+  es: Una tarea de peso 2 va por el tiempo virtual 5 y pide un trozo de 6. ¿Cuál es su plazo virtual?
+  en: A task of weight 2 is at virtual time 5 and asks for a slice of 6. What is its virtual deadline?
+casillas:
+- respuesta: 8
+pistas:
+- es: Tiempo virtual más trozo entre peso.
+  en: Virtual time plus slice divided by weight.
+explicacion:
+  es: 5 + 6 / 2. Ver [[plazo-virtual]].
+  en: 5 + 6 / 2. See [[plazo-virtual]].

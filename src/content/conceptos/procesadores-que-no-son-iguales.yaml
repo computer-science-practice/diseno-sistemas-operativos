@@ -1,0 +1,7 @@
+nombre: { es: "Hilos, núcleos, chips y NUMA", en: "Threads, cores, chips and NUMA" }
+tipo: regla
+definicion:
+  es: "Cuanto más comparten dos procesadores, más barato es mover una tarea entre ellos. Linux los agrupa en dominios."
+  en: "The more two processors share, the cheaper it is to move a task between them. Linux groups them into domains."
+alias: { es: ["NUMA"], en: ["NUMA"] }
+relacionados: [afinidad, igualar-las-colas]

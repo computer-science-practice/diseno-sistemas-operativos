@@ -1,0 +1,7 @@
+nombre: { es: "Grupos (cgroups)", en: "Groups (cgroups)" }
+tipo: regla
+definicion:
+  es: "Se reparte primero entre grupos y después dentro. `cpu.weight` es el peso (100 si no se dice) y `cpu.max`, un tope."
+  en: "Sharing is first between groups and then within. `cpu.weight` is the weight (100 by default) and `cpu.max`, a cap."
+alias: { es: ["cgroups"], en: ["cgroups"] }
+relacionados: [peso-de-una-tarea]

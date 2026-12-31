@@ -1,0 +1,6 @@
+nombre: { es: "Una cola o una por procesador", en: "One queue or one per processor" }
+tipo: regla
+definicion:
+  es: "Una sola reparte el trabajo ella misma, pero todos esperan su cerrojo. Una por procesador no estorba, y hay que igualarlas. Linux usa una por procesador."
+  en: "A single one shares the work itself, but everyone waits for its lock. One per processor does not get in the way, and they must be evened out. Linux uses one per processor."
+relacionados: [igualar-las-colas, afinidad]

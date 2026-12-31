@@ -1,0 +1,42 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- plazo-virtual
+- tareas-elegibles
+enunciado:
+  es: 'Reparto justo con el modelo del tema: todas están siempre listas, empiezan con tiempo virtual 0
+    y acaban su trozo. Si empatan, va antes la primera por orden alfabético. A, peso 1 y trozo 2; B, peso
+    1 y trozo 1. ¿Quién va en cada decisión?'
+  en: 'Fair sharing with the model in this topic: all are always ready, start at virtual time 0 and finish
+    their slice. In a tie, the first in alphabetical order goes first. A, weight 1 and slice 2; B, weight
+    1 and slice 1. Who goes at each decision?'
+columnas:
+- es: Decisión
+  en: Decision
+- '1'
+- '2'
+- '3'
+- '4'
+- '5'
+filas:
+- - es: Va
+    en: Goes
+  - ?B
+  - ?A
+  - ?B
+  - ?B
+  - ?A
+casillas:
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+titulos: true
+pistas:
+- es: Media de los tiempos virtuales; elegibles; menor plazo.
+  en: Average of the virtual times; eligible ones; lowest deadline.
+explicacion:
+  es: 'Medias: 0, 0,5, 1,5, 2, 2,5. Ver [[plazo-virtual]].'
+  en: 'Averages: 0, 0.5, 1.5, 2, 2.5. See [[plazo-virtual]].'

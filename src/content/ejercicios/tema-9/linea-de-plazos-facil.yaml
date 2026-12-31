@@ -1,0 +1,42 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- el-plazo-mas-cercano
+enunciado:
+  es: Un procesador reparte con EDF. A necesita 1 cada 3 y B, 2 cada 6. Llegan en 0. ¿Quién usa cada unidad
+    de tiempo? Pon un guion si está libre; si dos plazos empatan, va antes A.
+  en: One processor shares with EDF. A needs 1 every 3 and B, 2 every 6. They arrive at 0. Who uses each
+    unit of time? Put a hyphen if it is free; if two deadlines tie, A goes first.
+columnas:
+- es: Tiempo
+  en: Time
+- '0'
+- '1'
+- '2'
+- '3'
+- '4'
+- '5'
+filas:
+- - es: Procesador
+    en: Processor
+  - ?A
+  - ?B
+  - ?B
+  - ?A
+  - ?-
+  - ?-
+casillas:
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+titulos: true
+pistas:
+- es: El primer plazo de A es 3; el de B, 6.
+  en: A's first deadline is 3; B's is 6.
+explicacion:
+  es: A usa 0 y 3; B, 1 y 2. Ver [[el-plazo-mas-cercano]].
+  en: A uses 0 and 3; B, 1 and 2. See [[el-plazo-mas-cercano]].

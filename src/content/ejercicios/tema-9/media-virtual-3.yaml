@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- tareas-elegibles
+enunciado:
+  es: 'Tiempos virtuales: A (peso 4) va por 3, B (peso 2) va por 7, C (peso 1) va por 4, D (peso 1) va
+    por 6. ¿Cuánto vale la media? ¿Cuántas tareas son elegibles?'
+  en: 'Virtual times: A (weight 4) is at 3, B (weight 2) is at 7, C (weight 1) is at 4, D (weight 1) is
+    at 6. What is the average? How many tasks are eligible?'
+casillas:
+- nombre:
+    es: Media
+    en: Average
+  respuesta: 4.5
+- nombre:
+    es: Elegibles
+    en: Eligible
+  respuesta: 2
+pistas:
+- es: Suma peso por tiempo virtual y divide entre la suma de pesos.
+  en: Add up weight times virtual time and divide by the sum of weights.
+explicacion:
+  es: (4 · 3 + 2 · 7 + 1 · 4 + 1 · 6) / 8 = 4,5. Ver [[tareas-elegibles]].
+  en: (4 · 3 + 2 · 7 + 1 · 4 + 1 · 6) / 8 = 4.5. See [[tareas-elegibles]].

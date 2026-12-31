@@ -1,0 +1,62 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- el-plazo-mas-cercano
+enunciado:
+  es: 'Un procesador reparte con EDF, con expulsión. Todas llegan en 0 y el plazo es el comienzo de la
+    siguiente: A necesita 1 cada 4; B necesita 3 cada 6. ¿Quién usa cada unidad de tiempo? Pon un guion
+    si está libre; si dos plazos empatan, va antes la primera por orden alfabético.'
+  en: 'One processor shares with EDF, with preemption. All arrive at 0 and the deadline is the start of
+    the next one: A needs 1 every 4; B needs 3 every 6. Who uses each unit of time? Put a hyphen if it
+    is free; if two deadlines tie, the first in alphabetical order goes first.'
+columnas:
+- es: Tiempo
+  en: Time
+- '0'
+- '1'
+- '2'
+- '3'
+- '4'
+- '5'
+- '6'
+- '7'
+- '8'
+- '9'
+- '10'
+- '11'
+filas:
+- - es: Procesador
+    en: Processor
+  - ?A
+  - ?B
+  - ?B
+  - ?B
+  - ?A
+  - ?-
+  - ?B
+  - ?B
+  - ?A
+  - ?B
+  - ?-
+  - ?-
+casillas:
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+titulos: true
+pistas:
+- es: Apunta el plazo de cada una cuando llega.
+  en: Note each one's deadline when it arrives.
+explicacion:
+  es: Todas cumplen. Ver [[el-plazo-mas-cercano]].
+  en: They all meet them. See [[el-plazo-mas-cercano]].

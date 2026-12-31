@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- tareas-con-plazo
+enunciado:
+  es: 'Tareas periódicas: 1 ms cada 4; 2 ms cada 8; 3 ms cada 12. ¿Cuánto suma la utilización?'
+  en: 'Periodic tasks: 1 ms every 4; 2 ms every 8; 3 ms every 12. What is the total utilisation?'
+casillas:
+- respuesta: 0.75
+pistas:
+- es: Lo que necesita entre cada cuánto.
+  en: What it needs divided by how often.
+explicacion:
+  es: 1/4 + 2/8 + 3/12. Ver [[tareas-con-plazo]].
+  en: 1/4 + 2/8 + 3/12. See [[tareas-con-plazo]].

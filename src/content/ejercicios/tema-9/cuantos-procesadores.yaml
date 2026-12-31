@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- grupos-de-tareas
+enunciado:
+  es: Un contenedor tiene `cpu.max` a `150000 100000`. ¿Cuántos procesadores puede usar como mucho?
+  en: A container has `cpu.max` set to `150000 100000`. How many processors can it use at most?
+casillas:
+- respuesta: 1.5
+pistas:
+- es: Divide el primer número entre el segundo.
+  en: Divide the first number by the second.
+explicacion:
+  es: 150 ms de procesador cada 100 ms, sumando los de todos. Ver [[grupos-de-tareas]].
+  en: 150 ms of processor every 100 ms, adding up all of them. See [[grupos-de-tareas]].

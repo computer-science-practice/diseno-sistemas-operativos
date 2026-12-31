@@ -1,0 +1,64 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- el-plazo-mas-cercano
+enunciado:
+  es: 'Un procesador reparte con prioridad fija por frecuencia, con expulsión. Todas llegan en 0 y el
+    plazo es el comienzo de la siguiente: A necesita 1 cada 3; B necesita 2 cada 5; C necesita 1 cada
+    10. ¿Quién usa cada unidad de tiempo? Pon un guion si está libre; si dos plazos empatan, va antes
+    la primera por orden alfabético.'
+  en: 'One processor shares with fixed priority by frequency, with preemption. All arrive at 0 and the
+    deadline is the start of the next one: A needs 1 every 3; B needs 2 every 5; C needs 1 every 10. Who
+    uses each unit of time? Put a hyphen if it is free; if two deadlines tie, the first in alphabetical
+    order goes first.'
+columnas:
+- es: Tiempo
+  en: Time
+- '0'
+- '1'
+- '2'
+- '3'
+- '4'
+- '5'
+- '6'
+- '7'
+- '8'
+- '9'
+- '10'
+- '11'
+filas:
+- - es: Procesador
+    en: Processor
+  - ?A
+  - ?B
+  - ?B
+  - ?A
+  - ?C
+  - ?B
+  - ?A
+  - ?B
+  - ?-
+  - ?A
+  - ?B
+  - ?B
+casillas:
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+titulos: true
+pistas:
+- es: La que se repite más a menudo va siempre antes.
+  en: The one that repeats most often always goes first.
+explicacion:
+  es: Todas cumplen. Ver [[el-plazo-mas-cercano]].
+  en: They all meet them. See [[el-plazo-mas-cercano]].

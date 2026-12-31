@@ -1,0 +1,48 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tiempo-virtual
+- peso-de-una-tarea
+enunciado:
+  es: El peso de nice 0 es 1024. Completa la función que dice cuánto avanza el tiempo virtual, sin decimales
+    y sin perder precisión de más.
+  en: The weight of nice 0 is 1024. Complete the function that says how far virtual time moves on, without
+    decimals and without losing more precision than needed.
+figura:
+  codigo:
+    es: "long avance(long usado, long peso) {\n    return ____;\n}\n\nint main(void) {\n    printf(\"\
+      %ld %ld\\n\", avance(3000, 1024), avance(3000, 3121));\n    return 0;\n}"
+    en: "long avance(long usado, long peso) {\n    return ____;\n}\n\nint main(void) {\n    printf(\"\
+      %ld %ld\\n\", avance(3000, 1024), avance(3000, 3121));\n    return 0;\n}"
+opciones:
+- texto:
+    es: '`usado / peso * 1024`'
+    en: '`usado / peso * 1024`'
+  porque:
+    es: Divide antes y pierde casi todo.
+    en: It divides first and loses almost everything.
+- texto:
+    es: '`usado * peso / 1024`'
+    en: '`usado * peso / 1024`'
+  porque:
+    es: Con más peso avanzaría más.
+    en: With more weight it would move on more.
+- texto:
+    es: '`usado * 1024 / peso`'
+    en: '`usado * 1024 / peso`'
+  correcta: true
+  porque:
+    es: Multiplica antes de dividir.
+    en: It multiplies before dividing.
+- texto:
+    es: '`usado * (1024 / peso)`'
+    en: '`usado * (1024 / peso)`'
+  porque:
+    es: 1024 / 3121 da 0.
+    en: 1024 / 3121 gives 0.
+pistas:
+- es: Con más peso tiene que avanzar menos.
+  en: With more weight it must move on less.
+explicacion:
+  es: Ver [[tiempo-virtual]].
+  en: See [[tiempo-virtual]].

@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- igualar-las-colas
+enunciado:
+  es: Las colas de 2 procesadores tienen 6 y 2 tareas iguales. ¿Cuántas quedan en cada uno al igualarlas?
+    ¿Cuántas hay que mover como mínimo?
+  en: The queues of 2 processors have 6 and 2 equal tasks. How many are left in each when evened out?
+    How many must be moved at least?
+casillas:
+- nombre:
+    es: En cada uno
+    en: In each
+  respuesta: 4
+- nombre:
+    es: Mover
+    en: Moved
+  respuesta: 2
+pistas:
+- es: Cuenta solo las que sobran en las colas llenas.
+  en: Count only the excess in the full queues.
+explicacion:
+  es: 8 / 2 = 4. Ver [[igualar-las-colas]].
+  en: 8 / 2 = 4. See [[igualar-las-colas]].

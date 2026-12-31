@@ -1,0 +1,7 @@
+nombre: { es: "Tiempo virtual", en: "Virtual time" }
+tipo: definicion
+definicion:
+  es: "Tiempo de procesador usado entre el peso. El reparto es justo si todas van por el mismo."
+  en: "Processor time used divided by the weight. The sharing is fair if all are at the same one."
+alias: { es: ["vruntime"], en: ["vruntime"] }
+relacionados: [peso-de-una-tarea, tareas-elegibles]

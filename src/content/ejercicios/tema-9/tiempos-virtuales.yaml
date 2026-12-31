@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- tiempo-virtual
+enunciado:
+  es: ¿Cuánto avanza el tiempo virtual de cada tarea?
+  en: How far does each task's virtual time move on?
+columnas:
+- es: Tarea
+  en: Task
+- es: Avanza
+  en: Moves on
+filas:
+- - es: Peso 1, usa 5 ms
+    en: Weight 1, uses 5 ms
+  - ?5
+- - es: Peso 2, usa 5 ms
+    en: Weight 2, uses 5 ms
+  - ?2.5
+- - es: Peso 4, usa 12 ms
+    en: Weight 4, uses 12 ms
+  - ?3
+- - es: Peso 3, usa 9 ms
+    en: Weight 3, uses 9 ms
+  - ?3
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Tiempo entre peso.
+  en: Time divided by weight.
+explicacion:
+  es: Ver [[tiempo-virtual]].
+  en: See [[tiempo-virtual]].

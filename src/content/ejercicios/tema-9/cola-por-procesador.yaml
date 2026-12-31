@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- una-cola-o-varias
+enunciado:
+  es: ¿Qué problema evita tener una cola por procesador?
+  en: Which problem does having one queue per processor avoid?
+opciones:
+- texto:
+    es: Que una tarea se bloquee
+    en: A task blocking
+  porque:
+    es: No tiene que ver.
+    en: It has nothing to do with it.
+- texto:
+    es: Que haya cambios de contexto
+    en: Having context switches
+  porque:
+    es: Los hay igual.
+    en: There are just as many.
+- texto:
+    es: Que haya colas vacías
+    en: Having empty queues
+  porque:
+    es: Eso lo provoca.
+    en: It causes that.
+- texto:
+    es: Que todos esperen el mismo cerrojo
+    en: Everyone waiting for the same lock
+  correcta: true
+  porque:
+    es: Cada uno toca la suya.
+    en: Each touches its own.
+pistas:
+- es: ¿Qué pasa con 64 procesadores y una sola cola?
+  en: What happens with 64 processors and a single queue?
+explicacion:
+  es: Ver [[una-cola-o-varias]].
+  en: See [[una-cola-o-varias]].

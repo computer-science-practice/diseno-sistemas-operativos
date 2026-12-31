@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- sched-deadline
+- el-plazo-mas-cercano
+enunciado:
+  es: Hay 4 procesadores y tareas `SCHED_DEADLINE` que suman 3,6 de utilización. ¿Qué asegura Linux?
+  en: There are 4 processors and `SCHED_DEADLINE` tasks adding up to a utilisation of 3.6. What does Linux
+    guarantee?
+opciones:
+- texto:
+    es: 'Nada: las rechaza, porque pasa de 1'
+    en: 'Nothing: it turns them down, as it is over 1'
+  porque:
+    es: El límite es por procesador.
+    en: The limit is per processor.
+- texto:
+    es: Que se cumplen todos los plazos, porque 3,6 < 4
+    en: That all deadlines are met, because 3.6 < 4
+  porque:
+    es: Eso vale para un procesador.
+    en: That holds for one processor.
+- texto:
+    es: Que los retrasos son limitados, no que no haya
+    en: That delays are bounded, not that there are none
+  correcta: true
+  porque:
+    es: Con varios procesadores EDF puede fallar.
+    en: With several processors EDF can miss.
+- texto:
+    es: Que las normales no reciben nada de procesador
+    en: That normal ones get no processor at all
+  porque:
+    es: Les queda parte.
+    en: Some is left for them.
+pistas:
+- es: ¿Es lo mismo con un procesador que con varios?
+  en: Is it the same with one processor as with several?
+explicacion:
+  es: Ver [[sched-deadline]].
+  en: See [[sched-deadline]].

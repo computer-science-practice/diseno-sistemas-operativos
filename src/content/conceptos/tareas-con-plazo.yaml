@@ -1,0 +1,6 @@
+nombre: { es: "Tareas periódicas y utilización", en: "Periodic tasks and utilisation" }
+tipo: definicion
+definicion:
+  es: "$U = \\sum C_i / T_i$: lo que necesita cada una entre cada cuánto se repite. Con más de 1, no caben en un procesador."
+  en: "$U = \\sum C_i / T_i$: what each needs divided by how often it repeats. Over 1, they do not fit on one processor."
+relacionados: [el-plazo-mas-cercano, sched-deadline]

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- el-plazo-mas-cercano
+enunciado:
+  es: ¿Qué tarea elige EDF?
+  en: Which task does EDF choose?
+opciones:
+- texto:
+    es: La que se repite más a menudo
+    en: The one that repeats most often
+  porque:
+    es: Eso es por frecuencia.
+    en: That is by frequency.
+- texto:
+    es: La del plazo más cercano
+    en: The one with the nearest deadline
+  correcta: true
+  porque:
+    es: Aunque necesite mucho.
+    en: Even if it needs a lot.
+- texto:
+    es: La que ha usado menos
+    en: The one that has used least
+  porque:
+    es: Eso es el reparto justo.
+    en: That is fair sharing.
+- texto:
+    es: La que necesita menos tiempo
+    en: The one that needs least time
+  porque:
+    es: Eso es el más corto.
+    en: That is shortest first.
+pistas:
+- es: Lo dicen las siglas.
+  en: The initials say it.
+explicacion:
+  es: Ver [[el-plazo-mas-cercano]].
+  en: See [[el-plazo-mas-cercano]].

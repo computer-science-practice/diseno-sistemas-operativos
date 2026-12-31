@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- al-dormir-y-despertar
+enunciado:
+  es: Una tarea ha usado más de lo suyo y duerme 10 µs para que se le olvide. ¿Por qué no le sirve en
+    Linux 6.12?
+  en: A task has used more than its share and sleeps for 10 µs so that it is forgotten. Why does it not
+    work on Linux 6.12?
+opciones:
+- texto:
+    es: Sigue en la cola hasta que la media la alcanza
+    en: It stays in the queue until the average catches up with it
+  correcta: true
+  porque:
+    es: Hasta entonces no es elegible.
+    en: Until then it is not eligible.
+- texto:
+    es: Al despertar pierde su sitio en la caché
+    en: On waking it loses its place in the cache
+  porque:
+    es: En 10 µs, apenas.
+    en: In 10 µs, hardly.
+- texto:
+    es: Pasa a la clase `idle` hasta el tic siguiente
+    en: It goes to the `idle` class until the next tick
+  porque:
+    es: No cambia de clase.
+    en: It does not change class.
+- texto:
+    es: El núcleo la castiga bajándole el peso a la mitad
+    en: The kernel punishes it by halving its weight
+  porque:
+    es: El peso no cambia.
+    en: The weight does not change.
+pistas:
+- es: ¿Cuándo se borra de verdad de la cola?
+  en: When is it really removed from the queue?
+explicacion:
+  es: Ver [[al-dormir-y-despertar]].
+  en: See [[al-dormir-y-despertar]].

@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- tareas-con-plazo
+enunciado:
+  es: 'Tareas periódicas: 2 ms cada 10; 3 ms cada 6. ¿Cuánto suma la utilización?'
+  en: 'Periodic tasks: 2 ms every 10; 3 ms every 6. What is the total utilisation?'
+casillas:
+- respuesta: 0.7
+pistas:
+- es: Lo que necesita entre cada cuánto.
+  en: What it needs divided by how often.
+explicacion:
+  es: 2/10 + 3/6. Ver [[tareas-con-plazo]].
+  en: 2/10 + 3/6. See [[tareas-con-plazo]].

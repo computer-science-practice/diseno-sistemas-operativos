@@ -1,0 +1,32 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- politicas-de-linux
+- clases-de-linux
+enunciado:
+  es: '¿En qué clase va cada tarea: `dl`, `rt` o `fair`?'
+  en: 'Which class does each task go in: `dl`, `rt` or `fair`?'
+columnas:
+- es: Política
+  en: Policy
+- es: Clase
+  en: Class
+filas:
+- - SCHED_FIFO, 10
+  - ?rt
+- - SCHED_OTHER, nice −20
+  - ?fair
+- - SCHED_DEADLINE
+  - ?dl
+- - SCHED_RR, 1
+  - ?rt
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: Un nice bajo no cambia de clase.
+  en: A low nice does not change the class.
+explicacion:
+  es: Ver [[politicas-de-linux]].
+  en: See [[politicas-de-linux]].

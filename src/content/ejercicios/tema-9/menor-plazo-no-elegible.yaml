@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- plazo-virtual
+- tareas-elegibles
+enunciado:
+  es: Una tarea con trozos muy pequeños tiene siempre el plazo virtual más cercano. ¿Por qué no se queda
+    con todo el procesador?
+  en: A task with very small slices always has the nearest virtual deadline. Why does it not keep the
+    whole processor?
+opciones:
+- texto:
+    es: Al pasar la media deja de ser elegible
+    en: Once past the average it is no longer eligible
+  correcta: true
+  porque:
+    es: Tiene que esperar a las demás.
+    en: It has to wait for the others.
+- texto:
+    es: El núcleo elige a veces al azar
+    en: The kernel sometimes chooses at random
+  porque:
+    es: No hay azar.
+    en: There is no randomness.
+- texto:
+    es: Cada trozo le baja el peso poco a poco
+    en: Each slice lowers its weight a little
+  porque:
+    es: El peso sale de *nice*.
+    en: The weight comes from *nice*.
+- texto:
+    es: Su trozo crece cada vez que se ejecuta
+    en: Its slice grows each time it runs
+  porque:
+    es: El trozo no cambia.
+    en: The slice does not change.
+pistas:
+- es: Hay dos condiciones para que le toque.
+  en: There are two conditions for its turn to come.
+explicacion:
+  es: Ver [[tareas-elegibles]].
+  en: See [[tareas-elegibles]].

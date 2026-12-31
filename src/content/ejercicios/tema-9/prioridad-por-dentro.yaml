@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- politicas-de-linux
+enunciado:
+  es: Por dentro, la prioridad de una tarea `SCHED_FIFO` es 99 menos la de `chrt`, y la de una normal
+    es 120 más su nice. ¿Cuánto vale por dentro con `chrt -f 50`? ¿Y con nice −5?
+  en: Inside, the priority of a `SCHED_FIFO` task is 99 minus the `chrt` one, and that of a normal one
+    is 120 plus its nice. What is it inside with `chrt -f 50`? And with nice −5?
+casillas:
+- nombre:
+    es: chrt -f 50
+    en: chrt -f 50
+  respuesta: 49
+- nombre:
+    es: nice −5
+    en: nice −5
+  respuesta: 115
+pistas:
+- es: Resta en un caso y suma en el otro.
+  en: Subtract in one case and add in the other.
+explicacion:
+  es: 'Menor número, antes: todas las de tiempo real quedan por debajo de 100. Ver [[politicas-de-linux]].'
+  en: 'Lower number, sooner: all the real-time ones are below 100. See [[politicas-de-linux]].'

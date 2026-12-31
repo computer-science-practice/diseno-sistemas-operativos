@@ -1,0 +1,28 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- igualar-las-colas
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 2222 4
+figura:
+  codigo:
+    es: "int main(void) {\n    int cola[4] = {6, 0, 1, 1}, movidas = 0;\n    for (;;) {\n        int mas\
+      \ = 0, menos = 0;\n        for (int i = 1; i < 4; i++) {\n            if (cola[i] > cola[mas]) mas\
+      \ = i;\n            if (cola[i] < cola[menos]) menos = i;\n        }\n        if (cola[mas] - cola[menos]\
+      \ < 2)\n            break;\n        cola[mas]--;\n        cola[menos]++;\n        movidas++;\n \
+      \   }\n    printf(\"%d%d%d%d %d\\n\", cola[0], cola[1], cola[2], cola[3], movidas);\n    return\
+      \ 0;\n}"
+    en: "int main(void) {\n    int cola[4] = {6, 0, 1, 1}, movidas = 0;\n    for (;;) {\n        int mas\
+      \ = 0, menos = 0;\n        for (int i = 1; i < 4; i++) {\n            if (cola[i] > cola[mas]) mas\
+      \ = i;\n            if (cola[i] < cola[menos]) menos = i;\n        }\n        if (cola[mas] - cola[menos]\
+      \ < 2)\n            break;\n        cola[mas]--;\n        cola[menos]++;\n        movidas++;\n \
+      \   }\n    printf(\"%d%d%d%d %d\\n\", cola[0], cola[1], cola[2], cola[3], movidas);\n    return\
+      \ 0;\n}"
+pistas:
+- es: Para cuando la diferencia es menor que 2.
+  en: It stops when the difference is less than 2.
+explicacion:
+  es: Ver [[igualar-las-colas]].
+  en: See [[igualar-las-colas]].

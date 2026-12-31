@@ -1,0 +1,6 @@
+nombre: { es: "Peso", en: "Weight" }
+tipo: definicion
+definicion:
+  es: "Sale de *nice*: 1024 con nice 0, y cambia unas 1,25 veces por paso. Cada tarea recibe peso / suma de pesos."
+  en: "It comes from *nice*: 1024 at nice 0, changing about 1.25 times per step. Each task gets weight / sum of weights."
+relacionados: [tiempo-virtual, grupos-de-tareas]

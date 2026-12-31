@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- igualar-las-colas
+enunciado:
+  es: Un procesador se queda sin tareas. ¿Qué hace primero el núcleo?
+  en: A processor runs out of tasks. What does the kernel do first?
+opciones:
+- texto:
+    es: Espera a la siguiente tarea
+    en: It waits for the next task
+  porque:
+    es: Otras pueden estar llenas.
+    en: Others may be full.
+- texto:
+    es: Apaga el procesador
+    en: It switches the processor off
+  porque:
+    es: Antes mira si hay trabajo.
+    en: First it checks for work.
+- texto:
+    es: Reparte las suyas
+    en: It shares out its own
+  porque:
+    es: No tiene ninguna.
+    en: It has none.
+- texto:
+    es: Busca tareas en otras colas
+    en: It looks for tasks in other queues
+  correcta: true
+  porque:
+    es: Solo si no hay, descansa.
+    en: Only if there are none does it rest.
+pistas:
+- es: Las otras colas pueden tener de sobra.
+  en: The other queues may have plenty.
+explicacion:
+  es: Ver [[igualar-las-colas]].
+  en: See [[igualar-las-colas]].

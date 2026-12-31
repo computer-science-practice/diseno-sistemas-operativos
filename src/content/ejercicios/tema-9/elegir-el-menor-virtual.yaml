@@ -1,0 +1,22 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- tiempo-virtual
+enunciado:
+  es: 'Un reparto justo sin trozos: va siempre la de menor tiempo virtual. ¿Qué escribe?'
+  en: 'Fair sharing without slices: the one with the lowest virtual time always goes. What does it write?'
+salida: ABBABBABB 6 6
+figura:
+  codigo:
+    es: "int main(void) {\n    int peso[] = {1, 2}, v[] = {0, 0};\n    for (int t = 0; t < 9; t++) {\n\
+      \        int p = v[1] < v[0];\n        putchar(\"AB\"[p]);\n        v[p] += 2 / peso[p];\n    }\n\
+      \    printf(\" %d %d\\n\", v[0], v[1]);\n    return 0;\n}"
+    en: "int main(void) {\n    int peso[] = {1, 2}, v[] = {0, 0};\n    for (int t = 0; t < 9; t++) {\n\
+      \        int p = v[1] < v[0];\n        putchar(\"AB\"[p]);\n        v[p] += 2 / peso[p];\n    }\n\
+      \    printf(\" %d %d\\n\", v[0], v[1]);\n    return 0;\n}"
+pistas:
+- es: A avanza de 2 en 2 y B, de 1 en 1.
+  en: A moves on in twos and B in ones.
+explicacion:
+  es: B recibe el doble que A. Ver [[tiempo-virtual]].
+  en: B gets twice as much as A. See [[tiempo-virtual]].

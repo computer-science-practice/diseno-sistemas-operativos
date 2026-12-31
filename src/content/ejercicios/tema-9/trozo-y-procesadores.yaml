@@ -1,0 +1,28 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- plazo-virtual
+enunciado:
+  es: El trozo por defecto es 0,7 ms · (1 + parte entera del logaritmo en base 2 de los procesadores),
+    sin contar más de 8. ¿Cuántos ms es con 1 procesador? ¿Con 6? ¿Con 64?
+  en: The default slice is 0.7 ms · (1 + whole part of the base-2 logarithm of the processors), counting
+    no more than 8. How many ms is it with 1 processor? With 6? With 64?
+casillas:
+- nombre:
+    es: '1'
+    en: '1'
+  respuesta: 0.7
+- nombre:
+    es: '6'
+    en: '6'
+  respuesta: 2.1
+- nombre:
+    es: '64'
+    en: '64'
+  respuesta: 2.8
+pistas:
+- es: 6 está entre 4 y 8.
+  en: 6 is between 4 and 8.
+explicacion:
+  es: 1 + 0, 1 + 2 y 1 + 3. Ver [[plazo-virtual]].
+  en: 1 + 0, 1 + 2 and 1 + 3. See [[plazo-virtual]].

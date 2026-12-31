@@ -1,0 +1,267 @@
+---
+title: 'Topic 9. Several processors and the Linux scheduler'
+description: 'How tasks are shared among several processors, how Linux decides who goes on and what it does with what has a deadline.'
+sidebar:
+  label: '9. Several processors and the Linux scheduler'
+  order: 9
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Radio Marejada's server has six processors. Now there are two questions: **who** goes on and **where**. This topic answers both and ends with the real scheduler, that of Linux 6.12.
+
+From here on we talk about [[tarea-hilo-y-proceso|tasks]], because Linux shares out tasks: a thread counts like any other.
+
+## Several processors
+
+<Explica concepto="una-cola-o-varias">
+
+
+- **One queue for all.** The work shares itself out, but all the processors have to take the same lock to touch it. With many of them, they queue up to look at the queue.
+- **One queue per processor.** Each looks at its own and hardly ever gets in the way of the others. In exchange, one may be full and another empty.
+
+Linux uses one queue per processor and evens them out every so often.
+
+
+</Explica>
+
+<Explica concepto="afinidad">
+
+
+A task that has been on a processor has its data in the [[estructura-computadores/acierto-y-fallo|cache]] there. If it goes on in another, it starts with cache misses. So the kernel tries to **leave it where it was**: this is affinity.
+
+A task can also be forced to use only some processors:
+
+```bash
+taskset -c 0,1 ./emisor          # solo el 0 y el 1
+taskset -cp 1340                 # ¿cuáles puede usar el proceso 1340?
+```
+
+Inside, it is a bit mask: 0 and 1 are `0x3`. Linux considers a task "hot" if it ran less than 0.5 ms ago, and avoids moving it.
+
+
+</Explica>
+
+<Explica concepto="igualar-las-colas">
+
+
+There are three moments for moving work from one queue to another:
+
+- **On becoming empty**: the processor with nothing to do looks for a full queue and takes tasks from it.
+- **When a task wakes up**: a processor is chosen for it; ideally a free one that shares cache with the earlier one.
+- **Every so often**: with the [[tic-y-hz|tick]], the queues are compared and the differences corrected.
+
+**Example.** Queues with 5, 1, 0 and 2 equal tasks. There are 8 for 4 processors: the fair thing is 2 on each. 3 tasks have to be moved from the first: 1 to the second and 2 to the third.
+
+
+</Explica>
+
+<Explica concepto="procesadores-que-no-son-iguales">
+
+
+Not all processors are at the same distance or run at the same speed:
+
+- **Two threads of the same physical core** share almost everything. Two tasks that compute do better on different cores.
+- **Cores on the same chip** share the last cache. Moving a task between them is cheap.
+- **Different chips**, each with its memory nearby (NUMA): moving a task takes it away from its data.
+- **Fast and slow cores** on the same chip, as in phones: the slow one uses less energy.
+
+Linux groups processors into **domains**, from near to far. It evens out often within the near ones and seldom between the far ones.
+
+
+</Explica>
+
+## The Linux classes
+
+<Explica concepto="clases-de-linux">
+
+
+Linux does not have one scheduler but several, called **classes**. They are asked in order: the first with a ready task sets it running.
+
+| Class | What for | How it chooses |
+|---|---|---|
+| `stop` | Internal tasks that stop everything | Only one per processor |
+| `dl` | Tasks with a deadline | The deadline that comes first |
+| `rt` | Real time | Fixed priority, from 1 to 99 |
+| `fair` | **Almost everything** | Fair sharing |
+| `ext` | Schedulers loaded from outside | Whatever the program says |
+| `idle` | When there is nothing | The task that puts the processor to sleep |
+
+It is a [[tabla-de-operaciones|table of operations]] per class: the kernel calls "pick the next one" without knowing which it is.
+
+
+</Explica>
+
+<Explica concepto="politicas-de-linux">
+
+
+Each task has a **policy**, which says which class it goes in:
+
+| Policy | Class | Notes |
+|---|---|---|
+| `SCHED_OTHER` | `fair` | The normal one. Adjusted with *nice* |
+| `SCHED_BATCH`, `SCHED_IDLE` | `fair` | For what is in no hurry |
+| `SCHED_FIFO` | `rt` | Goes on until it blocks or one of higher priority arrives |
+| `SCHED_RR` | `rt` | The same, but round robin (100 ms) among those of the same priority |
+| `SCHED_DEADLINE` | `dl` | Asks for so much time every so often |
+
+```bash
+chrt -f 50 ./emisor              # SCHED_FIFO con prioridad 50
+chrt -p 1340                     # política y prioridad del proceso 1340
+```
+
+Careful with the priority in `chrt`: there **99 is the highest**. Inside, the kernel turns it round and it is "lower number, sooner" again.
+
+A `SCHED_FIFO` task that does not stop can leave the normal ones with nothing. So that someone can get in to fix it, Linux 6.12 reserves 50 ms of every second for them.
+
+
+</Explica>
+
+## Fair sharing
+
+<Explica concepto="peso-de-una-tarea">
+
+
+In the `fair` class there are no priorities: there are **weights**. Each task gets a share of the processor proportional to its own. The weight comes from *nice*, through a table:
+
+| nice | −5 | −1 | 0 | 1 | 5 | 19 |
+|---|---|---|---|---|---|---|
+| Weight | 3121 | 1277 | 1024 | 820 | 335 | 15 |
+
+Each step of *nice* changes the weight about 1.25 times.
+
+**Example.** A task with nice 0 and another with nice 5 compute on the same processor. The first gets 1024 / (1024 + 335) = 75%.
+
+
+</Explica>
+
+<Explica concepto="tiempo-virtual">
+
+
+How is it known whether the sharing is being fair? Each task keeps its **virtual time**: the processor time it has used, divided by its weight (taking the weight of nice 0 as 1).
+
+$$v \mathrel{+}= \frac{\text{time used}}{\text{weight}}$$
+
+For a task of weight 2 the virtual clock runs at half speed: it can use twice as much as one of weight 1 and be level with it. **Fair sharing means all of them being at the same virtual time.**
+
+**Example.** A (weight 2) uses 6 ms and B (weight 1) uses 3 ms. Both are at 3.
+
+
+</Explica>
+
+<Explica concepto="tareas-elegibles">
+
+
+The reference is the **average** of the virtual times, counting those with more weight more:
+
+$$V = \frac{\sum w_i \cdot v_i}{\sum w_i}$$
+
+- If a task is behind $V$, it is **owed** time.
+- If it is ahead, it has used more than its share.
+
+Only those that are not ahead are **eligible**: $v_i \le V$. The rest have to wait for the others to move on.
+
+**Example.** Three tasks of weight 1 are at 3, 1 and 0. The average is 1.33: the second and the third are eligible.
+
+
+</Explica>
+
+<Explica concepto="plazo-virtual">
+
+
+Of the eligible ones, the one with the nearest **virtual deadline** goes:
+
+$$d = v + \frac{\text{slice}}{\text{weight}}$$
+
+The **slice** is what it uses in one go. By default it is 0.7 ms, and it grows with the number of processors, up to 2.8 ms with 8 or more. This algorithm is called EEVDF, and Linux has used it since version 6.6.
+
+**Example.** A and C ask for slices of 3 and B, of 1. All have weight 1.
+
+| Goes | $v$ of A, B and C | Average | Eligible | Deadlines of the eligible ones |
+|---|---|---|---|---|
+| **B** | 0, 0, 0 | 0 | A, B, C | 3, 1, 3 |
+| **A** | 0, 1, 0 | 0.33 | A, C | 3, 3 |
+| **B** | 3, 1, 0 | 1.33 | B, C | 2, 3 |
+| **C** | 3, 2, 0 | 1.67 | C | 3 |
+
+B does not get more time than the others: it gets it **sooner and in smaller pieces**. That is what suits a broadcaster.
+
+
+</Explica>
+
+<Explica concepto="al-dormir-y-despertar">
+
+
+Should a task that has slept for a minute now collect everything it did not use? No: it would leave the others stopped for a long while.
+
+- When it goes to sleep, the kernel keeps the **difference** from the average, within a small limit: what it is owed or what it owes.
+- When it wakes, it is placed at that distance from **today's** average. The time it slept does not count.
+- Nor does it help to sleep for an instant to wipe out what was overspent: the task stays listed in the queue until it is settled.
+
+
+</Explica>
+
+<Explica concepto="grupos-de-tareas">
+
+
+If Ana opens one program and Teo opens twenty, does Teo get almost everything? With **groups** (*cgroups*), no: first the sharing is between groups and then within each one. Services and containers use them.
+
+- `cpu.weight`: the group's weight, 100 unless stated otherwise.
+- `cpu.max`: a cap. `50000 100000` is 50 ms out of every 100: **half a processor**, even if others are free.
+
+**Example.** A group of weight 100 with one task and another of weight 300 with six share a processor. The first gets 25%; each of the six, 12.5%.
+
+
+</Explica>
+
+## Meeting deadlines
+
+<Explica concepto="tareas-con-plazo">
+
+
+Mixing needs 4 ms every 20 ms, always. It is a **periodic task**. What matters is not that it runs fast, but that it ends **before its deadline**, which here is the start of the next one.
+
+Its **utilisation** is what it needs divided by how often:
+
+$$U = \sum \frac{C_i}{T_i}$$
+
+**Example.** Mixing (4 every 20) and the volume meter (5 every 50) add up to 0.2 + 0.1 = 0.3. If the sum goes over 1, they do not fit on one processor, whatever is done.
+
+
+</Explica>
+
+<Explica concepto="el-plazo-mas-cercano">
+
+
+**EDF** (*earliest deadline first*) runs the task whose deadline comes first, with preemption. On one processor, if deadlines match periods, it meets them all **as long as utilisation does not go over 1**.
+
+The other classic way is fixed priority **by frequency** (RMS): the one that repeats most often has the highest priority. It is simpler, but it can fail before reaching 1.
+
+**Example.** A needs 2 every 5 and B, 4 every 7. $U$ = 0.97.
+
+<Diagrama nombre="tema-9/edf" />
+
+At 5 A comes back, with deadline 10. B has deadline 7 and has 1 left: B goes on and meets it. By frequency, A would go ahead and B would miss its deadline of 7.
+
+
+</Explica>
+
+<Explica concepto="sched-deadline">
+
+
+`SCHED_DEADLINE` is EDF inside Linux. The task gives three numbers: how much it needs (*runtime*), within what time (*deadline*) and how often (*period*).
+
+- **It is checked on entry.** If it takes utilisation over the limit, 95% of each processor, the kernel turns it down.
+- **It cannot overrun.** If it uses up its time, it stops until the next period. A fault in mixing does not spoil the rest.
+
+**Example.** On one processor two tasks have been accepted: 30 ms every 100 and 10 ms every 20. They add up to 0.8. Another asking for 10 ms every 50 does not get in: 1 is over 0.95.
+
+With several processors, staying within the limit no longer guarantees that all deadlines are met, but it does guarantee that delays are bounded.
+
+
+</Explica>
+
+## Practice
+
+The exercises on fair sharing use a simple model: all the tasks are always ready, start at once and each finishes its slice before the next decision.

@@ -1,0 +1,25 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- peso-de-una-tarea
+enunciado:
+  es: Dos tareas calculan en un procesador. Primero tienen nice 0 y 5 (pesos 1024 y 335); después, nice
+    −5 y 0 (3121 y 1024). ¿Qué porcentaje recibe la de menor nice en cada caso? Con un decimal.
+  en: Two tasks compute on one processor. First they have nice 0 and 5 (weights 1024 and 335); later,
+    nice −5 and 0 (3121 and 1024). What percentage does the one with the lower nice get in each case?
+    With one decimal.
+casillas:
+- nombre:
+    es: 0 y 5
+    en: 0 and 5
+  respuesta: 75.3
+- nombre:
+    es: −5 y 0
+    en: −5 and 0
+  respuesta: 75.3
+pistas:
+- es: Lo que cuenta es la diferencia de nice.
+  en: What counts is the difference in nice.
+explicacion:
+  es: '1024 / 1359 y 3121 / 4145: la proporción entre pesos es casi igual. Ver [[peso-de-una-tarea]].'
+  en: '1024 / 1359 and 3121 / 4145: the ratio between weights is almost the same. See [[peso-de-una-tarea]].'

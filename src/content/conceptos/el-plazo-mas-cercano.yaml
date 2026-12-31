@@ -1,0 +1,7 @@
+nombre: { es: "El plazo más cercano (EDF)", en: "Earliest deadline first (EDF)" }
+tipo: metodo
+definicion:
+  es: "Va la del plazo que vence antes. En un procesador, con plazo igual al periodo, cumple si $U \\le 1$. Por frecuencia (RMS) puede fallar antes."
+  en: "The one whose deadline comes first goes. On one processor, with deadline equal to period, it meets them if $U \\le 1$. By frequency (RMS) it can fail before that."
+alias: { es: ["EDF"], en: ["EDF"] }
+relacionados: [tareas-con-plazo, sched-deadline]

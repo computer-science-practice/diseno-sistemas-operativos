@@ -1,0 +1,6 @@
+nombre: { es: "Tareas elegibles", en: "Eligible tasks" }
+tipo: definicion
+definicion:
+  es: "Las que no van por delante de la media: $v_i \\le V$, con $V = \\sum w_i v_i / \\sum w_i$."
+  en: "Those not ahead of the average: $v_i \\le V$, with $V = \\sum w_i v_i / \\sum w_i$."
+relacionados: [tiempo-virtual, plazo-virtual]

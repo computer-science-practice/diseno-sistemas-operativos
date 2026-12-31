@@ -1,0 +1,277 @@
+---
+title: 'Tema 9. Varios procesadores y el planificador de Linux'
+description: 'Cómo se reparten las tareas entre varios procesadores, cómo decide Linux quién sigue y qué hace con lo que tiene un plazo.'
+sidebar:
+  label: '9. Varios procesadores y el planificador de Linux'
+  order: 9
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+El servidor de Radio Marejada tiene seis procesadores. Ahora hay dos preguntas: **quién** sigue y **dónde**. Este tema responde a las dos y acaba con el planificador de verdad, el de Linux 6.12.
+
+Desde aquí se habla de [[tarea-hilo-y-proceso|tareas]], porque Linux reparte tareas: un hilo cuenta como cualquier otra.
+
+## Varios procesadores
+
+<Explica concepto="una-cola-o-varias">
+
+
+- **Una cola para todos.** El trabajo se reparte solo, pero todos los procesadores tienen que tomar el mismo cerrojo para tocarla. Con muchos, hacen cola para mirar la cola.
+- **Una cola por procesador.** Cada uno mira la suya y casi nunca estorba a los demás. A cambio, una puede estar llena y otra vacía.
+
+Linux usa una cola por procesador y, de vez en cuando, las iguala.
+
+
+</Explica>
+
+<Explica concepto="afinidad">
+
+
+Una tarea que ha estado en un procesador tiene allí sus datos en la [[estructura-computadores/acierto-y-fallo|caché]]. Si sigue en otro, empieza con fallos de caché. Por eso el núcleo procura **dejarla donde estaba**: es la afinidad.
+
+También se puede obligar a una tarea a usar solo algunos procesadores:
+
+```bash
+taskset -c 0,1 ./emisor          # solo el 0 y el 1
+taskset -cp 1340                 # ¿cuáles puede usar el proceso 1340?
+```
+
+Por dentro es una máscara de bits: el 0 y el 1 son `0x3`. Linux considera "caliente" a una tarea que se ha ejecutado hace menos de 0,5 ms, y evita moverla.
+
+
+
+</Explica>
+
+<Explica concepto="igualar-las-colas">
+
+
+Hay tres momentos para mover trabajo de una cola a otra:
+
+- **Al quedarse vacía**: el procesador que no tiene nada busca una cola llena y se lleva tareas.
+- **Al despertar una tarea**: se le elige procesador; mejor uno libre y que comparta caché con el de antes.
+- **Cada cierto tiempo**: con el [[tic-y-hz|tic]], se comparan las colas y se corrigen las diferencias.
+
+**Ejemplo.** Colas con 5, 1, 0 y 2 tareas iguales. Hay 8 para 4 procesadores: lo justo son 2 en cada uno. Hay que mover 3 tareas de la primera: 1 a la segunda y 2 a la tercera.
+
+
+
+</Explica>
+
+<Explica concepto="procesadores-que-no-son-iguales">
+
+
+No todos los procesadores están a la misma distancia ni corren lo mismo:
+
+- **Dos hilos de un mismo núcleo físico** comparten casi todo. Dos tareas que calculan van mejor en núcleos distintos.
+- **Núcleos del mismo chip** comparten la última caché. Mover una tarea entre ellos es barato.
+- **Chips distintos**, cada uno con su memoria cerca (NUMA): mover una tarea la aleja de sus datos.
+- **Núcleos rápidos y lentos** en el mismo chip, como en los móviles: el lento gasta menos.
+
+Linux agrupa los procesadores en **dominios**, de cerca a lejos. Iguala a menudo dentro de los cercanos y pocas veces entre los lejanos.
+
+
+</Explica>
+
+## Las clases de Linux
+
+<Explica concepto="clases-de-linux">
+
+
+Linux no tiene un planificador, sino varios, llamados **clases**. Se preguntan en orden: la primera que tenga una tarea lista la pone en marcha.
+
+| Clase | Para qué | Cómo elige |
+|---|---|---|
+| `stop` | Tareas internas que lo paran todo | Solo una por procesador |
+| `dl` | Tareas con plazo | El plazo que vence antes |
+| `rt` | Tiempo real | Prioridad fija, de 1 a 99 |
+| `fair` | **Casi todo** | Reparto justo |
+| `ext` | Planificadores cargados desde fuera | Lo que diga el programa |
+| `idle` | Cuando no hay nada | La tarea que duerme al procesador |
+
+Es una [[tabla-de-operaciones|tabla de operaciones]] por clase: el núcleo llama a "elige la siguiente" sin saber cuál es.
+
+
+</Explica>
+
+<Explica concepto="politicas-de-linux">
+
+
+Cada tarea tiene una **política**, que dice en qué clase va:
+
+| Política | Clase | Notas |
+|---|---|---|
+| `SCHED_OTHER` | `fair` | La normal. Se ajusta con *nice* |
+| `SCHED_BATCH`, `SCHED_IDLE` | `fair` | Para lo que no tiene prisa |
+| `SCHED_FIFO` | `rt` | Sigue hasta que se bloquea o llega una de más prioridad |
+| `SCHED_RR` | `rt` | Igual, pero por turnos (100 ms) entre las de la misma prioridad |
+| `SCHED_DEADLINE` | `dl` | Pide tanto tiempo cada tanto |
+
+```bash
+chrt -f 50 ./emisor              # SCHED_FIFO con prioridad 50
+chrt -p 1340                     # política y prioridad del proceso 1340
+```
+
+Ojo con la prioridad de `chrt`: ahí **99 es la mayor**. Por dentro el núcleo le da la vuelta y vuelve a ser "menor número, antes".
+
+Una tarea `SCHED_FIFO` que no para puede dejar sin nada a las normales. Para que se pueda entrar a arreglarlo, Linux 6.12 les reserva 50 ms de cada segundo.
+
+
+</Explica>
+
+## El reparto justo
+
+<Explica concepto="peso-de-una-tarea">
+
+
+En la clase `fair` no hay prioridades: hay **pesos**. Cada tarea recibe una parte del procesador proporcional al suyo. El peso sale de *nice*, con una tabla:
+
+| nice | −5 | −1 | 0 | 1 | 5 | 19 |
+|---|---|---|---|---|---|---|
+| Peso | 3121 | 1277 | 1024 | 820 | 335 | 15 |
+
+Cada paso de *nice* cambia el peso alrededor de 1,25 veces.
+
+**Ejemplo.** Una tarea con nice 0 y otra con nice 5 calculan en el mismo procesador. La primera recibe 1024 / (1024 + 335) = 75 %.
+
+
+
+</Explica>
+
+<Explica concepto="tiempo-virtual">
+
+
+¿Cómo se sabe si el reparto va siendo justo? Cada tarea lleva su **tiempo virtual**: el tiempo de procesador que ha usado, dividido entre su peso (tomando como 1 el peso de nice 0).
+
+$$v \mathrel{+}= \frac{\text{tiempo usado}}{\text{peso}}$$
+
+A una tarea de peso 2 el reloj virtual le corre a la mitad: puede usar el doble que una de peso 1 y quedar empatadas. **Reparto justo es que todas vayan por el mismo tiempo virtual.**
+
+**Ejemplo.** A (peso 2) usa 6 ms y B (peso 1) usa 3 ms. Las dos van por 3.
+
+
+
+</Explica>
+
+<Explica concepto="tareas-elegibles">
+
+
+La referencia es la **media** de los tiempos virtuales, contando más los de más peso:
+
+$$V = \frac{\sum w_i \cdot v_i}{\sum w_i}$$
+
+- Si una tarea va por detrás de $V$, se le **debe** tiempo.
+- Si va por delante, ha usado más de lo suyo.
+
+Solo son **elegibles** las que no van por delante: $v_i \le V$. Las demás tienen que esperar a que las otras avancen.
+
+**Ejemplo.** Tres tareas de peso 1 van por 3, 1 y 0. La media es 1,33: son elegibles la segunda y la tercera.
+
+
+
+</Explica>
+
+<Explica concepto="plazo-virtual">
+
+
+De las elegibles, va la que tiene el **plazo virtual** más cercano:
+
+$$d = v + \frac{\text{trozo}}{\text{peso}}$$
+
+El **trozo** es lo que usa de una vez. Por defecto es 0,7 ms, y crece con el número de procesadores, hasta 2,8 ms con 8 o más. Este algoritmo se llama EEVDF, y Linux lo usa desde la versión 6.6.
+
+**Ejemplo.** A y C piden trozos de 3 y B, de 1. Todas tienen peso 1.
+
+| Va | $v$ de A, B y C | Media | Elegibles | Plazos de las elegibles |
+|---|---|---|---|---|
+| **B** | 0, 0, 0 | 0 | A, B, C | 3, 1, 3 |
+| **A** | 0, 1, 0 | 0,33 | A, C | 3, 3 |
+| **B** | 3, 1, 0 | 1,33 | B, C | 2, 3 |
+| **C** | 3, 2, 0 | 1,67 | C | 3 |
+
+
+B no recibe más tiempo que las otras: lo recibe **antes y en trozos más pequeños**. Es lo que conviene a un emisor.
+
+
+</Explica>
+
+<Explica concepto="al-dormir-y-despertar">
+
+
+Una tarea que ha dormido un minuto, ¿debería cobrar ahora todo lo que no usó? No: dejaría a las demás paradas mucho rato.
+
+- Al dormirse, el núcleo se guarda la **diferencia** con la media, dentro de un límite pequeño: lo que se debe o lo que debe.
+- Al despertar, la coloca a esa distancia de la media **de ahora**. El tiempo que ha dormido no cuenta.
+- Tampoco vale dormir un instante para borrar lo gastado de más: la tarea sigue apuntada en la cola hasta saldarlo.
+
+
+</Explica>
+
+<Explica concepto="grupos-de-tareas">
+
+
+Si Ana abre un programa y Teo abre veinte, ¿se lleva Teo casi todo? Con **grupos** (*cgroups*), no: primero se reparte entre grupos y después dentro de cada uno. Los usan los servicios y los contenedores.
+
+- `cpu.weight`: el peso del grupo, 100 si no se dice otra cosa.
+- `cpu.max`: un tope. `50000 100000` son 50 ms de cada 100: **medio procesador**, aunque haya otros libres.
+
+**Ejemplo.** Un grupo de peso 100 con una tarea y otro de peso 300 con seis comparten un procesador. La primera recibe el 25 %; cada una de las seis, el 12,5 %.
+
+
+
+</Explica>
+
+## Cumplir plazos
+
+<Explica concepto="tareas-con-plazo">
+
+
+La mezcla necesita 4 ms cada 20 ms, siempre. Es una **tarea periódica**. Lo importante no es que vaya rápida, sino que acabe **antes de que venza su plazo**, que aquí es el comienzo de la siguiente.
+
+Su **utilización** es lo que necesita entre cada cuánto:
+
+$$U = \sum \frac{C_i}{T_i}$$
+
+**Ejemplo.** La mezcla (4 cada 20) y el medidor de volumen (5 cada 50) suman 0,2 + 0,1 = 0,3. Si la suma pasa de 1, no caben en un procesador, se haga lo que se haga.
+
+
+
+</Explica>
+
+<Explica concepto="el-plazo-mas-cercano">
+
+
+**EDF** (*earliest deadline first*) pone en marcha la tarea cuyo plazo vence antes, con expulsión. En un procesador, si los plazos coinciden con los periodos, cumple todos **siempre que la utilización no pase de 1**.
+
+La otra forma clásica es la prioridad fija **por frecuencia** (RMS): la que se repite más a menudo tiene más prioridad. Es más sencilla, pero puede fallar antes de llegar a 1.
+
+**Ejemplo.** A necesita 2 cada 5 y B, 4 cada 7. $U$ = 0,97.
+
+
+<Diagrama nombre="tema-9/edf" />
+
+En 5 vuelve A, con plazo 10. B tiene plazo 7 y le queda 1: sigue B y cumple. Por frecuencia, A pasaría delante y B llegaría tarde a su plazo de 7.
+
+
+</Explica>
+
+<Explica concepto="sched-deadline">
+
+
+`SCHED_DEADLINE` es EDF dentro de Linux. La tarea dice tres números: cuánto necesita (*runtime*), en qué plazo (*deadline*) y cada cuánto (*period*).
+
+- **Se comprueba al entrar.** Si con ella la utilización pasa del límite, 95 % de cada procesador, el núcleo la rechaza.
+- **No puede pasarse.** Si gasta su tiempo, se para hasta el periodo siguiente. Un fallo en la mezcla no estropea el resto.
+
+**Ejemplo.** Con un procesador hay aceptadas dos tareas: 30 ms cada 100 y 10 ms cada 20. Suman 0,8. Otra que pida 10 ms cada 50 no entra: 1 pasa de 0,95.
+
+
+Con varios procesadores, no pasar del límite ya no asegura que se cumplan todos los plazos, pero sí que los retrasos son limitados.
+
+
+</Explica>
+
+## Para practicar
+
+Los ejercicios sobre el reparto justo usan un modelo sencillo: todas las tareas están siempre listas, empiezan a la vez y cada una acaba su trozo antes de volver a decidir.
