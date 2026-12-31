@@ -1,0 +1,27 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- trabajo-al-salir
+enunciado:
+  es: Este programa imita el bucle de salida del núcleo. ¿Qué escribe?
+  en: This program imitates the kernel's exit loop. What does it write?
+salida: CCCS
+figura:
+  codigo:
+    es: "#define CAMBIO 1\n#define SENAL 2\n\nint pendiente = CAMBIO;\nint veces = 0;\n\nint main(void)\
+      \ {\n    while (pendiente) {\n        int p = pendiente;\n        pendiente = 0;\n        if (p\
+      \ & CAMBIO) {\n            printf(\"C\");\n            if (++veces < 3)\n                pendiente\
+      \ |= CAMBIO | (veces == 2 ? SENAL : 0);\n        }\n        if (p & SENAL)\n            printf(\"\
+      S\");\n    }\n    printf(\"\\n\");\n    return 0;\n}"
+    en: "#define CAMBIO 1\n#define SENAL 2\n\nint pendiente = CAMBIO;\nint veces = 0;\n\nint main(void)\
+      \ {\n    while (pendiente) {\n        int p = pendiente;\n        pendiente = 0;\n        if (p\
+      \ & CAMBIO) {\n            printf(\"C\");\n            if (++veces < 3)\n                pendiente\
+      \ |= CAMBIO | (veces == 2 ? SENAL : 0);\n        }\n        if (p & SENAL)\n            printf(\"\
+      S\");\n    }\n    printf(\"\\n\");\n    return 0;\n}"
+pistas:
+- es: Atender una cosa puede dejar pendiente otra.
+  en: Dealing with one thing may leave another pending.
+explicacion:
+  es: Tres cambios; tras el segundo queda además una señal, que sale con el tercero. Ver [[trabajo-al-salir]].
+  en: Three switches; after the second one there is also a signal, which comes out with the third. See
+    [[trabajo-al-salir]].

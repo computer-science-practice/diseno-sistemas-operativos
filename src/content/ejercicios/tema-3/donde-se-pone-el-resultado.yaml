@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- registros-guardados
+enunciado:
+  es: Una llamada tiene que devolver 7. ¿Qué hace el núcleo?
+  en: A call has to return 7. What does the kernel do?
+opciones:
+- texto:
+    es: Lo guarda en `errno`
+    en: It stores it in `errno`
+  porque:
+    es: Es de la biblioteca, y para errores.
+    en: That is the library's, and for errors.
+- texto:
+    es: Lo deja en la pila del programa
+    en: It leaves it on the program's stack
+  porque:
+    es: No es de fiar.
+    en: It cannot be trusted.
+- texto:
+    es: Lo escribe en `cr2`
+    en: It writes it to `cr2`
+  porque:
+    es: Es para fallos de página.
+    en: That is for page faults.
+- texto:
+    es: Escribe 7 en el `rax` guardado
+    en: It writes 7 to the saved `rax`
+  correcta: true
+  porque:
+    es: Se carga al salir.
+    en: It is loaded on leaving.
+pistas:
+- es: Al volver se reponen los registros guardados.
+  en: On returning, the saved registers are restored.
+explicacion:
+  es: Ver [[registros-guardados]].
+  en: See [[registros-guardados]].

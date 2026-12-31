@@ -13,12 +13,12 @@ opciones:
     es: Puede leerlo.
     en: It can read it.
 - texto:
-    es: '`syscall` guarda ahí la dirección de vuelta'
-    en: '`syscall` saves the return address there'
+    es: '`syscall` escribe en `rcx`'
+    en: '`syscall` writes to `rcx`'
   correcta: true
   porque:
-    es: Se perdería el argumento.
-    en: The argument would be lost.
+    es: Guarda ahí la dirección de vuelta.
+    en: It saves the return address there.
 - texto:
     es: '`rcx` no existe en x86-64'
     en: '`rcx` does not exist on x86-64'

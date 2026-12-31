@@ -1,0 +1,19 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- registros-guardados
+enunciado:
+  es: 'La pila del núcleo empieza en 0x9000. El procesador o el núcleo guardan, por este orden: `ss`,
+    `rsp`, los indicadores, `cs`, `rip`, `orig_ax`, `rdi`, `rsi` y los demás. Cada valor ocupa 8 bytes.
+    ¿En qué dirección queda `rdi`? En hexadecimal.'
+  en: 'The kernel stack starts at 0x9000. The processor or the kernel save, in this order: `ss`, `rsp`,
+    the flags, `cs`, `rip`, `orig_ax`, `rdi`, `rsi` and the rest. Each value takes 8 bytes. At which address
+    does `rdi` end up? In hexadecimal.'
+base: 16
+solucion: 8FC8
+pistas:
+- es: Es el séptimo que se guarda, y la pila crece hacia abajo.
+  en: It is the seventh one saved, and the stack grows downwards.
+explicacion:
+  es: 0x9000 − 7 · 8 = 0x9000 − 0x38 = 0x8FC8. Ver [[registros-guardados]].
+  en: 0x9000 − 7 · 8 = 0x9000 − 0x38 = 0x8FC8. See [[registros-guardados]].

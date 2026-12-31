@@ -1,0 +1,26 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- registros-guardados
+enunciado:
+  es: Esta función imita al núcleo cuando atiende una llamada. ¿Qué escribe el programa?
+  en: This function imitates the kernel serving a call. What does the program write?
+salida: 42 -38
+figura:
+  codigo:
+    es: "struct regs {\n    long ax, di, si;\n};\n\nvoid atiende(struct regs *r) {\n    if (r->ax == 0)\n\
+      \        r->ax = r->di + r->si;\n    else if (r->ax == 1)\n        r->ax = r->di * r->si;\n    else\n\
+      \        r->ax = -38;\n}\n\nint main(void) {\n    struct regs r = { .ax = 1, .di = 6, .si = 7 };\n\
+      \    atiende(&r);\n    printf(\"%ld \", r.ax);\n    atiende(&r);\n    printf(\"%ld\\n\", r.ax);\n\
+      \    return 0;\n}"
+    en: "struct regs {\n    long ax, di, si;\n};\n\nvoid atiende(struct regs *r) {\n    if (r->ax == 0)\n\
+      \        r->ax = r->di + r->si;\n    else if (r->ax == 1)\n        r->ax = r->di * r->si;\n    else\n\
+      \        r->ax = -38;\n}\n\nint main(void) {\n    struct regs r = { .ax = 1, .di = 6, .si = 7 };\n\
+      \    atiende(&r);\n    printf(\"%ld \", r.ax);\n    atiende(&r);\n    printf(\"%ld\\n\", r.ax);\n\
+      \    return 0;\n}"
+pistas:
+- es: El resultado se queda en `ax`, donde estaba el número de la llamada.
+  en: The result stays in `ax`, where the call number was.
+explicacion:
+  es: 6 · 7 = 42. La segunda vez, el número de la llamada es 42, que no existe. Ver [[registros-guardados]].
+  en: 6 · 7 = 42. The second time, the call number is 42, which does not exist. See [[registros-guardados]].

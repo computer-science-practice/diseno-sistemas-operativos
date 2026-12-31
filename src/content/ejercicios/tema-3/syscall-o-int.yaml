@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tabla-de-interrupciones
+- instruccion-syscall
+enunciado:
+  es: ¿Por qué un programa no puede saltar a cualquier punto del núcleo eligiendo una dirección de entrada?
+  en: Why can a program not jump to any point in the kernel by choosing an entry address?
+opciones:
+- texto:
+    es: El núcleo cambia de sitio en cada llamada que se hace
+    en: The kernel moves to a new place on every call made
+  porque:
+    es: No se mueve en marcha.
+    en: It does not move while running.
+- texto:
+    es: Solo elige un número; la dirección la ha fijado el núcleo
+    en: It only chooses a number; the kernel fixed the address
+  correcta: true
+  porque:
+    es: En la IDT o en un registro privilegiado.
+    en: In the IDT or in a privileged register.
+- texto:
+    es: Puede, pero entraría en el anillo 3 y no serviría
+    en: It can, but it would enter in ring 3 and be useless
+  porque:
+    es: 'Ni siquiera: hay un fallo de página.'
+    en: 'Not even that: there is a page fault.'
+- texto:
+    es: El compilador rechaza las direcciones del núcleo
+    en: The compiler rejects kernel addresses
+  porque:
+    es: Se puede escribir en ensamblador.
+    en: It can be written in assembly.
+pistas:
+- es: ¿Qué dice el programa y qué ha dicho antes el núcleo?
+  en: What does the program say and what did the kernel say beforehand?
+explicacion:
+  es: Ver [[tabla-de-interrupciones]].
+  en: See [[tabla-de-interrupciones]].

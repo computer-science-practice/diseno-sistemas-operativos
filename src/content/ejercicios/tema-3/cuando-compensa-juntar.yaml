@@ -1,0 +1,25 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- llamadas-sin-entrar
+- tablas-separadas
+enunciado:
+  es: Un programa escribe registros de 100 bytes. Cada `write` cuesta 0,5 µs de entrar y salir, más 0,2
+    ns por byte. ¿Cuántos µs cuesta escribir 1000 registros de uno en uno? ¿Y juntándolos de 50 en 50?
+  en: A program writes 100-byte records. Each `write` costs 0.5 µs for entering and leaving, plus 0.2
+    ns per byte. How many µs does it cost to write 1000 records one at a time? And 50 at a time?
+casillas:
+- nombre:
+    es: De uno en uno
+    en: One at a time
+  respuesta: 520
+- nombre:
+    es: De 50 en 50
+    en: 50 at a time
+  respuesta: 30
+pistas:
+- es: Los 100.000 bytes se copian igual en los dos casos.
+  en: The 100,000 bytes are copied in both cases.
+explicacion:
+  es: 'Copiar: 20 µs. Entrar: 1000 · 0,5 = 500 o 20 · 0,5 = 10. Ver [[llamadas-sin-entrar]].'
+  en: 'Copying: 20 µs. Entering: 1000 · 0.5 = 500 or 20 · 0.5 = 10. See [[llamadas-sin-entrar]].'

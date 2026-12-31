@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- registros-guardados
+enunciado:
+  es: ¿Qué hay en `pt_regs`?
+  en: What is in `pt_regs`?
+opciones:
+- texto:
+    es: Las páginas del programa
+    en: The program's pages
+  porque:
+    es: Están en la tabla de páginas.
+    en: They are in the page table.
+- texto:
+    es: Los archivos abiertos del proceso
+    en: The process's open files
+  porque:
+    es: Están en otra estructura.
+    en: They are in another structure.
+- texto:
+    es: Los registros del disco
+    en: The disk's registers
+  porque:
+    es: No tiene que ver.
+    en: It is unrelated.
+- texto:
+    es: Los registros del programa al entrar
+    en: The program's registers on entry
+  correcta: true
+  porque:
+    es: Para devolvérselos igual.
+    en: To give them back unchanged.
+pistas:
+- es: '"regs" es de registros.'
+  en: '"regs" is short for registers.'
+explicacion:
+  es: Ver [[registros-guardados]].
+  en: See [[registros-guardados]].

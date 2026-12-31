@@ -1,0 +1,33 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- instruccion-syscall
+enunciado:
+  es: Un programa pide una llamada con seis argumentos, de 11 a 16 por orden. ¿Qué hay en cada registro
+    antes de `syscall`?
+  en: A program requests a call with six arguments, 11 to 16 in order. What is in each register before
+    `syscall`?
+columnas:
+- es: Registro
+  en: Register
+- es: Valor
+  en: Value
+filas:
+- - '`rdx`'
+  - ?13
+- - '`r10`'
+  - ?14
+- - '`r8`'
+  - ?15
+- - '`rdi`'
+  - ?11
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: 'Orden: `rdi`, `rsi`, `rdx`, `r10`, `r8`, `r9`.'
+  en: 'Order: `rdi`, `rsi`, `rdx`, `r10`, `r8`, `r9`.'
+explicacion:
+  es: Ver [[instruccion-syscall]].
+  en: See [[instruccion-syscall]].

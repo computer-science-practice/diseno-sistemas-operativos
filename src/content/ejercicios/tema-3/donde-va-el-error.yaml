@@ -25,8 +25,8 @@ opciones:
     es: '`errno` es de la biblioteca de C.'
     en: '`errno` belongs to the C library.'
 - texto:
-    es: Devolviendo el número en negativo
-    en: By returning the number as a negative
+    es: Lo devuelve en negativo
+    en: It returns it as a negative
   correcta: true
   porque:
     es: Por ejemplo, `-ENOMEM`.
