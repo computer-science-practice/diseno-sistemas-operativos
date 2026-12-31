@@ -1,0 +1,45 @@
+tipo: test
+dificultad: media
+conceptos:
+- elegir-en-un-paso
+enunciado:
+  es: La cola del nivel n se acaba de vaciar. Completa la línea para que este programa escriba 7.
+  en: The queue at level n has just become empty. Complete the line so that this program writes 7.
+figura:
+  codigo:
+    es: "int main(void) {\n    unsigned mapa = 0x88;\n    int n = 3;\n    ____;\n    printf(\"%d\\n\"\
+      , __builtin_ctz(mapa));\n    return 0;\n}"
+    en: "int main(void) {\n    unsigned mapa = 0x88;\n    int n = 3;\n    ____;\n    printf(\"%d\\n\"\
+      , __builtin_ctz(mapa));\n    return 0;\n}"
+opciones:
+- texto:
+    es: '`mapa &= ~(1u << n)`'
+    en: '`mapa &= ~(1u << n)`'
+  correcta: true
+  porque:
+    es: Pone a 0 solo ese bit.
+    en: It sets only that bit to 0.
+- texto:
+    es: '`mapa |= 1u << n`'
+    en: '`mapa |= 1u << n`'
+  porque:
+    es: Lo pone a 1.
+    en: It sets it to 1.
+- texto:
+    es: '`mapa &= 1u << n`'
+    en: '`mapa &= 1u << n`'
+  porque:
+    es: Borra todos los demás.
+    en: It clears all the others.
+- texto:
+    es: '`mapa ^= n`'
+    en: '`mapa ^= n`'
+  porque:
+    es: Cambia los bits del número 3.
+    en: It flips the bits of the number 3.
+pistas:
+- es: 0x88 tiene a 1 los bits 3 y 7.
+  en: 0x88 has bits 3 and 7 set.
+explicacion:
+  es: Ver [[elegir-en-un-paso]].
+  en: See [[elegir-en-un-paso]].

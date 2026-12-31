@@ -1,0 +1,26 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- trampas-y-subida
+enunciado:
+  es: 'Ahora se cuenta el total: se baja al sumar 10 ms en la cola 1, 20 ms en la 2 y se está en la 3
+    desde entonces. Un programa usa 4 ms, se bloquea 1 ms y repite. Nadie más usa el procesador. ¿En qué
+    instante, en ms, baja a la cola 2? ¿Y a la 3?'
+  en: 'Now the total is counted: you go down on adding up 10 ms in queue 1, 20 ms in queue 2, and stay
+    in 3 from then on. A program uses 4 ms, blocks for 1 ms and repeats. No one else uses the processor.
+    At what moment, in ms, does it go down to queue 2? And to queue 3?'
+casillas:
+- nombre:
+    es: A la 2
+    en: To 2
+  respuesta: 12
+- nombre:
+    es: A la 3
+    en: To 3
+  respuesta: 37
+pistas:
+- es: Busca cuándo lleva usados 10 ms y cuándo 30.
+  en: Find when it has used 10 ms and when 30.
+explicacion:
+  es: 10 = 4 + 4 + 2, con dos esperas; 30 = 7 · 4 + 2, con siete. Ver [[trampas-y-subida]].
+  en: 10 = 4 + 4 + 2, with two waits; 30 = 7 · 4 + 2, with seven. See [[trampas-y-subida]].

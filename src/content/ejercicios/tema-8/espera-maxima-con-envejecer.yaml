@@ -1,0 +1,27 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- envejecimiento
+enunciado:
+  es: No paran de llegar procesos de prioridad 10, que usan el procesador 50 ms cada uno sin que nadie
+    los eche. Una copia espera con prioridad 40 y gana un punto cada 100 ms. A igual número, pasa el que
+    lleva más tiempo esperando. ¿Cuántos ms espera como mucho la copia? ¿Y si ganara un punto cada 20
+    ms?
+  en: Processes of priority 10 keep arriving, each using the processor for 50 ms without being preempted.
+    A backup waits with priority 40 and gains a point every 100 ms. With equal numbers, the one that has
+    waited longest goes. How many ms does the backup wait at most? And if it gained a point every 20 ms?
+casillas:
+- nombre:
+    es: Cada 100 ms
+    en: Every 100 ms
+  respuesta: 3050
+- nombre:
+    es: Cada 20 ms
+    en: Every 20 ms
+  respuesta: 650
+pistas:
+- es: Cuando llega a 10, puede haber empezado otro justo antes.
+  en: When it reaches 10, another may have started just before.
+explicacion:
+  es: '30 puntos y, como mucho, un proceso más: 30 · 100 + 50 y 30 · 20 + 50. Ver [[envejecimiento]].'
+  en: '30 points and, at most, one more process: 30 · 100 + 50 and 30 · 20 + 50. See [[envejecimiento]].'

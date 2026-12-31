@@ -1,0 +1,27 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- inversion-de-prioridad
+- herencia-de-prioridad
+enunciado:
+  es: L entra en su región crítica, que dura 6 ms. A los 2 ms llega H y pide el mutex en el acto. A los
+    3 ms llega M1 (10 ms) y a los 5, M2 (4 ms), de prioridad media. Con prioridad y expulsión, ¿cuántos
+    ms espera H el mutex sin herencia? ¿Y con herencia?
+  en: L enters its critical region, which lasts 6 ms. After 2 ms H arrives and asks for the mutex at once.
+    At 3 ms M1 arrives (10 ms) and at 5, M2 (4 ms), with medium priority. With priority and preemption,
+    how many ms does H wait for the mutex without inheritance? And with it?
+casillas:
+- nombre:
+    es: Sin herencia
+    en: Without
+  respuesta: 18
+- nombre:
+    es: Con herencia
+    en: With
+  respuesta: 4
+pistas:
+- es: Lo que le queda a L y, sin herencia, los dos medios.
+  en: What L has left and, without inheritance, both medium ones.
+explicacion:
+  es: 4 + 10 + 4 frente a 4. Ver [[herencia-de-prioridad]].
+  en: 4 + 10 + 4 against 4. See [[herencia-de-prioridad]].

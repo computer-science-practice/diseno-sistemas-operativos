@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- herencia-de-prioridad
+- inversion-de-prioridad
+enunciado:
+  es: 'Otra solución: que cada mutex tenga la prioridad del más importante que lo usa, y que quien lo
+    tome la reciba en el acto. ¿En qué se distingue de la herencia?'
+  en: 'Another solution: each mutex has the priority of the most important one that uses it, and whoever
+    takes it gets that priority at once. How does it differ from inheritance?'
+opciones:
+- texto:
+    es: Sube al que espera, y no al que lo tiene
+    en: It raises the one waiting, not the one holding it
+  porque:
+    es: Sube quien lo tiene.
+    en: The holder goes up.
+- texto:
+    es: No se vuelve nunca a la prioridad de antes
+    en: The earlier priority is never restored
+  porque:
+    es: Se vuelve al soltarlo.
+    en: It is restored on release.
+- texto:
+    es: Sube al tomarlo, aunque nadie lo espere
+    en: It goes up on taking it, even if no one is waiting
+  correcta: true
+  porque:
+    es: Hay que saber de antemano quién lo usa.
+    en: Who uses it must be known beforehand.
+- texto:
+    es: No evita que M pase por delante de L
+    en: It does not stop M from going ahead of L
+  porque:
+    es: L tiene ya la prioridad alta.
+    en: L already has the high priority.
+pistas:
+- es: Compara el momento en que cambia la prioridad.
+  en: Compare the moment when the priority changes.
+explicacion:
+  es: Se llama protocolo de techo de prioridad. En `pthread` es `PTHREAD_PRIO_PROTECT`.
+  en: It is called the priority ceiling protocol. In `pthread` it is `PTHREAD_PRIO_PROTECT`.

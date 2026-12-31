@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- inversion-de-prioridad
+enunciado:
+  es: H (alta) espera un mutex que tiene L (baja). ¿Quién alarga la espera de H sin usar el mutex?
+  en: H (high) waits for a mutex held by L (low). Who makes H's wait longer without using the mutex?
+opciones:
+- texto:
+    es: M, de prioridad media
+    en: M, with medium priority
+  correcta: true
+  porque:
+    es: No deja avanzar a L.
+    en: It keeps L from advancing.
+- texto:
+    es: Uno más bajo que L
+    en: One lower than L
+  porque:
+    es: No le quita el procesador a L.
+    en: It does not take the processor from L.
+- texto:
+    es: El propio H
+    en: H itself
+  porque:
+    es: Está bloqueado.
+    en: It is blocked.
+- texto:
+    es: Otro más alto que H
+    en: Another one higher than H
+  porque:
+    es: 'Ese es más importante: es lo normal.'
+    en: 'That one is more important: it is only right.'
+pistas:
+- es: ¿Quién puede quitarle el procesador a L?
+  en: Who can take the processor away from L?
+explicacion:
+  es: Ver [[inversion-de-prioridad]].
+  en: See [[inversion-de-prioridad]].

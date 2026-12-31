@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- prioridad-y-turnos
+enunciado:
+  es: A lleva 1 ms de un turno de 10 y lo echa uno de más prioridad. ¿Qué diferencia hay entre ponerlo
+    al final de su cola o dejarlo el primero?
+  en: A has used 1 ms of a turn of 10 and is thrown out by a higher-priority one. What is the difference
+    between putting it at the back of its queue or leaving it at the front?
+opciones:
+- texto:
+    es: Al final, pierde el sitio por algo que no ha decidido
+    en: At the back, it loses its place for something it did not decide
+  correcta: true
+  porque:
+    es: Los de su nivel pasan antes.
+    en: Those at its level go first.
+- texto:
+    es: Al final, baja de prioridad para siempre
+    en: At the back, its priority goes down for good
+  porque:
+    es: Sigue en su nivel.
+    en: It stays at its level.
+- texto:
+    es: El primero, echa al de más prioridad
+    en: At the front, it throws out the higher-priority one
+  porque:
+    es: La prioridad manda.
+    en: Priority rules.
+- texto:
+    es: 'Ninguna: la cola del nivel no tiene orden'
+    en: 'None: the level''s queue has no order'
+  porque:
+    es: Va por turnos.
+    en: It is round robin.
+pistas:
+- es: Mira quién usa el procesador cuando acabe el otro.
+  en: See who uses the processor when the other one ends.
+explicacion:
+  es: Ver [[prioridad-y-turnos]].
+  en: See [[prioridad-y-turnos]].

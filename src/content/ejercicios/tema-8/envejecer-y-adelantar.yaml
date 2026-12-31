@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- envejecimiento
+enunciado:
+  es: La copia espera con prioridad 24 y gana un punto por segundo. El que está en marcha tiene 15 y no
+    cambia. Menor número es más prioridad. ¿Cuántos segundos enteros pasan hasta que la copia es mejor?
+  en: The backup waits with priority 24 and gains a point per second. The running one has 15 and does
+    not change. A lower number is higher priority. How many whole seconds go by until the backup is better?
+casillas:
+- respuesta: 10
+pistas:
+- es: Empatar no basta.
+  en: A tie is not enough.
+explicacion:
+  es: A los 9 s empata; a los 10, tiene 14. Ver [[envejecimiento]].
+  en: At 9 s it ties; at 10, it has 14. See [[envejecimiento]].

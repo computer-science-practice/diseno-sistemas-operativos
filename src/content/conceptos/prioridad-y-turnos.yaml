@@ -1,0 +1,6 @@
+nombre: { es: "Una cola por nivel", en: "One queue per level" }
+tipo: metodo
+definicion:
+  es: "Se atiende la cola no vacía de más prioridad y, dentro, por turnos. Aquí quien es expulsado va al final de su cola y recibe luego un turno entero."
+  en: "The highest-priority non-empty queue is served and, within it, round robin. Here a preempted process goes to the back of its queue and later gets a whole turn."
+relacionados: [elegir-en-un-paso, colas-fijas]

@@ -1,0 +1,6 @@
+nombre: { es: "Subir a todos y contar el total", en: "Moving everyone up and counting the total" }
+tipo: regla
+definicion:
+  es: "Subir a todos cada cierto tiempo evita la inanición y se adapta a los cambios. Contar el total usado en cada nivel evita las trampas."
+  en: "Moving everyone up every so often avoids starvation and adapts to changes. Counting the total used at each level prevents cheating."
+relacionados: [colas-con-retroalimentacion, envejecimiento]

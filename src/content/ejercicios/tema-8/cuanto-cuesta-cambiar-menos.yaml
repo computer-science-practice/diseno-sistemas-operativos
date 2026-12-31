@@ -1,0 +1,25 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- quien-queda-arriba
+enunciado:
+  es: Un cálculo de 280 ms va por turnos de 10 ms. En otro núcleo va por colas de 10, 20, 40 y 80 ms,
+    y en la última repite. Cada turno cuesta 0,1 ms de cambio. ¿Cuántos ms se van en cambios en cada caso?
+  en: A computation of 280 ms uses turns of 10 ms. In another kernel it uses queues of 10, 20, 40 and
+    80 ms, repeating the last. Each turn costs 0.1 ms of switching. How many ms go on switches in each
+    case?
+casillas:
+- nombre:
+    es: Turnos de 10
+    en: Turns of 10
+  respuesta: 2.8
+- nombre:
+    es: Colas
+    en: Queues
+  respuesta: 0.6
+pistas:
+- es: ¿Cuántos turnos hace en cada uno?
+  en: How many turns does it take in each?
+explicacion:
+  es: '28 turnos frente a 6: 10 + 20 + 40 + 80 + 80 + 50. Ver [[quien-queda-arriba]].'
+  en: '28 turns against 6: 10 + 20 + 40 + 80 + 80 + 50. See [[quien-queda-arriba]].'

@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- envejecimiento
+enunciado:
+  es: Un proceso espera con prioridad 20 y gana un punto cada 3 s (menor número, más prioridad). ¿Cuántos
+    segundos tarda en llegar a la prioridad 5?
+  en: A process waits with priority 20 and gains a point every 3 s (lower number, higher priority). How
+    many seconds does it take to reach priority 5?
+casillas:
+- respuesta: 45
+pistas:
+- es: ¿Cuántos puntos tiene que ganar?
+  en: How many points must it gain?
+explicacion:
+  es: 15 puntos a 3 s cada uno. Ver [[envejecimiento]].
+  en: 15 points at 3 s each. See [[envejecimiento]].

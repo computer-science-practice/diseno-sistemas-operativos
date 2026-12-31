@@ -1,0 +1,25 @@
+tipo: ordenar
+dificultad: media
+conceptos:
+- elegir-en-un-paso
+- prioridad-y-turnos
+enunciado:
+  es: Llega un proceso de más prioridad que el que está en marcha. Ordena lo que hace el núcleo.
+  en: A process arrives with higher priority than the running one. Order what the kernel does.
+pasos:
+- es: Pone al que llega en la cola de su nivel
+  en: It puts the arriving one in the queue of its level
+- es: Pone a 1 el bit de ese nivel
+  en: It sets the bit of that level to 1
+- es: Busca el primer bit a 1 del mapa
+  en: It looks for the first bit set in the map
+- es: Saca al primero de esa cola
+  en: It takes the first one out of that queue
+- es: Cambia de contexto
+  en: It switches context
+pistas:
+- es: Primero se apunta; después se elige.
+  en: First it is recorded; then the choice is made.
+explicacion:
+  es: Ver [[elegir-en-un-paso]].
+  en: See [[elegir-en-un-paso]].

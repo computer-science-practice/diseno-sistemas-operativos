@@ -1,0 +1,17 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- elegir-en-un-paso
+enunciado:
+  es: Hay procesos listos en los niveles 2 y 5, y el bit 0 es el nivel 0. ¿Cuánto vale el mapa de bits,
+    en hexadecimal?
+  en: There are ready processes at levels 2 and 5, and bit 0 is level 0. What is the value of the bitmap,
+    in hexadecimal?
+base: 16
+solucion: '24'
+pistas:
+- es: Un 1 en cada uno de esos bits.
+  en: A 1 in each of those bits.
+explicacion:
+  es: 0b100100. Ver [[elegir-en-un-paso]].
+  en: 0b100100. See [[elegir-en-un-paso]].

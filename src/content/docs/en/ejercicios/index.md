@@ -21,3 +21,4 @@ number, the cells of a table or what a program shows. They are checked instantly
 
 6. [How a process is stored and the context switch](tema-6/) · [exam](tema-6/examen/)
 7. [Scheduling: measuring and first algorithms](tema-7/) · [exam](tema-7/examen/)
+8. [Priorities, time slices and multilevel queues](tema-8/) · [exam](tema-8/examen/)

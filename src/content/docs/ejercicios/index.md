@@ -21,3 +21,4 @@ número, las casillas de una tabla o lo que muestra un programa. Se corrigen al 
 
 6. [Cómo se guarda un proceso y el cambio de contexto](tema-6/) · [examen](tema-6/examen/)
 7. [Planificar: medir y primeros algoritmos](tema-7/) · [examen](tema-7/examen/)
+8. [Prioridades, turnos y colas de varios niveles](tema-8/) · [examen](tema-8/examen/)

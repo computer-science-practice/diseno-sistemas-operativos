@@ -1,0 +1,7 @@
+nombre: { es: "Colas con retroalimentación", en: "Multilevel feedback queues" }
+tipo: metodo
+definicion:
+  es: "Se empieza en la cola más alta. Quien agota su turno baja; quien se bloquea antes se queda. Abajo los turnos son más largos."
+  en: "Everyone starts in the highest queue. Whoever uses up their turn goes down; whoever blocks before that stays. Turns are longer lower down."
+alias: { es: ["MLFQ"], en: ["MLFQ"] }
+relacionados: [quien-queda-arriba, trampas-y-subida]

@@ -1,0 +1,28 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- colas-con-retroalimentacion
+enunciado:
+  es: A y B necesitan 4 y 6 unidades. ¿Qué escribe este programa?
+  en: A and B need 4 and 6 units. What does this program write?
+salida: ABAABBABBB
+figura:
+  codigo:
+    es: "int main(void) {\n    int falta[] = {4, 6}, nivel[] = {0, 0}, q[] = {1, 2, 4};\n    int turno\
+      \ = 0;\n    while (falta[0] > 0 || falta[1] > 0) {\n        int p = turno;\n        if (falta[p]\
+      \ <= 0 || (falta[!p] > 0 && nivel[!p] < nivel[p]))\n            p = !p;\n        for (int i = 0;\
+      \ i < q[nivel[p]] && falta[p] > 0; i++, falta[p]--)\n            putchar(\"AB\"[p]);\n        if\
+      \ (nivel[p] < 2)\n            nivel[p]++;\n        turno = !p;\n    }\n    putchar('\\n');\n   \
+      \ return 0;\n}"
+    en: "int main(void) {\n    int falta[] = {4, 6}, nivel[] = {0, 0}, q[] = {1, 2, 4};\n    int turno\
+      \ = 0;\n    while (falta[0] > 0 || falta[1] > 0) {\n        int p = turno;\n        if (falta[p]\
+      \ <= 0 || (falta[!p] > 0 && nivel[!p] < nivel[p]))\n            p = !p;\n        for (int i = 0;\
+      \ i < q[nivel[p]] && falta[p] > 0; i++, falta[p]--)\n            putchar(\"AB\"[p]);\n        if\
+      \ (nivel[p] < 2)\n            nivel[p]++;\n        turno = !p;\n    }\n    putchar('\\n');\n   \
+      \ return 0;\n}"
+pistas:
+- es: Va el de la cola más alta; si empatan, el otro.
+  en: The one in the highest queue goes; if tied, the other one.
+explicacion:
+  es: Turnos de 1, 2 y hasta 4. Ver [[colas-con-retroalimentacion]].
+  en: Turns of 1, 2 and up to 4. See [[colas-con-retroalimentacion]].

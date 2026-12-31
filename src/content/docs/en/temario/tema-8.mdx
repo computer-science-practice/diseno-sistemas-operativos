@@ -1,0 +1,215 @@
+---
+title: 'Topic 8. Priorities, time slices and multilevel queues'
+description: 'Sharing the processor by how important each process is, combining priorities and turns, and finding out who needs to answer soon without asking.'
+sidebar:
+  label: '8. Priorities, time slices and multilevel queues'
+  order: 8
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+At the station not everything is equally urgent. If mixing is late, the broadcast is cut; if the backup is late, nobody notices. This topic gives each process an importance and looks at the problems that brings.
+
+Throughout the topic, as inside Linux, **a lower number means higher priority**.
+
+## Priorities
+
+<Explica concepto="prioridad-fija">
+
+
+The ready process with the highest priority always goes. With preemption, if one better than the running process arrives, it takes the processor away.
+
+| Process | Arrives | Needs | Priority |
+|---|---|---|---|
+| A | 0 | 5 | 3 |
+| B | 1 | 3 | 1 |
+| C | 2 | 4 | 2 |
+| D | 3 | 2 | 1 |
+
+<Diagrama nombre="tema-8/prioridad" />
+
+D arrives at 3 with the same priority as B. **A tie is not enough to preempt**: it waits for B to end.
+
+The average waiting time is 3.5. Without preemption it would be 4.25: A would do its 5 in a row and the others would wait.
+
+
+</Explica>
+
+<Explica concepto="quien-pone-la-prioridad">
+
+
+Priority can come from two places:
+
+- **From outside**: a person or the program sets it, because the job matters. That is the case of *nice*.
+- **From inside**: the kernel works it out from what it measures, such as the estimated burst or how long it has been waiting.
+
+And it can be **static**, if it does not change, or **dynamic**, if the kernel keeps adjusting it.
+
+Shortest first is a priority from inside: the less it needs, the higher the priority.
+
+
+</Explica>
+
+<Explica concepto="envejecimiento">
+
+
+With fixed priorities, an unimportant process may never run: it is enough for better ones to keep arriving. This is [[sistemas-operativos/hambre|starvation]].
+
+The solution is **ageing**: the longer a process waits, the more its priority rises. When it uses the processor, it goes back to its own.
+
+**Example.** The backup has priority 30 and gains a point every 2 s. After 40 s it has reached 10 and overtakes those with priority 11.
+
+
+</Explica>
+
+## Priority and turns
+
+<Explica concepto="prioridad-y-turnos">
+
+
+With several processes of the same priority, the usual thing is **one queue per level**. The non-empty queue with the highest priority is served and, within it, round robin is used.
+
+**Example.** Quantum 2. A (arrives at 0, needs 3), B (0, 4) and D (3, 2) have priority 2. C (1, 3) has priority 1.
+
+<Diagrama nombre="tema-8/niveles" />
+
+At 1 C arrives and throws out A, which goes **to the back of its queue**, behind B. Here, one that is thrown out later gets a whole turn. Other kernels leave it at the front of its queue, to finish the turn it had half done.
+
+
+</Explica>
+
+<Explica concepto="elegir-en-un-paso">
+
+
+The kernel chooses thousands of times per second: it cannot go through all the queues. It keeps a **bitmap** with one bit per level, set to 1 if its queue has someone. The level to serve is that of the first bit set to 1, and the processor finds it with one instruction.
+
+```c
+unsigned mapa = 0;
+mapa |= 1u << 12;                          // there is someone at level 12
+mapa |= 1u << 3;
+mapa |= 1u << 7;
+printf("0x%x\n", mapa);
+printf("%d\n", __builtin_ctz(mapa));       // the first bit set to 1
+mapa &= ~(1u << 3);                        // queue 3 has become empty
+printf("%d\n", __builtin_ctz(mapa));
+```
+
+```text
+0x1088
+3
+7
+```
+
+It takes the same with 5 processes as with 5000. Linux does it this way with its real-time priorities, which are 100 queues and a map.
+
+
+</Explica>
+
+## Several queues
+
+<Explica concepto="colas-fijas">
+
+
+Another idea is to separate processes **by type**, each type with its queue and its way of sharing:
+
+| Queue | Who | Within the queue |
+|---|---|---|
+| 1 | Mixing and the broadcasters | By priority |
+| 2 | The programs Ana works with | Round robin with short turns |
+| 3 | Backups and conversions | First come, first served |
+
+Between queues there are two ways of sharing:
+
+- **Strict priority**: queue 2 only goes if queue 1 is empty. Queue 3 may never go.
+- **A share for each**: for example, 70%, 20% and 10%. None is left with nothing.
+
+Each process always stays in its queue. Someone has to say what type it is.
+
+
+</Explica>
+
+<Explica concepto="colas-con-retroalimentacion">
+
+
+Ideally the kernel would find out by itself. In **multilevel feedback queues** (MLFQ), processes **change queue** depending on how they behave:
+
+1. The highest non-empty queue is always served.
+2. Whoever arrives starts in the highest.
+3. Whoever **uses up their turn** goes down one queue.
+4. Whoever **blocks before that** stays in their own.
+
+Turns are longer the lower down.
+
+**Example.** Three queues: quantum 1, quantum 2 and, in the last one, until it ends. A (0, 6), B (1, 3) and C (4, 2).
+
+<Diagrama nombre="tema-8/retroalimentacion" />
+
+A does 1 and goes down; does 2 and goes down again, and ends in the last queue. All of them started as soon as they arrived, and the short ones left first, without anyone saying which they were.
+
+
+</Explica>
+
+<Explica concepto="quien-queda-arriba">
+
+
+Who stays in the high queues? Whoever uses the processor very little each time: an editor waiting for a key, a broadcaster that sends a piece and waits. They are the ones that need to answer soon.
+
+Who goes down? Whoever computes without stopping. They do not mind waiting, and lower down turns are long: they switch fewer times.
+
+**Example.** The queues have quantum 10, 20 and 40 ms. A computation of 100 ms does 10 + 20 + 40 + 30: four turns. With a fixed quantum of 10 it would have been ten.
+
+
+</Explica>
+
+<Explica concepto="trampas-y-subida">
+
+
+As it stands, it has three problems:
+
+- **Starvation**: if there are many interactive ones, those below never run.
+- **Changes of habit**: a program that computed a lot at the start stays below, even if now it only waits for keys.
+- **Cheating**: a program can block for an instant just before using up its turn, and it stays at the top using nearly all the processor.
+
+The first two are fixed by **moving everyone up** to the highest queue every so often. The third, by counting **the total** used at each level: when its share is spent, it goes down, even if it was spent in pieces.
+
+
+</Explica>
+
+## When a lock spoils the priorities
+
+<Explica concepto="inversion-de-prioridad">
+
+
+Three processes: H, with high priority; M, medium, and L, low. H and L use the same [[sistemas-operativos/mutex|mutex]].
+
+1. L takes the mutex.
+2. H arrives, throws out L and tries to take the mutex. It blocks.
+3. M arrives, which does not use the mutex. L is ready, but M has higher priority: M goes.
+
+<Diagrama nombre="tema-8/inversion" />
+
+H waits 7 because of M, which is less important and has nothing to do with the mutex. That is **priority inversion**. If more like M arrive, H may wait without limit.
+
+In 1997 it happened to the *Mars Pathfinder* probe on Mars: its computer kept restarting.
+
+
+</Explica>
+
+<Explica concepto="herencia-de-prioridad">
+
+
+The most widely used solution is **priority inheritance**: while L holds a mutex that H is waiting for, L takes on H's priority. On releasing it, it goes back to its own.
+
+<Diagrama nombre="tema-8/herencia" />
+
+Now H waits 2: exactly what L had left inside the critical region.
+
+On Linux, a `pthread` mutex inherits priority if it is created with the `PTHREAD_PRIO_INHERIT` protocol. It was also the fix for the probe: switching it on from Earth.
+
+
+</Explica>
+
+## Practice
+
+The exercises in this topic make timelines with priorities and with several queues. The question always says where a process that loses the processor goes and who goes first in a tie.

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- colas-fijas
+enunciado:
+  es: ¿En qué se distinguen las colas fijas de las que tienen retroalimentación?
+  en: How do fixed queues differ from those with feedback?
+opciones:
+- texto:
+    es: En que nadie cambia de cola
+    en: In that no one changes queue
+  correcta: true
+  porque:
+    es: Se queda en la de su tipo.
+    en: It stays in that of its type.
+- texto:
+    es: En que solo hay una cola
+    en: In that there is only one queue
+  porque:
+    es: Hay varias en las dos.
+    en: There are several in both.
+- texto:
+    es: En que no hay prioridades
+    en: In that there are no priorities
+  porque:
+    es: Las puede haber entre colas.
+    en: There can be between queues.
+- texto:
+    es: En que todas van por turnos
+    en: In that all use round robin
+  porque:
+    es: Cada una tiene su algoritmo.
+    en: Each has its own algorithm.
+pistas:
+- es: Lo dice el nombre.
+  en: The name says it.
+explicacion:
+  es: Ver [[colas-fijas]].
+  en: See [[colas-fijas]].

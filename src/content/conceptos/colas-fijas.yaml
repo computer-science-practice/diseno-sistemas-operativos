@@ -1,0 +1,6 @@
+nombre: { es: "Colas fijas por tipo", en: "Fixed queues by type" }
+tipo: regla
+definicion:
+  es: "Cada tipo de proceso tiene su cola y su algoritmo. Entre colas: prioridad estricta o una parte del tiempo para cada una."
+  en: "Each type of process has its queue and its algorithm. Between queues: strict priority or a share of the time for each."
+relacionados: [colas-con-retroalimentacion]

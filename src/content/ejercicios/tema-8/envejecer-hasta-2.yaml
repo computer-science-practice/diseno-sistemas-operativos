@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- envejecimiento
+enunciado:
+  es: Un proceso espera con prioridad 40 y gana un punto cada 2 s (menor número, más prioridad). ¿Cuántos
+    segundos tarda en llegar a la prioridad 10?
+  en: A process waits with priority 40 and gains a point every 2 s (lower number, higher priority). How
+    many seconds does it take to reach priority 10?
+casillas:
+- respuesta: 60
+pistas:
+- es: ¿Cuántos puntos tiene que ganar?
+  en: How many points must it gain?
+explicacion:
+  es: 30 puntos a 2 s cada uno. Ver [[envejecimiento]].
+  en: 30 points at 2 s each. See [[envejecimiento]].

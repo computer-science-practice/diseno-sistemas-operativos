@@ -1,0 +1,22 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- quien-queda-arriba
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 12333 5
+figura:
+  codigo:
+    es: "int main(void) {\n    int q[] = {10, 20, 40}, cola = 0, turnos = 0;\n    for (int falta = 150;\
+      \ falta > 0; turnos++) {\n        falta -= q[cola];\n        printf(\"%d\", cola + 1);\n       \
+      \ if (cola < 2)\n            cola++;\n    }\n    printf(\" %d\\n\", turnos);\n    return 0;\n}"
+    en: "int main(void) {\n    int q[] = {10, 20, 40}, cola = 0, turnos = 0;\n    for (int falta = 150;\
+      \ falta > 0; turnos++) {\n        falta -= q[cola];\n        printf(\"%d\", cola + 1);\n       \
+      \ if (cola < 2)\n            cola++;\n    }\n    printf(\" %d\\n\", turnos);\n    return 0;\n}"
+pistas:
+- es: Escribe la cola de cada turno.
+  en: It writes the queue of each turn.
+explicacion:
+  es: 10 + 20 + 40 + 40 + 40 = 150. Ver [[quien-queda-arriba]].
+  en: 10 + 20 + 40 + 40 + 40 = 150. See [[quien-queda-arriba]].

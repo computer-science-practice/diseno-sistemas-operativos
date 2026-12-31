@@ -1,0 +1,47 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- envejecimiento
+enunciado:
+  es: 'Los tres quieren el procesador siempre. En cada turno pasa el de número menor (en empate, el primero
+    por orden alfabético). Después, el que ha pasado vuelve a su prioridad y a los que han esperado se
+    les resta 1. Empiezan así: A 1, B 3, C 4. ¿Quién pasa en cada turno?'
+  en: 'All three always want the processor. In each turn, the one with the lowest number goes (in a tie,
+    the first in alphabetical order). Then the one that went returns to its own priority and 1 is subtracted
+    from those that waited. They start like this: A 1, B 3, C 4. Who goes in each turn?'
+columnas:
+- es: Turno
+  en: Turn
+- '1'
+- '2'
+- '3'
+- '4'
+- '5'
+- '6'
+- '7'
+filas:
+- - es: Pasa
+    en: Goes
+  - ?A
+  - ?A
+  - ?A
+  - ?B
+  - ?A
+  - ?C
+  - ?A
+casillas:
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+titulos: true
+pistas:
+- es: Apunta los tres números después de cada turno.
+  en: Write down the three numbers after each turn.
+explicacion:
+  es: Todos acaban pasando. Ver [[envejecimiento]].
+  en: All of them get to run in the end. See [[envejecimiento]].

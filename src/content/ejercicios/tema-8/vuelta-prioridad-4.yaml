@@ -1,0 +1,61 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- prioridad-fija
+enunciado:
+  es: 'Un procesador reparte por prioridad (un número menor va antes), con expulsión. Entre paréntesis,
+    el tiempo que pasa bloqueado; cada proceso espera a su propio dispositivo. Si empatan, va antes el
+    que lleva más tiempo listo y, después, por orden alfabético. ¿Cuál es el tiempo de vuelta de cada
+    uno?
+
+
+    | Proceso | Llega | Procesador y esperas | Prioridad |
+
+    | --- | --- | --- | --- |
+
+    | A | 0 | 4 | 4 |
+
+    | B | 1 | 1, (2), 3 | 1 |
+
+    | C | 2 | 5 | 3 |
+
+    | D | 5 | 2 | 2 |'
+  en: 'One processor shares by priority (a lower number goes first), with preemption. In brackets, the
+    time it is blocked; each process waits for its own device. In a tie, the one that has been ready longest
+    goes first and, after that, alphabetical order. What is the turnaround time of each?
+
+
+    | Process | Arrives | Processor and waits | Priority |
+
+    | --- | --- | --- | --- |
+
+    | A | 0 | 4 | 4 |
+
+    | B | 1 | 1, (2), 3 | 1 |
+
+    | C | 2 | 5 | 3 |
+
+    | D | 5 | 2 | 2 |'
+casillas:
+- nombre:
+    es: A
+    en: A
+  respuesta: 15
+- nombre:
+    es: B
+    en: B
+  respuesta: 6
+- nombre:
+    es: C
+    en: C
+  respuesta: 10
+- nombre:
+    es: D
+    en: D
+  respuesta: 4
+pistas:
+- es: Fin menos llegada.
+  en: End minus arrival.
+explicacion:
+  es: 'El procesador: A 0–1, B 1–2, C 2–4, B 4–7, D 7–9, C 9–12, A 12–15. Ver [[prioridad-fija]].'
+  en: 'The processor: A 0–1, B 1–2, C 2–4, B 4–7, D 7–9, C 9–12, A 12–15. See [[prioridad-fija]].'

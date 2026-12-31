@@ -1,0 +1,28 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- trampas-y-subida
+- colas-con-retroalimentacion
+enunciado:
+  es: Cada 200 ms se sube a todos a la cola más alta. Un proceso largo está en la última y arriba siempre
+    hay trabajo de otros. Al subir, consigue 10 ms en la primera cola y 20 en la segunda antes de quedarse
+    otra vez parado. ¿Qué porcentaje del procesador recibe? ¿Cuántos segundos tarda en hacer 3 s de trabajo?
+  en: Every 200 ms everyone is moved up to the highest queue. A long process is in the last one and there
+    is always work from others above. On moving up, it gets 10 ms in the first queue and 20 in the second
+    before getting stuck again. What percentage of the processor does it get? How many seconds does it
+    take to do 3 s of work?
+casillas:
+- nombre:
+    es: Porcentaje
+    en: Percentage
+  respuesta: 15
+- nombre:
+    es: Segundos
+    en: Seconds
+  respuesta: 20
+pistas:
+- es: Hace 30 ms de cada 200.
+  en: It does 30 ms out of every 200.
+explicacion:
+  es: 30 / 200 y 3 / 0,15. Ver [[trampas-y-subida]].
+  en: 30 / 200 and 3 / 0.15. See [[trampas-y-subida]].

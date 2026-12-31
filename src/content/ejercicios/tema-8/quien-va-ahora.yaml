@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- prioridad-fija
+enunciado:
+  es: Con expulsión y menor número, más prioridad. ¿Quién usa el procesador en cada caso?
+  en: With preemption and lower number, higher priority. Who uses the processor in each case?
+columnas:
+- es: Situación
+  en: Situation
+- es: Quién
+  en: Who
+filas:
+- - es: A (5) está en marcha y llega B (3)
+    en: A (5) is running and B (3) arrives
+  - ?B
+- - es: A (3) está en marcha y llega B (5)
+    en: A (3) is running and B (5) arrives
+  - ?A
+- - es: A (4) está en marcha y llega B (4)
+    en: A (4) is running and B (4) arrives
+  - ?A
+- - es: A (2) se bloquea y B (9) está listo
+    en: A (2) blocks and B (9) is ready
+  - ?B
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: Solo expulsa uno mejor.
+  en: Only a better one preempts.
+explicacion:
+  es: Ver [[prioridad-fija]].
+  en: See [[prioridad-fija]].

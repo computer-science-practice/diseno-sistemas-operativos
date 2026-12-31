@@ -1,0 +1,36 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- quien-pone-la-prioridad
+enunciado:
+  es: Escribe D si la prioridad sale de dentro (la calcula el núcleo) y F si viene de fuera.
+  en: 'Write D if the priority comes from inside ("dentro": the kernel works it out) and F if it comes
+    from outside ("fuera").'
+columnas:
+- es: Prioridad
+  en: Priority
+- es: Letra
+  en: Letter
+filas:
+- - es: El valor nice que pone Ana
+    en: The nice value Ana sets
+  - ?F
+- - es: La ráfaga estimada
+    en: The estimated burst
+  - ?D
+- - es: Lo que lleva esperando
+    en: How long it has been waiting
+  - ?D
+- - es: El departamento que ha pagado más
+    en: The department that paid the most
+  - ?F
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: ¿Lo puede medir el núcleo?
+  en: Can the kernel measure it?
+explicacion:
+  es: Ver [[quien-pone-la-prioridad]].
+  en: See [[quien-pone-la-prioridad]].

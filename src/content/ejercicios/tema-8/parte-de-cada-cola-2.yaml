@@ -1,0 +1,19 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- colas-fijas
+enunciado:
+  es: 'Tres colas se reparten el procesador: 50 %, 40 % y 10 %. La tercera tiene 4 procesos iguales que
+    solo calculan, y las otras gastan siempre su parte. ¿Cuántos segundos recibe cada proceso de la tercera
+    en 30 s?'
+  en: 'Three queues share the processor: 50%, 40% and 10%. The third has 4 equal processes that only compute,
+    and the others always spend their share. How many seconds does each process in the third get in 30
+    s?'
+casillas:
+- respuesta: 0.75
+pistas:
+- es: Primero la parte de la cola; después, entre los que tiene.
+  en: First the queue's share; then divide by those in it.
+explicacion:
+  es: 30 · 0,1 / 4. Ver [[colas-fijas]].
+  en: 30 · 0.1 / 4. See [[colas-fijas]].

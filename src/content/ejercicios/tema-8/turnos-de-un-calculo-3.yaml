@@ -1,0 +1,25 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- quien-queda-arriba
+- colas-con-retroalimentacion
+enunciado:
+  es: Las colas con retroalimentación tienen quantum 5, 15 y 30 ms; en la última se repite. Un cálculo
+    necesita 100 ms seguidos y nunca se bloquea. ¿Cuántos turnos usa? ¿Cuánto dura el último?
+  en: The feedback queues have quantum 5, 15 and 30 ms; in the last one it repeats. A computation needs
+    100 ms in a row and never blocks. How many turns does it use? How long is the last one?
+casillas:
+- nombre:
+    es: Turnos
+    en: Turns
+  respuesta: 5
+- nombre:
+    es: El último (ms)
+    en: The last one (ms)
+  respuesta: 20
+pistas:
+- es: Ve restando un turno de cada cola.
+  en: Subtract one turn from each queue.
+explicacion:
+  es: 5 + 15 + 30 + 30 + 20 = 100. Ver [[quien-queda-arriba]].
+  en: 5 + 15 + 30 + 30 + 20 = 100. See [[quien-queda-arriba]].

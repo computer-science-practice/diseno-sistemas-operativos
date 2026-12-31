@@ -1,0 +1,27 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- elegir-en-un-paso
+- prioridad-y-turnos
+enunciado:
+  es: Cada nivel guarda cuántos procesos tiene. ¿Qué escribe?
+  en: Each level keeps how many processes it has. What does it write?
+salida: 2 5 3 5 0x40
+figura:
+  codigo:
+    es: "int hay[8];\nunsigned mapa;\n\nvoid mete(int n) {\n    hay[n]++;\n    mapa |= 1u << n;\n}\n\n\
+      int saca(void) {\n    int n = __builtin_ctz(mapa);\n    if (--hay[n] == 0)\n        mapa &= ~(1u\
+      \ << n);\n    return n;\n}\n\nint main(void) {\n    mete(5); mete(2); mete(5);\n    printf(\"%d\
+      \ \", saca());\n    printf(\"%d \", saca());\n    mete(3); mete(6);\n    printf(\"%d \", saca());\n\
+      \    printf(\"%d \", saca());\n    printf(\"%#x\\n\", mapa);\n    return 0;\n}"
+    en: "int hay[8];\nunsigned mapa;\n\nvoid mete(int n) {\n    hay[n]++;\n    mapa |= 1u << n;\n}\n\n\
+      int saca(void) {\n    int n = __builtin_ctz(mapa);\n    if (--hay[n] == 0)\n        mapa &= ~(1u\
+      \ << n);\n    return n;\n}\n\nint main(void) {\n    mete(5); mete(2); mete(5);\n    printf(\"%d\
+      \ \", saca());\n    printf(\"%d \", saca());\n    mete(3); mete(6);\n    printf(\"%d \", saca());\n\
+      \    printf(\"%d \", saca());\n    printf(\"%#x\\n\", mapa);\n    return 0;\n}"
+pistas:
+- es: El bit se quita solo cuando la cola se vacía.
+  en: The bit is only cleared when the queue becomes empty.
+explicacion:
+  es: Al final solo queda el nivel 6. Ver [[elegir-en-un-paso]].
+  en: In the end only level 6 is left. See [[elegir-en-un-paso]].

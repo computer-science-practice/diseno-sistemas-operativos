@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- quien-pone-la-prioridad
+enunciado:
+  es: '"El más corto primero" es un caso de reparto por prioridad. ¿Con qué prioridad?'
+  en: '"Shortest first" is a case of sharing by priority. With which priority?'
+opciones:
+- texto:
+    es: 'El instante de llegada: menor número, antes'
+    en: 'The arrival time: lower number, sooner'
+  porque:
+    es: Eso es por llegada.
+    en: That is first come, first served.
+- texto:
+    es: 'El tiempo esperado: mayor número, antes'
+    en: 'The time waited: higher number, sooner'
+  porque:
+    es: Eso también es por llegada.
+    en: That is also first come, first served.
+- texto:
+    es: La misma para todos, con un quantum corto
+    en: The same for all, with a short quantum
+  porque:
+    es: Eso es por turnos.
+    en: That is round robin.
+- texto:
+    es: 'La ráfaga que se espera: menor número, antes'
+    en: 'The expected burst: lower number, sooner'
+  correcta: true
+  porque:
+    es: Es dinámica y sale de dentro.
+    en: It is dynamic and comes from inside.
+pistas:
+- es: ¿Qué número compara?
+  en: Which number does it compare?
+explicacion:
+  es: Ver [[quien-pone-la-prioridad]].
+  en: See [[quien-pone-la-prioridad]].

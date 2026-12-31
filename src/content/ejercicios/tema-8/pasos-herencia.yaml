@@ -1,0 +1,24 @@
+tipo: ordenar
+dificultad: media
+conceptos:
+- herencia-de-prioridad
+enunciado:
+  es: Hay herencia de prioridad. Ordena lo que pasa.
+  en: There is priority inheritance. Order what happens.
+pasos:
+- es: L, de prioridad baja, toma el mutex
+  en: L, with low priority, takes the mutex
+- es: H, de prioridad alta, pide el mutex y se bloquea
+  en: H, with high priority, asks for the mutex and blocks
+- es: L pasa a tener la prioridad de H
+  en: L takes on the priority of H
+- es: L acaba su región crítica y suelta el mutex
+  en: L finishes its critical region and releases the mutex
+- es: L vuelve a su prioridad, y H toma el mutex
+  en: L goes back to its priority, and H takes the mutex
+pistas:
+- es: La prioridad se presta cuando alguien espera.
+  en: Priority is lent when someone waits.
+explicacion:
+  es: Ver [[herencia-de-prioridad]].
+  en: See [[herencia-de-prioridad]].

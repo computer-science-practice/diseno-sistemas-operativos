@@ -1,0 +1,7 @@
+tipo: ciclos
+desde: 0
+filas:
+  - { nombre: H, v: '. . E B B E E' }
+  - { nombre: M, v: '. . . - - - - E E E E E' }
+  - { nombre: L, v: 'E E - E E' }
+descripcion: 'L hereda la prioridad de H y acaba con el mutex de 3 a 5; H sigue de 5 a 7, y M va de 7 a 12|L inherits the priority of H and finishes with the mutex from 3 to 5; H goes on from 5 to 7, and M runs from 7 to 12'

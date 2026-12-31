@@ -1,0 +1,39 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- trampas-y-subida
+- herencia-de-prioridad
+- envejecimiento
+enunciado:
+  es: '¿Qué arregla cada problema? E: envejecimiento. T: contar el total. H: herencia. L: turnos más largos
+    abajo.'
+  en: 'What fixes each problem? E: ageing. T: counting the total. H: inheritance. L: longer turns lower
+    down.'
+columnas:
+- es: Problema
+  en: Problem
+- es: Letra
+  en: Letter
+filas:
+- - es: Uno medio retrasa a uno alto que espera un cerrojo
+    en: A medium one delays a high one that waits for a lock
+  - ?H
+- - es: Uno se bloquea justo antes de agotar su turno
+    en: One blocks just before using up its turn
+  - ?T
+- - es: Un cálculo largo cambia demasiadas veces
+    en: A long computation switches too many times
+  - ?L
+- - es: Con prioridades fijas, uno bajo no pasa nunca
+    en: With fixed priorities, a low one never runs
+  - ?E
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: Busca primero quién sale perjudicado.
+  en: First look for who is harmed.
+explicacion:
+  es: Ver [[trampas-y-subida]].
+  en: See [[trampas-y-subida]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- quien-queda-arriba
+enunciado:
+  es: ¿Por qué son más largos los turnos de las colas bajas?
+  en: Why are the turns in the low queues longer?
+opciones:
+- texto:
+    es: Para castigarlos
+    en: To punish them
+  porque:
+    es: Un turno largo no es un castigo.
+    en: A long turn is no punishment.
+- texto:
+    es: Para cambiar menos veces
+    en: To switch fewer times
+  correcta: true
+  porque:
+    es: Allí están los que calculan sin parar.
+    en: Those that compute without stopping are there.
+- texto:
+    es: Para que acaben antes que los de arriba
+    en: So that they end before those above
+  porque:
+    es: Los de arriba van antes.
+    en: Those above go first.
+- texto:
+    es: Para que contesten pronto
+    en: So that they answer soon
+  porque:
+    es: Eso es para los de arriba.
+    en: That is for those above.
+pistas:
+- es: ¿Qué coste se ahorra?
+  en: What cost is saved?
+explicacion:
+  es: Ver [[quien-queda-arriba]].
+  en: See [[quien-queda-arriba]].

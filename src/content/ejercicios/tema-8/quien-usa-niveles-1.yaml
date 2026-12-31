@@ -1,0 +1,76 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- prioridad-y-turnos
+enunciado:
+  es: 'Un procesador reparte por prioridad con expulsión (un número menor va antes) y, a igual prioridad,
+    por turnos con quantum 2. El que echan va al final de su cola y luego recibe un turno entero. En la
+    cola, si a la vez uno deja el procesador y otro pasa a listo, se pone antes el segundo. Si dos pasan
+    a listo a la vez, por orden alfabético. Escribe quién usa el procesador en cada unidad de tiempo,
+    empezando por la 0.
+
+
+    | Proceso | Llega | Necesita | Prioridad |
+
+    | --- | --- | --- | --- |
+
+    | A | 0 | 3 | 2 |
+
+    | B | 0 | 3 | 2 |
+
+    | C | 1 | 2 | 1 |'
+  en: 'One processor shares by priority with preemption (a lower number goes first) and, with equal priority,
+    round robin with quantum 2. One that is thrown out goes to the back of its queue and later gets a
+    whole turn. In the queue, if at once one leaves the processor and another becomes ready, the latter
+    goes in first. If two become ready at once, alphabetical order. Write who uses the processor in each
+    unit of time, starting from 0.
+
+
+    | Process | Arrives | Needs | Priority |
+
+    | --- | --- | --- | --- |
+
+    | A | 0 | 3 | 2 |
+
+    | B | 0 | 3 | 2 |
+
+    | C | 1 | 2 | 1 |'
+columnas:
+- es: Tiempo
+  en: Time
+- '0'
+- '1'
+- '2'
+- '3'
+- '4'
+- '5'
+- '6'
+- '7'
+filas:
+- - es: Procesador
+    en: Processor
+  - ?A
+  - ?C
+  - ?C
+  - ?B
+  - ?B
+  - ?A
+  - ?A
+  - ?B
+casillas:
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+titulos: true
+pistas:
+- es: Apunta al lado la cola de listos.
+  en: Write the ready queue on the side.
+explicacion:
+  es: A 0–1, C 1–3, B 3–5, A 5–7, B 7–8. Ver [[prioridad-y-turnos]].
+  en: A 0–1, C 1–3, B 3–5, A 5–7, B 7–8. See [[prioridad-y-turnos]].

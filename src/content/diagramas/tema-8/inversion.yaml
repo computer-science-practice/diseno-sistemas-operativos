@@ -1,0 +1,7 @@
+tipo: ciclos
+desde: 0
+filas:
+  - { nombre: H, v: '. . E B B B B B B B E E' }
+  - { nombre: M, v: '. . . E E E E E' }
+  - { nombre: L, v: 'E E - - - - - - E E' }
+descripcion: 'L toma el mutex en 1; H llega en 2 y se bloquea en 3; M usa el procesador de 3 a 8; L acaba con el mutex de 8 a 10, y H sigue en 10|L takes the mutex at 1; H arrives at 2 and blocks at 3; M uses the processor from 3 to 8; L finishes with the mutex from 8 to 10, and H goes on at 10'

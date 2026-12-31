@@ -1,0 +1,9 @@
+nombre: { es: "Por prioridad", en: "By priority" }
+tipo: metodo
+definicion:
+  es: "Pasa el listo de más prioridad (aquí, el número menor). Con expulsión, quien llega con más prioridad se lo quita al que está en marcha; con la misma, no."
+  en: "The ready one with the highest priority goes (here, the lowest number). With preemption, one arriving with higher priority takes it from the running one; with the same priority, it does not."
+relacionados: [prioridad-y-turnos, envejecimiento]
+errores:
+  - es: "Expulsar en caso de empate."
+    en: "Preempting on a tie."

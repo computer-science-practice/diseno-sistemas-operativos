@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- elegir-en-un-paso
+enunciado:
+  es: El mapa de bits de las colas vale `0x3c0`. El bit 0 es el nivel 0, el de más prioridad. ¿Qué nivel
+    toca?
+  en: The queue bitmap is `0x3c0`. Bit 0 is level 0, the one with the highest priority. Which level is
+    next?
+casillas:
+- respuesta: 6
+pistas:
+- es: Pásalo a binario y busca el 1 de más a la derecha.
+  en: Turn it into binary and look for the rightmost 1.
+explicacion:
+  es: 0b1111000000. Ver [[elegir-en-un-paso]].
+  en: 0b1111000000. See [[elegir-en-un-paso]].

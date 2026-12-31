@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- colas-con-retroalimentacion
+- trampas-y-subida
+enunciado:
+  es: Al arrancar, el emisor calcula 2 s y luego solo manda trozos cortos. Con colas con retroalimentación
+    sin subida periódica, la emisión se corta cuando hay mucha carga. ¿Por qué?
+  en: On starting, the broadcaster computes for 2 s and then only sends short pieces. With feedback queues
+    without a periodic move up, the broadcast is cut when there is a heavy load. Why?
+opciones:
+- texto:
+    es: Bajó al empezar y nada lo vuelve a subir
+    en: It went down at the start and nothing moves it up again
+  correcta: true
+  porque:
+    es: Los de arriba van antes.
+    en: Those above go first.
+- texto:
+    es: Agota el turno con cada trozo que manda
+    en: It uses up the turn with each piece it sends
+  porque:
+    es: Los trozos son cortos.
+    en: The pieces are short.
+- texto:
+    es: Los turnos de abajo son demasiado cortos para él
+    en: The turns below are too short for it
+  porque:
+    es: Son los más largos.
+    en: They are the longest.
+- texto:
+    es: Se bloquea demasiado, y cada vez baja una cola
+    en: It blocks too much, and each time it goes down a queue
+  porque:
+    es: Bloquearse no baja.
+    en: Blocking does not take it down.
+pistas:
+- es: ¿En qué cola estaba tras los 2 s?
+  en: Which queue was it in after the 2 s?
+explicacion:
+  es: Ver [[trampas-y-subida]].
+  en: See [[trampas-y-subida]].

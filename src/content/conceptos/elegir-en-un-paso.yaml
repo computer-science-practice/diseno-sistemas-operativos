@@ -1,0 +1,6 @@
+nombre: { es: "Mapa de bits de las colas", en: "Bitmap of the queues" }
+tipo: regla
+definicion:
+  es: "Un bit por nivel, a 1 si hay alguien. El primer bit a 1 dice qué cola toca, haya los procesos que haya."
+  en: "One bit per level, set to 1 if someone is there. The first bit set tells which queue is next, however many processes there are."
+relacionados: [prioridad-y-turnos]

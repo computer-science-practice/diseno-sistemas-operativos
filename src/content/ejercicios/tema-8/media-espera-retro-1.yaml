@@ -1,0 +1,47 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- colas-con-retroalimentacion
+enunciado:
+  es: 'Un procesador reparte con colas de retroalimentación con expulsión, de quantum 2 y 4 (en la última,
+    hasta que acabe). Se empieza en la primera; quien agota su turno baja a la siguiente (en la última
+    se queda); quien se bloquea vuelve a la misma. El que echan va al final de su cola y luego recibe
+    un turno entero. En la cola, si a la vez uno deja el procesador y otro pasa a listo, se pone antes
+    el segundo. Si dos pasan a listo a la vez, por orden alfabético. ¿Cuál es la espera media? Si hace
+    falta, con dos decimales.
+
+
+    | Proceso | Llega | Necesita |
+
+    | --- | --- | --- |
+
+    | A | 0 | 6 |
+
+    | B | 1 | 2 |
+
+    | C | 2 | 4 |'
+  en: 'One processor shares with preemptive feedback queues, of quantum 2 and 4 (in the last one, until
+    it ends). Everyone starts in the first; whoever uses up a turn goes down to the next (staying in the
+    last); whoever blocks comes back to the same one. One that is thrown out goes to the back of its queue
+    and later gets a whole turn. In the queue, if at once one leaves the processor and another becomes
+    ready, the latter goes in first. If two become ready at once, alphabetical order. What is the average
+    waiting time? If needed, with two decimals.
+
+
+    | Process | Arrives | Needs |
+
+    | --- | --- | --- |
+
+    | A | 0 | 6 |
+
+    | B | 1 | 2 |
+
+    | C | 2 | 4 |'
+casillas:
+- respuesta: 3.67
+pistas:
+- es: La espera es el tiempo en listo.
+  en: Waiting is the time spent ready.
+explicacion:
+  es: 'El procesador: A 0–2, B 2–4, C 4–6, A 6–10, C 10–12. Cada uno: A 4, B 1, C 6. Ver [[colas-con-retroalimentacion]].'
+  en: 'The processor: A 0–2, B 2–4, C 4–6, A 6–10, C 10–12. Each one: A 4, B 1, C 6. See [[colas-con-retroalimentacion]].'

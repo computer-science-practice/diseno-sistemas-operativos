@@ -1,0 +1,54 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- herencia-de-prioridad
+- inversion-de-prioridad
+enunciado:
+  es: 'Un procesador, por prioridad con expulsión: H alta, M media y L baja. Hay herencia de prioridad.
+    L llega en 0 y usa 4 unidades con el mutex. H llega en 2, calcula 1 y usa 1 con el mismo mutex. M
+    llega en 3 y calcula 3 sin mutex. ¿Quién usa el procesador en cada unidad?'
+  en: 'One processor, by priority with preemption: H high, M medium and L low. There is priority inheritance.
+    L arrives at 0 and uses 4 units with the mutex. H arrives at 2, computes 1 and uses 1 with the same
+    mutex. M arrives at 3 and computes 3 without a mutex. Who uses the processor in each unit?'
+columnas:
+- es: Tiempo
+  en: Time
+- '0'
+- '1'
+- '2'
+- '3'
+- '4'
+- '5'
+- '6'
+- '7'
+- '8'
+filas:
+- - es: Procesador
+    en: Processor
+  - ?L
+  - ?L
+  - ?H
+  - ?L
+  - ?L
+  - ?H
+  - ?M
+  - ?M
+  - ?M
+casillas:
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+titulos: true
+pistas:
+- es: ¿Quién tiene el mutex cuando H lo pide?
+  en: Who holds the mutex when H asks for it?
+explicacion:
+  es: H espera el mutex 2 unidades. Ver [[herencia-de-prioridad]].
+  en: H waits 2 units for the mutex. See [[herencia-de-prioridad]].

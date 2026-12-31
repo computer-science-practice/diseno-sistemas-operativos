@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- quien-queda-arriba
+enunciado:
+  es: Las colas 1 a 3 tienen quantum 10, 20 y 40 ms. Un programa usa siempre 12 ms y se bloquea. No se
+    cuenta el total ni se sube a nadie. ¿En qué cola se queda?
+  en: Queues 1 to 3 have quantum 10, 20 and 40 ms. A program always uses 12 ms and blocks. The total is
+    not counted and no one is moved up. In which queue does it stay?
+casillas:
+- respuesta: 2
+pistas:
+- es: La primera en la que no agota el turno.
+  en: The first in which it does not use up the turn.
+explicacion:
+  es: 10 no le basta y con 20 le sobra. Ver [[quien-queda-arriba]].
+  en: 10 is not enough for it and with 20 it has some left. See [[quien-queda-arriba]].

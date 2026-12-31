@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- herencia-de-prioridad
+enunciado:
+  es: Con herencia de prioridad, ¿quién cambia de prioridad?
+  en: With priority inheritance, whose priority changes?
+opciones:
+- texto:
+    es: El que tiene el cerrojo
+    en: The one holding the lock
+  correcta: true
+  porque:
+    es: Sube hasta que lo suelta.
+    en: It goes up until releasing it.
+- texto:
+    es: El de en medio
+    en: The one in the middle
+  porque:
+    es: No interviene.
+    en: It is not involved.
+- texto:
+    es: Todos
+    en: All of them
+  porque:
+    es: Solo uno.
+    en: Only one.
+- texto:
+    es: El que lo espera
+    en: The one waiting for it
+  porque:
+    es: Ya tiene la alta.
+    en: It already has the high one.
+pistas:
+- es: ¿A quién conviene dar prisa?
+  en: Who should be hurried along?
+explicacion:
+  es: Ver [[herencia-de-prioridad]].
+  en: See [[herencia-de-prioridad]].

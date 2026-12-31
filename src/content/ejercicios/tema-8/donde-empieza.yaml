@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- colas-con-retroalimentacion
+enunciado:
+  es: En las colas con retroalimentación, ¿en cuál empieza un proceso nuevo?
+  en: In feedback queues, in which one does a new process start?
+opciones:
+- texto:
+    es: En la más baja
+    en: In the lowest
+  porque:
+    es: Tardaría mucho en empezar.
+    en: It would take long to start.
+- texto:
+    es: En la que pida
+    en: In the one it asks for
+  porque:
+    es: No se le pregunta.
+    en: It is not asked.
+- texto:
+    es: En la del medio
+    en: In the middle one
+  porque:
+    es: No es la regla.
+    en: That is not the rule.
+- texto:
+    es: En la más alta
+    en: In the highest
+  correcta: true
+  porque:
+    es: Se le supone corto hasta que se demuestre lo contrario.
+    en: It is taken to be short until proved otherwise.
+pistas:
+- es: Así todos empiezan pronto.
+  en: That way everyone starts soon.
+explicacion:
+  es: Ver [[colas-con-retroalimentacion]].
+  en: See [[colas-con-retroalimentacion]].

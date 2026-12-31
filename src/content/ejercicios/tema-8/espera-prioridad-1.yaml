@@ -1,0 +1,50 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- prioridad-fija
+enunciado:
+  es: 'Un procesador reparte por prioridad (un número menor va antes), con expulsión. Si empatan, va antes
+    el que lleva más tiempo listo y, después, por orden alfabético. ¿Cuánto espera cada uno?
+
+
+    | Proceso | Llega | Necesita | Prioridad |
+
+    | --- | --- | --- | --- |
+
+    | A | 0 | 3 | 2 |
+
+    | B | 1 | 2 | 1 |
+
+    | C | 1 | 4 | 3 |'
+  en: 'One processor shares by priority (a lower number goes first), with preemption. In a tie, the one
+    that has been ready longest goes first and, after that, alphabetical order. How long does each wait?
+
+
+    | Process | Arrives | Needs | Priority |
+
+    | --- | --- | --- | --- |
+
+    | A | 0 | 3 | 2 |
+
+    | B | 1 | 2 | 1 |
+
+    | C | 1 | 4 | 3 |'
+casillas:
+- nombre:
+    es: A
+    en: A
+  respuesta: 2
+- nombre:
+    es: B
+    en: B
+  respuesta: 0
+- nombre:
+    es: C
+    en: C
+  respuesta: 4
+pistas:
+- es: La espera es el tiempo en listo.
+  en: Waiting is the time spent ready.
+explicacion:
+  es: 'El procesador: A 0–1, B 1–3, A 3–5, C 5–9. Ver [[prioridad-fija]].'
+  en: 'The processor: A 0–1, B 1–3, A 3–5, C 5–9. See [[prioridad-fija]].'

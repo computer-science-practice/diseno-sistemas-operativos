@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- trampas-y-subida
+enunciado:
+  es: ¿Qué pasa si se sube a todos a la cola más alta cada 5 ms, con turnos de 10, 20 y 40 ms?
+  en: What happens if everyone is moved up to the highest queue every 5 ms, with turns of 10, 20 and 40
+    ms?
+opciones:
+- texto:
+    es: 'Nadie llega a bajar: es como tener una sola cola'
+    en: 'No one gets to go down: it is like having a single queue'
+  correcta: true
+  porque:
+    es: Los interactivos pierden la ventaja.
+    en: The interactive ones lose their advantage.
+- texto:
+    es: Cada cola pasa a tener un turno de 5 ms
+    en: Each queue comes to have a turn of 5 ms
+  porque:
+    es: Solo se usa la primera.
+    en: Only the first is used.
+- texto:
+    es: Los largos no pasan nunca, porque siempre bajan
+    en: The long ones never run, as they always go down
+  porque:
+    es: Pasa lo contrario.
+    en: The opposite happens.
+- texto:
+    es: Los interactivos van siempre por delante de todos
+    en: The interactive ones always go ahead of everyone
+  porque:
+    es: Comparten cola con los largos.
+    en: They share a queue with the long ones.
+pistas:
+- es: ¿Da tiempo a agotar un turno?
+  en: Is there time to use up a turn?
+explicacion:
+  es: Ver [[trampas-y-subida]].
+  en: See [[trampas-y-subida]].

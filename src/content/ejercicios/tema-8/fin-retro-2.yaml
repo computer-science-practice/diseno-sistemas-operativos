@@ -1,0 +1,57 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- colas-con-retroalimentacion
+enunciado:
+  es: 'Un procesador reparte con colas de retroalimentación con expulsión, de quantum 1 y 2 (en la última,
+    hasta que acabe). Se empieza en la primera; quien agota su turno baja a la siguiente (en la última
+    se queda); quien se bloquea vuelve a la misma. El que echan va al final de su cola y luego recibe
+    un turno entero. En la cola, si a la vez uno deja el procesador y otro pasa a listo, se pone antes
+    el segundo. Si dos pasan a listo a la vez, por orden alfabético. ¿En qué momento acaba cada uno?
+
+
+    | Proceso | Llega | Necesita |
+
+    | --- | --- | --- |
+
+    | A | 0 | 7 |
+
+    | B | 2 | 4 |
+
+    | C | 5 | 1 |'
+  en: 'One processor shares with preemptive feedback queues, of quantum 1 and 2 (in the last one, until
+    it ends). Everyone starts in the first; whoever uses up a turn goes down to the next (staying in the
+    last); whoever blocks comes back to the same one. One that is thrown out goes to the back of its queue
+    and later gets a whole turn. In the queue, if at once one leaves the processor and another becomes
+    ready, the latter goes in first. If two become ready at once, alphabetical order. At what moment does
+    each end?
+
+
+    | Process | Arrives | Needs |
+
+    | --- | --- | --- |
+
+    | A | 0 | 7 |
+
+    | B | 2 | 4 |
+
+    | C | 5 | 1 |'
+casillas:
+- nombre:
+    es: A
+    en: A
+  respuesta: 11
+- nombre:
+    es: B
+    en: B
+  respuesta: 12
+- nombre:
+    es: C
+    en: C
+  respuesta: 6
+pistas:
+- es: Haz una línea de tiempo del procesador.
+  en: Make a timeline of the processor.
+explicacion:
+  es: 'El procesador: A 0–2, B 2–3, A 3–5, C 5–6, B 6–8, A 8–11, B 11–12. Ver [[colas-con-retroalimentacion]].'
+  en: 'The processor: A 0–2, B 2–3, A 3–5, C 5–6, B 6–8, A 8–11, B 11–12. See [[colas-con-retroalimentacion]].'

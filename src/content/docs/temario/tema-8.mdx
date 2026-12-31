@@ -1,0 +1,218 @@
+---
+title: 'Tema 8. Prioridades, turnos y colas de varios niveles'
+description: 'Repartir el procesador según lo importante que es cada proceso, combinar prioridades y turnos, y descubrir quién necesita contestar pronto sin preguntárselo.'
+sidebar:
+  label: '8. Prioridades, turnos y colas de varios niveles'
+  order: 8
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+En la emisora no todo es igual de urgente. Si la mezcla se retrasa, se corta la emisión; si la copia de seguridad se retrasa, nadie se entera. Este tema da a cada proceso una importancia y mira qué problemas trae.
+
+En todo el tema, como en Linux por dentro, **un número menor es más prioridad**.
+
+## Prioridades
+
+<Explica concepto="prioridad-fija">
+
+
+Pasa siempre el proceso listo de más prioridad. Con expulsión, si llega otro mejor que el que está en marcha, se lo quita.
+
+| Proceso | Llega | Necesita | Prioridad |
+|---|---|---|---|
+| A | 0 | 5 | 3 |
+| B | 1 | 3 | 1 |
+| C | 2 | 4 | 2 |
+| D | 3 | 2 | 1 |
+
+<Diagrama nombre="tema-8/prioridad" />
+
+D llega a los 3 con la misma prioridad que B. **Empatar no basta para expulsar**: espera a que B acabe.
+
+La espera media es 3,5. Sin expulsión, sería 4,25: A haría sus 5 seguidos y los demás esperarían.
+
+
+
+</Explica>
+
+<Explica concepto="quien-pone-la-prioridad">
+
+
+La prioridad puede venir de dos sitios:
+
+- **De fuera**: la pone una persona o el programa, porque el trabajo es importante. Es el caso de *nice*.
+- **De dentro**: la calcula el núcleo con lo que mide, como la ráfaga estimada o el tiempo que lleva esperando.
+
+Y puede ser **estática**, si no cambia, o **dinámica**, si el núcleo la va ajustando.
+
+El más corto primero es una prioridad de dentro: cuanto menos necesita, más prioridad.
+
+
+</Explica>
+
+<Explica concepto="envejecimiento">
+
+
+Con prioridades fijas, un proceso poco importante puede no pasar nunca: basta con que no paren de llegar otros mejores. Es la [[sistemas-operativos/hambre|inanición]].
+
+La solución es el **envejecimiento**: cuanto más espera un proceso, más sube su prioridad. Al usar el procesador, vuelve a la suya.
+
+**Ejemplo.** La copia de seguridad tiene prioridad 30 y gana un punto cada 2 s. A los 40 s ha llegado a 10 y adelanta a los de prioridad 11.
+
+
+
+</Explica>
+
+## Prioridad y turnos
+
+<Explica concepto="prioridad-y-turnos">
+
+
+Con varios procesos de la misma prioridad, lo habitual es una **cola por nivel**. Se atiende la cola no vacía de más prioridad y, dentro de ella, por turnos.
+
+**Ejemplo.** Quantum 2. A (llega en 0, necesita 3), B (0, 4) y D (3, 2) tienen prioridad 2. C (1, 3) tiene prioridad 1.
+
+<Diagrama nombre="tema-8/niveles" />
+
+En 1 llega C y echa a A, que va **al final de su cola**, detrás de B. Aquí el que echan recibe luego un turno entero. Otros núcleos lo dejan el primero de su cola, para que acabe el turno que tenía a medias.
+
+
+</Explica>
+
+<Explica concepto="elegir-en-un-paso">
+
+
+El núcleo elige miles de veces por segundo: no puede ir mirando todas las colas. Guarda un **mapa de bits** con un bit por nivel, a 1 si su cola tiene alguien. El nivel que toca es el del primer bit a 1, y el procesador lo encuentra con una instrucción.
+
+```c
+unsigned mapa = 0;
+mapa |= 1u << 12;                          // hay alguien en el nivel 12
+mapa |= 1u << 3;
+mapa |= 1u << 7;
+printf("0x%x\n", mapa);
+printf("%d\n", __builtin_ctz(mapa));       // el primer bit a 1
+mapa &= ~(1u << 3);                        // la cola 3 se ha vaciado
+printf("%d\n", __builtin_ctz(mapa));
+```
+
+```text
+0x1088
+3
+7
+```
+
+Se tarda lo mismo con 5 procesos que con 5000. Linux lo hace así con sus prioridades de tiempo real, que son 100 colas y un mapa.
+
+
+</Explica>
+
+## Varias colas
+
+<Explica concepto="colas-fijas">
+
+
+Otra idea es separar los procesos **por tipo**, cada tipo con su cola y su forma de repartir:
+
+| Cola | Quién | Dentro de la cola |
+|---|---|---|
+| 1 | La mezcla y los emisores | Por prioridad |
+| 2 | Los programas con los que trabaja Ana | Por turnos cortos |
+| 3 | Copias y conversiones | Por llegada |
+
+Entre colas hay dos formas de repartir:
+
+- **Prioridad estricta**: la 2 solo pasa si la 1 está vacía. La 3 puede no pasar nunca.
+- **Una parte para cada una**: por ejemplo, 70 %, 20 % y 10 %. Ninguna se queda sin nada.
+
+Cada proceso se queda siempre en su cola. Alguien tiene que decir de qué tipo es.
+
+
+</Explica>
+
+<Explica concepto="colas-con-retroalimentacion">
+
+
+Lo ideal es que el núcleo lo descubra solo. En las **colas con retroalimentación** (MLFQ), los procesos **cambian de cola** según cómo se portan:
+
+1. Se atiende siempre la cola más alta que no esté vacía.
+2. Quien llega empieza en la más alta.
+3. Quien **agota su turno** baja una cola.
+4. Quien **se bloquea antes** se queda en la suya.
+
+Los turnos son más largos cuanto más abajo.
+
+**Ejemplo.** Tres colas: quantum 1, quantum 2 y, en la última, hasta acabar. A (0, 6), B (1, 3) y C (4, 2).
+
+<Diagrama nombre="tema-8/retroalimentacion" />
+
+A hace 1, baja; hace 2, baja otra vez, y acaba en la última cola. Todos han empezado nada más llegar, y los cortos han salido antes, sin que nadie dijera cuáles eran.
+
+
+</Explica>
+
+<Explica concepto="quien-queda-arriba">
+
+
+¿Quién se queda en las colas altas? Quien usa el procesador muy poco cada vez: un editor que espera una tecla, un emisor que manda un trozo y espera. Son los que necesitan contestar pronto.
+
+¿Quién baja? Quien calcula sin parar. No le importa esperar, y abajo tiene turnos largos: cambia menos veces.
+
+**Ejemplo.** Las colas tienen quantum 10, 20 y 40 ms. Un cálculo de 100 ms hace 10 + 20 + 40 + 30: cuatro turnos. Con un quantum fijo de 10 habrían sido diez.
+
+
+
+</Explica>
+
+<Explica concepto="trampas-y-subida">
+
+
+Así como está, tiene tres problemas:
+
+- **Inanición**: si hay muchos interactivos, los de abajo no pasan nunca.
+- **Cambios de costumbre**: un programa que ha calculado mucho al empezar se queda abajo, aunque ahora solo espere teclas.
+- **Trampas**: un programa puede bloquearse un instante justo antes de agotar su turno, y se queda arriba usando casi todo el procesador.
+
+Los dos primeros se arreglan **subiendo a todos** a la cola más alta cada cierto tiempo. El tercero, contando **el total** usado en cada nivel: al gastar su parte, baja, aunque la haya gastado a trozos.
+
+
+</Explica>
+
+## Cuando un cerrojo estropea las prioridades
+
+<Explica concepto="inversion-de-prioridad">
+
+
+Tres procesos: H, de prioridad alta; M, media, y L, baja. H y L usan el mismo [[sistemas-operativos/mutex|mutex]].
+
+1. L toma el mutex.
+2. Llega H, echa a L e intenta tomar el mutex. Se bloquea.
+3. Llega M, que no usa el mutex. L está listo, pero M tiene más prioridad: pasa M.
+
+<Diagrama nombre="tema-8/inversion" />
+
+H espera 7 por culpa de M, que es menos importante y no tiene nada que ver con el mutex. Eso es la **inversión de prioridad**. Si llegan más como M, H puede esperar sin límite.
+
+En 1997 le pasó a la sonda *Mars Pathfinder* en Marte: el ordenador se reiniciaba una y otra vez.
+
+
+</Explica>
+
+<Explica concepto="herencia-de-prioridad">
+
+
+La solución más usada es la **herencia de prioridad**: mientras L tiene un mutex que espera H, L pasa a tener la prioridad de H. Al soltarlo, vuelve a la suya.
+
+<Diagrama nombre="tema-8/herencia" />
+
+Ahora H espera 2: justo lo que le quedaba a L dentro de la región crítica.
+
+En Linux, un mutex de `pthread` hereda la prioridad si se crea con el protocolo `PTHREAD_PRIO_INHERIT`. Fue también el arreglo de la sonda: activarla desde la Tierra.
+
+
+</Explica>
+
+## Para practicar
+
+Los ejercicios de este tema hacen líneas de tiempo con prioridades y con varias colas. El enunciado dice siempre a dónde va quien pierde el procesador y quién va antes si hay empate.

@@ -1,0 +1,6 @@
+nombre: { es: "Inversión de prioridad", en: "Priority inversion" }
+tipo: regla
+definicion:
+  es: "Un proceso de prioridad alta espera un cerrojo que tiene uno de baja, y uno de media no deja avanzar al de baja."
+  en: "A high-priority process waits for a lock held by a low one, and a medium one keeps the low one from advancing."
+relacionados: [herencia-de-prioridad]

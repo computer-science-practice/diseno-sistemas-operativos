@@ -1,0 +1,22 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- envejecimiento
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: AAAABAAAA
+figura:
+  codigo:
+    es: "int main(void) {\n    int base[] = {1, 4}, act[] = {1, 4};\n    for (int t = 0; t < 9; t++) {\n\
+      \        int m = act[1] < act[0];\n        putchar(\"AB\"[m]);\n        act[!m]--;\n        act[m]\
+      \ = base[m];\n    }\n    putchar('\\n');\n    return 0;\n}"
+    en: "int main(void) {\n    int base[] = {1, 4}, act[] = {1, 4};\n    for (int t = 0; t < 9; t++) {\n\
+      \        int m = act[1] < act[0];\n        putchar(\"AB\"[m]);\n        act[!m]--;\n        act[m]\
+      \ = base[m];\n    }\n    putchar('\\n');\n    return 0;\n}"
+pistas:
+- es: B solo pasa si su número es menor, no igual.
+  en: B only goes if its number is lower, not equal.
+explicacion:
+  es: 'B necesita bajar de 4 a 0: espera cuatro turnos. Ver [[envejecimiento]].'
+  en: 'B has to go from 4 down to 0: it waits four turns. See [[envejecimiento]].'

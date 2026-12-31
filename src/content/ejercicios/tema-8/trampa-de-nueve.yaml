@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- trampas-y-subida
+enunciado:
+  es: El turno de la cola más alta es de 10 ms. Un programa usa 9,5 ms, se bloquea 0,5 ms y vuelve a empezar.
+    No se cuenta el total. ¿Qué porcentaje del procesador se lleva sin bajar nunca?
+  en: The turn in the highest queue is 10 ms. A program uses 9.5 ms, blocks for 0.5 ms and starts again.
+    The total is not counted. What percentage of the processor does it get without ever going down?
+casillas:
+- respuesta: 95
+pistas:
+- es: Cada 10 ms usa 9,5.
+  en: Every 10 ms it uses 9.5.
+explicacion:
+  es: 9,5 / 10. Ver [[trampas-y-subida]].
+  en: 9.5 / 10. See [[trampas-y-subida]].

@@ -1,0 +1,6 @@
+nombre: { es: "De dónde sale la prioridad", en: "Where priority comes from" }
+tipo: regla
+definicion:
+  es: "De fuera: la pone alguien. De dentro: la calcula el núcleo. Estática si no cambia; dinámica si se ajusta."
+  en: "From outside: someone sets it. From inside: the kernel works it out. Static if it does not change; dynamic if it is adjusted."
+relacionados: [prioridad-fija, envejecimiento]

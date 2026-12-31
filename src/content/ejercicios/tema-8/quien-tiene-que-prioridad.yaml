@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- herencia-de-prioridad
+enunciado:
+  es: Un número menor es más prioridad, y hay herencia. L (30) tiene el mutex 1 y espera el mutex 2, que
+    tiene K (40). H (5) espera el mutex 1. G (20) espera el mutex 2. ¿Con qué prioridad cuenta cada uno
+    ahora?
+  en: A lower number is higher priority, and there is inheritance. L (30) holds mutex 1 and waits for
+    mutex 2, held by K (40). H (5) waits for mutex 1. G (20) waits for mutex 2. What priority does each
+    one count with now?
+columnas:
+- es: Proceso
+  en: Process
+- es: Prioridad
+  en: Priority
+filas:
+- - H
+  - ?5
+- - G
+  - ?20
+- - L
+  - ?5
+- - K
+  - ?5
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: La prioridad pasa de uno a otro por la cadena.
+  en: Priority is passed along the chain.
+explicacion:
+  es: H la presta a L y L, a K. Ver [[herencia-de-prioridad]].
+  en: H lends it to L and L, to K. See [[herencia-de-prioridad]].

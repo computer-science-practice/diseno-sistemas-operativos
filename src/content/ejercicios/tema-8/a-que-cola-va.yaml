@@ -1,0 +1,36 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- quien-queda-arriba
+enunciado:
+  es: Tras un rato, escribe A si el programa estará en las colas altas y B si estará en las bajas.
+  en: After a while, write A if the program will be in the high queues and B if it will be in the low
+    ones.
+columnas:
+- es: Programa
+  en: Program
+- es: Cola
+  en: Queue
+filas:
+- - es: Un editor de texto
+    en: A text editor
+  - ?A
+- - es: Convertir 5000 canciones
+    en: Converting 5000 songs
+  - ?B
+- - es: Un emisor que manda un trozo y espera
+    en: A broadcaster that sends a piece and waits
+  - ?A
+- - es: Buscar números primos
+    en: Looking for prime numbers
+  - ?B
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: ¿Agota sus turnos?
+  en: Does it use up its turns?
+explicacion:
+  es: Ver [[quien-queda-arriba]].
+  en: See [[quien-queda-arriba]].

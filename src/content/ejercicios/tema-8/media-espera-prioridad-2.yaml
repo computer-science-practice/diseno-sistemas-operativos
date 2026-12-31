@@ -1,0 +1,45 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- prioridad-fija
+enunciado:
+  es: 'Un procesador reparte por prioridad (un número menor va antes), con expulsión. Entre paréntesis,
+    el tiempo que pasa bloqueado; cada proceso espera a su propio dispositivo. Si empatan, va antes el
+    que lleva más tiempo listo y, después, por orden alfabético. ¿Cuál es la espera media? Si hace falta,
+    con dos decimales.
+
+
+    | Proceso | Llega | Procesador y esperas | Prioridad |
+
+    | --- | --- | --- | --- |
+
+    | A | 0 | 3, (2), 3 | 2 |
+
+    | B | 1 | 5 | 3 |
+
+    | C | 2 | 2, (4), 1 | 1 |'
+  en: 'One processor shares by priority (a lower number goes first), with preemption. In brackets, the
+    time it is blocked; each process waits for its own device. In a tie, the one that has been ready longest
+    goes first and, after that, alphabetical order. What is the average waiting time? If needed, with
+    two decimals.
+
+
+    | Process | Arrives | Processor and waits | Priority |
+
+    | --- | --- | --- | --- |
+
+    | A | 0 | 3, (2), 3 | 2 |
+
+    | B | 1 | 5 | 3 |
+
+    | C | 2 | 2, (4), 1 | 1 |'
+casillas:
+- respuesta: 3.67
+pistas:
+- es: La espera es el tiempo en listo.
+  en: Waiting is the time spent ready.
+explicacion:
+  es: 'El procesador: A 0–2, C 2–4, A 4–5, B 5–7, A 7–8, C 8–9, A 9–11, B 11–14. Cada uno: A 3, B 8, C
+    0. Ver [[prioridad-fija]].'
+  en: 'The processor: A 0–2, C 2–4, A 4–5, B 5–7, A 7–8, C 8–9, A 9–11, B 11–14. Each one: A 3, B 8, C
+    0. See [[prioridad-fija]].'

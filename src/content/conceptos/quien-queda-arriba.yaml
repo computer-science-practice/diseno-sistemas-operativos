@@ -1,0 +1,6 @@
+nombre: { es: "Quién queda arriba", en: "Who stays at the top" }
+tipo: regla
+definicion:
+  es: "Arriba, los que usan poco el procesador cada vez, que son los interactivos. Abajo, los que calculan, con turnos largos y menos cambios."
+  en: "At the top, those using the processor little each time, which are the interactive ones. Below, those that compute, with long turns and fewer switches."
+relacionados: [colas-con-retroalimentacion]

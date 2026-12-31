@@ -1,0 +1,64 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- prioridad-y-turnos
+enunciado:
+  es: 'Un procesador reparte por prioridad con expulsión (un número menor va antes) y, a igual prioridad,
+    por turnos con quantum 3. El que echan va al final de su cola y luego recibe un turno entero. Entre
+    paréntesis, el tiempo que pasa bloqueado; cada proceso espera a su propio dispositivo. En la cola,
+    si a la vez uno deja el procesador y otro pasa a listo, se pone antes el segundo. Si dos pasan a listo
+    a la vez, por orden alfabético. ¿En qué momento acaba cada uno?
+
+
+    | Proceso | Llega | Procesador y esperas | Prioridad |
+
+    | --- | --- | --- | --- |
+
+    | A | 0 | 6 | 2 |
+
+    | B | 1 | 5 | 2 |
+
+    | C | 2 | 1, (3), 1 | 1 |
+
+    | D | 3 | 2 | 1 |'
+  en: 'One processor shares by priority with preemption (a lower number goes first) and, with equal priority,
+    round robin with quantum 3. One that is thrown out goes to the back of its queue and later gets a
+    whole turn. In brackets, the time it is blocked; each process waits for its own device. In the queue,
+    if at once one leaves the processor and another becomes ready, the latter goes in first. If two become
+    ready at once, alphabetical order. At what moment does each end?
+
+
+    | Process | Arrives | Processor and waits | Priority |
+
+    | --- | --- | --- | --- |
+
+    | A | 0 | 6 | 2 |
+
+    | B | 1 | 5 | 2 |
+
+    | C | 2 | 1, (3), 1 | 1 |
+
+    | D | 3 | 2 | 1 |'
+casillas:
+- nombre:
+    es: A
+    en: A
+  respuesta: 14
+- nombre:
+    es: B
+    en: B
+  respuesta: 15
+- nombre:
+    es: C
+    en: C
+  respuesta: 7
+- nombre:
+    es: D
+    en: D
+  respuesta: 5
+pistas:
+- es: Haz una línea de tiempo del procesador.
+  en: Make a timeline of the processor.
+explicacion:
+  es: 'El procesador: A 0–2, C 2–3, D 3–5, B 5–6, C 6–7, A 7–10, B 10–13, A 13–14, B 14–15. Ver [[prioridad-y-turnos]].'
+  en: 'The processor: A 0–2, C 2–3, D 3–5, B 5–6, C 6–7, A 7–10, B 10–13, A 13–14, B 14–15. See [[prioridad-y-turnos]].'

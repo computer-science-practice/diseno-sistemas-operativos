@@ -1,0 +1,7 @@
+tipo: ciclos
+desde: 0
+filas:
+  - { nombre: A, v: 'E - E E - - - - E E E' }
+  - { nombre: B, v: '. E - - - E E' }
+  - { nombre: C, v: '. . . . E - - E' }
+descripcion: 'A usa el procesador en 0, de 2 a 4 y de 8 a 11; B en 1 y de 5 a 7; C en 4 y en 7|A uses the processor at 0, from 2 to 4 and from 8 to 11; B at 1 and from 5 to 7; C at 4 and at 7'

@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- quien-queda-arriba
+enunciado:
+  es: Las colas 1 a 4 tienen quantum 4, 8, 16 y 32 ms. Un programa usa siempre 25 ms y se bloquea. No
+    se cuenta el total ni se sube a nadie. ¿En qué cola se queda?
+  en: Queues 1 to 4 have quantum 4, 8, 16 and 32 ms. A program always uses 25 ms and blocks. The total
+    is not counted and no one is moved up. In which queue does it stay?
+casillas:
+- respuesta: 4
+pistas:
+- es: La primera en la que no agota el turno.
+  en: The first in which it does not use up the turn.
+explicacion:
+  es: 16 no le basta y con 32 le sobra. Ver [[quien-queda-arriba]].
+  en: 16 is not enough for it and with 32 it has some left. See [[quien-queda-arriba]].

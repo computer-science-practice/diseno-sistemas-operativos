@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- inversion-de-prioridad
+enunciado:
+  es: L tiene un mutex que tarda 1 ms en soltar, y H lo espera. No hay herencia. ¿Cuánto puede llegar
+    a esperar H?
+  en: L holds a mutex that it takes 1 ms to release, and H is waiting for it. There is no inheritance.
+    How long may H end up waiting?
+opciones:
+- texto:
+    es: '2 ms: el de L y el del cambio'
+    en: '2 ms: L''s and that of the switch'
+  porque:
+    es: Olvida a los medios.
+    en: It forgets the medium ones.
+- texto:
+    es: Un quantum, porque después le toca a L
+    en: One quantum, because then it is L's turn
+  porque:
+    es: L tiene menos prioridad que M.
+    en: L has lower priority than M.
+- texto:
+    es: '1 ms: lo que le queda a L dentro de la región'
+    en: '1 ms: what L has left inside the region'
+  porque:
+    es: Eso, con herencia.
+    en: That is with inheritance.
+- texto:
+    es: 'No hay límite: depende de cuántos medios lleguen'
+    en: 'There is no limit: it depends on how many medium ones arrive'
+  correcta: true
+  porque:
+    es: Cada uno retrasa a L.
+    en: Each one delays L.
+pistas:
+- es: ¿Quién puede pasar por delante de L?
+  en: Who can go ahead of L?
+explicacion:
+  es: Ver [[inversion-de-prioridad]].
+  en: See [[inversion-de-prioridad]].

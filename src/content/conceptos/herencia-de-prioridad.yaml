@@ -1,0 +1,6 @@
+nombre: { es: "Herencia de prioridad", en: "Priority inheritance" }
+tipo: metodo
+definicion:
+  es: "Quien tiene el cerrojo toma la prioridad del más importante de los que lo esperan, hasta que lo suelta."
+  en: "Whoever holds the lock takes the priority of the most important one waiting for it, until releasing it."
+relacionados: [inversion-de-prioridad]

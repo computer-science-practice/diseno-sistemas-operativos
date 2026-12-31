@@ -1,0 +1,37 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- colas-con-retroalimentacion
+- trampas-y-subida
+enunciado:
+  es: Colas con retroalimentación. Escribe S si el proceso sube, B si baja y Q si se queda en su cola.
+  en: Feedback queues. Write S if the process goes up ("sube"), B if it goes down ("baja") and Q if it
+    stays in its queue ("queda").
+columnas:
+- es: Qué pasa
+  en: What happens
+- es: Letra
+  en: Letter
+filas:
+- - es: Agota su turno en la primera
+    en: It uses up its turn in the first
+  - ?B
+- - es: Se bloquea a mitad de turno
+    en: It blocks halfway through its turn
+  - ?Q
+- - es: Toca la subida periódica y estaba en la última
+    en: The periodic move up comes and it was in the last one
+  - ?S
+- - es: Agota su turno en la última
+    en: It uses up its turn in the last one
+  - ?Q
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: Debajo de la última no hay nada.
+  en: There is nothing below the last one.
+explicacion:
+  es: Ver [[colas-con-retroalimentacion]].
+  en: See [[colas-con-retroalimentacion]].

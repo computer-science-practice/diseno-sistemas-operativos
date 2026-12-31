@@ -1,0 +1,6 @@
+nombre: { es: "Envejecimiento", en: "Ageing" }
+tipo: metodo
+definicion:
+  es: "La prioridad de quien espera va subiendo. Evita que un proceso poco importante no pase nunca."
+  en: "The priority of whoever waits goes up. It prevents an unimportant process from never running."
+relacionados: [prioridad-fija, trampas-y-subida]

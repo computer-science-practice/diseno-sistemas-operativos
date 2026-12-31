@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- colas-fijas
+enunciado:
+  es: La mezcla no puede esperar nunca, pero la copia de seguridad tiene que acabar algún día. ¿Qué reparto
+    entre colas conviene?
+  en: Mixing can never wait, but the backup has to finish some day. Which way of sharing between queues
+    is best?
+opciones:
+- texto:
+    es: Prioridad estricta entre todas, con la copia al final
+    en: Strict priority among all, with the backup last
+  porque:
+    es: La copia puede no pasar nunca.
+    en: The backup may never run.
+- texto:
+    es: La misma parte para cada cola, sin prioridades
+    en: The same share for each queue, with no priorities
+  porque:
+    es: La mezcla podría esperar.
+    en: Mixing could wait.
+- texto:
+    es: Prioridad estricta para la mezcla y una parte fija entre las demás
+    en: Strict priority for mixing and a fixed share among the rest
+  correcta: true
+  porque:
+    es: Funciona si la mezcla no llena el procesador.
+    en: It works if mixing does not fill the processor.
+- texto:
+    es: Una sola cola por orden de llegada
+    en: A single queue, first come, first served
+  porque:
+    es: La mezcla esperaría a todos.
+    en: Mixing would wait for everyone.
+pistas:
+- es: Se pueden combinar las dos formas.
+  en: The two ways can be combined.
+explicacion:
+  es: Ver [[colas-fijas]].
+  en: See [[colas-fijas]].

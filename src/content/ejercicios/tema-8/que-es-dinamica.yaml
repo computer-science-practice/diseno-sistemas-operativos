@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- quien-pone-la-prioridad
+enunciado:
+  es: ¿Cuándo es dinámica una prioridad?
+  en: When is a priority dynamic?
+opciones:
+- texto:
+    es: Cuando es un número bajo
+    en: When it is a low number
+  porque:
+    es: Eso es ser más importante.
+    en: That means being more important.
+- texto:
+    es: Cuando hay expulsión
+    en: When there is preemption
+  porque:
+    es: Son cosas distintas.
+    en: They are different things.
+- texto:
+    es: Cuando la pone el usuario
+    en: When the user sets it
+  porque:
+    es: Eso es que viene de fuera.
+    en: That means it comes from outside.
+- texto:
+    es: Cuando el núcleo la va cambiando
+    en: When the kernel keeps changing it
+  correcta: true
+  porque:
+    es: Por ejemplo, con el envejecimiento.
+    en: For instance, with ageing.
+pistas:
+- es: Lo contrario de estática.
+  en: The opposite of static.
+explicacion:
+  es: Ver [[quien-pone-la-prioridad]].
+  en: See [[quien-pone-la-prioridad]].

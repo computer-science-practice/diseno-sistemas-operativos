@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- elegir-en-un-paso
+enunciado:
+  es: ¿Para qué sirve el mapa de bits de las colas?
+  en: What is the queue bitmap for?
+opciones:
+- texto:
+    es: Para ver rápido qué cola toca
+    en: To see quickly which queue is next
+  correcta: true
+  porque:
+    es: Basta con el primer bit a 1.
+    en: The first bit set is enough.
+- texto:
+    es: Para subir la prioridad
+    en: To raise the priority
+  porque:
+    es: No cambia ninguna.
+    en: It changes none.
+- texto:
+    es: Para guardar el turno
+    en: To store the turn
+  porque:
+    es: Eso va en cada proceso.
+    en: That goes in each process.
+- texto:
+    es: Para contar todos los procesos
+    en: To count all the processes
+  porque:
+    es: Solo dice si hay alguno.
+    en: It only says whether there is any.
+pistas:
+- es: Un bit por nivel.
+  en: One bit per level.
+explicacion:
+  es: Ver [[elegir-en-un-paso]].
+  en: See [[elegir-en-un-paso]].

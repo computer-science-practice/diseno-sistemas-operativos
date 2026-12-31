@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- prioridad-fija
+enunciado:
+  es: Con expulsión, llega un proceso con la misma prioridad que el que está en marcha. ¿Qué pasa?
+  en: With preemption, a process arrives with the same priority as the running one. What happens?
+opciones:
+- texto:
+    es: Van a medias
+    en: They go halves
+  porque:
+    es: Hay un solo procesador.
+    en: There is only one processor.
+- texto:
+    es: Acaban los dos
+    en: Both end
+  porque:
+    es: Nada los para.
+    en: Nothing stops them.
+- texto:
+    es: Sigue el de ahora
+    en: The current one goes on
+  correcta: true
+  porque:
+    es: Solo expulsa uno mejor.
+    en: Only a better one preempts.
+- texto:
+    es: Pasa el que llega
+    en: The arriving one goes
+  porque:
+    es: Tendría que ser mejor.
+    en: It would have to be better.
+pistas:
+- es: ¿Es mejor o igual?
+  en: Is it better or equal?
+explicacion:
+  es: Ver [[prioridad-fija]].
+  en: See [[prioridad-fija]].

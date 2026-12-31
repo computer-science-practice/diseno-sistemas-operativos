@@ -1,0 +1,51 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- prioridad-y-turnos
+enunciado:
+  es: 'Un procesador reparte por prioridad con expulsión (un número menor va antes) y, a igual prioridad,
+    por turnos con quantum 2. El que echan va al final de su cola y luego recibe un turno entero. En la
+    cola, si a la vez uno deja el procesador y otro pasa a listo, se pone antes el segundo. Si dos pasan
+    a listo a la vez, por orden alfabético. ¿Cuál es el tiempo medio de vuelta? Si hace falta, con dos
+    decimales.
+
+
+    | Proceso | Llega | Necesita | Prioridad |
+
+    | --- | --- | --- | --- |
+
+    | A | 0 | 4 | 2 |
+
+    | B | 0 | 4 | 2 |
+
+    | C | 1 | 2 | 1 |
+
+    | D | 2 | 2 | 1 |'
+  en: 'One processor shares by priority with preemption (a lower number goes first) and, with equal priority,
+    round robin with quantum 2. One that is thrown out goes to the back of its queue and later gets a
+    whole turn. In the queue, if at once one leaves the processor and another becomes ready, the latter
+    goes in first. If two become ready at once, alphabetical order. What is the average turnaround time?
+    If needed, with two decimals.
+
+
+    | Process | Arrives | Needs | Priority |
+
+    | --- | --- | --- | --- |
+
+    | A | 0 | 4 | 2 |
+
+    | B | 0 | 4 | 2 |
+
+    | C | 1 | 2 | 1 |
+
+    | D | 2 | 2 | 1 |'
+casillas:
+- respuesta: 7
+pistas:
+- es: Fin menos llegada.
+  en: End minus arrival.
+explicacion:
+  es: 'El procesador: A 0–1, C 1–3, D 3–5, B 5–7, A 7–9, B 9–11, A 11–12. Cada uno: A 12, B 11, C 2, D
+    3. Ver [[prioridad-y-turnos]].'
+  en: 'The processor: A 0–1, C 1–3, D 3–5, B 5–7, A 7–9, B 9–11, A 11–12. Each one: A 12, B 11, C 2, D
+    3. See [[prioridad-y-turnos]].'
