@@ -1,0 +1,7 @@
+nombre: { es: "Cuándo se ejecuta el núcleo", en: "When the kernel runs" }
+tipo: definicion
+definicion:
+  es: "En nombre de un proceso (llamada o excepción), por una interrupción o en un hilo del núcleo. En una interrupción no se puede esperar."
+  en: "On behalf of a process (call or exception), because of an interrupt or in a kernel thread. In an interrupt it cannot wait."
+alias: { es: ["hilo del núcleo"], en: ["kernel thread"] }
+relacionados: [reglas-del-codigo-del-nucleo]

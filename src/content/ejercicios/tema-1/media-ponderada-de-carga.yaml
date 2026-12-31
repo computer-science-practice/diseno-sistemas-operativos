@@ -1,0 +1,19 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- sin-decimales
+enunciado:
+  es: 'Linux recalcula la carga así, con factor 2048: nueva = (vieja · 1884 + tareas · 164) / 2048, donde
+    "vieja" y "tareas" ya están en coma fija y se queda la parte entera. La vieja es 2048 (carga 1) y
+    hay 3 tareas. ¿Qué entero se guarda?'
+  en: 'Linux recalculates the load like this, with factor 2048: new = (old · 1884 + tasks · 164) / 2048,
+    where "old" and "tasks" are already in fixed point and the integer part is kept. The old one is 2048
+    (load 1) and there are 3 tasks. Which integer is stored?'
+casillas:
+- respuesta: 2376
+pistas:
+- es: 3 tareas son 6144 en coma fija.
+  en: 3 tasks are 6144 in fixed point.
+explicacion:
+  es: 1884 + 3 · 164 = 2376, una carga de 1,16. Ver [[sin-decimales]].
+  en: 1884 + 3 · 164 = 2376, a load of 1.16. See [[sin-decimales]].

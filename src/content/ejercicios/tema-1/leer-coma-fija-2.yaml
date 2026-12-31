@@ -1,0 +1,23 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- sin-decimales
+enunciado:
+  es: Un campo en coma fija, con factor 2048, contiene 8704. ¿Qué parte entera tiene y cuántas centésimas?
+  en: A fixed-point field, with factor 2048, contains 8704. What is its integer part and how many hundredths
+    does it have?
+casillas:
+- nombre:
+    es: Parte entera
+    en: Integer part
+  respuesta: 4
+- nombre:
+    es: Centésimas
+    en: Hundredths
+  respuesta: 25
+pistas:
+- es: Cociente y resto. El resto, por 100 y entre el factor.
+  en: Quotient and remainder. The remainder, times 100 and divided by the factor.
+explicacion:
+  es: 8704 = 4 · 2048 + 512, y 512 · 100 / 2048 = 25. Ver [[sin-decimales]].
+  en: 8704 = 4 · 2048 + 512, and 512 · 100 / 2048 = 25. See [[sin-decimales]].

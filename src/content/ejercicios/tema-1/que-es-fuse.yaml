@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- piezas-fuera-del-nucleo
+enunciado:
+  es: ¿Qué permite FUSE en Linux?
+  en: What does FUSE allow on Linux?
+opciones:
+- texto:
+    es: Unir varios discos en uno solo
+    en: Joining several disks into one
+  porque:
+    es: No es para eso.
+    en: It is not for that.
+- texto:
+    es: Hacer un sistema de archivos en un proceso normal
+    en: Making a file system in a normal process
+  correcta: true
+  porque:
+    es: El núcleo le pasa las peticiones.
+    en: The kernel passes it the requests.
+- texto:
+    es: Cargar un sistema de archivos como módulo
+    en: Loading a file system as a module
+  porque:
+    es: Un módulo está dentro del núcleo.
+    en: A module is inside the kernel.
+- texto:
+    es: Leer archivos sin entrar en el núcleo
+    en: Reading files without entering the kernel
+  porque:
+    es: El programa llama a `read` como siempre.
+    en: The program calls `read` as usual.
+pistas:
+- es: Saca una pieza del núcleo.
+  en: It takes a part out of the kernel.
+explicacion:
+  es: Ver [[piezas-fuera-del-nucleo]].
+  en: See [[piezas-fuera-del-nucleo]].

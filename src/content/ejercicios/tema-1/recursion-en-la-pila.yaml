@@ -1,0 +1,36 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- reglas-del-codigo-del-nucleo
+enunciado:
+  es: La pila de una tarea en el núcleo tiene 16 KiB, y ya hay 4 KiB ocupados. Escribe 1 si cabe y 0 si
+    no.
+  en: A task's kernel stack has 16 KiB, and 4 KiB are already taken. Write 1 if it fits and 0 if not.
+columnas:
+- es: Qué se añade
+  en: What is added
+- es: ¿Cabe?
+  en: Does it fit?
+filas:
+- - es: Un vector local de 8.192 bytes
+    en: A local array of 8,192 bytes
+  - ?1
+- - es: Un vector local de 4.000 `int`
+    en: A local array of 4,000 `int`
+  - ?0
+- - es: 50 llamadas de 200 bytes cada una
+    en: 50 calls of 200 bytes each
+  - ?1
+- - es: 100 llamadas de 128 bytes cada una
+    en: 100 calls of 128 bytes each
+  - ?0
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: Quedan 12.288 bytes. Un `int` son 4.
+  en: 12,288 bytes are left. An `int` is 4.
+explicacion:
+  es: Ver [[reglas-del-codigo-del-nucleo]].
+  en: See [[reglas-del-codigo-del-nucleo]].

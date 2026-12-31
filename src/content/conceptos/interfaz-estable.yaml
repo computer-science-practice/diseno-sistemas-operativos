@@ -1,0 +1,6 @@
+nombre: { es: "Qué cambia y qué no", en: "What changes and what does not" }
+tipo: regla
+definicion:
+  es: "Las llamadas al sistema no cambian. Las funciones internas, sí: un módulo vale para su versión."
+  en: "System calls do not change. Internal functions do: a module is valid for its version."
+relacionados: [versiones-de-linux, modulos-y-dependencias]

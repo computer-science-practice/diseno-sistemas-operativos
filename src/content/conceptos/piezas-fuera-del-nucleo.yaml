@@ -1,0 +1,6 @@
+nombre: { es: "FUSE", en: "FUSE" }
+tipo: definicion
+definicion:
+  es: "En Linux, un sistema de archivos que es un proceso normal, fuera del núcleo."
+  en: "On Linux, a file system that is a normal process, outside the kernel."
+relacionados: [coste-de-un-micronucleo]

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- reglas-del-codigo-del-nucleo
+enunciado:
+  es: ¿Por qué un módulo no puede llamar a `printf`?
+  en: Why can a module not call `printf`?
+opciones:
+- texto:
+    es: Los módulos no están en C
+    en: Modules are not in C
+  porque:
+    es: Sí lo están.
+    en: They are.
+- texto:
+    es: En el núcleo no hay biblioteca de C
+    en: There is no C library in the kernel
+  correcta: true
+  porque:
+    es: Se usa `printk`.
+    en: '`printk` is used.'
+- texto:
+    es: El núcleo no puede escribir texto
+    en: The kernel cannot write text
+  porque:
+    es: Sí puede, con `printk`.
+    en: It can, with `printk`.
+- texto:
+    es: '`printf` solo vale para hilos'
+    en: '`printf` only works for threads'
+  porque:
+    es: Vale en cualquier programa.
+    en: It works in any program.
+pistas:
+- es: ¿Dónde está el código de `printf`?
+  en: Where is the code of `printf`?
+explicacion:
+  es: Ver [[reglas-del-codigo-del-nucleo]].
+  en: See [[reglas-del-codigo-del-nucleo]].

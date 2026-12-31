@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- piezas-fuera-del-nucleo
+enunciado:
+  es: Leer un archivo que no está en la memoria pasa por un sistema de archivos en FUSE. Frente a uno
+    del núcleo, ¿qué se añade como mínimo?
+  en: Reading a file that is not in memory goes through a FUSE file system. Compared with one in the kernel,
+    what is added at least?
+opciones:
+- texto:
+    es: 'Dos cambios de proceso: al de FUSE y de vuelta'
+    en: 'Two process switches: to the FUSE one and back'
+  correcta: true
+  porque:
+    es: Como en un micronúcleo.
+    en: As in a microkernel.
+- texto:
+    es: Un cambio de proceso, porque no hay que volver
+    en: One process switch, because there is no coming back
+  porque:
+    es: El programa tiene que recibir los datos.
+    en: The program has to receive the data.
+- texto:
+    es: Una copia del archivo entero en el disco
+    en: A copy of the whole file on disk
+  porque:
+    es: No hace falta.
+    en: There is no need.
+- texto:
+    es: 'Nada: el camino es exactamente el mismo'
+    en: 'Nothing: the path is exactly the same'
+  porque:
+    es: Hay otro proceso en medio.
+    en: There is another process in between.
+pistas:
+- es: Cuenta la ida y la vuelta.
+  en: Count there and back.
+explicacion:
+  es: Ver [[piezas-fuera-del-nucleo]].
+  en: See [[piezas-fuera-del-nucleo]].

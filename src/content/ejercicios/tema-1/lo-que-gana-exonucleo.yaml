@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- exonucleo-y-uninucleo
+enunciado:
+  es: ¿Qué gana un programa con un exonúcleo?
+  en: What does a program gain with an exokernel?
+opciones:
+- texto:
+    es: Puede elegir cómo organiza sus archivos y su memoria
+    en: It can choose how it organises its files and memory
+  correcta: true
+  porque:
+    es: Lo pone su propia biblioteca.
+    en: Its own library provides it.
+- texto:
+    es: Puede usar el hardware de otro sin permiso
+    en: It can use someone else's hardware without permission
+  porque:
+    es: El reparto sigue siendo seguro.
+    en: The sharing is still safe.
+- texto:
+    es: Recibe todos los servicios ya hechos
+    en: It gets every service ready-made
+  porque:
+    es: Eso es un monolítico.
+    en: That is a monolithic kernel.
+- texto:
+    es: No necesita ningún núcleo para funcionar
+    en: It needs no kernel at all to run
+  porque:
+    es: Hay uno, muy pequeño.
+    en: There is one, very small.
+pistas:
+- es: El núcleo solo reparte.
+  en: The kernel only shares out.
+explicacion:
+  es: Ver [[exonucleo-y-uninucleo]].
+  en: See [[exonucleo-y-uninucleo]].

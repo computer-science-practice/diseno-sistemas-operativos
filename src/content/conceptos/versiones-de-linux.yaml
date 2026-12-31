@@ -1,0 +1,7 @@
+nombre: { es: "Versiones de Linux", en: "Linux versions" }
+tipo: definicion
+definicion:
+  es: "Serie (6.12) y número de correcciones. Las de larga duración reciben arreglos durante años."
+  en: "Series (6.12) and number of fixes. Long-term ones receive fixes for years."
+alias: { es: ["LTS"], en: ["LTS"] }
+relacionados: [interfaz-estable]

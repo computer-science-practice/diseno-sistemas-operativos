@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- coste-de-un-micronucleo
+enunciado:
+  es: Entrar y salir del núcleo cuesta 0,25 µs, y cada mensaje, 1,5 µs en total. Se hacen 1000 peticiones
+    que en un micronúcleo atraviesan 2 servidores. ¿Cuántos µs se van en cada diseño?
+  en: Entering and leaving the kernel costs 0.25 µs, and each message, 1.5 µs in total. 1000 requests
+    are made, which in a microkernel go through 2 servers. How many µs does each design spend?
+casillas:
+- nombre:
+    es: Monolítico
+    en: Monolithic
+  respuesta: 250
+- nombre:
+    es: Micronúcleo
+    en: Microkernel
+  respuesta: 6000
+pistas:
+- es: En el monolítico se entra una vez por petición.
+  en: In the monolithic one you enter once per request.
+explicacion:
+  es: 1000 · 0,25 y 1000 · 4 · 1,5. Ver [[coste-de-un-micronucleo]].
+  en: 1000 · 0.25 and 1000 · 4 · 1.5. See [[coste-de-un-micronucleo]].

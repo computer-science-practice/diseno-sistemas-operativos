@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- interfaz-estable
+enunciado:
+  es: Un programa compilado en 2009 falla en 6.12 porque una llamada al sistema devuelve algo distinto.
+    ¿Qué harán quienes mantienen Linux?
+  en: A program compiled in 2009 fails on 6.12 because a system call returns something different. What
+    will the Linux maintainers do?
+opciones:
+- texto:
+    es: 'Nada: es demasiado viejo'
+    en: 'Nothing: it is too old'
+  porque:
+    es: La edad no importa.
+    en: Age does not matter.
+- texto:
+    es: Cambiar la biblioteca de C
+    en: Change the C library
+  porque:
+    es: El fallo está en la llamada.
+    en: The fault is in the call.
+- texto:
+    es: Pedir que se compile otra vez
+    en: Ask for it to be compiled again
+  porque:
+    es: Tiene que funcionar tal cual.
+    en: It has to work as it is.
+- texto:
+    es: 'Arreglar el núcleo: es un fallo suyo'
+    en: 'Fix the kernel: it is its fault'
+  correcta: true
+  porque:
+    es: No se rompe a los programas.
+    en: Programs are not broken.
+pistas:
+- es: ¿Qué parte ha prometido no cambiar?
+  en: Which part promised not to change?
+explicacion:
+  es: Ver [[interfaz-estable]].
+  en: See [[interfaz-estable]].

@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- coste-de-un-micronucleo
+enunciado:
+  es: Una petición no puede gastar más de 15 µs en mensajes, y cada mensaje cuesta 1,8 µs. ¿Cuántos servidores
+    puede atravesar como mucho?
+  en: A request cannot spend more than 15 µs on messages, and each message costs 1.8 µs. How many servers
+    can it go through at most?
+casillas:
+- respuesta: 4
+pistas:
+- es: Cada servidor son dos mensajes.
+  en: Each server is two messages.
+explicacion:
+  es: '15 / 3,6 = 4,17: caben 4. Ver [[coste-de-un-micronucleo]].'
+  en: '15 / 3.6 = 4.17: 4 fit. See [[coste-de-un-micronucleo]].'

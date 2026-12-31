@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- versiones-de-linux
+enunciado:
+  es: ¿Qué tiene de especial una serie de larga duración (LTS)?
+  en: What is special about a long-term (LTS) series?
+opciones:
+- texto:
+    es: Recibe arreglos durante años
+    en: It receives fixes for years
+  correcta: true
+  porque:
+    es: Las demás, solo unos meses.
+    en: The others, only a few months.
+- texto:
+    es: Tiene más funciones que las otras
+    en: It has more features than the others
+  porque:
+    es: No es eso lo que cambia.
+    en: That is not what changes.
+- texto:
+    es: No se puede modificar
+    en: It cannot be modified
+  porque:
+    es: El código es libre.
+    en: The code is free.
+- texto:
+    es: Solo sirve para servidores
+    en: It is only for servers
+  porque:
+    es: Vale para cualquiera.
+    en: Anyone can use it.
+pistas:
+- es: ¿Qué necesita un servidor que no quiere cambiar de versión?
+  en: What does a server that does not want to change version need?
+explicacion:
+  es: Ver [[versiones-de-linux]].
+  en: See [[versiones-de-linux]].

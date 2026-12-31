@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- coste-de-un-micronucleo
+enunciado:
+  es: En un micronúcleo, una petición ha necesitado 10 mensajes, sin contar errores. ¿Cuántos servidores
+    tiene la cadena?
+  en: In a microkernel, a request needed 10 messages, not counting errors. How many servers are there
+    in the chain?
+casillas:
+- respuesta: 5
+pistas:
+- es: Dos por servidor.
+  en: Two per server.
+explicacion:
+  es: 10 / 2 = 5. Ver [[coste-de-un-micronucleo]].
+  en: 10 / 2 = 5. See [[coste-de-un-micronucleo]].

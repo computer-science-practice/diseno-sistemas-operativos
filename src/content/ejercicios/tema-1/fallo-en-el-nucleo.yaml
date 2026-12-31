@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- reglas-del-codigo-del-nucleo
+enunciado:
+  es: ¿Qué puede pasar si un driver de Linux usa un puntero malo?
+  en: What can happen if a Linux driver uses a bad pointer?
+opciones:
+- texto:
+    es: Que se pare el ordenador entero
+    en: The whole computer stops
+  correcta: true
+  porque:
+    es: El driver es parte del núcleo.
+    en: The driver is part of the kernel.
+- texto:
+    es: Que se apague ese dispositivo
+    en: That device switches off
+  porque:
+    es: Nadie lo vigila desde fuera.
+    en: Nobody watches it from outside.
+- texto:
+    es: Que acabe solo el proceso del driver
+    en: Only the driver's process ends
+  porque:
+    es: No es un proceso aparte.
+    en: It is not a separate process.
+- texto:
+    es: 'Nada: el compilador lo impide'
+    en: 'Nothing: the compiler prevents it'
+  porque:
+    es: No puede saberlo.
+    en: It cannot know.
+pistas:
+- es: ¿Dónde se ejecuta un driver en un núcleo monolítico?
+  en: Where does a driver run in a monolithic kernel?
+explicacion:
+  es: Ver [[reglas-del-codigo-del-nucleo]].
+  en: See [[reglas-del-codigo-del-nucleo]].

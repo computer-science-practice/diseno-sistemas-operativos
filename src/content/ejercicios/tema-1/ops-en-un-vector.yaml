@@ -1,0 +1,24 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- tabla-de-operaciones
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '13'
+figura:
+  codigo:
+    es: "int suma(int n) { return n + 2; }\nint dobla(int n) { return n * 2; }\nint resta(int n) { return\
+      \ n - 1; }\n\nint main(void) {\n    int (*t[3])(int) = { suma, dobla, resta };\n    int n = 5;\n\
+      \    for (int i = 0; i < 3; i++)\n        n = t[i](n);\n    printf(\"%d\\n\", n);\n    return 0;\n\
+      }"
+    en: "int suma(int n) { return n + 2; }\nint dobla(int n) { return n * 2; }\nint resta(int n) { return\
+      \ n - 1; }\n\nint main(void) {\n    int (*t[3])(int) = { suma, dobla, resta };\n    int n = 5;\n\
+      \    for (int i = 0; i < 3; i++)\n        n = t[i](n);\n    printf(\"%d\\n\", n);\n    return 0;\n\
+      }"
+pistas:
+- es: Se aplican por orden, y cada una usa el resultado anterior.
+  en: They are applied in order, each using the previous result.
+explicacion:
+  es: 5 + 2 = 7, 7 · 2 = 14, 14 − 1 = 13. Ver [[tabla-de-operaciones]].
+  en: 5 + 2 = 7, 7 · 2 = 14, 14 − 1 = 13. See [[tabla-de-operaciones]].

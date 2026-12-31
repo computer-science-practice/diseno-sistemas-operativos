@@ -1,0 +1,37 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- nucleo-por-capas
+enunciado:
+  es: 'Un núcleo tiene estas capas, de arriba abajo: 4 archivos, 3 memoria, 2 disco, 1 procesador. Escribe
+    1 si la llamada respeta las capas y 0 si no.'
+  en: 'A kernel has these layers, from top to bottom: 4 files, 3 memory, 2 disk, 1 processor. Write 1
+    if the call respects the layers and 0 if not.'
+columnas:
+- es: Llamada
+  en: Call
+- es: ¿Vale?
+  en: Allowed?
+filas:
+- - es: Archivos llama a disco
+    en: Files calls disk
+  - ?1
+- - es: Memoria llama a disco, para echar una página
+    en: Memory calls disk, to throw out a page
+  - ?1
+- - es: Disco pide memoria para un bloque
+    en: Disk asks memory for space for a block
+  - ?0
+- - es: Procesador llama a archivos, para apuntar algo
+    en: Processor calls files, to log something
+  - ?0
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: Cada capa solo usa las de abajo.
+  en: Each layer only uses those below.
+explicacion:
+  es: Ver [[nucleo-por-capas]].
+  en: See [[nucleo-por-capas]].

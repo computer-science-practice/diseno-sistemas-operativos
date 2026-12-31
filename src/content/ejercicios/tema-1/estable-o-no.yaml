@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- interfaz-estable
+enunciado:
+  es: Escribe 1 si se puede contar con que siga igual en la próxima versión de Linux y 0 si no.
+  en: Write 1 if you can rely on it staying the same in the next Linux version and 0 if not.
+columnas:
+- es: Qué
+  en: What
+- es: ¿Sigue igual?
+  en: Same?
+filas:
+- - es: Lo que hace la llamada `write`
+    en: What the `write` call does
+  - ?1
+- - es: Los campos de `struct file_operations`
+    en: The fields of `struct file_operations`
+  - ?0
+- - es: El número de la llamada `read` en x86-64
+    en: The number of the `read` call on x86-64
+  - ?1
+- - es: El nombre de una función que solo usan los drivers
+    en: The name of a function only drivers use
+  - ?0
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: ¿Lo usa un programa o solo el núcleo?
+  en: Is it used by a program or only by the kernel?
+explicacion:
+  es: Ver [[interfaz-estable]].
+  en: See [[interfaz-estable]].

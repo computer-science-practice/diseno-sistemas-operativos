@@ -1,0 +1,26 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- tabla-de-operaciones
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 21 6
+figura:
+  codigo:
+    es: "struct ops {\n    int (*lee)(int);\n    int (*salta)(int);\n};\n\nint lee_red(int n) { return\
+      \ n * 3; }\nint comun(int n) { return n + 5; }\nstruct ops red = { .lee = lee_red };\nstruct ops\
+      \ cinta = { .salta = lee_red };\n\nint pide(struct ops *o, int n) {\n    int r = o->salta ? o->salta(n)\
+      \ : comun(n);\n    return o->lee ? o->lee(r) : r;\n}\n\nint main(void) {\n    printf(\"%d %d\\n\"\
+      , pide(&red, 2), pide(&cinta, 2));\n    return 0;\n}"
+    en: "struct ops {\n    int (*lee)(int);\n    int (*salta)(int);\n};\n\nint lee_red(int n) { return\
+      \ n * 3; }\nint comun(int n) { return n + 5; }\nstruct ops red = { .lee = lee_red };\nstruct ops\
+      \ cinta = { .salta = lee_red };\n\nint pide(struct ops *o, int n) {\n    int r = o->salta ? o->salta(n)\
+      \ : comun(n);\n    return o->lee ? o->lee(r) : r;\n}\n\nint main(void) {\n    printf(\"%d %d\\n\"\
+      , pide(&red, 2), pide(&cinta, 2));\n    return 0;\n}"
+pistas:
+- es: Si falta `salta`, se usa la común.
+  en: If `salta` is missing, the common one is used.
+explicacion:
+  es: 'Red: (2 + 5) · 3 = 21. Cinta: 2 · 3 = 6, y no hay `lee`. Ver [[tabla-de-operaciones]].'
+  en: 'Red: (2 + 5) · 3 = 21. Cinta: 2 · 3 = 6, and there is no `lee`. See [[tabla-de-operaciones]].'

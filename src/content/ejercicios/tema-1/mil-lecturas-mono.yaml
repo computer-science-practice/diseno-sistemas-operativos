@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- coste-de-un-micronucleo
+enunciado:
+  es: Con los datos siempre en la memoria, un micronúcleo tarda 20 veces más por petición que un monolítico.
+    Con un disco de 8 ms, tardan casi lo mismo. ¿Por qué?
+  en: With the data always in memory, a microkernel takes 20 times longer per request than a monolithic
+    one. With an 8 ms disk, they take almost the same. Why?
+opciones:
+- texto:
+    es: El monolítico espera dos veces al disco
+    en: The monolithic one waits for the disk twice
+  porque:
+    es: Espera una.
+    en: It waits once.
+- texto:
+    es: El micronúcleo tiene mejores drivers
+    en: The microkernel has better drivers
+  porque:
+    es: No es eso.
+    en: It is not that.
+- texto:
+    es: Con el disco no hacen falta mensajes
+    en: With the disk no messages are needed
+  porque:
+    es: Hacen falta los mismos.
+    en: The same ones are needed.
+- texto:
+    es: El disco es tan lento que tapa los mensajes
+    en: The disk is so slow that it hides the messages
+  correcta: true
+  porque:
+    es: Unos µs frente a 8.000.
+    en: A few µs against 8,000.
+pistas:
+- es: Compara microsegundos con milisegundos.
+  en: Compare microseconds with milliseconds.
+explicacion:
+  es: Ver [[coste-de-un-micronucleo]].
+  en: See [[coste-de-un-micronucleo]].

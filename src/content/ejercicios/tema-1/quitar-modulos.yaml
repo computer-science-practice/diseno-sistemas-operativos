@@ -1,0 +1,20 @@
+tipo: ordenar
+dificultad: baja
+conceptos:
+- modulos-y-dependencias
+enunciado:
+  es: '`mezcla` usa `sonido`, y `sonido` usa `bus`. Ordena para quitarlos.'
+  en: '`mezcla` uses `sonido`, and `sonido` uses `bus`. Put them in order for removal.'
+pasos:
+- es: '`mezcla`'
+  en: '`mezcla`'
+- es: '`sonido`'
+  en: '`sonido`'
+- es: '`bus`'
+  en: '`bus`'
+pistas:
+- es: No se puede quitar uno que otro está usando.
+  en: You cannot remove one that another is using.
+explicacion:
+  es: Ver [[modulos-y-dependencias]].
+  en: See [[modulos-y-dependencias]].

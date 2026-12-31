@@ -1,0 +1,7 @@
+nombre: { es: "Dependencias entre módulos", en: "Dependencies between modules" }
+tipo: regla
+definicion:
+  es: "Se carga antes el módulo que se usa y se quita después. Solo se pueden usar funciones exportadas."
+  en: "The module being used is loaded first and removed last. Only exported functions can be used."
+alias: { es: ["EXPORT_SYMBOL"], en: ["EXPORT_SYMBOL"] }
+relacionados: [tabla-de-operaciones]

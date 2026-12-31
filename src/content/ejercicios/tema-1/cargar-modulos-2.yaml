@@ -1,0 +1,22 @@
+tipo: ordenar
+dificultad: media
+conceptos:
+- modulos-y-dependencias
+enunciado:
+  es: Ordena los módulos para cargarlos.
+  en: Put the modules in loading order.
+pasos:
+- es: '`cifra`, que no usa a nadie'
+  en: '`cifra`, which uses nobody'
+- es: '`bloques`, que usa `cifra`'
+  en: '`bloques`, which uses `cifra`'
+- es: '`archivos`, que usa `bloques`'
+  en: '`archivos`, which uses `bloques`'
+- es: '`copias`, que usa `archivos` y `cifra`'
+  en: '`copias`, which uses `archivos` and `cifra`'
+pistas:
+- es: Antes de cargar uno tienen que estar los que usa.
+  en: Before loading one, those it uses must be there.
+explicacion:
+  es: Ver [[modulos-y-dependencias]].
+  en: See [[modulos-y-dependencias]].

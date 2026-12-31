@@ -1,0 +1,24 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- tabla-de-operaciones
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 4 2
+figura:
+  codigo:
+    es: "int veces = 0;\n\nint lee(int n) { veces++; return n; }\nint nada(int n) { return 0; }\n\nint\
+      \ main(void) {\n    int (*t[4])(int) = { lee, nada, lee, NULL };\n    int s = 0;\n    for (int i\
+      \ = 0; i < 4; i++)\n        if (t[i])\n            s += t[i](i + 1);\n    printf(\"%d %d\\n\", s,\
+      \ veces);\n    return 0;\n}"
+    en: "int veces = 0;\n\nint lee(int n) { veces++; return n; }\nint nada(int n) { return 0; }\n\nint\
+      \ main(void) {\n    int (*t[4])(int) = { lee, nada, lee, NULL };\n    int s = 0;\n    for (int i\
+      \ = 0; i < 4; i++)\n        if (t[i])\n            s += t[i](i + 1);\n    printf(\"%d %d\\n\", s,\
+      \ veces);\n    return 0;\n}"
+pistas:
+- es: La última casilla no se llama.
+  en: The last element is not called.
+explicacion:
+  es: 1 + 0 + 3 = 4, y `lee` se ha llamado 2 veces. Ver [[tabla-de-operaciones]].
+  en: 1 + 0 + 3 = 4, and `lee` was called twice. See [[tabla-de-operaciones]].

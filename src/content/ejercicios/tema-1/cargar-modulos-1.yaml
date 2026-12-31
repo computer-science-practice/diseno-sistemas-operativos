@@ -1,0 +1,20 @@
+tipo: ordenar
+dificultad: baja
+conceptos:
+- modulos-y-dependencias
+enunciado:
+  es: Ordena los módulos para cargarlos.
+  en: Put the modules in loading order.
+pasos:
+- es: '`bus`, que no usa a nadie'
+  en: '`bus`, which uses nobody'
+- es: '`sonido`, que usa `bus`'
+  en: '`sonido`, which uses `bus`'
+- es: '`mezcla`, que usa `sonido`'
+  en: '`mezcla`, which uses `sonido`'
+pistas:
+- es: Antes de cargar uno tienen que estar los que usa.
+  en: Before loading one, those it uses must be there.
+explicacion:
+  es: Ver [[modulos-y-dependencias]].
+  en: See [[modulos-y-dependencias]].

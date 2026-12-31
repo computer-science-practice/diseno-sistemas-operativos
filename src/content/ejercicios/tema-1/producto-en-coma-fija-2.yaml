@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- sin-decimales
+enunciado:
+  es: Dos valores en coma fija con factor 256 se guardan como 320 y 768. ¿Qué entero hay que guardar para
+    su producto, con el mismo factor?
+  en: Two fixed-point values with factor 256 are stored as 320 and 768. Which integer must be stored for
+    their product, with the same factor?
+casillas:
+- respuesta: 960
+pistas:
+- es: Al multiplicarlos, el factor queda dos veces.
+  en: When multiplying them, the factor is there twice.
+explicacion:
+  es: 320 · 768 / 256 = 960, que es 3,75. Ver [[sin-decimales]].
+  en: 320 · 768 / 256 = 960, which is 3.75. See [[sin-decimales]].

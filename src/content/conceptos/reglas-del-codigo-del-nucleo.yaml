@@ -1,0 +1,7 @@
+nombre: { es: "Reglas del código del núcleo", en: "Rules of kernel code" }
+tipo: regla
+definicion:
+  es: "Sin biblioteca de C, con 16 KiB de pila, sin decimales, con varios a la vez, y un fallo puede parar el ordenador."
+  en: "No C library, a 16 KiB stack, no decimals, several at once, and a failure can stop the computer."
+alias: { es: ["printk"], en: ["printk"] }
+relacionados: [cuando-se-ejecuta-el-nucleo, sin-decimales]

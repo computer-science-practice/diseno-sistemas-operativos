@@ -1,0 +1,7 @@
+nombre: { es: "Exonúcleo y uninúcleo", en: "Exokernel and unikernel" }
+tipo: definicion
+definicion:
+  es: "Exonúcleo: solo reparte el hardware con seguridad. Uninúcleo: un programa unido a las piezas de sistema que usa."
+  en: "Exokernel: it only shares out the hardware safely. Unikernel: a program joined with the system parts it uses."
+alias: { es: ["exonúcleo"], en: ["exokernel"] }
+relacionados: [coste-de-un-micronucleo]

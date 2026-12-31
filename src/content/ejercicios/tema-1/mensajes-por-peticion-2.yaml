@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- coste-de-un-micronucleo
+enunciado:
+  es: En un micronúcleo, una petición atraviesa una cadena de 3 servidores y vuelve. ¿Cuántos mensajes
+    hacen falta?
+  en: In a microkernel, a request goes through a chain of 3 servers and comes back. How many messages
+    are needed?
+casillas:
+- respuesta: 6
+pistas:
+- es: Uno de ida y uno de vuelta por servidor.
+  en: One out and one back per server.
+explicacion:
+  es: 2 · 3 = 6. Ver [[coste-de-un-micronucleo]].
+  en: 2 · 3 = 6. See [[coste-de-un-micronucleo]].

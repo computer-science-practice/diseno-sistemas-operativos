@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- sin-decimales
+enunciado:
+  es: El núcleo guarda un valor multiplicado por 256. ¿Qué entero guarda para 0,75?
+  en: The kernel stores a value multiplied by 256. Which integer does it store for 0.75?
+casillas:
+- respuesta: 192
+pistas:
+- es: Multiplica por el factor.
+  en: Multiply by the factor.
+explicacion:
+  es: 0,75 · 256 = 192. Ver [[sin-decimales]].
+  en: 0.75 · 256 = 192. See [[sin-decimales]].

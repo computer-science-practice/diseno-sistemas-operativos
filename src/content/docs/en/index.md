@@ -1,0 +1,74 @@
+---
+title: Operating System Design
+description: Study material for understanding how an operating system is built inside (kernel, scheduling, memory, drivers, file systems and synchronisation on Linux) for Computer Science degree students.
+tableOfContents: false
+---
+
+You type `ls` and some names come out. Underneath, the processor has changed privileges, someone has chosen which process goes on, thousands of addresses
+have been translated and a driver has talked to the disk. In this subject the operating system is opened up to see how it is built.
+
+It has six parts: the **kernel**, how you get into it and how it boots; **processes** and scheduling; **memory**; **input and output** and its
+drivers; **file systems**; and **concurrency** inside the kernel itself.
+
+The example is Linux. Short pieces of its code are read and, in the projects, a module and a driver are written which run in a small virtual machine,
+without touching your computer. Radio Marejada, the station that cannot stop playing, appears again, now seen from below.
+
+You need to have studied [Operating Systems](https://computer-science-practice.github.io/sistemas-operativos/en/), which teaches how to use all this from
+the outside, and [Computer Organisation](https://computer-science-practice.github.io/estructura-computadores/en/), for the processor, the cache and
+interrupts.
+
+Depending on the university, this subject has other names, such as "Ampliación de Sistemas Operativos" or "Sistemas Operativos II" in Spanish. The content
+may also vary: compare it with the syllabus of your own course.
+
+## What you will find
+
+- **Lessons**: the full explanation of each topic, with worked examples, code and drawings.
+- **Concepts**: one card per definition, rule or method. Linked terms in the text open a small window
+  with the definition, without leaving the page.
+- **Summary**: each topic on one page, for revision.
+
+Each topic builds on the previous ones, so it is best to follow the order.
+
+## The topics
+
+### The kernel
+
+1. [How a kernel is organised](temario/tema-1/) · [summary](resumen/tema-1/) · [exercises](ejercicios/tema-1/) · [exam](ejercicios/tema-1/examen/)
+2. What the processor provides: privileges, clock and protection
+3. Entering the kernel, from the inside
+4. Booting
+5. Compiling Linux and writing a module
+
+### Processes
+
+6. How a process is stored and the context switch
+7. Scheduling: measuring and first algorithms
+8. Priorities, time slices and multilevel queues
+9. Several processors and the Linux scheduler
+
+### Memory
+
+10. Page tables and the TLB
+11. Replacement algorithms
+12. How much memory to give each process
+13. The kernel's own memory
+
+### Input and output
+
+14. The layers of input and output
+15. Buffers, and synchronous and asynchronous operations
+16. Writing a driver for Linux
+
+### Files
+
+17. Disks, SSDs and RAID
+18. How space is allocated
+19. Performance and reliability
+20. Real systems: FAT, ext4, NTFS and Btrfs
+
+### Concurrency
+
+21. Synchronising inside the kernel
+22. Critical regions and monitors
+23. Deadlocks in depth
+

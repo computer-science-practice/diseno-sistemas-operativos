@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- carpetas-de-linux
+enunciado:
+  es: Escribe la carpeta del código de Linux, sin la barra.
+  en: Write the folder in the Linux code, without the slash.
+columnas:
+- es: Qué
+  en: What
+- es: Carpeta
+  en: Folder
+filas:
+- - es: El reemplazo de páginas
+    en: Page replacement
+  - ?mm
+- - es: El sistema de archivos ext4
+    en: The ext4 file system
+  - ?fs
+- - es: El driver de una cámara USB
+    en: The driver of a USB webcam
+  - ?drivers
+- - es: El planificador
+    en: The scheduler
+  - ?kernel
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: Los nombres están en inglés.
+  en: The names are short for English words.
+explicacion:
+  es: Ver [[carpetas-de-linux]].
+  en: See [[carpetas-de-linux]].

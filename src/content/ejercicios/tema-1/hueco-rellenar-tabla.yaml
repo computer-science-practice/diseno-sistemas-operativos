@@ -1,0 +1,45 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tabla-de-operaciones
+enunciado:
+  es: ¿Qué va en el hueco para que la tabla use `lee_cinta`?
+  en: What goes in the gap so that the table uses `lee_cinta`?
+figura:
+  codigo:
+    es: "struct ops {\n    int (*lee)(int);\n};\n\nint lee_cinta(int n) { return n / 2; }\n\nstruct ops\
+      \ cinta = { .lee = ____ };"
+    en: "struct ops {\n    int (*lee)(int);\n};\n\nint lee_cinta(int n) { return n / 2; }\n\nstruct ops\
+      \ cinta = { .lee = ____ };"
+opciones:
+- texto:
+    es: '`lee_cinta()`'
+    en: '`lee_cinta()`'
+  porque:
+    es: Eso la llama.
+    en: That calls it.
+- texto:
+    es: '`lee_cinta`'
+    en: '`lee_cinta`'
+  correcta: true
+  porque:
+    es: El nombre de la función, sin paréntesis, es su dirección.
+    en: The function name, without brackets, is its address.
+- texto:
+    es: '`*cinta`'
+    en: '`*cinta`'
+  porque:
+    es: No es una función.
+    en: It is not a function.
+- texto:
+    es: '`"lee_cinta"`'
+    en: '`"lee_cinta"`'
+  porque:
+    es: Es un texto.
+    en: It is a text.
+pistas:
+- es: Se guarda la dirección de la función.
+  en: The function's address is stored.
+explicacion:
+  es: Ver [[tabla-de-operaciones]].
+  en: See [[tabla-de-operaciones]].

@@ -1,0 +1,18 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- coste-de-un-micronucleo
+enunciado:
+  es: En un micronúcleo, cada lectura atraviesa 2 servidores y cada mensaje cuesta 5 µs. El 90 % de las
+    lecturas tiene los datos en la memoria; las demás esperan además 100 µs a un SSD. ¿Cuántos µs tarda
+    de media una lectura?
+  en: In a microkernel, each read goes through 2 servers and each message costs 5 µs. 90% of the reads
+    have the data in memory; the rest also wait 100 µs for an SSD. How many µs does a read take on average?
+casillas:
+- respuesta: 30
+pistas:
+- es: Los mensajes se pagan siempre; el SSD, solo a veces.
+  en: Messages are always paid for; the SSD, only sometimes.
+explicacion:
+  es: 4 · 5 + 0,1 · 100 = 30. Ver [[coste-de-un-micronucleo]].
+  en: 4 · 5 + 0.1 · 100 = 30. See [[coste-de-un-micronucleo]].

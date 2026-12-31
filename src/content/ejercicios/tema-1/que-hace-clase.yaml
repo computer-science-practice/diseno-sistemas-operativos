@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- politica-intercambiable
+enunciado:
+  es: ¿Qué tiene que hacer alguien para añadir a Linux otra forma de elegir al siguiente proceso?
+  en: What must someone do to add another way of choosing the next process to Linux?
+opciones:
+- texto:
+    es: Escribir otro cambio de contexto
+    en: Write another context switch
+  porque:
+    es: Ese mecanismo es común.
+    en: That mechanism is common.
+- texto:
+    es: Hacer una copia entera del núcleo
+    en: Make a full copy of the kernel
+  porque:
+    es: Para eso está separado.
+    en: That is why it is separate.
+- texto:
+    es: Rellenar otra tabla de operaciones
+    en: Fill in another operations table
+  correcta: true
+  porque:
+    es: El resto llama a través de ella.
+    en: The rest calls through it.
+- texto:
+    es: Cambiar las llamadas al sistema
+    en: Change the system calls
+  porque:
+    es: No hace falta.
+    en: There is no need.
+pistas:
+- es: El mecanismo no cambia; la política, sí.
+  en: The mechanism does not change; the policy does.
+explicacion:
+  es: Ver [[politica-intercambiable]].
+  en: See [[politica-intercambiable]].

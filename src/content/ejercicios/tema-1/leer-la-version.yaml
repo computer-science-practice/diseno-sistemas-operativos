@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- versiones-de-linux
+enunciado:
+  es: '`uname -r` escribe `6.12.63`. ¿Qué es el 63?'
+  en: '`uname -r` writes `6.12.63`. What is the 63?'
+opciones:
+- texto:
+    es: El número de módulos cargados
+    en: The number of loaded modules
+  porque:
+    es: No tiene que ver.
+    en: It is unrelated.
+- texto:
+    es: La versión de la distribución
+    en: The version of the distribution
+  porque:
+    es: Es la del núcleo.
+    en: It is the kernel's.
+- texto:
+    es: Las correcciones de esa serie
+    en: The fixes to that series
+  correcta: true
+  porque:
+    es: La serie es 6.12.
+    en: The series is 6.12.
+- texto:
+    es: La semana en que salió
+    en: The week it came out
+  porque:
+    es: No lleva la fecha.
+    en: It does not carry the date.
+pistas:
+- es: 6.12 es la serie.
+  en: 6.12 is the series.
+explicacion:
+  es: Ver [[versiones-de-linux]].
+  en: See [[versiones-de-linux]].

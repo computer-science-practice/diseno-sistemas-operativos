@@ -1,0 +1,6 @@
+nombre: { es: "Coma fija", en: "Fixed point" }
+tipo: metodo
+definicion:
+  es: "Se guarda el número multiplicado por un factor. Al multiplicar dos, se divide una vez entre el factor."
+  en: "The number is stored multiplied by a factor. When multiplying two, divide once by the factor."
+relacionados: [reglas-del-codigo-del-nucleo]

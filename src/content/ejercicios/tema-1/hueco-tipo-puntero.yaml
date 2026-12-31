@@ -1,0 +1,46 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tabla-de-operaciones
+- politica-intercambiable
+enunciado:
+  es: '`elige` recibe un vector de colas y su tamaño, y devuelve un entero. ¿Cómo se declara el campo?'
+  en: '`elige` takes an array of queues and its size, and returns an integer. How is the field declared?'
+figura:
+  codigo:
+    es: "struct politica {\n    ____\n};\n\nint por_llegada(int *cola, int n) { return cola[0]; }\n\n\
+      struct politica p = { .elige = por_llegada };"
+    en: "struct politica {\n    ____\n};\n\nint por_llegada(int *cola, int n) { return cola[0]; }\n\n\
+      struct politica p = { .elige = por_llegada };"
+opciones:
+- texto:
+    es: '`int elige;`'
+    en: '`int elige;`'
+  porque:
+    es: Solo guarda un número.
+    en: It only stores a number.
+- texto:
+    es: '`int (*elige)(void);`'
+    en: '`int (*elige)(void);`'
+  porque:
+    es: No recibe la cola.
+    en: It does not take the queue.
+- texto:
+    es: '`int *elige(int *cola, int n);`'
+    en: '`int *elige(int *cola, int n);`'
+  porque:
+    es: Es una función que devuelve un puntero.
+    en: It is a function that returns a pointer.
+- texto:
+    es: '`int (*elige)(int *cola, int n);`'
+    en: '`int (*elige)(int *cola, int n);`'
+  correcta: true
+  porque:
+    es: Un puntero a función.
+    en: A pointer to a function.
+pistas:
+- es: Los paréntesis alrededor de `*elige` importan.
+  en: The brackets around `*elige` matter.
+explicacion:
+  es: Ver [[tabla-de-operaciones]].
+  en: See [[tabla-de-operaciones]].

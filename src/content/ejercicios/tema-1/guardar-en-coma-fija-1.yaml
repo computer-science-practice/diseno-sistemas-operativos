@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- sin-decimales
+enunciado:
+  es: El núcleo guarda un valor multiplicado por 1024. ¿Qué entero guarda para 2,5?
+  en: The kernel stores a value multiplied by 1024. Which integer does it store for 2.5?
+casillas:
+- respuesta: 2560
+pistas:
+- es: Multiplica por el factor.
+  en: Multiply by the factor.
+explicacion:
+  es: 2,5 · 1024 = 2560. Ver [[sin-decimales]].
+  en: 2.5 · 1024 = 2560. See [[sin-decimales]].

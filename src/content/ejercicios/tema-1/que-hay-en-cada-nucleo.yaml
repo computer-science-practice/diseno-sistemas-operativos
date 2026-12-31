@@ -1,0 +1,36 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- exonucleo-y-uninucleo
+- coste-de-un-micronucleo
+enunciado:
+  es: Escribe 1 si el sistema de archivos está dentro del núcleo y 0 si no.
+  en: Write 1 if the file system is inside the kernel and 0 if not.
+columnas:
+- es: Diseño
+  en: Design
+- es: ¿Dentro?
+  en: Inside?
+filas:
+- - es: Monolítico
+    en: Monolithic
+  - ?1
+- - es: Micronúcleo
+    en: Microkernel
+  - ?0
+- - es: Exonúcleo
+    en: Exokernel
+  - ?0
+- - es: Monolítico con ese sistema de archivos en FUSE
+    en: Monolithic with that file system in FUSE
+  - ?0
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: ¿Es un proceso, una biblioteca o parte del núcleo?
+  en: Is it a process, a library or part of the kernel?
+explicacion:
+  es: Ver [[exonucleo-y-uninucleo]].
+  en: See [[exonucleo-y-uninucleo]].

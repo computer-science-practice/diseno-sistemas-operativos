@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- cuando-se-ejecuta-el-nucleo
+enunciado:
+  es: Llega una interrupción de la red mientras el correo de Ana usa el procesador. ¿Por qué quien la
+    atiende no se puede bloquear?
+  en: A network interrupt arrives while Ana's mail program is using the processor. Why can the code serving
+    it not block?
+opciones:
+- texto:
+    es: El correo de Ana tiene mayor prioridad
+    en: Ana's mail program has higher priority
+  porque:
+    es: No es cuestión de prioridad.
+    en: It is not about priority.
+- texto:
+    es: Bloquearía al correo, que no tiene que ver
+    en: It would block the mail program, which is unrelated
+  correcta: true
+  porque:
+    es: No hay una tarea propia a la que dormir.
+    en: There is no task of its own to put to sleep.
+- texto:
+    es: La red no admite esperas de ningún tipo
+    en: The network allows no waiting of any kind
+  porque:
+    es: Un `read` de la red sí espera.
+    en: A `read` from the network does wait.
+- texto:
+    es: Las interrupciones se ejecutan en modo usuario
+    en: Interrupts run in user mode
+  porque:
+    es: Van en modo núcleo.
+    en: They run in kernel mode.
+pistas:
+- es: ¿En nombre de quién se ejecuta?
+  en: On whose behalf does it run?
+explicacion:
+  es: Ver [[cuando-se-ejecuta-el-nucleo]].
+  en: See [[cuando-se-ejecuta-el-nucleo]].

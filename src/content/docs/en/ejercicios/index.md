@@ -1,0 +1,14 @@
+---
+title: Exercises
+description: Interactive exercises for Operating System Design.
+sidebar:
+  order: 0
+tableOfContents: false
+---
+
+Interactive exercises, each linked to the concepts it practises. Besides multiple choice, in many you write the answer yourself: a
+number, the cells of a table or what a program shows. They are checked instantly.
+
+## The kernel
+
+1. [How a kernel is organised](tema-1/) · [exam](tema-1/examen/)

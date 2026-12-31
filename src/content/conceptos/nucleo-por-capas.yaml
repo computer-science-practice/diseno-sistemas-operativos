@@ -1,0 +1,6 @@
+nombre: { es: "Núcleo por capas", en: "Layered kernel" }
+tipo: definicion
+definicion:
+  es: "Cada capa solo usa las de abajo. Es difícil decidir el orden, y atravesarlas cuesta tiempo."
+  en: "Each layer only uses those below. Deciding the order is hard, and going through them takes time."
+relacionados: [coste-de-un-micronucleo]

@@ -1,0 +1,7 @@
+nombre: { es: "Clases del planificador", en: "Scheduler classes" }
+tipo: definicion
+definicion:
+  es: "Cada política rellena su tabla `sched_class`; el mecanismo que cambia de proceso es uno solo."
+  en: "Each policy fills in its `sched_class` table; the mechanism that switches process is a single one."
+alias: { es: ["sched_class"], en: ["sched_class"] }
+relacionados: [tabla-de-operaciones]

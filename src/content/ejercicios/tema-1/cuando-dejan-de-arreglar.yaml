@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- versiones-de-linux
+enunciado:
+  es: La emisora quiere un servidor que reciba arreglos tres años sin cambiar de serie. ¿Qué le conviene?
+  en: The station wants a server that receives fixes for three years without changing series. What suits
+    it?
+opciones:
+- texto:
+    es: Una serie de larga duración
+    en: A long-term series
+  correcta: true
+  porque:
+    es: Recibe arreglos durante años.
+    en: It receives fixes for years.
+- texto:
+    es: La versión de pruebas
+    en: The test version
+  porque:
+    es: Es para quienes desarrollan.
+    en: That is for developers.
+- texto:
+    es: La serie que acaba de salir
+    en: The series that has just come out
+  porque:
+    es: Si no es LTS, dura unos meses.
+    en: If it is not LTS, it lasts a few months.
+- texto:
+    es: La que tenga el número mayor
+    en: The one with the highest number
+  porque:
+    es: El número no dice cuánto dura.
+    en: The number does not say how long it lasts.
+pistas:
+- es: No todas se mantienen igual.
+  en: Not all are maintained alike.
+explicacion:
+  es: Ver [[versiones-de-linux]].
+  en: See [[versiones-de-linux]].

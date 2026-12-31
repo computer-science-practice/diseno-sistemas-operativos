@@ -1,0 +1,22 @@
+tipo: ordenar
+dificultad: media
+conceptos:
+- coste-de-un-micronucleo
+enunciado:
+  es: Un programa lee un archivo en un micronúcleo. Ordena los mensajes.
+  en: A program reads a file in a microkernel. Put the messages in order.
+pasos:
+- es: Del programa al servidor de archivos
+  en: From the program to the file server
+- es: Del servidor de archivos al driver del disco
+  en: From the file server to the disk driver
+- es: Del driver al servidor de archivos
+  en: From the driver to the file server
+- es: Del servidor de archivos al programa
+  en: From the file server to the program
+pistas:
+- es: Baja por la cadena y vuelve por el mismo camino.
+  en: Down the chain and back the same way.
+explicacion:
+  es: Ver [[coste-de-un-micronucleo]].
+  en: See [[coste-de-un-micronucleo]].

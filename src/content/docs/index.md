@@ -1,0 +1,74 @@
+---
+title: Diseño de Sistemas Operativos
+description: Material de refuerzo para entender cómo está hecho un sistema operativo por dentro (núcleo, planificación, memoria, controladores, sistemas de archivos y sincronización en Linux) para el Grado en Ingeniería Informática.
+tableOfContents: false
+---
+
+Escribes `ls` y salen unos nombres. Por debajo, el procesador ha cambiado de privilegios, alguien ha elegido qué proceso sigue, se han traducido miles
+de direcciones y un controlador ha hablado con el disco. En esta asignatura se abre el sistema operativo y se mira cómo está hecho.
+
+Tiene seis partes: el **núcleo**, cómo se entra en él y cómo arranca; los **procesos** y la planificación; la **memoria**; la **entrada y salida** y
+sus controladores; los **sistemas de archivos**, y la **concurrencia** dentro del propio núcleo.
+
+El ejemplo es Linux. Se leen trozos cortos de su código y, en los proyectos, se escriben un módulo y un controlador que funcionan en una máquina virtual
+pequeña, sin tocar tu ordenador. Aparece otra vez Radio Marejada, la emisora que no puede dejar de sonar, vista ahora desde abajo.
+
+Hace falta haber estudiado [Sistemas Operativos](https://computer-science-practice.github.io/sistemas-operativos/), que enseña a usar todo esto desde
+fuera, y [Estructura de Computadores](https://computer-science-practice.github.io/estructura-computadores/), por el procesador, la caché y las
+interrupciones.
+
+Según la universidad, esta materia tiene otros nombres, como "Ampliación de Sistemas Operativos" o "Sistemas Operativos II". El contenido también puede
+variar: compáralo con la guía docente de la tuya.
+
+## Qué vas a encontrar
+
+- **Temario**: la explicación completa de cada tema, con ejemplos resueltos, código y dibujos.
+- **Conceptos**: una ficha por definición, regla o método. Los términos enlazados del texto abren
+  una ventanita con la definición, sin salir de la página.
+- **Resumen**: cada tema en una página, para repasar.
+
+Cada tema se apoya en los anteriores, así que lo mejor es seguir el orden.
+
+## Los temas
+
+### El núcleo
+
+1. [Cómo se organiza un núcleo](temario/tema-1/) · [resumen](resumen/tema-1/) · [ejercicios](ejercicios/tema-1/) · [examen](ejercicios/tema-1/examen/)
+2. Lo que pone el procesador: privilegios, reloj y protección
+3. Entrar en el núcleo por dentro
+4. El arranque
+5. Compilar Linux y escribir un módulo
+
+### Procesos
+
+6. Cómo se guarda un proceso y el cambio de contexto
+7. Planificar: medir y primeros algoritmos
+8. Prioridades, turnos y colas de varios niveles
+9. Varios procesadores y el planificador de Linux
+
+### Memoria
+
+10. Tablas de páginas y TLB
+11. Algoritmos de reemplazo
+12. Cuánta memoria dar a cada proceso
+13. La memoria del propio núcleo
+
+### Entrada y salida
+
+14. Las capas de la entrada y salida
+15. Memorias intermedias, y operaciones síncronas y asíncronas
+16. Escribir un controlador para Linux
+
+### Archivos
+
+17. Discos, SSD y RAID
+18. Cómo se reparte el espacio
+19. Rendimiento y fiabilidad
+20. Sistemas reales: FAT, ext4, NTFS y Btrfs
+
+### Concurrencia
+
+21. Sincronizar dentro del núcleo
+22. Regiones críticas y monitores
+23. Interbloqueos a fondo
+

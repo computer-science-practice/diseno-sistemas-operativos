@@ -1,0 +1,244 @@
+---
+title: 'Tema 1. Cómo se organiza un núcleo'
+description: 'Las reglas del código de un núcleo, las formas de organizarlo, cómo se separan sus piezas y cómo está ordenado Linux.'
+sidebar:
+  label: '1. Cómo se organiza un núcleo'
+  order: 1
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+En Sistemas Operativos, el núcleo era quien atendía a los programas de Radio Marejada. Aquí se mira desde dentro: cómo está hecho y por qué. Todo el código es de **Linux 6.12**, una versión de larga duración. Para seguir la asignatura hacen falta Sistemas Operativos y Estructura de Computadores.
+
+## Un programa distinto
+
+<Explica concepto="cuando-se-ejecuta-el-nucleo">
+
+
+El núcleo no es un proceso que esté siempre en marcha. Es código que está en la memoria y **se ejecuta cuando alguien lo llama**. Hay tres casos:
+
+| Cuándo | En nombre de quién | ¿Puede esperar? |
+|---|---|---|
+| Un proceso hace una llamada al sistema o provoca una excepción | De ese proceso | Sí |
+| Llega una interrupción de un dispositivo | De nadie | No |
+| Trabaja un **hilo del núcleo** | De sí mismo | Sí |
+
+Un **hilo del núcleo** es una tarea que solo ejecuta código del núcleo. Con `ps` se ven con el nombre entre corchetes, como `[kswapd0]`.
+
+**Ejemplo.** El reproductor de la emisora pide leer `rock.txt`. El núcleo busca el archivo en nombre del reproductor y, si hace falta, lo bloquea. Si mientras tanto la tarjeta de red avisa de que ha llegado algo, el núcleo la atiende con el programa que estuviera usando el procesador. Ese programa no tiene nada que ver y no se puede bloquear por ello.
+
+
+</Explica>
+
+<Explica concepto="reglas-del-codigo-del-nucleo">
+
+
+El código del núcleo está en C, pero no se escribe como el de un programa:
+
+- **No hay biblioteca de C.** No existen `printf` ni `malloc`. El núcleo tiene sus funciones, como `printk` y `kmalloc`.
+- **La pila es pequeña**: 16 KiB por tarea en x86-64 y en ARM de 64 bits. Nada de vectores grandes dentro de una función ni de recursión sin límite.
+- **No se usan números con decimales.** Los registros de coma flotante son del programa que se ha interrumpido.
+- **Un fallo es de todos.** Un puntero malo en un programa acaba con ese programa. En el núcleo, puede parar el ordenador.
+- **Hay varios a la vez.** Dos procesadores pueden estar en la misma función, y una interrupción puede llegar en cualquier punto.
+
+
+</Explica>
+
+<Explica concepto="sin-decimales">
+
+
+Sin decimales, las cuentas se hacen con enteros en una unidad más pequeña. Es la **coma fija**: se guarda el número multiplicado por una cantidad acordada, casi siempre una potencia de 2.
+
+**Ejemplo.** Linux guarda la carga del sistema multiplicada por 2048. Una carga de 1,5 se guarda como 3072. Para sacar la parte entera se divide entre 2048 y se queda el cociente: 1.
+
+
+Al multiplicar dos números guardados así hay que dividir una vez entre 2048, porque el factor está dos veces.
+
+
+</Explica>
+
+## Formas de organizarlo
+
+En [[sistemas-operativos/nucleo-monolitico|Sistemas Operativos]] se vieron las tres más conocidas. Aquí se mira lo que cuesta cada una.
+
+<Explica concepto="nucleo-por-capas">
+
+
+En un núcleo **por capas**, cada capa solo usa las que tiene debajo. Se puede escribir y probar de abajo arriba: si falla algo, está en la capa nueva.
+
+El sistema THE, de Edsger Dijkstra y su equipo (1968), se hizo así.
+
+El problema es decidir quién va debajo de quién. La memoria necesita al disco, para guardar allí las páginas que echa. El disco necesita a la memoria, para sus bloques. **Ninguno puede ir debajo del otro.** Además, atravesar todas las capas cuesta tiempo.
+
+Hoy los núcleos usan capas en algunas partes, como la entrada y salida, pero no en el conjunto.
+
+
+</Explica>
+
+<Explica concepto="coste-de-un-micronucleo">
+
+
+En un micronúcleo, los servicios son procesos y se hablan con mensajes. Para leer un archivo:
+
+1. El programa manda un mensaje al servidor de archivos.
+2. El servidor de archivos manda otro al driver del disco.
+3. El driver le contesta.
+4. El servidor contesta al programa.
+
+Son **4 mensajes**: dos por cada servidor de la cadena. Como todos son procesos, cada mensaje entra en el núcleo y cambia de proceso. En un núcleo monolítico se entra una sola vez, y lo demás son llamadas a funciones.
+
+**Ejemplo.** Entrar y salir del núcleo cuesta 0,2 µs y cada mensaje, 1 µs en total. Para una lectura que atraviesa 2 servidores: 0,2 µs en el monolítico y 4 µs en el micronúcleo.
+
+Si además hay que esperar 5 ms a un disco, esos 4 µs no se notan. Si los datos ya están en la memoria, sí.
+
+
+
+</Explica>
+
+<Explica concepto="piezas-fuera-del-nucleo">
+
+
+Linux es monolítico, pero también puede sacar piezas fuera. Con **FUSE**, un sistema de archivos es un proceso normal: el núcleo le pasa las peticiones y él contesta. Así se ven como carpetas cosas que no son un disco, por ejemplo los archivos de otro ordenador.
+
+Se gana lo de los micronúcleos: si ese proceso falla, el sistema sigue. Y se paga lo mismo: más cambios de proceso en cada petición.
+
+
+</Explica>
+
+<Explica concepto="exonucleo-y-uninucleo">
+
+
+Dos ideas menos comunes:
+
+- **Exonúcleo**: el núcleo solo reparte el hardware con seguridad. Lo cómodo, como los archivos, lo pone una biblioteca dentro de cada programa. Cada uno puede elegir la suya.
+- **Uninúcleo** (*unikernel*): un solo programa se une con las piezas del sistema que usa, y arranca así en una máquina virtual. Es muy pequeño, y no hay separación entre el programa y el sistema.
+
+| | Qué hay dentro del núcleo |
+|---|---|
+| Monolítico | Todo |
+| Micronúcleo | Procesador, memoria y mensajes |
+| Exonúcleo | Solo el reparto seguro del hardware |
+| Uninúcleo | Lo justo para un único programa, y ese programa |
+
+
+</Explica>
+
+## Separar las piezas por dentro
+
+Que todo esté en un solo programa no quiere decir que esté mezclado.
+
+<Explica concepto="tabla-de-operaciones">
+
+
+El núcleo trabaja con muchos tipos de disco, de archivo y de red. Para tratarlos igual usa una **tabla de operaciones**: una estructura con **punteros a funciones**. Cada tipo rellena la suya, y el resto del núcleo llama a través de ella sin saber de qué tipo es.
+
+```c
+struct operaciones {
+    int (*leer)(int n);
+};
+
+int leer_disco(int n) { return n * 2; }
+int leer_red(int n) { return n + 100; }
+
+struct operaciones disco = { .leer = leer_disco };
+struct operaciones red = { .leer = leer_red };
+
+int pide(struct operaciones *op, int n) {
+    if (!op->leer)
+        return -1;
+    return op->leer(n);
+}
+
+int main(void) {
+    printf("%d %d\n", pide(&disco, 5), pide(&red, 5));
+    return 0;
+}
+```
+
+```text
+10 105
+```
+
+`int (*leer)(int n)` es una variable que guarda la dirección de una función. `pide` no nombra ni el disco ni la red.
+
+En Linux, la de los archivos abiertos se llama `struct file_operations` y tiene `read`, `write`, `open`, `mmap` y muchas más. Si una se deja sin rellenar, vale `NULL`, y el núcleo lo comprueba antes de llamar.
+
+
+</Explica>
+
+<Explica concepto="politica-intercambiable">
+
+
+Con la misma idea se separa la [[sistemas-operativos/mecanismo-y-politica|política del mecanismo]]. El planificador de Linux tiene una tabla, `struct sched_class`, con operaciones como `enqueue_task` (poner en la cola) y `pick_next_task` (elegir el siguiente). Cada **clase** de planificación rellena la suya: hay una para los procesos normales y otras para lo urgente.
+
+El código que cambia de un proceso a otro es siempre el mismo. Solo pregunta "¿quién sigue?".
+
+
+</Explica>
+
+<Explica concepto="modulos-y-dependencias">
+
+
+Un módulo puede usar funciones de otro. Entonces **depende** de él: hay que cargar antes el que se usa y quitarlo después. `modprobe` lo hace solo, porque conoce las dependencias.
+
+El núcleo solo deja que los módulos usen las funciones que se han **exportado** a propósito, con `EXPORT_SYMBOL`. Las demás son internas.
+
+**Ejemplo.** `sonido` usa funciones de `bus`, y `bus` usa las de `nucleo_usb`. Orden para cargar: `nucleo_usb`, `bus`, `sonido`. Para quitar, al revés.
+
+
+</Explica>
+
+## Linux por dentro
+
+<Explica concepto="carpetas-de-linux">
+
+
+El código de Linux 6.12 tiene unos 35 millones de líneas, contando comentarios y líneas en blanco. Está ordenado por carpetas:
+
+| Carpeta | Qué hay |
+|---|---|
+| `arch/` | Lo que depende del procesador: `arch/x86`, `arch/arm64`… |
+| `kernel/` | Procesos, planificador, señales |
+| `mm/` | Memoria (*memory management*) |
+| `fs/` | Sistemas de archivos |
+| `drivers/` | Drivers: unos dos tercios del código |
+| `net/` | Red |
+| `block/` | Parte común de los discos |
+| `init/` | El arranque |
+| `include/` | Archivos de cabecera |
+
+Casi todo es común a todos los procesadores. Para llevar Linux a uno nuevo se escribe sobre todo una carpeta en `arch/`.
+
+
+</Explica>
+
+<Explica concepto="interfaz-estable">
+
+
+El núcleo tiene dos caras, con reglas opuestas:
+
+- **Hacia los programas**, las llamadas al sistema **no cambian**. Un programa compilado hace veinte años tiene que seguir funcionando.
+- **Hacia dentro**, las funciones y las estructuras **cambian cuando conviene**. Un módulo compilado para una versión no vale, en general, para otra.
+
+Por eso los fabricantes intentan que su driver entre en el código de Linux: quien cambia una función interna arregla también a todos los que la usan.
+
+
+</Explica>
+
+<Explica concepto="versiones-de-linux">
+
+
+En `6.12.74`, **6.12** es la serie y **74**, el número de correcciones publicadas desde que salió. Detrás de 6.19 puede venir 7.0: el primer número no significa nada especial.
+
+- Cada **9 o 10 semanas** sale una serie nueva.
+- Cada serie recibe arreglos hasta poco después de que salga la siguiente.
+- Algunas se eligen como de **larga duración** (LTS) y reciben arreglos durante años. La 6.12 es una de ellas.
+
+`uname -r` dice qué versión está en marcha.
+
+
+</Explica>
+
+## Para practicar
+
+Los ejercicios de este tema comparan formas de organizar un núcleo, siguen tablas de operaciones y sitúan cada cosa en el código de Linux.

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- nucleo-por-capas
+enunciado:
+  es: En un núcleo por capas, ¿a quién puede llamar una capa?
+  en: In a layered kernel, whom can a layer call?
+opciones:
+- texto:
+    es: A cualquiera
+    en: Any of them
+  porque:
+    es: Eso es un monolítico sin orden.
+    en: That is an untidy monolithic kernel.
+- texto:
+    es: A las que tiene debajo
+    en: Those below it
+  correcta: true
+  porque:
+    es: Así se prueba de abajo arriba.
+    en: That way it is tested from the bottom up.
+- texto:
+    es: A ninguna
+    en: None
+  porque:
+    es: No serviría de nada.
+    en: It would be of no use.
+- texto:
+    es: A las que tiene encima
+    en: Those above it
+  porque:
+    es: Es justo al revés.
+    en: It is exactly the other way round.
+pistas:
+- es: ¿Sobre qué se apoya cada una?
+  en: What does each one rest on?
+explicacion:
+  es: Ver [[nucleo-por-capas]].
+  en: See [[nucleo-por-capas]].

@@ -1,0 +1,50 @@
+---
+title: Temario
+description: Temario de Diseño de Sistemas Operativos, tema a tema.
+sidebar:
+  order: 0
+tableOfContents: false
+---
+
+Explicación completa de cada tema de la asignatura.
+
+## El núcleo
+
+1. [Cómo se organiza un núcleo](tema-1/)
+2. Lo que pone el procesador: privilegios, reloj y protección
+3. Entrar en el núcleo por dentro
+4. El arranque
+5. Compilar Linux y escribir un módulo
+
+## Procesos
+
+6. Cómo se guarda un proceso y el cambio de contexto
+7. Planificar: medir y primeros algoritmos
+8. Prioridades, turnos y colas de varios niveles
+9. Varios procesadores y el planificador de Linux
+
+## Memoria
+
+10. Tablas de páginas y TLB
+11. Algoritmos de reemplazo
+12. Cuánta memoria dar a cada proceso
+13. La memoria del propio núcleo
+
+## Entrada y salida
+
+14. Las capas de la entrada y salida
+15. Memorias intermedias, y operaciones síncronas y asíncronas
+16. Escribir un controlador para Linux
+
+## Archivos
+
+17. Discos, SSD y RAID
+18. Cómo se reparte el espacio
+19. Rendimiento y fiabilidad
+20. Sistemas reales: FAT, ext4, NTFS y Btrfs
+
+## Concurrencia
+
+21. Sincronizar dentro del núcleo
+22. Regiones críticas y monitores
+23. Interbloqueos a fondo

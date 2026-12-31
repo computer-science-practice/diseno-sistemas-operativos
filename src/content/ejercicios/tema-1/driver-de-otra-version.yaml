@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- interfaz-estable
+enunciado:
+  es: La emisora tiene un driver ya compilado para 6.6, sin su código, y pasa a 6.12. ¿Qué es lo más probable?
+  en: The station has a driver already compiled for 6.6, without its code, and moves to 6.12. What is
+    most likely?
+opciones:
+- texto:
+    es: 'Que funcione igual: Linux no cambia lo que promete'
+    en: 'It works the same: Linux keeps its promises'
+  porque:
+    es: La promesa es con los programas.
+    en: The promise is to programs.
+- texto:
+    es: 'Que no cargue: lo de dentro ha cambiado'
+    en: 'It will not load: the inside has changed'
+  correcta: true
+  porque:
+    es: Y sin el código no se puede volver a compilar.
+    en: And without the code it cannot be compiled again.
+- texto:
+    es: Que el núcleo lo pase a modo usuario
+    en: The kernel moves it to user mode
+  porque:
+    es: No hace eso.
+    en: It does not do that.
+- texto:
+    es: Que funcione, pero más despacio que antes
+    en: It works, but more slowly than before
+  porque:
+    es: No hay ninguna traducción.
+    en: There is no translation.
+pistas:
+- es: ¿Hacia dónde es estable Linux?
+  en: Which side is Linux stable towards?
+explicacion:
+  es: Ver [[interfaz-estable]].
+  en: See [[interfaz-estable]].

@@ -1,0 +1,7 @@
+nombre: { es: "Tabla de operaciones", en: "Operations table" }
+tipo: definicion
+definicion:
+  es: "Estructura con punteros a funciones que rellena cada tipo. El resto del núcleo llama a través de ella."
+  en: "A structure with function pointers that each type fills in. The rest of the kernel calls through it."
+alias: { es: ["puntero a función"], en: ["function pointer"] }
+relacionados: [politica-intercambiable]

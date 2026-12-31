@@ -1,0 +1,50 @@
+---
+title: Summary
+description: Operating System Design summaries for revision.
+sidebar:
+  order: 0
+tableOfContents: false
+---
+
+A condensed version of each topic, for revision.
+
+## The kernel
+
+1. [How a kernel is organised](tema-1/)
+2. What the processor provides: privileges, clock and protection
+3. Entering the kernel, from the inside
+4. Booting
+5. Compiling Linux and writing a module
+
+## Processes
+
+6. How a process is stored and the context switch
+7. Scheduling: measuring and first algorithms
+8. Priorities, time slices and multilevel queues
+9. Several processors and the Linux scheduler
+
+## Memory
+
+10. Page tables and the TLB
+11. Replacement algorithms
+12. How much memory to give each process
+13. The kernel's own memory
+
+## Input and output
+
+14. The layers of input and output
+15. Buffers, and synchronous and asynchronous operations
+16. Writing a driver for Linux
+
+## Files
+
+17. Disks, SSDs and RAID
+18. How space is allocated
+19. Performance and reliability
+20. Real systems: FAT, ext4, NTFS and Btrfs
+
+## Concurrency
+
+21. Synchronising inside the kernel
+22. Critical regions and monitors
+23. Deadlocks in depth

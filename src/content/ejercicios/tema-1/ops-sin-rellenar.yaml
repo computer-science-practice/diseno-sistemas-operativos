@@ -1,0 +1,26 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- tabla-de-operaciones
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '6
+
+  -1'
+figura:
+  codigo:
+    es: "struct ops {\n    int (*abre)(int);\n    int (*cierra)(int);\n};\n\nint a(int n) { return n -\
+      \ 3; }\n\nint llama(int (*f)(int), int n) {\n    if (f == NULL)\n        return -1;\n    return\
+      \ f(n);\n}\n\nint main(void) {\n    struct ops o = { .abre = a };\n    printf(\"%d\\n\", llama(o.abre,\
+      \ 9));\n    printf(\"%d\\n\", llama(o.cierra, 9));\n    return 0;\n}"
+    en: "struct ops {\n    int (*abre)(int);\n    int (*cierra)(int);\n};\n\nint a(int n) { return n -\
+      \ 3; }\n\nint llama(int (*f)(int), int n) {\n    if (f == NULL)\n        return -1;\n    return\
+      \ f(n);\n}\n\nint main(void) {\n    struct ops o = { .abre = a };\n    printf(\"%d\\n\", llama(o.abre,\
+      \ 9));\n    printf(\"%d\\n\", llama(o.cierra, 9));\n    return 0;\n}"
+pistas:
+- es: El campo que no se rellena vale `NULL`.
+  en: The field left unfilled is `NULL`.
+explicacion:
+  es: '`abre` da 6; `cierra` no está, y sale −1. Ver [[tabla-de-operaciones]].'
+  en: '`abre` gives 6; `cierra` is missing, and −1 comes out. See [[tabla-de-operaciones]].'

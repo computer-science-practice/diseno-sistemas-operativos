@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cuando-se-ejecuta-el-nucleo
+enunciado:
+  es: En la lista de `ps` aparece `[kswapd0]`, entre corchetes. ¿Qué es?
+  en: '`ps` lists `[kswapd0]`, in brackets. What is it?'
+opciones:
+- texto:
+    es: Un proceso zombi
+    en: A zombie process
+  porque:
+    es: Se marca con `Z`.
+    en: That is marked with `Z`.
+- texto:
+    es: Un proceso parado
+    en: A stopped process
+  porque:
+    es: El estado sale en otra columna.
+    en: The state is in another column.
+- texto:
+    es: Un módulo cargado
+    en: A loaded module
+  porque:
+    es: Se ven con `lsmod`.
+    en: Those are seen with `lsmod`.
+- texto:
+    es: Un hilo del núcleo
+    en: A kernel thread
+  correcta: true
+  porque:
+    es: Solo ejecuta código del núcleo.
+    en: It only runs kernel code.
+pistas:
+- es: No tiene ningún programa detrás.
+  en: There is no program behind it.
+explicacion:
+  es: Ver [[cuando-se-ejecuta-el-nucleo]].
+  en: See [[cuando-se-ejecuta-el-nucleo]].

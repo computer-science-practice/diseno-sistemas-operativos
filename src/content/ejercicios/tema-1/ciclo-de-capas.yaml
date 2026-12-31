@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- nucleo-por-capas
+enunciado:
+  es: La memoria usa el disco para echar páginas, y el disco pide memoria para sus bloques. ¿Qué salida
+    permite seguir con capas estrictas?
+  en: Memory uses the disk to throw out pages, and the disk asks memory for its blocks. Which way out
+    keeps strict layers?
+opciones:
+- texto:
+    es: 'Partir la memoria: lo básico, bajo el disco; las páginas, encima'
+    en: 'Splitting memory: the basics below the disk; pages above'
+  correcta: true
+  porque:
+    es: Así nadie llama hacia arriba.
+    en: That way nobody calls upwards.
+- texto:
+    es: Poner el disco encima y que la memoria lo llame
+    en: Putting the disk above and letting memory call it
+  porque:
+    es: Llamaría hacia arriba.
+    en: It would call upwards.
+- texto:
+    es: Hacer que las dos sean procesos con mensajes
+    en: Making both of them processes with messages
+  porque:
+    es: Sigue habiendo un ciclo de esperas.
+    en: There is still a cycle of waits.
+- texto:
+    es: Poner los dos en la misma capa y que se llamen entre sí
+    en: Putting both in the same layer and letting them call each other
+  porque:
+    es: Entonces ya no hay capas entre ellos.
+    en: Then there are no layers between them.
+pistas:
+- es: Hay que romper el ciclo.
+  en: The cycle must be broken.
+explicacion:
+  es: Ver [[nucleo-por-capas]].
+  en: See [[nucleo-por-capas]].

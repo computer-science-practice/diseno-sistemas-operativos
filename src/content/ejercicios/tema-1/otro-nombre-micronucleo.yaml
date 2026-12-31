@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- exonucleo-y-uninucleo
+enunciado:
+  es: Un solo programa va unido a las piezas de sistema que usa y arranca así en una máquina virtual.
+    ¿Qué es?
+  en: A single program is joined with the system parts it uses and boots like that in a virtual machine.
+    What is it?
+opciones:
+- texto:
+    es: Un contenedor
+    en: A container
+  porque:
+    es: Usa el núcleo del anfitrión.
+    en: It uses the host's kernel.
+- texto:
+    es: Un uninúcleo
+    en: A unikernel
+  correcta: true
+  porque:
+    es: Solo hay un programa.
+    en: There is only one program.
+- texto:
+    es: Un micronúcleo
+    en: A microkernel
+  porque:
+    es: Sus servicios son procesos aparte.
+    en: Its services are separate processes.
+- texto:
+    es: Un exonúcleo
+    en: An exokernel
+  porque:
+    es: Ahí hay varios programas, cada uno con su biblioteca.
+    en: There are several programs there, each with its library.
+pistas:
+- es: '"Uni" es uno.'
+  en: '"Uni" means one.'
+explicacion:
+  es: Ver [[exonucleo-y-uninucleo]].
+  en: See [[exonucleo-y-uninucleo]].

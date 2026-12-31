@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- cuando-se-ejecuta-el-nucleo
+enunciado:
+  es: El núcleo está haciendo cada cosa. Escribe 1 si puede quedarse esperando y 0 si no.
+  en: The kernel is doing each thing. Write 1 if it can wait and 0 if not.
+columnas:
+- es: Qué hace
+  en: What it does
+- es: ¿Puede esperar?
+  en: Can it wait?
+filas:
+- - es: Atiende un `read` del reproductor
+    en: Serving a `read` from the player
+  - ?1
+- - es: Atiende la interrupción del disco
+    en: Serving the disk interrupt
+  - ?0
+- - es: Un hilo del núcleo guarda páginas en el disco
+    en: A kernel thread saves pages to disk
+  - ?1
+- - es: Atiende la interrupción del reloj
+    en: Serving the clock interrupt
+  - ?0
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: ¿Hay una tarea a la que bloquear?
+  en: Is there a task to block?
+explicacion:
+  es: Ver [[cuando-se-ejecuta-el-nucleo]].
+  en: See [[cuando-se-ejecuta-el-nucleo]].

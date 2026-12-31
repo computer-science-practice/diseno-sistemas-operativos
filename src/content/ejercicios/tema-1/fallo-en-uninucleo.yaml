@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- exonucleo-y-uninucleo
+enunciado:
+  es: La web de la emisora va en un uninúcleo dentro de una máquina virtual y usa un puntero malo. ¿Hasta
+    dónde llega el daño?
+  en: The station's website runs in a unikernel inside a virtual machine and uses a bad pointer. How far
+    does the damage go?
+opciones:
+- texto:
+    es: A todas las máquinas virtuales del ordenador
+    en: To every virtual machine on the computer
+  porque:
+    es: El hipervisor las aísla.
+    en: The hypervisor isolates them.
+- texto:
+    es: Solo a la función que ha fallado
+    en: Only to the function that failed
+  porque:
+    es: Dentro no hay nada que separe.
+    en: There is nothing inside to separate.
+- texto:
+    es: A esa máquina virtual, no a las demás
+    en: To that virtual machine, not to the others
+  correcta: true
+  porque:
+    es: Dentro no hay separación; fuera, la pone el hipervisor.
+    en: Inside there is no separation; outside, the hypervisor provides it.
+- texto:
+    es: 'Solo al proceso: su núcleo sigue y arranca otro'
+    en: 'Only to the process: its kernel goes on and starts another'
+  porque:
+    es: No hay procesos aparte del núcleo.
+    en: There are no processes apart from the kernel.
+pistas:
+- es: ¿Quién separa qué?
+  en: What separates what?
+explicacion:
+  es: Ver [[exonucleo-y-uninucleo]].
+  en: See [[exonucleo-y-uninucleo]].

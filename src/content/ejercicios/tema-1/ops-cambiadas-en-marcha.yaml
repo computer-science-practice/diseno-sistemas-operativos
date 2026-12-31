@@ -1,0 +1,31 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- politica-intercambiable
+- tabla-de-operaciones
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '7
+
+  3
+
+  5'
+figura:
+  codigo:
+    es: "int primero(int *v, int n) { return 0; }\nint menor(int *v, int n) {\n    int m = 0;\n    for\
+      \ (int i = 1; i < n; i++)\n        if (v[i] < v[m])\n            m = i;\n    return m;\n}\n\nint\
+      \ (*sigue)(int *, int) = primero;\n\nint main(void) {\n    int v[4] = {7, 5, 3, 9};\n    for (int\
+      \ k = 0; k < 3; k++) {\n        if (k == 1)\n            sigue = menor;\n        int i = sigue(v,\
+      \ 4);\n        printf(\"%d\\n\", v[i]);\n        v[i] = 100;\n    }\n    return 0;\n}"
+    en: "int primero(int *v, int n) { return 0; }\nint menor(int *v, int n) {\n    int m = 0;\n    for\
+      \ (int i = 1; i < n; i++)\n        if (v[i] < v[m])\n            m = i;\n    return m;\n}\n\nint\
+      \ (*sigue)(int *, int) = primero;\n\nint main(void) {\n    int v[4] = {7, 5, 3, 9};\n    for (int\
+      \ k = 0; k < 3; k++) {\n        if (k == 1)\n            sigue = menor;\n        int i = sigue(v,\
+      \ 4);\n        printf(\"%d\\n\", v[i]);\n        v[i] = 100;\n    }\n    return 0;\n}"
+pistas:
+- es: La política cambia en la segunda vuelta.
+  en: The policy changes on the second round.
+explicacion:
+  es: 'Primero, la casilla 0 (7). Después, el menor de los que quedan: 3 y 5. Ver [[politica-intercambiable]].'
+  en: 'First, element 0 (7). Then the smallest of those left: 3 and 5. See [[politica-intercambiable]].'

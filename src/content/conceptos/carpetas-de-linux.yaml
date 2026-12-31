@@ -1,0 +1,6 @@
+nombre: { es: "Carpetas de Linux", en: "Linux folders" }
+tipo: definicion
+definicion:
+  es: "`arch` procesador, `kernel` procesos, `mm` memoria, `fs` archivos, `drivers` drivers, `net` red, `block` discos, `init` arranque."
+  en: "`arch` processor, `kernel` processes, `mm` memory, `fs` files, `drivers` drivers, `net` networking, `block` disks, `init` booting."
+relacionados: [interfaz-estable]

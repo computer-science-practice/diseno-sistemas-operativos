@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- modulos-y-dependencias
+enunciado:
+  es: '`a` y `b` no usan a nadie. `c` usa `a` y `b`. `d` usa `a`. ¿En cuántos órdenes distintos se pueden
+    cargar los cuatro?'
+  en: '`a` and `b` use nobody. `c` uses `a` and `b`. `d` uses `a`. In how many different orders can all
+    four be loaded?'
+casillas:
+- respuesta: 5
+pistas:
+- es: Escribe los que empiezan por `a` y los que empiezan por `b`.
+  en: Write those starting with `a` and those starting with `b`.
+explicacion:
+  es: a b c d, a b d c, a d b c, b a c d y b a d c. Ver [[modulos-y-dependencias]].
+  en: a b c d, a b d c, a d b c, b a c d and b a d c. See [[modulos-y-dependencias]].

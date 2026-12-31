@@ -1,0 +1,24 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- tabla-de-operaciones
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '7
+
+  2'
+figura:
+  codigo:
+    es: "int dia(void) { return 7; }\nint noche(void) { return 2; }\n\nint main(void) {\n    int (*volumen)(void)\
+      \ = dia;\n    printf(\"%d\\n\", volumen());\n    volumen = noche;\n    printf(\"%d\\n\", volumen());\n\
+      \    return 0;\n}"
+    en: "int dia(void) { return 7; }\nint noche(void) { return 2; }\n\nint main(void) {\n    int (*volumen)(void)\
+      \ = dia;\n    printf(\"%d\\n\", volumen());\n    volumen = noche;\n    printf(\"%d\\n\", volumen());\n\
+      \    return 0;\n}"
+pistas:
+- es: El puntero guarda primero una función y luego otra.
+  en: The pointer stores first one function and then another.
+explicacion:
+  es: La misma llamada ejecuta dos funciones distintas. Ver [[tabla-de-operaciones]].
+  en: The same call runs two different functions. See [[tabla-de-operaciones]].

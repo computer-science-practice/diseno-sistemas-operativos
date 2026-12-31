@@ -1,0 +1,244 @@
+---
+title: 'Topic 1. How a kernel is organised'
+description: 'The rules of kernel code, the ways to organise it, how its parts are kept apart and how Linux is laid out.'
+sidebar:
+  label: '1. How a kernel is organised'
+  order: 1
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+In Operating Systems, the kernel was what served Radio Marejada's programs. Here we look at it from the inside: how it is made and why. All the code is from **Linux 6.12**, a long-term version. To follow this course you need Operating Systems and Computer Organisation.
+
+## A different kind of program
+
+<Explica concepto="cuando-se-ejecuta-el-nucleo">
+
+
+The kernel is not a process that is always running. It is code sitting in memory that **runs when someone calls it**. There are three cases:
+
+| When | On whose behalf | Can it wait? |
+|---|---|---|
+| A process makes a system call or causes an exception | That process's | Yes |
+| An interrupt arrives from a device | Nobody's | No |
+| A **kernel thread** is working | Its own | Yes |
+
+A **kernel thread** is a task that only runs kernel code. `ps` shows them with their name in brackets, such as `[kswapd0]`.
+
+**Example.** The station's player asks to read `rock.txt`. The kernel looks for the file on the player's behalf and, if needed, blocks it. If meanwhile the network card reports that something has arrived, the kernel serves it on top of whichever program was using the processor. That program has nothing to do with it and cannot be blocked because of it.
+
+
+</Explica>
+
+<Explica concepto="reglas-del-codigo-del-nucleo">
+
+
+Kernel code is in C, but it is not written like a program's:
+
+- **There is no C library.** `printf` and `malloc` do not exist. The kernel has its own functions, such as `printk` and `kmalloc`.
+- **The stack is small**: 16 KiB per task on x86-64 and on 64-bit ARM. No large arrays inside a function and no unlimited recursion.
+- **No numbers with decimals.** The floating-point registers belong to the program that was interrupted.
+- **A failure is everyone's.** A bad pointer in a program ends that program. In the kernel, it can stop the computer.
+- **There are several at once.** Two processors may be in the same function, and an interrupt may arrive at any point.
+
+
+</Explica>
+
+<Explica concepto="sin-decimales">
+
+
+Without decimals, sums are done with integers in a smaller unit. This is **fixed point**: the number is stored multiplied by an agreed amount, almost always a power of 2.
+
+**Example.** Linux stores the system load multiplied by 2048. A load of 1.5 is stored as 3072. To get the integer part, divide by 2048 and keep the quotient: 1.
+
+
+When multiplying two numbers stored this way, you must divide once by 2048, because the factor is there twice.
+
+
+</Explica>
+
+## Ways to organise it
+
+[[sistemas-operativos/nucleo-monolitico|Operating Systems]] covered the three best-known ones. Here we look at what each costs.
+
+<Explica concepto="nucleo-por-capas">
+
+
+In a **layered** kernel, each layer only uses the ones below it. It can be written and tested from the bottom up: if something fails, it is in the new layer.
+
+The THE system, by Edsger Dijkstra and his team (1968), was built this way.
+
+The trouble is deciding who goes below whom. Memory needs the disk, to store the pages it throws out. The disk needs memory, for its blocks. **Neither can go below the other.** Besides, going through every layer takes time.
+
+Today kernels use layers in some parts, such as input and output, but not for the whole.
+
+
+</Explica>
+
+<Explica concepto="coste-de-un-micronucleo">
+
+
+In a microkernel, services are processes and talk through messages. To read a file:
+
+1. The program sends a message to the file server.
+2. The file server sends another to the disk driver.
+3. The driver replies to it.
+4. The server replies to the program.
+
+That is **4 messages**: two for each server in the chain. As they are all processes, each message enters the kernel and switches process. In a monolithic kernel you enter only once, and the rest are function calls.
+
+**Example.** Entering and leaving the kernel costs 0.2 µs and each message, 1 µs in total. For a read that goes through 2 servers: 0.2 µs on the monolithic one and 4 µs on the microkernel.
+
+If you also have to wait 5 ms for a disk, those 4 µs go unnoticed. If the data is already in memory, they do not.
+
+
+
+</Explica>
+
+<Explica concepto="piezas-fuera-del-nucleo">
+
+
+Linux is monolithic, but it can also move parts outside. With **FUSE**, a file system is a normal process: the kernel passes it the requests and it replies. This way things that are not a disk are seen as folders, for example the files on another computer.
+
+You gain what microkernels give: if that process fails, the system goes on. And you pay the same price: more process switches on each request.
+
+
+</Explica>
+
+<Explica concepto="exonucleo-y-uninucleo">
+
+
+Two less common ideas:
+
+- **Exokernel**: the kernel only shares out the hardware safely. The convenient part, such as files, is provided by a library inside each program. Each one can choose its own.
+- **Unikernel**: a single program is joined with the parts of the system it uses, and boots like that in a virtual machine. It is very small, and there is no separation between the program and the system.
+
+| | What is inside the kernel |
+|---|---|
+| Monolithic | Everything |
+| Microkernel | Processor, memory and messages |
+| Exokernel | Only the safe sharing of the hardware |
+| Unikernel | Just enough for a single program, and that program |
+
+
+</Explica>
+
+## Keeping the parts separate inside
+
+Being all in one program does not mean being all mixed up.
+
+<Explica concepto="tabla-de-operaciones">
+
+
+The kernel works with many types of disk, file and network. To treat them alike it uses an **operations table**: a structure with **function pointers**. Each type fills in its own, and the rest of the kernel calls through it without knowing which type it is.
+
+```c
+struct operaciones {
+    int (*leer)(int n);
+};
+
+int leer_disco(int n) { return n * 2; }
+int leer_red(int n) { return n + 100; }
+
+struct operaciones disco = { .leer = leer_disco };
+struct operaciones red = { .leer = leer_red };
+
+int pide(struct operaciones *op, int n) {
+    if (!op->leer)
+        return -1;
+    return op->leer(n);
+}
+
+int main(void) {
+    printf("%d %d\n", pide(&disco, 5), pide(&red, 5));
+    return 0;
+}
+```
+
+```text
+10 105
+```
+
+`int (*leer)(int n)` is a variable that holds the address of a function. `pide` names neither the disk nor the network.
+
+In Linux, the one for open files is called `struct file_operations` and has `read`, `write`, `open`, `mmap` and many more. If one is left unfilled, it is `NULL`, and the kernel checks this before calling.
+
+
+</Explica>
+
+<Explica concepto="politica-intercambiable">
+
+
+The same idea separates [[sistemas-operativos/mecanismo-y-politica|policy from mechanism]]. The Linux scheduler has a table, `struct sched_class`, with operations such as `enqueue_task` (put in the queue) and `pick_next_task` (choose the next one). Each scheduling **class** fills in its own: there is one for normal processes and others for urgent things.
+
+The code that switches from one process to another is always the same. It only asks "who is next?".
+
+
+</Explica>
+
+<Explica concepto="modulos-y-dependencias">
+
+
+A module can use functions from another one. Then it **depends** on it: the one being used must be loaded first and removed last. `modprobe` does this by itself, because it knows the dependencies.
+
+The kernel only lets modules use the functions that have been **exported** on purpose, with `EXPORT_SYMBOL`. The rest are internal.
+
+**Example.** `sonido` uses functions from `bus`, and `bus` uses those of `nucleo_usb`. Loading order: `nucleo_usb`, `bus`, `sonido`. To remove them, the other way round.
+
+
+</Explica>
+
+## Linux on the inside
+
+<Explica concepto="carpetas-de-linux">
+
+
+The code of Linux 6.12 has about 35 million lines, counting comments and blank lines. It is arranged in folders:
+
+| Folder | What is there |
+|---|---|
+| `arch/` | What depends on the processor: `arch/x86`, `arch/arm64`… |
+| `kernel/` | Processes, scheduler, signals |
+| `mm/` | Memory management |
+| `fs/` | File systems |
+| `drivers/` | Drivers: about two thirds of the code |
+| `net/` | Networking |
+| `block/` | The common part of disks |
+| `init/` | Booting |
+| `include/` | Header files |
+
+Almost everything is common to all processors. To bring Linux to a new one, what you mostly write is a folder in `arch/`.
+
+
+</Explica>
+
+<Explica concepto="interfaz-estable">
+
+
+The kernel has two faces, with opposite rules:
+
+- **Towards programs**, system calls **do not change**. A program compiled twenty years ago must keep working.
+- **Towards the inside**, functions and structures **change whenever it suits**. A module compiled for one version is not valid, in general, for another.
+
+That is why manufacturers try to get their driver into the Linux code: whoever changes an internal function also fixes everything that uses it.
+
+
+</Explica>
+
+<Explica concepto="versiones-de-linux">
+
+
+In `6.12.74`, **6.12** is the series and **74**, the number of fixes published since it came out. After 6.19 may come 7.0: the first number means nothing special.
+
+- Every **9 or 10 weeks** a new series comes out.
+- Each series receives fixes until shortly after the next one comes out.
+- Some are chosen as **long-term** (LTS) and receive fixes for years. 6.12 is one of them.
+
+`uname -r` says which version is running.
+
+
+</Explica>
+
+## Practice
+
+The exercises in this topic compare ways of organising a kernel, follow operations tables and place each thing in the Linux code.

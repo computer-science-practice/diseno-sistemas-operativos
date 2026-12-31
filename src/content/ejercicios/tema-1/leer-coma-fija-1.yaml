@@ -1,0 +1,23 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- sin-decimales
+enunciado:
+  es: Un campo en coma fija, con factor 1024, contiene 3328. ¿Qué parte entera tiene y cuántas centésimas?
+  en: A fixed-point field, with factor 1024, contains 3328. What is its integer part and how many hundredths
+    does it have?
+casillas:
+- nombre:
+    es: Parte entera
+    en: Integer part
+  respuesta: 3
+- nombre:
+    es: Centésimas
+    en: Hundredths
+  respuesta: 25
+pistas:
+- es: Cociente y resto. El resto, por 100 y entre el factor.
+  en: Quotient and remainder. The remainder, times 100 and divided by the factor.
+explicacion:
+  es: 3328 = 3 · 1024 + 256, y 256 · 100 / 1024 = 25. Ver [[sin-decimales]].
+  en: 3328 = 3 · 1024 + 256, and 256 · 100 / 1024 = 25. See [[sin-decimales]].

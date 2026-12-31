@@ -1,0 +1,45 @@
+tipo: test
+dificultad: media
+conceptos:
+- tabla-de-operaciones
+enunciado:
+  es: Un dispositivo de solo lectura deja `escribe` sin rellenar. ¿Qué va en el hueco?
+  en: A read-only device leaves `escribe` unfilled. What goes in the gap?
+figura:
+  codigo:
+    es: "struct ops {\n    int (*lee)(int);\n    int (*escribe)(int);\n};\n\nint pide_escribir(struct\
+      \ ops *op, int n) {\n    if (____)\n        return -1;\n    return op->escribe(n);\n}"
+    en: "struct ops {\n    int (*lee)(int);\n    int (*escribe)(int);\n};\n\nint pide_escribir(struct\
+      \ ops *op, int n) {\n    if (____)\n        return -1;\n    return op->escribe(n);\n}"
+opciones:
+- texto:
+    es: '`!op->escribe(n)`'
+    en: '`!op->escribe(n)`'
+  porque:
+    es: Eso ya la llama.
+    en: That already calls it.
+- texto:
+    es: '`!op->lee`'
+    en: '`!op->lee`'
+  porque:
+    es: Mira la que no es.
+    en: It looks at the wrong one.
+- texto:
+    es: '`op->escribe`'
+    en: '`op->escribe`'
+  porque:
+    es: Rechaza justo las que sí se pueden.
+    en: It rejects exactly those that can.
+- texto:
+    es: '`!op->escribe`'
+    en: '`!op->escribe`'
+  correcta: true
+  porque:
+    es: Si vale `NULL`, no se puede llamar.
+    en: If it is `NULL`, it cannot be called.
+pistas:
+- es: Hay que mirar el puntero sin llamar.
+  en: You must look at the pointer without calling.
+explicacion:
+  es: Ver [[tabla-de-operaciones]].
+  en: See [[tabla-de-operaciones]].

@@ -1,0 +1,6 @@
+nombre: { es: "Coste de un micronúcleo", en: "Cost of a microkernel" }
+tipo: metodo
+definicion:
+  es: "Dos mensajes por cada servidor de la cadena, y cada uno cambia de proceso."
+  en: "Two messages for each server in the chain, and each one switches process."
+relacionados: [piezas-fuera-del-nucleo, nucleo-por-capas]

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- modulos-y-dependencias
+enunciado:
+  es: 'Un módulo llama a una función que existe en `mm/`, pero no se puede cargar: "símbolo desconocido".
+    ¿Por qué?'
+  en: 'A module calls a function that exists in `mm/`, but it cannot be loaded: "unknown symbol". Why?'
+opciones:
+- texto:
+    es: Los módulos no pueden llamar a funciones
+    en: Modules cannot call functions
+  porque:
+    es: Sí, a las exportadas.
+    en: They can, to exported ones.
+- texto:
+    es: Esa función no está exportada
+    en: That function is not exported
+  correcta: true
+  porque:
+    es: Falta un `EXPORT_SYMBOL`.
+    en: An `EXPORT_SYMBOL` is missing.
+- texto:
+    es: El módulo está en modo usuario
+    en: The module is in user mode
+  porque:
+    es: Está en el núcleo.
+    en: It is in the kernel.
+- texto:
+    es: La función está escrita en otra carpeta
+    en: The function is written in another folder
+  porque:
+    es: La carpeta da igual.
+    en: The folder does not matter.
+pistas:
+- es: El núcleo decide qué enseña a los módulos.
+  en: The kernel decides what it shows modules.
+explicacion:
+  es: Ver [[modulos-y-dependencias]].
+  en: See [[modulos-y-dependencias]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- carpetas-de-linux
+enunciado:
+  es: ¿Qué carpeta ocupa más en el código de Linux?
+  en: Which folder is the largest in the Linux code?
+opciones:
+- texto:
+    es: '`kernel`'
+    en: '`kernel`'
+  porque:
+    es: 'Es pequeña: planificador, señales…'
+    en: 'It is small: scheduler, signals…'
+- texto:
+    es: '`drivers`'
+    en: '`drivers`'
+  correcta: true
+  porque:
+    es: 'Unos dos tercios: hay muchísimos aparatos.'
+    en: 'About two thirds: there are a great many devices.'
+- texto:
+    es: '`init`'
+    en: '`init`'
+  porque:
+    es: Es de las más pequeñas.
+    en: It is one of the smallest.
+- texto:
+    es: '`mm`'
+    en: '`mm`'
+  porque:
+    es: Es la memoria, unas 200.000 líneas.
+    en: That is memory, some 200,000 lines.
+pistas:
+- es: ¿De qué hay miles de modelos distintos?
+  en: What comes in thousands of different models?
+explicacion:
+  es: Ver [[carpetas-de-linux]].
+  en: See [[carpetas-de-linux]].

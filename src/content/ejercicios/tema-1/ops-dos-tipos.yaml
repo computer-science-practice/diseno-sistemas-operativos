@@ -1,0 +1,22 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- tabla-de-operaciones
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 5 40
+figura:
+  codigo:
+    es: "struct ops {\n    int (*lee)(int);\n};\n\nint a(int n) { return n + 1; }\nint z(int n) { return\
+      \ n * 10; }\n\nint main(void) {\n    struct ops disco = { .lee = a }, red = { .lee = z };\n    printf(\"\
+      %d %d\\n\", disco.lee(4), red.lee(4));\n    return 0;\n}"
+    en: "struct ops {\n    int (*lee)(int);\n};\n\nint a(int n) { return n + 1; }\nint z(int n) { return\
+      \ n * 10; }\n\nint main(void) {\n    struct ops disco = { .lee = a }, red = { .lee = z };\n    printf(\"\
+      %d %d\\n\", disco.lee(4), red.lee(4));\n    return 0;\n}"
+pistas:
+- es: Mira qué función ha guardado cada una.
+  en: See which function each one has stored.
+explicacion:
+  es: 4 + 1 y 4 · 10. Ver [[tabla-de-operaciones]].
+  en: 4 + 1 and 4 · 10. See [[tabla-de-operaciones]].

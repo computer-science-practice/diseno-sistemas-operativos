@@ -1,0 +1,14 @@
+---
+title: Ejercicios
+description: Ejercicios interactivos de Diseño de Sistemas Operativos.
+sidebar:
+  order: 0
+tableOfContents: false
+---
+
+Ejercicios interactivos, cada uno ligado a los conceptos que practica. Además de los de tipo test, en muchos escribes tú la respuesta: un
+número, las casillas de una tabla o lo que muestra un programa. Se corrigen al momento.
+
+## El núcleo
+
+1. [Cómo se organiza un núcleo](tema-1/) · [examen](tema-1/examen/)

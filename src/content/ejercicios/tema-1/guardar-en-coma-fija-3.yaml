@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- sin-decimales
+enunciado:
+  es: El núcleo guarda un valor multiplicado por 2048. ¿Qué entero guarda para 1,75?
+  en: The kernel stores a value multiplied by 2048. Which integer does it store for 1.75?
+casillas:
+- respuesta: 3584
+pistas:
+- es: Multiplica por el factor.
+  en: Multiply by the factor.
+explicacion:
+  es: 1,75 · 2048 = 3584. Ver [[sin-decimales]].
+  en: 1.75 · 2048 = 3584. See [[sin-decimales]].

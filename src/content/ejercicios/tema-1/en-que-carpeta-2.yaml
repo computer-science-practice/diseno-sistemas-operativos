@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- carpetas-de-linux
+enunciado:
+  es: Escribe la carpeta del código de Linux, sin la barra.
+  en: Write the folder in the Linux code, without the slash.
+columnas:
+- es: Qué
+  en: What
+- es: Carpeta
+  en: Folder
+filas:
+- - es: El cambio de registros entre dos tareas en ARM
+    en: Switching registers between two tasks on ARM
+  - ?arch
+- - es: El protocolo TCP
+    en: The TCP protocol
+  - ?net
+- - es: La cola de peticiones común a todos los discos
+    en: The request queue common to all disks
+  - ?block
+- - es: La función que arranca el núcleo, común a todos
+    en: The function that starts the kernel, common to all
+  - ?init
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: ¿Depende del procesador? ¿Es de un aparato concreto?
+  en: Does it depend on the processor? Is it for a given device?
+explicacion:
+  es: Ver [[carpetas-de-linux]].
+  en: See [[carpetas-de-linux]].

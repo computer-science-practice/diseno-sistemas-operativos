@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- reglas-del-codigo-del-nucleo
+- sin-decimales
+enunciado:
+  es: Un driver calcula el volumen con `double`. ¿Qué peligro tiene, si el compilador lo dejara pasar?
+  en: A driver works out the volume with `double`. What is the danger, if the compiler let it through?
+opciones:
+- texto:
+    es: Estropear los registros del programa interrumpido
+    en: Spoiling the registers of the interrupted program
+  correcta: true
+  porque:
+    es: El núcleo no los guarda siempre al entrar.
+    en: The kernel does not always save them on entry.
+- texto:
+    es: Que el resultado salga con muchos decimales
+    en: The result comes out with many decimals
+  porque:
+    es: Eso no sería un peligro.
+    en: That would be no danger.
+- texto:
+    es: Que el procesador no sepa hacer la cuenta
+    en: The processor cannot do the sum
+  porque:
+    es: Sabe hacerla.
+    en: It can.
+- texto:
+    es: Que el driver ocupe el doble de memoria
+    en: The driver takes twice the memory
+  porque:
+    es: No es lo importante.
+    en: That is not what matters.
+pistas:
+- es: ¿De quién son esos registros en ese momento?
+  en: Whose registers are they at that moment?
+explicacion:
+  es: Ver [[reglas-del-codigo-del-nucleo]].
+  en: See [[reglas-del-codigo-del-nucleo]].
