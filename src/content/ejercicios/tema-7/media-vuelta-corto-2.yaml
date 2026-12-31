@@ -1,0 +1,41 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- por-que-el-mas-corto
+enunciado:
+  es: 'Un procesador reparte el más corto primero, sin expulsión. Pasar a un proceso distinto del último
+    cuesta 1. Si empatan, va antes el que lleva más tiempo listo y, después, por orden alfabético. ¿Cuál
+    es el tiempo medio de vuelta? Si hace falta, con dos decimales.
+
+
+    | Proceso | Llega | Necesita |
+
+    | --- | --- | --- |
+
+    | A | 0 | 3 |
+
+    | B | 0 | 1 |
+
+    | C | 0 | 2 |'
+  en: 'One processor shares shortest job first, without preemption. Going to a process other than the
+    last one costs 1. In a tie, the one that has been ready longest goes first and, after that, alphabetical
+    order. What is the average turnaround time? If needed, with two decimals.
+
+
+    | Process | Arrives | Needs |
+
+    | --- | --- | --- |
+
+    | A | 0 | 3 |
+
+    | B | 0 | 1 |
+
+    | C | 0 | 2 |'
+casillas:
+- respuesta: 4.33
+pistas:
+- es: Fin menos llegada.
+  en: End minus arrival.
+explicacion:
+  es: 'El procesador: B 0–1, cambio 1–2, C 2–4, cambio 4–5, A 5–8. Cada uno: A 8, B 1, C 4. Ver [[por-que-el-mas-corto]].'
+  en: 'The processor: B 0–1, switch 1–2, C 2–4, switch 4–5, A 5–8. Each one: A 8, B 1, C 4. See [[por-que-el-mas-corto]].'

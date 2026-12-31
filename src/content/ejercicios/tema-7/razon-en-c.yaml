@@ -1,0 +1,30 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- razon-de-respuesta
+enunciado:
+  es: En el núcleo no hay decimales. ¿A quién elige este programa cada vez?
+  en: There are no decimals in the kernel. Whom does this program choose each time?
+salida: CBA
+figura:
+  codigo:
+    es: "struct p {\n    char n;\n    int espera, necesita;\n};\n\nint mejor(struct p *a, struct p *z)\
+      \ {\n    return (a->espera + a->necesita) * z->necesita > (z->espera + z->necesita) * a->necesita;\n\
+      }\n\nint main(void) {\n    struct p v[3] = {{'A', 6, 6}, {'B', 3, 2}, {'C', 9, 5}};\n    int quedan\
+      \ = 3;\n    while (quedan) {\n        int m = 0;\n        for (int i = 1; i < quedan; i++)\n   \
+      \         if (mejor(&v[i], &v[m]))\n                m = i;\n        printf(\"%c\", v[m].n);\n  \
+      \      int t = v[m].necesita;\n        v[m] = v[--quedan];\n        for (int i = 0; i < quedan;\
+      \ i++)\n            v[i].espera += t;\n    }\n    printf(\"\\n\");\n    return 0;\n}"
+    en: "struct p {\n    char n;\n    int espera, necesita;\n};\n\nint mejor(struct p *a, struct p *z)\
+      \ {\n    return (a->espera + a->necesita) * z->necesita > (z->espera + z->necesita) * a->necesita;\n\
+      }\n\nint main(void) {\n    struct p v[3] = {{'A', 6, 6}, {'B', 3, 2}, {'C', 9, 5}};\n    int quedan\
+      \ = 3;\n    while (quedan) {\n        int m = 0;\n        for (int i = 1; i < quedan; i++)\n   \
+      \         if (mejor(&v[i], &v[m]))\n                m = i;\n        printf(\"%c\", v[m].n);\n  \
+      \      int t = v[m].necesita;\n        v[m] = v[--quedan];\n        for (int i = 0; i < quedan;\
+      \ i++)\n            v[i].espera += t;\n    }\n    printf(\"\\n\");\n    return 0;\n}"
+pistas:
+- es: Compara fracciones multiplicando en cruz.
+  en: It compares fractions by cross-multiplying.
+explicacion:
+  es: 'Al principio: A 2, B 2,5 y C 2,8. Tras C, A 2,83 y B 5. Ver [[razon-de-respuesta]].'
+  en: 'At first: A 2, B 2.5 and C 2.8. After C, A 2.83 and B 5. See [[razon-de-respuesta]].'

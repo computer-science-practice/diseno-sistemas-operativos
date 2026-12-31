@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- grado-de-multiprogramacion
+enunciado:
+  es: ¿Cuándo está parado el procesador si hay varios procesos en la memoria?
+  en: When is the processor idle if there are several processes in memory?
+opciones:
+- texto:
+    es: Nunca
+    en: Never
+  porque:
+    es: Pueden coincidir las esperas.
+    en: The waits may coincide.
+- texto:
+    es: Cuando hay más de uno listo
+    en: When more than one is ready
+  porque:
+    es: Entonces hay cola.
+    en: Then there is a queue.
+- texto:
+    es: Cuando todos esperan a la vez
+    en: When all are waiting at once
+  correcta: true
+  porque:
+    es: Basta con uno listo para usarlo.
+    en: One ready process is enough to use it.
+- texto:
+    es: Cuando alguno espera
+    en: When any of them is waiting
+  porque:
+    es: Los demás pueden usarlo.
+    en: The others can use it.
+pistas:
+- es: Hace falta que no haya ninguno listo.
+  en: None must be ready.
+explicacion:
+  es: Ver [[grado-de-multiprogramacion]].
+  en: See [[grado-de-multiprogramacion]].

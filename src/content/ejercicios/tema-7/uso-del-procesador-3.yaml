@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- grado-de-multiprogramacion
+enunciado:
+  es: Cada proceso pasa el 90 % del tiempo esperando a los dispositivos, sin relación con los demás. Hay
+    6 en la memoria. ¿Qué porcentaje del tiempo se usa el procesador? Con un decimal.
+  en: Each process spends 90% of the time waiting for devices, unrelated to the others. 6 are in memory.
+    What percentage of the time is the processor used? With one decimal.
+casillas:
+- respuesta: 46.9
+pistas:
+- es: 1 menos la probabilidad de que esperen todos.
+  en: 1 minus the probability that all wait.
+explicacion:
+  es: 1 − 0,9⁶. Ver [[grado-de-multiprogramacion]].
+  en: 1 − 0.9⁶. See [[grado-de-multiprogramacion]].

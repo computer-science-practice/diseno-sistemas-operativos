@@ -1,0 +1,18 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- ley-de-little
+- media-y-peor-caso
+enunciado:
+  es: En una hora un servidor acaba 7200 trabajos, y de media hay 6 dentro. El 95 % tarda 1 s. ¿Cuántos
+    segundos tarda de media cada uno del otro 5 %?
+  en: In an hour a server finishes 7200 jobs, with 6 inside on average. 95% take 1 s. How many seconds
+    on average does each of the other 5% take?
+casillas:
+- respuesta: 41
+pistas:
+- es: Calcula primero el tiempo medio de todos.
+  en: First work out the average time of them all.
+explicacion:
+  es: Llegan 2 por segundo, así que T = 3 s. Y 0,95 · 1 + 0,05 · x = 3. Ver [[ley-de-little]].
+  en: 2 arrive per second, so T = 3 s. And 0.95 · 1 + 0.05 · x = 3. See [[ley-de-little]].

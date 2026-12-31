@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- media-y-peor-caso
+- comparacion-de-algoritmos
+enunciado:
+  es: Hay 9 peticiones de 10 ms y una de 1000 ms, que llega la primera por muy poco. ¿Qué reparto da el
+    mejor percentil 90 de vuelta?
+  en: There are 9 requests of 10 ms and one of 1000 ms, which arrives first by a hair. Which way of sharing
+    gives the best 90th percentile of turnaround?
+opciones:
+- texto:
+    es: 'Por llegada: la larga se quita de en medio pronto'
+    en: 'First come, first served: the long one is out of the way soon'
+  porque:
+    es: Las 9 esperan más de 1000 ms.
+    en: The 9 wait over 1000 ms.
+- texto:
+    es: 'El más corto sin expulsión: las cortas van antes'
+    en: 'Shortest without preemption: short ones go first'
+  porque:
+    es: La larga ya ha empezado y no se puede quitar.
+    en: The long one has already started and cannot be removed.
+- texto:
+    es: 'Los tres dan lo mismo: el trabajo total no cambia'
+    en: 'All three give the same: the total work is the same'
+  porque:
+    es: Cambia cuándo acaba cada una.
+    en: What changes is when each one ends.
+- texto:
+    es: 'Al que menos le queda: solo la larga acaba tarde'
+    en: 'Shortest remaining time: only the long one ends late'
+  correcta: true
+  porque:
+    es: Las 9 cortas acaban antes de unos 90 ms.
+    en: The 9 short ones end within about 90 ms.
+pistas:
+- es: ¿Cuántas acaban pronto en cada caso?
+  en: How many end soon in each case?
+explicacion:
+  es: Ver [[media-y-peor-caso]].
+  en: See [[media-y-peor-caso]].

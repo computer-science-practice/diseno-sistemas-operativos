@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- media-y-peor-caso
+enunciado:
+  es: '"El 99 % de las canciones empieza en menos de 200 ms". ¿Qué se sabe del resto?'
+  en: '"99% of songs start in under 200 ms". What is known about the rest?'
+opciones:
+- texto:
+    es: Que tardan 201 ms
+    en: That they take 201 ms
+  porque:
+    es: No se sabe cuánto.
+    en: It is not known how much.
+- texto:
+    es: Que no empiezan
+    en: That they do not start
+  porque:
+    es: No lo dice.
+    en: It does not say so.
+- texto:
+    es: Que tardan 200 ms o más
+    en: That they take 200 ms or more
+  correcta: true
+  porque:
+    es: Pueden tardar muchísimo más.
+    en: They may take far longer.
+- texto:
+    es: Que tardan la mitad
+    en: That they take half
+  porque:
+    es: Son las más lentas.
+    en: They are the slowest.
+pistas:
+- es: Una de cada 100 queda fuera.
+  en: One in 100 is left out.
+explicacion:
+  es: Ver [[media-y-peor-caso]].
+  en: See [[media-y-peor-caso]].

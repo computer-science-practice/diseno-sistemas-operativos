@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- estimar-la-rafaga
+enunciado:
+  es: Un proceso alterna temporadas de ráfagas cortas y de ráfagas largas. ¿Qué α conviene?
+  en: A process alternates spells of short bursts and of long ones. Which α is best?
+opciones:
+- texto:
+    es: Da igual, porque la media es la misma
+    en: It does not matter, as the average is the same
+  porque:
+    es: Importa cuándo se nota.
+    en: It matters when it is noticed.
+- texto:
+    es: Alto, para notar pronto el cambio
+    en: High, to notice the change soon
+  correcta: true
+  porque:
+    es: Cuenta más lo último.
+    en: The latest counts more.
+- texto:
+    es: 0, porque así no hay que calcular
+    en: 0, because then no sums are needed
+  porque:
+    es: No cambiaría nunca.
+    en: It would never change.
+- texto:
+    es: Bajo, para no hacer caso a lo último
+    en: Low, to ignore the latest
+  porque:
+    es: Tardaría mucho en cambiar.
+    en: It would take long to change.
+pistas:
+- es: ¿Qué quieres que pase al empezar otra temporada?
+  en: What should happen when a new spell starts?
+explicacion:
+  es: Ver [[estimar-la-rafaga]].
+  en: See [[estimar-la-rafaga]].

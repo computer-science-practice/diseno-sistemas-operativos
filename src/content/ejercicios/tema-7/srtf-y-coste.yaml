@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- el-que-menos-le-queda
+- turnos-con-coste
+enunciado:
+  es: Al que está en marcha le queda 1,0 ms. Llega uno que necesita 0,9 ms, y cada cambio cuesta 0,2 ms.
+    ¿Conviene expulsar, mirando la suma de vueltas?
+  en: The running one has 1.0 ms left. One arrives needing 0.9 ms, and each switch costs 0.2 ms. Is it
+    worth preempting, looking at the sum of turnarounds?
+opciones:
+- texto:
+    es: 'Sí: expulsando suma 2,9 y sin expulsar, 3,1'
+    en: 'Yes: preempting adds up to 2.9 and without, 3.1'
+  porque:
+    es: Faltan los cambios.
+    en: The switches are missing.
+- texto:
+    es: 'No: sin expulsar suma 3,1 y expulsando, 3,4'
+    en: 'No: without preempting it adds up to 3.1 and preempting, 3.4'
+  correcta: true
+  porque:
+    es: 1,0 + 2,1 frente a 1,1 + 2,3.
+    en: 1.0 + 2.1 against 1.1 + 2.3.
+- texto:
+    es: 'Da igual: suman lo mismo'
+    en: 'It makes no difference: they add up to the same'
+  porque:
+    es: El cambio de más se nota.
+    en: The extra switch shows.
+- texto:
+    es: 'Sí: siempre conviene atender antes al más corto'
+    en: 'Yes: it always pays to serve the shorter one first'
+  porque:
+    es: Hay que pagar un cambio de más.
+    en: One extra switch must be paid.
+pistas:
+- es: Cuenta un cambio sin expulsar y dos expulsando.
+  en: Count one switch without preempting and two when preempting.
+explicacion:
+  es: Ver [[el-que-menos-le-queda]].
+  en: See [[el-que-menos-le-queda]].

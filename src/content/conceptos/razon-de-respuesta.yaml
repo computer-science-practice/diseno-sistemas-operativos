@@ -1,0 +1,7 @@
+nombre: { es: "Mayor razón de respuesta", en: "Highest response ratio next" }
+tipo: metodo
+definicion:
+  es: "Sin expulsión, va el de mayor (espera + necesita) / necesita. Los largos también acaban pasando."
+  en: "Without preemption, the one with the highest (waiting + needs) / needs goes. Long ones get through in the end."
+alias: { es: ["HRRN"], en: ["HRRN"] }
+relacionados: [vuelta-normalizada, comparacion-de-algoritmos]

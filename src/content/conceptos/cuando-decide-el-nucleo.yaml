@@ -1,0 +1,6 @@
+nombre: { es: "Cuándo se decide", en: "When the decision is made" }
+tipo: regla
+definicion:
+  es: "Al bloquearse o acabar el que está en marcha; con expulsión, también cuando otro pasa a listo y con el reloj."
+  en: "When the running one blocks or ends; with preemption, also when another becomes ready and on the clock."
+relacionados: [objetivos-del-reparto]

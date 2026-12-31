@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- ley-de-little
+enunciado:
+  es: De media hay 20 oyentes conectados a un sorteo, y cada uno se queda 8 minutos. ¿Cuántos llegan por
+    hora?
+  en: On average there are 20 listeners connected to a prize draw, and each stays 8 minutes. How many
+    arrive per hour?
+casillas:
+- respuesta: 150
+pistas:
+- es: N = λ · T.
+  en: N = λ · T.
+explicacion:
+  es: λ = N / T = 20 / 8 = 2,5 por minuto. Ver [[ley-de-little]].
+  en: λ = N / T = 20 / 8 = 2.5 per minute. See [[ley-de-little]].

@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- turnos-con-coste
+enunciado:
+  es: Por turnos, con un quantum de 3,9 ms y 0,1 ms por cambio. Todos agotan su turno. ¿Qué porcentaje
+    del procesador se aprovecha?
+  en: Round robin, with a quantum of 3.9 ms and 0.1 ms per switch. Everyone uses up their turn. What percentage
+    of the processor is useful?
+casillas:
+- respuesta: 97.5
+pistas:
+- es: q / (q + s).
+  en: q / (q + s).
+explicacion:
+  es: 3,9 / 4. Ver [[turnos-con-coste]].
+  en: 3.9 / 4. See [[turnos-con-coste]].

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- grado-de-multiprogramacion
+enunciado:
+  es: La fórmula 1 − pⁿ da un 97 % de uso, pero se mide un 60 %. Todos los procesos leen del mismo disco
+    lento. ¿Qué falla?
+  en: The formula 1 − pⁿ gives 97% utilisation, but 60% is measured. All the processes read from the same
+    slow disk. What is wrong?
+opciones:
+- texto:
+    es: 'Las esperas no son independientes: hacen cola en el disco'
+    en: 'The waits are not independent: they queue at the disk'
+  correcta: true
+  porque:
+    es: Cuantos más hay, más espera cada uno.
+    en: The more there are, the longer each one waits.
+- texto:
+    es: Hay que usar pⁿ y no 1 − pⁿ
+    en: pⁿ should be used and not 1 − pⁿ
+  porque:
+    es: Eso es el tiempo parado.
+    en: That is the idle time.
+- texto:
+    es: El procesador es demasiado rápido para esa fórmula
+    en: The processor is too fast for that formula
+  porque:
+    es: La velocidad no aparece en ella.
+    en: Speed does not appear in it.
+- texto:
+    es: La memoria no deja tener tantos procesos
+    en: Memory does not allow so many processes
+  porque:
+    es: Están en la memoria.
+    en: They are in memory.
+pistas:
+- es: ¿Qué supone la fórmula sobre las esperas?
+  en: What does the formula assume about the waits?
+explicacion:
+  es: Ver [[grado-de-multiprogramacion]].
+  en: See [[grado-de-multiprogramacion]].

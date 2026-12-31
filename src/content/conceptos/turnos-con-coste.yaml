@@ -1,0 +1,6 @@
+nombre: { es: "Turnos con coste de cambio", en: "Round robin with switching cost" }
+tipo: regla
+definicion:
+  es: "Eficiencia: $q / (q + s)$ si todos agotan su turno. El coste se paga al pasar a un proceso distinto."
+  en: "Efficiency: $q / (q + s)$ if everyone uses up their turn. The cost is paid on going to a different process."
+relacionados: [comparacion-de-algoritmos]

@@ -1,0 +1,10 @@
+nombre: { es: "Al que menos le queda", en: "Shortest remaining time first" }
+tipo: metodo
+definicion:
+  es: "Con expulsión: al llegar uno que necesita menos de lo que le queda al que está en marcha, pasa delante."
+  en: "With preemption: when one arrives needing less than the running one has left, it goes ahead."
+alias: { es: ["SRTF"], en: ["SRTF"] }
+relacionados: [por-que-el-mas-corto, estimar-la-rafaga]
+errores:
+  - es: "Comparar con lo que necesitaba al principio y no con lo que le queda."
+    en: "Comparing with what it needed at first and not with what it has left."

@@ -1,0 +1,6 @@
+nombre: { es: "Vuelta normalizada", en: "Normalised turnaround" }
+tipo: definicion
+definicion:
+  es: "Vuelta entre el procesador que necesita. El mejor valor es 1."
+  en: "Turnaround divided by the processor needed. The best value is 1."
+relacionados: [media-y-peor-caso, razon-de-respuesta]

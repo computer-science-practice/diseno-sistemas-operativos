@@ -1,0 +1,40 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- comparacion-de-algoritmos
+enunciado:
+  es: 'Un procesador reparte por orden de llegada, sin expulsión. Si dos pasan a listo a la vez, va antes
+    el primero por orden alfabético. ¿Cuál es el tiempo medio de vuelta? Si hace falta, con dos decimales.
+
+
+    | Proceso | Llega | Necesita |
+
+    | --- | --- | --- |
+
+    | A | 0 | 4 |
+
+    | B | 0 | 4 |
+
+    | C | 0 | 4 |'
+  en: 'One processor shares first come, first served, without preemption. If two become ready at once,
+    the first in alphabetical order goes first. What is the average turnaround time? If needed, with two
+    decimals.
+
+
+    | Process | Arrives | Needs |
+
+    | --- | --- | --- |
+
+    | A | 0 | 4 |
+
+    | B | 0 | 4 |
+
+    | C | 0 | 4 |'
+casillas:
+- respuesta: 8
+pistas:
+- es: Fin menos llegada.
+  en: End minus arrival.
+explicacion:
+  es: 'El procesador: A 0–4, B 4–8, C 8–12. Cada uno: A 4, B 8, C 12. Ver [[comparacion-de-algoritmos]].'
+  en: 'The processor: A 0–4, B 4–8, C 8–12. Each one: A 4, B 8, C 12. See [[comparacion-de-algoritmos]].'

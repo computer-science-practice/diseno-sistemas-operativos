@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- cuando-decide-el-nucleo
+enunciado:
+  es: Un núcleo **sin** expulsión. Escribe 1 si en ese momento puede cambiar de proceso y 0 si no.
+  en: A kernel **without** preemption. Write 1 if it can switch process at that moment and 0 if not.
+columnas:
+- es: Qué pasa
+  en: What happens
+- es: ¿Puede?
+  en: Can it?
+filas:
+- - es: El que está en marcha lee del disco
+    en: The running one reads from disk
+  - ?1
+- - es: Llega uno más corto
+    en: A shorter one arrives
+  - ?0
+- - es: El que está en marcha acaba
+    en: The running one ends
+  - ?1
+- - es: Vence el reloj
+    en: The clock runs out
+  - ?0
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: Sin expulsión, solo se cambia si el de ahora se para.
+  en: Without preemption, it only switches if the current one stops.
+explicacion:
+  es: Ver [[cuando-decide-el-nucleo]].
+  en: See [[cuando-decide-el-nucleo]].

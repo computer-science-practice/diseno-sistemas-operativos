@@ -1,0 +1,27 @@
+tipo: ordenar
+dificultad: media
+conceptos:
+- el-que-menos-le-queda
+- cuando-decide-el-nucleo
+enunciado:
+  es: Hay un proceso en marcha y otro corto espera al disco. Ordena lo que pasa con SRTF cuando el disco
+    acaba.
+  en: A process is running and a short one waits for the disk. Order what happens with SRTF when the disk
+    finishes.
+pasos:
+- es: El disco interrumpe al procesador
+  en: The disk interrupts the processor
+- es: El que esperaba pasa a listo
+  en: The waiting one becomes ready
+- es: Se compara su ráfaga con lo que le queda al de ahora
+  en: Its burst is compared with what the current one has left
+- es: Se guarda el estado del que estaba en marcha
+  en: The state of the running one is saved
+- es: El corto empieza a usar el procesador
+  en: The short one starts using the processor
+pistas:
+- es: Primero pasa a listo; después se decide.
+  en: First it becomes ready; then the decision is made.
+explicacion:
+  es: Ver [[el-que-menos-le-queda]].
+  en: See [[el-que-menos-le-queda]].

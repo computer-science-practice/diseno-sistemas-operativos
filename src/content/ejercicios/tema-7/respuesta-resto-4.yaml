@@ -1,0 +1,42 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- el-que-menos-le-queda
+enunciado:
+  es: 'Un procesador reparte al que menos le queda, con expulsión. Si empatan, va antes el que lleva más
+    tiempo listo y, después, por orden alfabético. ¿Cuál es el tiempo de respuesta de cada uno?
+
+
+    | Proceso | Llega | Necesita |
+
+    | --- | --- | --- |
+
+    | A | 0 | 5 |
+
+    | B | 3 | 1 |'
+  en: 'One processor shares shortest remaining time, with preemption. In a tie, the one that has been
+    ready longest goes first and, after that, alphabetical order. What is the response time of each?
+
+
+    | Process | Arrives | Needs |
+
+    | --- | --- | --- |
+
+    | A | 0 | 5 |
+
+    | B | 3 | 1 |'
+casillas:
+- nombre:
+    es: A
+    en: A
+  respuesta: 0
+- nombre:
+    es: B
+    en: B
+  respuesta: 0
+pistas:
+- es: La primera vez que usa el procesador, menos la llegada.
+  en: The first time it uses the processor, minus its arrival.
+explicacion:
+  es: 'El procesador: A 0–3, B 3–4, A 4–6. Ver [[el-que-menos-le-queda]].'
+  en: 'The processor: A 0–3, B 3–4, A 4–6. See [[el-que-menos-le-queda]].'

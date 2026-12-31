@@ -1,0 +1,116 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- razon-de-respuesta
+enunciado:
+  es: 'Un procesador reparte al de mayor razón de respuesta, sin expulsión. Si empatan, va antes el que
+    lleva más tiempo listo y, después, por orden alfabético. Escribe quién usa el procesador en cada unidad
+    de tiempo, empezando por la 0.
+
+
+    | Proceso | Llega | Necesita |
+
+    | --- | --- | --- |
+
+    | A | 0 | 6 |
+
+    | B | 1 | 5 |
+
+    | C | 2 | 3 |
+
+    | D | 4 | 2 |
+
+    | E | 5 | 4 |'
+  en: 'One processor shares highest response ratio next, without preemption. In a tie, the one that has
+    been ready longest goes first and, after that, alphabetical order. Write who uses the processor in
+    each unit of time, starting from 0.
+
+
+    | Process | Arrives | Needs |
+
+    | --- | --- | --- |
+
+    | A | 0 | 6 |
+
+    | B | 1 | 5 |
+
+    | C | 2 | 3 |
+
+    | D | 4 | 2 |
+
+    | E | 5 | 4 |'
+columnas:
+- es: Tiempo
+  en: Time
+- '0'
+- '1'
+- '2'
+- '3'
+- '4'
+- '5'
+- '6'
+- '7'
+- '8'
+- '9'
+- '10'
+- '11'
+- '12'
+- '13'
+- '14'
+- '15'
+- '16'
+- '17'
+- '18'
+- '19'
+filas:
+- - es: Procesador
+    en: Processor
+  - ?A
+  - ?A
+  - ?A
+  - ?A
+  - ?A
+  - ?A
+  - ?C
+  - ?C
+  - ?C
+  - ?D
+  - ?D
+  - ?B
+  - ?B
+  - ?B
+  - ?B
+  - ?B
+  - ?E
+  - ?E
+  - ?E
+  - ?E
+casillas:
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+titulos: true
+pistas:
+- es: Apunta al lado la cola de listos.
+  en: Write the ready queue on the side.
+explicacion:
+  es: A 0–6, C 6–9, D 9–11, B 11–16, E 16–20. Ver [[razon-de-respuesta]].
+  en: A 0–6, C 6–9, D 9–11, B 11–16, E 16–20. See [[razon-de-respuesta]].

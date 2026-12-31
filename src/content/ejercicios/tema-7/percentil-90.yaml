@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- media-y-peor-caso
+enunciado:
+  es: 'Tiempos de respuesta en ms: 30, 25, 28, 900, 27, 31, 26, 29, 24, 30. ¿Cuál es el menor valor que
+    no superan el 90 % de ellos? ¿Y el 50 %?'
+  en: 'Response times in ms: 30, 25, 28, 900, 27, 31, 26, 29, 24, 30. What is the smallest value not exceeded
+    by 90% of them? And by 50%?'
+casillas:
+- nombre:
+    es: 90 %
+    en: 90%
+  respuesta: 31
+- nombre:
+    es: 50 %
+    en: 50%
+  respuesta: 28
+pistas:
+- es: 'Ordénalos: el 90 % de 10 son 9.'
+  en: 'Sort them: 90% of 10 is 9.'
+explicacion:
+  es: 'Ordenados: 24, 25, 26, 27, 28, 29, 30, 30, 31, 900. El noveno y el quinto. Ver [[media-y-peor-caso]].'
+  en: 'Sorted: 24, 25, 26, 27, 28, 29, 30, 30, 31, 900. The ninth and the fifth. See [[media-y-peor-caso]].'

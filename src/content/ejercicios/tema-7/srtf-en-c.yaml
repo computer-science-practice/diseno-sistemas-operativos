@@ -1,0 +1,26 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- el-que-menos-le-queda
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: AAACAABBBB
+figura:
+  codigo:
+    es: "int main(void) {\n    char n[] = \"ABC\";\n    int llega[] = {0, 2, 3}, queda[] = {5, 4, 1};\n\
+      \    for (int t = 0; t < 10; t++) {\n        int m = -1;\n        for (int i = 0; i < 3; i++)\n\
+      \            if (llega[i] <= t && queda[i] && (m < 0 || queda[i] < queda[m]))\n                m\
+      \ = i;\n        putchar(n[m]);\n        queda[m]--;\n    }\n    putchar('\\n');\n    return 0;\n\
+      }"
+    en: "int main(void) {\n    char n[] = \"ABC\";\n    int llega[] = {0, 2, 3}, queda[] = {5, 4, 1};\n\
+      \    for (int t = 0; t < 10; t++) {\n        int m = -1;\n        for (int i = 0; i < 3; i++)\n\
+      \            if (llega[i] <= t && queda[i] && (m < 0 || queda[i] < queda[m]))\n                m\
+      \ = i;\n        putchar(n[m]);\n        queda[m]--;\n    }\n    putchar('\\n');\n    return 0;\n\
+      }"
+pistas:
+- es: En cada unidad gana el que menos tiene en queda.
+  en: In each unit, the one with the least in queda wins.
+explicacion:
+  es: En 2, a A le quedan 3 y a B, 4. En 3 llega C con 1. Ver [[el-que-menos-le-queda]].
+  en: At 2, A has 3 left and B, 4. At 3 C arrives with 1. See [[el-que-menos-le-queda]].

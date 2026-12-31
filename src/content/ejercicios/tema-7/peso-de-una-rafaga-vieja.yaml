@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- estimar-la-rafaga
+enunciado:
+  es: Con α = 0,5, ¿qué porcentaje de la estimación viene de la última ráfaga? ¿Y de la de tres antes
+    de esa?
+  en: With α = 0.5, what percentage of the estimate comes from the last burst? And from the one three
+    before it?
+casillas:
+- nombre:
+    es: La última
+    en: The last
+  respuesta: 50
+- nombre:
+    es: La de tres antes
+    en: Three before
+  respuesta: 6.25
+pistas:
+- es: Cada paso la divide por 2.
+  en: Each step halves it.
+explicacion:
+  es: 0,5 · 0,5³ = 0,0625. Ver [[estimar-la-rafaga]].
+  en: 0.5 · 0.5³ = 0.0625. See [[estimar-la-rafaga]].

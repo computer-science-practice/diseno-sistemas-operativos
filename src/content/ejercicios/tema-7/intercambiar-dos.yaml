@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- por-que-el-mas-corto
+enunciado:
+  es: Van seguidos un proceso de 9 y otro de 4, y delante hay otros que suman 15. ¿Cuánto baja la suma
+    de esperas de los dos si se cambian de sitio?
+  en: A process of 9 and another of 4 go one after the other, with others before them adding up to 15.
+    By how much does the sum of the two waits go down if they swap places?
+casillas:
+- respuesta: 5
+pistas:
+- es: Uno espera menos y el otro, más.
+  en: One waits less and the other, more.
+explicacion:
+  es: El corto espera 9 menos y el largo, 4 más. Ver [[por-que-el-mas-corto]].
+  en: The short one waits 9 less and the long one, 4 more. See [[por-que-el-mas-corto]].

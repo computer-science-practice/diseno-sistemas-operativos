@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- grado-de-multiprogramacion
+enunciado:
+  es: Cada proceso pasa el 50 % del tiempo esperando a los dispositivos, sin relación con los demás. Hay
+    3 en la memoria. ¿Qué porcentaje del tiempo se usa el procesador? Con un decimal.
+  en: Each process spends 50% of the time waiting for devices, unrelated to the others. 3 are in memory.
+    What percentage of the time is the processor used? With one decimal.
+casillas:
+- respuesta: 87.5
+pistas:
+- es: 1 menos la probabilidad de que esperen todos.
+  en: 1 minus the probability that all wait.
+explicacion:
+  es: 1 − 0,5³. Ver [[grado-de-multiprogramacion]].
+  en: 1 − 0.5³. See [[grado-de-multiprogramacion]].

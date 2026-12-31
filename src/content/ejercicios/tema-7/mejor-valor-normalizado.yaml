@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- vuelta-normalizada
+enunciado:
+  es: ¿Cuál es el mejor valor posible de la vuelta normalizada?
+  en: What is the best possible value of normalised turnaround?
+opciones:
+- texto:
+    es: '100'
+    en: '100'
+  porque:
+    es: Ha esperado 99 veces lo que necesita.
+    en: It waited 99 times what it needs.
+- texto:
+    es: '0'
+    en: '0'
+  porque:
+    es: Tendría que acabar al instante.
+    en: It would have to end instantly.
+- texto:
+    es: '1'
+    en: '1'
+  correcta: true
+  porque:
+    es: La vuelta es justo lo que necesitaba.
+    en: The turnaround is exactly what it needed.
+- texto:
+    es: No hay mejor valor
+    en: There is no best value
+  porque:
+    es: No puede bajar de 1.
+    en: It cannot go below 1.
+pistas:
+- es: ¿Y si no espera nada?
+  en: What if it does not wait at all?
+explicacion:
+  es: Ver [[vuelta-normalizada]].
+  en: See [[vuelta-normalizada]].

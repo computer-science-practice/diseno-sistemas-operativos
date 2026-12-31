@@ -1,0 +1,6 @@
+nombre: { es: "Ley de Little", en: "Little's law" }
+tipo: definicion
+definicion:
+  es: "$N = \\lambda \\cdot T$: los que hay dentro son los que llegan por segundo por lo que se queda cada uno."
+  en: "$N = \\lambda \\cdot T$: the number inside is those arriving per second times how long each stays."
+relacionados: [objetivos-del-reparto]

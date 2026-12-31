@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- grado-de-multiprogramacion
+enunciado:
+  es: Un servidor tiene 8 GiB, de los que el sistema ocupa 2. Cada proceso ocupa 2 GiB y espera el 80 %
+    del tiempo. ¿Qué porcentaje de uso tiene el procesador? ¿Y si se amplía a 16 GiB? Sin decimales.
+  en: A server has 8 GiB, of which the system takes 2. Each process takes 2 GiB and waits 80% of the time.
+    What is the processor's percentage of use? And if it is expanded to 16 GiB? No decimals.
+casillas:
+- nombre:
+    es: 8 GiB
+    en: 8 GiB
+  respuesta: 49
+- nombre:
+    es: 16 GiB
+    en: 16 GiB
+  respuesta: 79
+pistas:
+- es: Cuenta primero cuántos procesos caben.
+  en: First count how many processes fit.
+explicacion:
+  es: '3 procesos: 1 − 0,8³ = 0,49. 7 procesos: 1 − 0,8⁷ = 0,79. Ver [[grado-de-multiprogramacion]].'
+  en: '3 processes: 1 − 0.8³ = 0.49. 7 processes: 1 − 0.8⁷ = 0.79. See [[grado-de-multiprogramacion]].'

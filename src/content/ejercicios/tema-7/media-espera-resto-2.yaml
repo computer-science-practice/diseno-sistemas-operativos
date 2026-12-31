@@ -1,0 +1,45 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- el-que-menos-le-queda
+enunciado:
+  es: 'Un procesador reparte al que menos le queda, con expulsión. Entre paréntesis, el tiempo que pasa
+    bloqueado; cada proceso espera a su propio dispositivo. Si empatan, va antes el que lleva más tiempo
+    listo y, después, por orden alfabético. ¿Cuál es la espera media? Si hace falta, con dos decimales.
+
+
+    | Proceso | Llega | Procesador y esperas |
+
+    | --- | --- | --- |
+
+    | A | 0 | 7 |
+
+    | B | 1 | 2, (2), 2 |
+
+    | C | 3 | 3 |
+
+    | D | 6 | 1 |'
+  en: 'One processor shares shortest remaining time, with preemption. In brackets, the time it is blocked;
+    each process waits for its own device. In a tie, the one that has been ready longest goes first and,
+    after that, alphabetical order. What is the average waiting time? If needed, with two decimals.
+
+
+    | Process | Arrives | Processor and waits |
+
+    | --- | --- | --- |
+
+    | A | 0 | 7 |
+
+    | B | 1 | 2, (2), 2 |
+
+    | C | 3 | 3 |
+
+    | D | 6 | 1 |'
+casillas:
+- respuesta: 2.5
+pistas:
+- es: La espera es el tiempo en listo.
+  en: Waiting is the time spent ready.
+explicacion:
+  es: 'El procesador: A 0–1, B 1–3, C 3–6, D 6–7, B 7–9, A 9–15. Cada uno: A 8, B 2, C 0, D 0. Ver [[el-que-menos-le-queda]].'
+  en: 'The processor: A 0–1, B 1–3, C 3–6, D 6–7, B 7–9, A 9–15. Each one: A 8, B 2, C 0, D 0. See [[el-que-menos-le-queda]].'

@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- objetivos-del-reparto
+enunciado:
+  es: Escribe L (por lotes), I (interactivo) o T (tiempo real).
+  en: Write L (batch, "lotes"), I (interactive) or T (real-time).
+columnas:
+- es: Uso
+  en: Use
+- es: Tipo
+  en: Type
+filas:
+- - es: Mezclar voz y música sin cortes
+    en: Mixing voice and music without gaps
+  - ?T
+- - es: Comprimir de noche el archivo de canciones
+    en: Compressing the song archive at night
+  - ?L
+- - es: Escribir un correo
+    en: Writing an email
+  - ?I
+- - es: El airbag de un coche
+    en: A car's airbag
+  - ?T
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: ¿Hay un plazo que no se puede pasar?
+  en: Is there a deadline that cannot be missed?
+explicacion:
+  es: Ver [[objetivos-del-reparto]].
+  en: See [[objetivos-del-reparto]].

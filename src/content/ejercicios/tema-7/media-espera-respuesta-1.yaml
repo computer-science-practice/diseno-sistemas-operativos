@@ -1,0 +1,51 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- razon-de-respuesta
+enunciado:
+  es: 'Un procesador reparte al de mayor razón de respuesta, sin expulsión. Si empatan, va antes el que
+    lleva más tiempo listo y, después, por orden alfabético. ¿Cuál es la espera media? Si hace falta,
+    con dos decimales.
+
+
+    | Proceso | Llega | Necesita |
+
+    | --- | --- | --- |
+
+    | A | 0 | 6 |
+
+    | B | 1 | 5 |
+
+    | C | 2 | 3 |
+
+    | D | 4 | 2 |
+
+    | E | 5 | 4 |'
+  en: 'One processor shares highest response ratio next, without preemption. In a tie, the one that has
+    been ready longest goes first and, after that, alphabetical order. What is the average waiting time?
+    If needed, with two decimals.
+
+
+    | Process | Arrives | Needs |
+
+    | --- | --- | --- |
+
+    | A | 0 | 6 |
+
+    | B | 1 | 5 |
+
+    | C | 2 | 3 |
+
+    | D | 4 | 2 |
+
+    | E | 5 | 4 |'
+casillas:
+- respuesta: 6
+pistas:
+- es: La espera es el tiempo en listo.
+  en: Waiting is the time spent ready.
+explicacion:
+  es: 'El procesador: A 0–6, C 6–9, D 9–11, B 11–16, E 16–20. Cada uno: A 0, B 10, C 4, D 5, E 11. Ver
+    [[razon-de-respuesta]].'
+  en: 'The processor: A 0–6, C 6–9, D 9–11, B 11–16, E 16–20. Each one: A 0, B 10, C 4, D 5, E 11. See
+    [[razon-de-respuesta]].'

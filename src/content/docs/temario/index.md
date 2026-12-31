@@ -19,7 +19,7 @@ Explicación completa de cada tema de la asignatura.
 ## Procesos
 
 6. [Cómo se guarda un proceso y el cambio de contexto](tema-6/)
-7. Planificar: medir y primeros algoritmos
+7. [Planificar: medir y primeros algoritmos](tema-7/)
 8. Prioridades, turnos y colas de varios niveles
 9. Varios procesadores y el planificador de Linux
 

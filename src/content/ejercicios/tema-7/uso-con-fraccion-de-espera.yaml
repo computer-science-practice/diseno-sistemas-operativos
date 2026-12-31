@@ -1,0 +1,26 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- grado-de-multiprogramacion
+enunciado:
+  es: 'Cada proceso repite: 4 ms de cálculo y 12 ms de espera, sin relación con los demás. ¿Qué porcentaje
+    del tiempo se usa el procesador, según la fórmula, con 2 procesos en la memoria? ¿Y con 4? Con un
+    decimal.'
+  en: 'Each process repeats: 4 ms computing and 12 ms waiting, unrelated to the others. What percentage
+    of the time is the processor used, by the formula, with 2 processes in memory? And with 4? With one
+    decimal.'
+casillas:
+- nombre:
+    es: Con 2
+    en: With 2
+  respuesta: 43.8
+- nombre:
+    es: Con 4
+    en: With 4
+  respuesta: 68.4
+pistas:
+- es: Primero, qué parte del tiempo espera cada uno.
+  en: First, what part of the time each one waits.
+explicacion:
+  es: p = 12/16 = 0,75. 1 − 0,75² = 0,4375 y 1 − 0,75⁴ = 0,6836. Ver [[grado-de-multiprogramacion]].
+  en: p = 12/16 = 0.75. 1 − 0.75² = 0.4375 and 1 − 0.75⁴ = 0.6836. See [[grado-de-multiprogramacion]].

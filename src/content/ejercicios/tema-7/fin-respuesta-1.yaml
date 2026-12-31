@@ -1,0 +1,50 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- razon-de-respuesta
+enunciado:
+  es: 'Un procesador reparte al de mayor razón de respuesta, sin expulsión. Si empatan, va antes el que
+    lleva más tiempo listo y, después, por orden alfabético. ¿En qué momento acaba cada uno?
+
+
+    | Proceso | Llega | Necesita |
+
+    | --- | --- | --- |
+
+    | A | 0 | 5 |
+
+    | B | 1 | 4 |
+
+    | C | 4 | 1 |'
+  en: 'One processor shares highest response ratio next, without preemption. In a tie, the one that has
+    been ready longest goes first and, after that, alphabetical order. At what moment does each end?
+
+
+    | Process | Arrives | Needs |
+
+    | --- | --- | --- |
+
+    | A | 0 | 5 |
+
+    | B | 1 | 4 |
+
+    | C | 4 | 1 |'
+casillas:
+- nombre:
+    es: A
+    en: A
+  respuesta: 5
+- nombre:
+    es: B
+    en: B
+  respuesta: 9
+- nombre:
+    es: C
+    en: C
+  respuesta: 10
+pistas:
+- es: Haz una línea de tiempo del procesador.
+  en: Make a timeline of the processor.
+explicacion:
+  es: 'El procesador: A 0–5, B 5–9, C 9–10. Ver [[razon-de-respuesta]].'
+  en: 'The processor: A 0–5, B 5–9, C 9–10. See [[razon-de-respuesta]].'

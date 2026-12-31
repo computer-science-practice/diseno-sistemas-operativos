@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- por-que-el-mas-corto
+enunciado:
+  es: Llega A (necesita 7) en 0 y B (necesita 1) en 1. Sin expulsión, el más corto primero elige A en
+    0. ¿Es la menor espera media posible?
+  en: A (needs 7) arrives at 0 and B (needs 1) at 1. Without preemption, shortest first picks A at 0.
+    Is it the lowest possible average waiting?
+opciones:
+- texto:
+    es: 'Sí: el más corto primero es siempre el mejor'
+    en: 'Yes: shortest first is always the best'
+  porque:
+    es: Solo si llegan todos a la vez.
+    en: Only if they all arrive at once.
+- texto:
+    es: 'No: habría que poner A después y con turnos'
+    en: 'No: A should go later and with turns'
+  porque:
+    es: No hacen falta turnos.
+    en: No turns are needed.
+- texto:
+    es: 'Sí: el procesador no puede estar parado'
+    en: 'Yes: the processor cannot be idle'
+  porque:
+    es: Puede, aunque no suele convenir.
+    en: It can, though it seldom pays.
+- texto:
+    es: 'No: esperar 1 sin hacer nada y poner a B da menos'
+    en: 'No: idling for 1 and putting B gives less'
+  correcta: true
+  porque:
+    es: Esperas 2 y 0, en lugar de 0 y 6.
+    en: Waits 2 and 0, instead of 0 and 6.
+pistas:
+- es: Calcula las dos esperas en cada caso.
+  en: Work out both waits in each case.
+explicacion:
+  es: Ver [[por-que-el-mas-corto]].
+  en: See [[por-que-el-mas-corto]].

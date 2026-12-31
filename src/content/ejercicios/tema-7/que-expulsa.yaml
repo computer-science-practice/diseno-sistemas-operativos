@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- el-que-menos-le-queda
+enunciado:
+  es: SRTF, al llegar un proceso, compara lo que necesita con…
+  en: When a process arrives, SRTF compares what it needs with…
+opciones:
+- texto:
+    es: lo que necesitaba al principio
+    en: what it needed at first
+  porque:
+    es: Lo ya hecho no cuenta.
+    en: What is already done does not count.
+- texto:
+    es: lo que le queda al que está en marcha
+    en: what the running one has left
+  correcta: true
+  porque:
+    es: Si es menos, pasa delante.
+    en: If it is less, it goes ahead.
+- texto:
+    es: el quantum
+    en: the quantum
+  porque:
+    es: Aquí no hay turnos.
+    en: There are no turns here.
+- texto:
+    es: lo que ha esperado
+    en: how long it has waited
+  porque:
+    es: Eso es de la razón de respuesta.
+    en: That is for the response ratio.
+pistas:
+- es: La R es de *remaining*.
+  en: The R stands for "remaining".
+explicacion:
+  es: Ver [[el-que-menos-le-queda]].
+  en: See [[el-que-menos-le-queda]].

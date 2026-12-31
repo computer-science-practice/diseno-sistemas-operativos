@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- razon-de-respuesta
+- el-que-menos-le-queda
+enunciado:
+  es: Llega sin parar un trabajo de 1, y hay uno de 50 esperando. ¿Qué le pasa al de 50?
+  en: A job of 1 keeps arriving, and one of 50 is waiting. What happens to the one of 50?
+opciones:
+- texto:
+    es: Con los dos pasa enseguida, porque llegó antes
+    en: With both it runs at once, as it arrived first
+  porque:
+    es: SRTF no mira la llegada.
+    en: SRTF does not look at arrival.
+- texto:
+    es: Con SRTF puede no pasar nunca; con HRRN, sí pasa
+    en: With SRTF it may never run; with HRRN, it does
+  correcta: true
+  porque:
+    es: Su razón crece hasta ganar.
+    en: Its ratio grows until it wins.
+- texto:
+    es: Con SRTF pasa; con HRRN puede no pasar nunca
+    en: With SRTF it runs; with HRRN it may never run
+  porque:
+    es: Es al revés.
+    en: It is the other way round.
+- texto:
+    es: Con los dos puede no pasar nunca
+    en: With both it may never run
+  porque:
+    es: En HRRN la razón crece.
+    en: In HRRN the ratio grows.
+pistas:
+- es: ¿Cuál tiene en cuenta la espera?
+  en: Which one takes waiting into account?
+explicacion:
+  es: Ver [[razon-de-respuesta]].
+  en: See [[razon-de-respuesta]].

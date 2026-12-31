@@ -1,0 +1,221 @@
+---
+title: 'Topic 7. Scheduling: measuring and first algorithms'
+description: 'What is sought when sharing out the processor, how it is measured and what the classic algorithms achieve, also counting the cost of switching.'
+sidebar:
+  label: '7. Scheduling: measuring and first algorithms'
+  order: 7
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+[[sistemas-operativos/planificador|Operating Systems]] covered three ways of sharing out the processor: first come, first served; shortest first, and round robin. Now we must choose like whoever designs Radio Marejada's kernel: what is to be achieved, how to know whether it has been, and what is lost in exchange.
+
+## What is sought
+
+<Explica concepto="objetivos-del-reparto">
+
+
+No algorithm is best for everything. It depends on what the computer is for:
+
+| Type of system | What matters | Example |
+|---|---|---|
+| **Batch** | Finishing many jobs; nobody is watching | Backups at night |
+| **Interactive** | Answering soon | Ana's computer |
+| **Real-time** | Meeting every deadline | The mixing desk |
+
+Some goals clash. Answering soon means switching process a lot, and switching costs processor. Serving short ones first improves the average and harms the long ones.
+
+
+</Explica>
+
+<Explica concepto="cuando-decide-el-nucleo">
+
+
+The kernel chooses who goes on at four moments:
+
+1. The one running **blocks**.
+2. The one running **ends**.
+3. Another **becomes ready**: it has just arrived or has woken up.
+4. The **clock** runs out.
+
+Without preemption it only decides at 1 and 2. With preemption, also at 3 and 4.
+
+
+</Explica>
+
+<Explica concepto="vuelta-normalizada">
+
+
+[[sistemas-operativos/medidas-de-un-proceso|Turnaround]] on its own is misleading: waiting 10 s is not the same for a 1 s job as for one of an hour. **Normalised turnaround** compares it with what was needed:
+
+$$\text{normalised turnaround} = \frac{\text{turnaround}}{\text{processor needed}}$$
+
+The best possible value is 1: it did not wait at all.
+
+**Example.** B needs 3 and its turnaround is 9: 3. C needs 1 and its turnaround is also 9: 9. C came off much worse.
+
+
+</Explica>
+
+<Explica concepto="media-y-peor-caso">
+
+
+A good average may hide bad cases. That is why **the worst** is also looked at, or a **percentile**: "95% of requests finish in under 30 ms".
+
+**Example.** Ten songs take 20 ms each to start, except one, which takes 1220 ms. The average is 140 ms and describes none of them. The listener remembers the 1220 one.
+
+
+
+</Explica>
+
+<Explica concepto="ley-de-little">
+
+
+In a stable system, there is a relation between how many are inside, how many arrive and how long they stay. It is **Little's law**:
+
+$$N = \lambda \cdot T$$
+
+$N$ is the average number inside; $\lambda$, how many arrive per second, and $T$, how long each one stays, in seconds. It holds for **any** algorithm.
+
+**Example.** 40 requests arrive per second and each stays 0.25 s. On average there are 10 inside.
+
+
+
+</Explica>
+
+## Making the most of the processor
+
+<Explica concepto="grado-de-multiprogramacion">
+
+
+If processes spend a lot of time waiting for devices, several are needed in memory so that the processor does not stop. If each waits a fraction $p$ of the time, unrelated to the others, the probability that **all $n$ wait at once** is $p^n$. The rest of the time there is work:
+
+$$\text{utilisation} = 1 - p^n$$
+
+**Example.** Processes that wait 80% of the time. With one, the processor is used 20%. With 4, 59%. With 10, 89%. Each extra process adds less than the one before.
+
+
+It is an approximation: it does not count the queue that forms when several are ready.
+
+
+</Explica>
+
+<Explica concepto="turnos-con-coste">
+
+
+In round robin, each switch has a cost. If the quantum is $q$, the switch costs $s$ and everyone uses up their turn, the useful part is:
+
+$$\text{efficiency} = \frac{q}{q + s}$$
+
+**Example.** With a 0.1 ms switch: a 10 ms quantum makes use of 99%; a 0.1 ms one, of half.
+
+
+In the exercises with a cost, it is paid each time the processor goes **to a process other** than the last one that used it. While it is being paid, nobody works. With A = 4, B = 3, quantum 2 and a cost of 1:
+
+| 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+|---|---|---|---|---|---|---|---|---|---|
+| A | A | switch | B | B | switch | A | A | switch | B |
+
+Out of 10 units, 7 are useful.
+
+
+</Explica>
+
+## Serving short ones first
+
+<Explica concepto="por-que-el-mas-corto">
+
+
+With all processes ready at once, [[sistemas-operativos/el-mas-corto|shortest job first]] gives the **lowest possible average waiting**. This can be seen by swapping two neighbours. A long one, $L$, and a short one, $C$, go one after the other. If they are swapped:
+
+- the short one waits $L$ less;
+- the long one waits $C$ more;
+- the rest notice nothing.
+
+As $L > C$, the sum goes down. As long as there is a long one right before a shorter one, it can be improved. When there is none left, they are in increasing order.
+
+**Example.** 6 and 2, in that order: they wait 0 and 6. The other way round: 2 and 0. The sum goes from 6 to 2.
+
+
+</Explica>
+
+<Explica concepto="el-que-menos-le-queda">
+
+
+If processes arrive at different times, it helps to be able to take the processor away. When one arrives, what it needs is compared with **what the running one has left**. If it is less, it goes ahead. It is called SRTF (shortest remaining time first).
+
+An example with four processes, which is also used in the next sections:
+
+| Process | Arrives | Needs |
+|---|---|---|
+| A | 0 | 7 |
+| B | 1 | 3 |
+| C | 2 | 1 |
+| D | 4 | 3 |
+
+<Diagrama nombre="tema-7/srtf" />
+
+At 4 D arrives, needing 3. B only has 1 left: B goes on.
+
+
+</Explica>
+
+<Explica concepto="estimar-la-rafaga">
+
+
+How do we know how much a process will need? We do not: **it is estimated** from what it did before. A burst is the time it uses the processor until it blocks. The last one is combined with the previous estimate:
+
+$$e_{n+1} = \alpha \cdot t_n + (1 - \alpha) \cdot e_n$$
+
+$t_n$ is the burst it has just done and $e_n$, what had been estimated. $\alpha$ goes from 0 to 1: near 1 only the latest counts; near 0, it changes slowly.
+
+**Example.** 10 had been estimated and it took 6. With $\alpha$ = 0.5, the next estimate is 8. If it now takes 4, it will be 6.
+
+
+Old bursts count less and less: with $\alpha$ = 0.5, by half at each step.
+
+
+</Explica>
+
+<Explica concepto="razon-de-respuesta">
+
+
+Always serving the shortest may leave a long one waiting endlessly. One solution is to choose the one with the highest **response ratio**:
+
+$$R = \frac{\text{waiting} + \text{needs}}{\text{needs}}$$
+
+A short process goes up quickly. A long one goes up slowly, but **it goes up**: in the end its turn comes. It is called HRRN and does not preempt.
+
+**Example.** A ends at instant 5. B has been waiting 4 and needs 4: $R$ = 2. C has been waiting 1 and needs 3: $R$ = 1.33. B goes, even though C is shorter.
+
+
+
+</Explica>
+
+## Comparing
+
+<Explica concepto="comparacion-de-algoritmos">
+
+
+With the four processes from before (A 7, B 3, C 1 and D 3):
+
+| Algorithm | Average waiting | Average response | Average normalised turnaround |
+|---|---|---|---|
+| First come, first served | 5.25 | 5.25 | 4.08 |
+| Shortest first | 4.75 | 4.75 | 3.42 |
+| Round robin, quantum 2 | 5.25 | 1.5 | 2.75 |
+| Shortest remaining time | 2.25 | 0.25 | 1.42 |
+
+- Round robin does **not** improve waiting: it improves response.
+- Shortest remaining time wins on everything, but how much each one has left must be guessed, and A waited 7.
+- First come, first served is the simplest and the one that switches least.
+
+A real kernel mixes ideas from several. Topic 8 explains how.
+
+
+</Explica>
+
+## Practice
+
+The exercises in this topic draw timelines and work out measurements. In those with ties, the question says who goes first.

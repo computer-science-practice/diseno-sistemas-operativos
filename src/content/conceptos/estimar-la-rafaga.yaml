@@ -1,0 +1,6 @@
+nombre: { es: "Estimar la próxima ráfaga", en: "Estimating the next burst" }
+tipo: metodo
+definicion:
+  es: "$e_{n+1} = \\alpha \\cdot t_n + (1 - \\alpha) \\cdot e_n$. Con $\\alpha$ cerca de 1 cuenta solo lo último."
+  en: "$e_{n+1} = \\alpha \\cdot t_n + (1 - \\alpha) \\cdot e_n$. With $\\alpha$ near 1 only the latest counts."
+relacionados: [el-que-menos-le-queda]

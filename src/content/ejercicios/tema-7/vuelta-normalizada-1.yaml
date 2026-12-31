@@ -1,0 +1,44 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- vuelta-normalizada
+enunciado:
+  es: 'Un procesador reparte por orden de llegada, sin expulsión. Si dos pasan a listo a la vez, va antes
+    el primero por orden alfabético. ¿Cuál es la vuelta normalizada de cada uno? Si hace falta, con dos
+    decimales.
+
+
+    | Proceso | Llega | Necesita |
+
+    | --- | --- | --- |
+
+    | A | 0 | 4 |
+
+    | B | 0 | 2 |'
+  en: 'One processor shares first come, first served, without preemption. If two become ready at once,
+    the first in alphabetical order goes first. What is the normalised turnaround of each? If needed,
+    with two decimals.
+
+
+    | Process | Arrives | Needs |
+
+    | --- | --- | --- |
+
+    | A | 0 | 4 |
+
+    | B | 0 | 2 |'
+casillas:
+- nombre:
+    es: A
+    en: A
+  respuesta: 1
+- nombre:
+    es: B
+    en: B
+  respuesta: 3
+pistas:
+- es: Vuelta entre lo que necesita.
+  en: Turnaround divided by what it needs.
+explicacion:
+  es: 'El procesador: A 0–4, B 4–6. Vueltas: A 4, B 6. Ver [[vuelta-normalizada]].'
+  en: 'The processor: A 0–4, B 4–6. Turnarounds: A 4, B 6. See [[vuelta-normalizada]].'

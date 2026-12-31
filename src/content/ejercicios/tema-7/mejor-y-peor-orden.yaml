@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- por-que-el-mas-corto
+enunciado:
+  es: Cuatro procesos listos a la vez necesitan 3, 5, 8 y 2, y no se expulsa. ¿Cuál es la menor espera
+    media posible? ¿Y la mayor?
+  en: Four processes ready at once need 3, 5, 8 and 2, with no preemption. What is the lowest possible
+    average waiting? And the highest?
+casillas:
+- nombre:
+    es: Menor
+    en: Lowest
+  respuesta: 4.25
+- nombre:
+    es: Mayor
+    en: Highest
+  respuesta: 9.25
+pistas:
+- es: De menor a mayor y de mayor a menor.
+  en: In increasing order and in decreasing order.
+explicacion:
+  es: 0, 2, 5, 10 y 0, 8, 13, 16. Ver [[por-que-el-mas-corto]].
+  en: 0, 2, 5, 10 and 0, 8, 13, 16. See [[por-que-el-mas-corto]].

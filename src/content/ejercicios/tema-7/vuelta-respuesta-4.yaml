@@ -1,0 +1,67 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- razon-de-respuesta
+enunciado:
+  es: 'Un procesador reparte al de mayor razón de respuesta, sin expulsión. Si empatan, va antes el que
+    lleva más tiempo listo y, después, por orden alfabético. ¿Cuál es el tiempo de vuelta de cada uno?
+
+
+    | Proceso | Llega | Necesita |
+
+    | --- | --- | --- |
+
+    | A | 0 | 7 |
+
+    | B | 1 | 3 |
+
+    | C | 2 | 5 |
+
+    | D | 6 | 1 |
+
+    | E | 9 | 2 |'
+  en: 'One processor shares highest response ratio next, without preemption. In a tie, the one that has
+    been ready longest goes first and, after that, alphabetical order. What is the turnaround time of
+    each?
+
+
+    | Process | Arrives | Needs |
+
+    | --- | --- | --- |
+
+    | A | 0 | 7 |
+
+    | B | 1 | 3 |
+
+    | C | 2 | 5 |
+
+    | D | 6 | 1 |
+
+    | E | 9 | 2 |'
+casillas:
+- nombre:
+    es: A
+    en: A
+  respuesta: 7
+- nombre:
+    es: B
+    en: B
+  respuesta: 9
+- nombre:
+    es: C
+    en: C
+  respuesta: 14
+- nombre:
+    es: D
+    en: D
+  respuesta: 5
+- nombre:
+    es: E
+    en: E
+  respuesta: 9
+pistas:
+- es: Fin menos llegada.
+  en: End minus arrival.
+explicacion:
+  es: 'El procesador: A 0–7, B 7–10, D 10–11, C 11–16, E 16–18. Ver [[razon-de-respuesta]].'
+  en: 'The processor: A 0–7, B 7–10, D 10–11, C 11–16, E 16–18. See [[razon-de-respuesta]].'

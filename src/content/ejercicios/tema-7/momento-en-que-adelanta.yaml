@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- razon-de-respuesta
+enunciado:
+  es: Con HRRN esperan A (necesita 20, llegó en 0) y no paran de llegar procesos de 4, que esperan 8 cada
+    uno antes de que se elija. ¿A partir de qué momento la razón de A iguala a la de los cortos?
+  en: With HRRN, A waits (needs 20, arrived at 0) while processes of 4 keep arriving, each waiting 8 before
+    the choice. From what moment does A's ratio equal that of the short ones?
+casillas:
+- respuesta: 40
+pistas:
+- es: La razón de los cortos es 1 + 8/4.
+  en: The short ones' ratio is 1 + 8/4.
+explicacion:
+  es: 1 + t/20 = 3, así que t = 40. Ver [[razon-de-respuesta]].
+  en: 1 + t/20 = 3, so t = 40. See [[razon-de-respuesta]].

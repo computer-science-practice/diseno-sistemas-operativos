@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- razon-de-respuesta
+enunciado:
+  es: Dos procesos llevan esperando lo mismo. ¿A cuál elige HRRN?
+  en: Two processes have been waiting for the same time. Which does HRRN choose?
+opciones:
+- texto:
+    es: Al más corto
+    en: The shorter one
+  correcta: true
+  porque:
+    es: Su razón ha subido más.
+    en: Its ratio went up more.
+- texto:
+    es: Al más largo
+    en: The longer one
+  porque:
+    es: Su razón sube despacio.
+    en: Its ratio goes up slowly.
+- texto:
+    es: A ninguno
+    en: Neither
+  porque:
+    es: Siempre elige.
+    en: It always chooses.
+- texto:
+    es: Al primero que llegó
+    en: The first to arrive
+  porque:
+    es: Llegaron a la vez.
+    en: They arrived together.
+pistas:
+- es: Divide la misma espera entre cada uno.
+  en: Divide the same waiting by each one.
+explicacion:
+  es: Ver [[razon-de-respuesta]].
+  en: See [[razon-de-respuesta]].

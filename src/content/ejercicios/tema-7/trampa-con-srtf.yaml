@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- estimar-la-rafaga
+enunciado:
+  es: Un programa quiere que un núcleo que atiende antes a las ráfagas cortas le dé siempre preferencia.
+    ¿Qué podría hacer?
+  en: A program wants a kernel that serves short bursts first to always give it preference. What could
+    it do?
+opciones:
+- texto:
+    es: Partir su cálculo en trozos muy cortos con esperas mínimas
+    en: Split its computing into very short pieces with tiny waits
+  correcta: true
+  porque:
+    es: La estimación baja, y siempre va delante.
+    en: The estimate drops, and it always goes ahead.
+- texto:
+    es: Decir al núcleo que es corto con una llamada al sistema
+    en: Tell the kernel it is short with a system call
+  porque:
+    es: El núcleo mira lo que hace, no lo que dice.
+    en: The kernel looks at what it does, not at what it says.
+- texto:
+    es: Crear hilos que no hagan nada nunca
+    en: Create threads that never do anything
+  porque:
+    es: No cambia su ráfaga.
+    en: It does not change its burst.
+- texto:
+    es: Hacer una ráfaga muy larga al principio
+    en: Make a very long burst at the start
+  porque:
+    es: Subiría su estimación.
+    en: That would raise its estimate.
+pistas:
+- es: ¿Con qué se calcula la estimación?
+  en: What is the estimate computed from?
+explicacion:
+  es: Ver [[estimar-la-rafaga]].
+  en: See [[estimar-la-rafaga]].

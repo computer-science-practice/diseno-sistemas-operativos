@@ -20,3 +20,4 @@ number, the cells of a table or what a program shows. They are checked instantly
 ## Processes
 
 6. [How a process is stored and the context switch](tema-6/) · [exam](tema-6/examen/)
+7. [Scheduling: measuring and first algorithms](tema-7/) · [exam](tema-7/examen/)

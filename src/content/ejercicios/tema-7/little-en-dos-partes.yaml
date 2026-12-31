@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- ley-de-little
+enunciado:
+  es: En un servidor llegan 200 peticiones por segundo. De media hay 5 en la cola del procesador y 11
+    esperando al disco. ¿Cuántos ms pasa cada petición en cada sitio?
+  en: 200 requests per second arrive at a server. On average there are 5 in the processor queue and 11
+    waiting for the disk. How many ms does each request spend in each place?
+casillas:
+- nombre:
+    es: Cola del procesador
+    en: Processor queue
+  respuesta: 25
+- nombre:
+    es: Disco
+    en: Disk
+  respuesta: 55
+pistas:
+- es: La ley vale para cada parte por separado.
+  en: The law holds for each part separately.
+explicacion:
+  es: 5 / 200 s y 11 / 200 s. Ver [[ley-de-little]].
+  en: 5 / 200 s and 11 / 200 s. See [[ley-de-little]].

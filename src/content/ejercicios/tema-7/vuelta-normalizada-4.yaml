@@ -1,0 +1,52 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- vuelta-normalizada
+enunciado:
+  es: 'Un procesador reparte por turnos, con quantum 2. En la cola, si a la vez uno deja el procesador
+    y otro pasa a listo, se pone antes el segundo. Si dos pasan a listo a la vez, por orden alfabético.
+    ¿Cuál es la vuelta normalizada de cada uno? Si hace falta, con dos decimales.
+
+
+    | Proceso | Llega | Necesita |
+
+    | --- | --- | --- |
+
+    | A | 0 | 5 |
+
+    | B | 1 | 2 |
+
+    | C | 3 | 4 |'
+  en: 'One processor shares round robin, with quantum 2. In the queue, if at once one leaves the processor
+    and another becomes ready, the latter goes in first. If two become ready at once, alphabetical order.
+    What is the normalised turnaround of each? If needed, with two decimals.
+
+
+    | Process | Arrives | Needs |
+
+    | --- | --- | --- |
+
+    | A | 0 | 5 |
+
+    | B | 1 | 2 |
+
+    | C | 3 | 4 |'
+casillas:
+- nombre:
+    es: A
+    en: A
+  respuesta: 1.8
+- nombre:
+    es: B
+    en: B
+  respuesta: 1.5
+- nombre:
+    es: C
+    en: C
+  respuesta: 2
+pistas:
+- es: Vuelta entre lo que necesita.
+  en: Turnaround divided by what it needs.
+explicacion:
+  es: 'El procesador: A 0–2, B 2–4, A 4–6, C 6–8, A 8–9, C 9–11. Vueltas: A 9, B 3, C 8. Ver [[vuelta-normalizada]].'
+  en: 'The processor: A 0–2, B 2–4, A 4–6, C 6–8, A 8–9, C 9–11. Turnarounds: A 9, B 3, C 8. See [[vuelta-normalizada]].'

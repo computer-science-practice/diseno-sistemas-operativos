@@ -1,0 +1,6 @@
+nombre: { es: "Qué se busca", en: "What is sought" }
+tipo: regla
+definicion:
+  es: "Por lotes: acabar muchos trabajos. Interactivo: contestar pronto. Tiempo real: cumplir plazos. Algunos objetivos chocan."
+  en: "Batch: finishing many jobs. Interactive: answering soon. Real-time: meeting deadlines. Some goals clash."
+relacionados: [cuando-decide-el-nucleo, media-y-peor-caso]

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- ley-de-little
+enunciado:
+  es: A un servidor llegan 100 peticiones por segundo y puede acabar 90. ¿Qué pasa con las que hay dentro?
+  en: 100 requests per second arrive at a server and it can finish 90. What happens to the number inside?
+opciones:
+- texto:
+    es: Se quedan en 10
+    en: It stays at 10
+  porque:
+    es: Eso es lo que se acumula por segundo.
+    en: That is what piles up per second.
+- texto:
+    es: Bajan poco a poco hasta 0
+    en: It slowly drops to 0
+  porque:
+    es: Entran más de las que salen.
+    en: More come in than go out.
+- texto:
+    es: Se quedan en 100 · 90
+    en: It stays at 100 · 90
+  porque:
+    es: No tiene sentido.
+    en: That makes no sense.
+- texto:
+    es: Crecen sin parar
+    en: It keeps growing
+  correcta: true
+  porque:
+    es: 'No es estable: se acumulan 10 más cada segundo.'
+    en: 'It is not stable: 10 more pile up every second.'
+pistas:
+- es: Resta las que salen de las que entran.
+  en: Subtract those leaving from those arriving.
+explicacion:
+  es: Ver [[ley-de-little]].
+  en: See [[ley-de-little]].

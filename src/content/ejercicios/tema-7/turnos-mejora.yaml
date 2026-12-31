@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- comparacion-de-algoritmos
+enunciado:
+  es: Frente a ir por llegada, ¿qué suele mejorar claramente ir por turnos?
+  en: Compared with first come, first served, what does round robin usually clearly improve?
+opciones:
+- texto:
+    es: El tiempo de respuesta
+    en: The response time
+  correcta: true
+  porque:
+    es: Todos empiezan pronto.
+    en: Everyone starts soon.
+- texto:
+    es: El número de cambios
+    en: The number of switches
+  porque:
+    es: Hace muchos más.
+    en: It makes many more.
+- texto:
+    es: La espera media, siempre
+    en: The average waiting, always
+  porque:
+    es: A veces empeora.
+    en: Sometimes it gets worse.
+- texto:
+    es: El tiempo total
+    en: The total time
+  porque:
+    es: Es igual o peor.
+    en: It is the same or worse.
+pistas:
+- es: ¿Cuándo empieza cada uno?
+  en: When does each one start?
+explicacion:
+  es: Ver [[comparacion-de-algoritmos]].
+  en: See [[comparacion-de-algoritmos]].

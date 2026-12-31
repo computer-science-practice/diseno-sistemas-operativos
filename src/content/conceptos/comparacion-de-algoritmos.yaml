@@ -1,0 +1,6 @@
+nombre: { es: "Comparación de los algoritmos", en: "Comparison of the algorithms" }
+tipo: regla
+definicion:
+  es: "Por llegada: sencillo. El más corto: menos espera. Por turnos: mejor respuesta. Al que menos le queda: lo mejor en media, si se adivina."
+  en: "First come, first served: simple. Shortest: less waiting. Round robin: better response. Shortest remaining: best on average, if guessed."
+relacionados: [objetivos-del-reparto, turnos-con-coste]

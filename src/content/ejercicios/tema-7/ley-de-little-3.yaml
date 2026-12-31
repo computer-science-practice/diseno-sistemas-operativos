@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- ley-de-little
+enunciado:
+  es: Llegan 50 peticiones por segundo y de media hay 6 dentro. ¿Cuántos ms está dentro cada una?
+  en: 50 requests arrive per second and on average 6 are inside. How many ms does each stay inside?
+casillas:
+- respuesta: 120
+pistas:
+- es: N = λ · T.
+  en: N = λ · T.
+explicacion:
+  es: T = N / λ = 6 / 50 s. Ver [[ley-de-little]].
+  en: T = N / λ = 6 / 50 s. See [[ley-de-little]].

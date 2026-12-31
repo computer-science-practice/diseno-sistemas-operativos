@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- estimar-la-rafaga
+enunciado:
+  es: ¿Qué pasa si α = 1 al estimar la ráfaga?
+  en: What happens if α = 1 when estimating the burst?
+opciones:
+- texto:
+    es: Solo cuenta la última
+    en: Only the last one counts
+  correcta: true
+  porque:
+    es: Se olvida lo anterior.
+    en: What came before is forgotten.
+- texto:
+    es: Es la media de todas
+    en: It is the average of them all
+  porque:
+    es: Las viejas no cuentan.
+    en: Old ones do not count.
+- texto:
+    es: No cambia nunca
+    en: It never changes
+  porque:
+    es: Eso pasa con α = 0.
+    en: That happens with α = 0.
+- texto:
+    es: Siempre da 1
+    en: It always gives 1
+  porque:
+    es: Da la última ráfaga.
+    en: It gives the last burst.
+pistas:
+- es: Pon α = 1 en la fórmula.
+  en: Put α = 1 in the formula.
+explicacion:
+  es: Ver [[estimar-la-rafaga]].
+  en: See [[estimar-la-rafaga]].

@@ -1,0 +1,32 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- razon-de-respuesta
+enunciado:
+  es: ¿Cuál es la razón de respuesta de cada proceso?
+  en: What is the response ratio of each process?
+columnas:
+- es: Proceso
+  en: Process
+- es: Razón
+  en: Ratio
+filas:
+- - es: 'A: espera 6, necesita 3'
+    en: 'A: waited 6, needs 3'
+  - ?3
+- - es: 'B: espera 4, necesita 1'
+    en: 'B: waited 4, needs 1'
+  - ?5
+- - es: 'C: espera 10, necesita 10'
+    en: 'C: waited 10, needs 10'
+  - ?2
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: 1 + espera / necesita.
+  en: 1 + waiting / needs.
+explicacion:
+  es: Ver [[razon-de-respuesta]].
+  en: See [[razon-de-respuesta]].

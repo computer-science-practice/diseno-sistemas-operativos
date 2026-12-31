@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- grado-de-multiprogramacion
+enunciado:
+  es: 'Los procesos no esperan nunca a los dispositivos: solo calculan. ¿Qué se gana teniendo 8 en la
+    memoria y no 1, con un procesador?'
+  en: 'The processes never wait for devices: they only compute. What is gained by having 8 in memory rather
+    than 1, with one processor?'
+opciones:
+- texto:
+    es: Menos cambios de contexto que con uno
+    en: Fewer context switches than with one
+  porque:
+    es: Hay más.
+    en: There are more.
+- texto:
+    es: 'Nada en uso: con uno ya es del 100 %'
+    en: 'Nothing in utilisation: with one it is already 100%'
+  correcta: true
+  porque:
+    es: p = 0, y 1 − 0 = 1.
+    en: p = 0, and 1 − 0 = 1.
+- texto:
+    es: Ocho veces más trabajo por segundo
+    en: Eight times more work per second
+  porque:
+    es: Hay un solo procesador.
+    en: There is only one processor.
+- texto:
+    es: El uso pasa del 12,5 % al 100 %
+    en: Utilisation goes from 12.5% to 100%
+  porque:
+    es: Ya era del 100 %.
+    en: It was already 100%.
+pistas:
+- es: Pon p = 0.
+  en: Put p = 0.
+explicacion:
+  es: Ver [[grado-de-multiprogramacion]].
+  en: See [[grado-de-multiprogramacion]].

@@ -1,0 +1,6 @@
+nombre: { es: "Uso con varios procesos", en: "Utilisation with several processes" }
+tipo: definicion
+definicion:
+  es: "Si cada uno espera una parte $p$ del tiempo, con $n$ el uso es $1 - p^n$."
+  en: "If each waits a fraction $p$ of the time, with $n$ the utilisation is $1 - p^n$."
+relacionados: [turnos-con-coste]

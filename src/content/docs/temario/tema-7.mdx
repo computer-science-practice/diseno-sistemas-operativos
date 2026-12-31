@@ -1,0 +1,221 @@
+---
+title: 'Tema 7. Planificar: medir y primeros algoritmos'
+description: 'Qué se busca al repartir el procesador, cómo se mide y qué consiguen los algoritmos clásicos, contando también lo que cuesta cambiar.'
+sidebar:
+  label: '7. Planificar: medir y primeros algoritmos'
+  order: 7
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+En [[sistemas-operativos/planificador|Sistemas Operativos]] se vieron tres formas de repartir el procesador: por llegada, el más corto primero y por turnos. Ahora hay que elegir como quien diseña el núcleo de Radio Marejada: qué se quiere conseguir, cómo se sabe si se ha conseguido y qué se pierde a cambio.
+
+## Qué se busca
+
+<Explica concepto="objetivos-del-reparto">
+
+
+No hay un algoritmo mejor para todo. Depende de para qué es el ordenador:
+
+| Tipo de sistema | Lo que importa | Ejemplo |
+|---|---|---|
+| **Por lotes** | Acabar muchos trabajos; no hay nadie mirando | Copias de seguridad de noche |
+| **Interactivo** | Contestar pronto | El ordenador de Ana |
+| **De tiempo real** | Cumplir cada plazo | La mesa de mezclas |
+
+Algunos objetivos chocan. Contestar pronto obliga a cambiar mucho de proceso, y cambiar gasta procesador. Atender antes a los cortos mejora la media y perjudica a los largos.
+
+
+</Explica>
+
+<Explica concepto="cuando-decide-el-nucleo">
+
+
+El núcleo elige quién sigue en cuatro momentos:
+
+1. El que está en marcha **se bloquea**.
+2. El que está en marcha **acaba**.
+3. Otro **pasa a listo**: acaba de llegar o ha despertado.
+4. Vence el **reloj**.
+
+Sin expulsión solo se decide en 1 y 2. Con expulsión, también en 3 y 4.
+
+
+</Explica>
+
+<Explica concepto="vuelta-normalizada">
+
+
+La [[sistemas-operativos/medidas-de-un-proceso|vuelta]] sola engaña: esperar 10 s no es lo mismo para un trabajo de 1 s que para uno de una hora. La **vuelta normalizada** la compara con lo que necesitaba:
+
+$$\text{vuelta normalizada} = \frac{\text{vuelta}}{\text{procesador que necesita}}$$
+
+El mejor valor posible es 1: no ha esperado nada.
+
+**Ejemplo.** B necesita 3 y su vuelta es 9: 3. C necesita 1 y su vuelta es también 9: 9. C ha salido mucho peor parado.
+
+
+</Explica>
+
+<Explica concepto="media-y-peor-caso">
+
+
+Una media buena puede esconder casos malos. Por eso se mira también **el peor**, o un **percentil**: "el 95 % de las peticiones acaba en menos de 30 ms".
+
+**Ejemplo.** Diez canciones tardan en empezar 20 ms cada una, menos una, que tarda 1220 ms. La media es 140 ms y no describe a ninguna. El oyente se acuerda de la de 1220.
+
+
+
+</Explica>
+
+<Explica concepto="ley-de-little">
+
+
+En un sistema estable, hay una relación entre cuántos hay dentro, cuántos llegan y cuánto se quedan. Es la **ley de Little**:
+
+$$N = \lambda \cdot T$$
+
+$N$ es la media de los que hay dentro; $\lambda$, los que llegan por segundo, y $T$, lo que está cada uno, en segundos. Vale para **cualquier** algoritmo.
+
+**Ejemplo.** Llegan 40 peticiones por segundo y cada una está 0,25 s. De media hay 10 dentro.
+
+
+
+</Explica>
+
+## Aprovechar el procesador
+
+<Explica concepto="grado-de-multiprogramacion">
+
+
+Si los procesos pasan mucho tiempo esperando a los dispositivos, hacen falta varios en la memoria para que el procesador no pare. Si cada uno espera una parte $p$ del tiempo, sin relación con los demás, la probabilidad de que **los $n$ esperen a la vez** es $p^n$. El resto del tiempo hay trabajo:
+
+$$\text{uso} = 1 - p^n$$
+
+**Ejemplo.** Procesos que esperan el 80 % del tiempo. Con uno, el procesador se usa el 20 %. Con 4, el 59 %. Con 10, el 89 %. Cada proceso más aporta menos que el anterior.
+
+
+Es una aproximación: no cuenta la cola que se forma cuando hay varios listos.
+
+
+</Explica>
+
+<Explica concepto="turnos-con-coste">
+
+
+Por turnos, cada cambio cuesta. Si el quantum es $q$, el cambio cuesta $s$ y todos agotan su turno, la parte aprovechada es:
+
+$$\text{eficiencia} = \frac{q}{q + s}$$
+
+**Ejemplo.** Con un cambio de 0,1 ms: un quantum de 10 ms aprovecha el 99 %; uno de 0,1 ms, la mitad.
+
+
+En los ejercicios con coste, se paga cada vez que el procesador pasa **a un proceso distinto** del último que lo usó. Mientras se paga, no trabaja nadie. Con A = 4, B = 3, quantum 2 y un coste de 1:
+
+| 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+|---|---|---|---|---|---|---|---|---|---|
+| A | A | cambio | B | B | cambio | A | A | cambio | B |
+
+De 10 unidades se aprovechan 7.
+
+
+</Explica>
+
+## Atender antes a los cortos
+
+<Explica concepto="por-que-el-mas-corto">
+
+
+Con todos los procesos listos a la vez, [[sistemas-operativos/el-mas-corto|el más corto primero]] da la **menor espera media posible**. Se ve intercambiando dos vecinos. Van seguidos uno largo, $L$, y uno corto, $C$. Si se ponen al revés:
+
+- el corto espera $L$ menos;
+- el largo espera $C$ más;
+- los demás no notan nada.
+
+Como $L > C$, la suma baja. Mientras haya un largo justo delante de uno más corto, se puede mejorar. Cuando ya no lo hay, están de menor a mayor.
+
+**Ejemplo.** 6 y 2, por ese orden: esperan 0 y 6. Al revés: 2 y 0. La suma pasa de 6 a 2.
+
+
+</Explica>
+
+<Explica concepto="el-que-menos-le-queda">
+
+
+Si los procesos llegan en momentos distintos, conviene poder quitar el procesador. Al llegar uno, se compara lo que necesita con **lo que le queda** al que está en marcha. Si es menos, pasa delante. Se llama SRTF (*shortest remaining time first*).
+
+Un ejemplo con cuatro procesos, que se usa también en los apartados siguientes:
+
+| Proceso | Llega | Necesita |
+|---|---|---|
+| A | 0 | 7 |
+| B | 1 | 3 |
+| C | 2 | 1 |
+| D | 4 | 3 |
+
+<Diagrama nombre="tema-7/srtf" />
+
+A los 4 llega D, que necesita 3. A B solo le queda 1: sigue B.
+
+
+</Explica>
+
+<Explica concepto="estimar-la-rafaga">
+
+
+¿Cómo se sabe cuánto va a necesitar un proceso? No se sabe: **se estima** con lo que ha hecho antes. La ráfaga es el tiempo que usa el procesador hasta que se bloquea. Se combina la última con la estimación anterior:
+
+$$e_{n+1} = \alpha \cdot t_n + (1 - \alpha) \cdot e_n$$
+
+$t_n$ es la ráfaga que acaba de hacer y $e_n$, lo que se había estimado. $\alpha$ va de 0 a 1: cerca de 1 solo cuenta lo último; cerca de 0, cambia despacio.
+
+**Ejemplo.** Se había estimado 10 y ha tardado 6. Con $\alpha$ = 0,5, la siguiente estimación es 8. Si ahora tarda 4, será 6.
+
+
+Las ráfagas viejas van contando cada vez menos: con $\alpha$ = 0,5, la mitad en cada paso.
+
+
+</Explica>
+
+<Explica concepto="razon-de-respuesta">
+
+
+Atender siempre al más corto puede dejar a uno largo esperando sin fin. Una solución es elegir al de mayor **razón de respuesta**:
+
+$$R = \frac{\text{espera} + \text{necesita}}{\text{necesita}}$$
+
+Un proceso corto sube deprisa. Uno largo sube despacio, pero **sube**: al final le toca. Se llama HRRN y no expulsa.
+
+**Ejemplo.** En el instante 5 acaba A. B lleva esperando 4 y necesita 4: $R$ = 2. C lleva 1 y necesita 3: $R$ = 1,33. Va B, aunque C es más corto.
+
+
+
+</Explica>
+
+## Comparar
+
+<Explica concepto="comparacion-de-algoritmos">
+
+
+Con los cuatro procesos de antes (A 7, B 3, C 1 y D 3):
+
+| Algoritmo | Espera media | Respuesta media | Vuelta normalizada media |
+|---|---|---|---|
+| Por llegada | 5,25 | 5,25 | 4,08 |
+| El más corto | 4,75 | 4,75 | 3,42 |
+| Por turnos, quantum 2 | 5,25 | 1,5 | 2,75 |
+| Al que menos le queda | 2,25 | 0,25 | 1,42 |
+
+- Por turnos **no** mejora la espera: mejora la respuesta.
+- El que menos le queda gana en todo, pero hay que adivinar cuánto le queda a cada uno, y A ha esperado 7.
+- Por llegada es el más sencillo y el que menos cambia.
+
+Un núcleo de verdad mezcla ideas de varios. El tema 8 explica cómo.
+
+
+</Explica>
+
+## Para practicar
+
+Los ejercicios de este tema hacen líneas de tiempo y calculan medidas. En los que tienen empates, el enunciado dice quién va antes.

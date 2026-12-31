@@ -1,0 +1,34 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- comparacion-de-algoritmos
+enunciado:
+  es: En la cola esperan A (necesita 6, lleva 12 esperando), B (necesita 2, lleva 1) y C (necesita 4,
+    lleva 10). El procesador queda libre. ¿A quién elige cada algoritmo?
+  en: In the queue wait A (needs 6, has waited 12), B (needs 2, has waited 1) and C (needs 4, has waited
+    10). The processor becomes free. Whom does each algorithm choose?
+columnas:
+- es: Algoritmo
+  en: Algorithm
+- es: Elige
+  en: Chooses
+filas:
+- - es: Por llegada
+    en: First come, first served
+  - ?A
+- - es: El más corto primero
+    en: Shortest first
+  - ?B
+- - es: Razón de respuesta
+    en: Response ratio
+  - ?C
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: 'Razones: 1 + 12/6, 1 + 1/2 y 1 + 10/4.'
+  en: 'Ratios: 1 + 12/6, 1 + 1/2 and 1 + 10/4.'
+explicacion:
+  es: Ver [[comparacion-de-algoritmos]].
+  en: See [[comparacion-de-algoritmos]].

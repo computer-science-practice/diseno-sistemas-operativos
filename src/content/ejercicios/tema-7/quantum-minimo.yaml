@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- turnos-con-coste
+enunciado:
+  es: Cada cambio cuesta 0,05 ms. ¿Qué quantum mínimo, en ms, hace falta para aprovechar al menos el 98 %
+    del procesador?
+  en: Each switch costs 0.05 ms. What minimum quantum, in ms, is needed to make use of at least 98% of
+    the processor?
+casillas:
+- respuesta: 2.45
+pistas:
+- es: El cambio tiene que ser el 2 % del total.
+  en: The switch must be 2% of the total.
+explicacion:
+  es: 0,05 / 0,02 = 2,5 en total, menos 0,05. Ver [[turnos-con-coste]].
+  en: 0.05 / 0.02 = 2.5 in total, minus 0.05. See [[turnos-con-coste]].

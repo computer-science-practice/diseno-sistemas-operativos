@@ -1,0 +1,16 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- estimar-la-rafaga
+enunciado:
+  es: La primera estimación es 20 y α = 0,25. Las ráfagas han durado, por orden, 12, 6. ¿Cuál es la siguiente
+    estimación?
+  en: The first estimate is 20 and α = 0.25. The bursts lasted, in order, 12, 6. What is the next estimate?
+casillas:
+- respuesta: 15
+pistas:
+- es: α · última + (1 − α) · estimación.
+  en: α · last + (1 − α) · estimate.
+explicacion:
+  es: 'Estimaciones: 18 → 15. Ver [[estimar-la-rafaga]].'
+  en: 'Estimates: 18 → 15. See [[estimar-la-rafaga]].'

@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- turnos-con-coste
+enunciado:
+  es: Un procesador hace 1000 cambios de proceso por segundo y cada uno cuesta 5 µs. ¿Qué porcentaje del
+    tiempo se va en cambiar?
+  en: A processor makes 1000 process switches per second and each costs 5 µs. What percentage of the time
+    goes on switching?
+casillas:
+- respuesta: 0.5
+pistas:
+- es: 'Pasa todo a microsegundos: un segundo tiene un millón.'
+  en: 'Turn everything into microseconds: a second has a million.'
+explicacion:
+  es: 5000 / 1 000 000. Ver [[turnos-con-coste]].
+  en: 5000 / 1,000,000. See [[turnos-con-coste]].

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- objetivos-del-reparto
+- turnos-con-coste
+enunciado:
+  es: Se baja el quantum de 10 ms a 1 ms. ¿Qué mejora y qué empeora?
+  en: The quantum is lowered from 10 ms to 1 ms. What improves and what gets worse?
+opciones:
+- texto:
+    es: Empeora la respuesta y mejora el aprovechamiento
+    en: Response gets worse and efficiency improves
+  porque:
+    es: Es al revés.
+    en: It is the other way round.
+- texto:
+    es: Mejoran las dos cosas, porque todo va más ligero
+    en: Both improve, as everything is lighter
+  porque:
+    es: Cambiar cuesta.
+    en: Switching costs.
+- texto:
+    es: Mejora la respuesta y empeora el aprovechamiento
+    en: Response improves and efficiency gets worse
+  correcta: true
+  porque:
+    es: Hay diez veces más cambios.
+    en: There are ten times more switches.
+- texto:
+    es: 'No cambia nada: el trabajo es el mismo'
+    en: 'Nothing changes: the work is the same'
+  porque:
+    es: Cambia el orden y el coste.
+    en: The order and the cost change.
+pistas:
+- es: ¿Cuánto tarda en llegar tu turno? ¿Cuántos cambios hay?
+  en: How long until your turn? How many switches are there?
+explicacion:
+  es: Ver [[objetivos-del-reparto]].
+  en: See [[objetivos-del-reparto]].

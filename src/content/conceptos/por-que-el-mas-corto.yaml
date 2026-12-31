@@ -1,0 +1,6 @@
+nombre: { es: "Por qué gana el más corto", en: "Why the shortest wins" }
+tipo: regla
+definicion:
+  es: "Cambiar un largo por el corto que va detrás baja la suma de esperas. Vale si todos están listos a la vez."
+  en: "Swapping a long one with the short one behind it lowers the sum of waits. It holds if all are ready at once."
+relacionados: [el-que-menos-le-queda, estimar-la-rafaga]

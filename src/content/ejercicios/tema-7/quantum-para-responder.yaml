@@ -1,0 +1,26 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- turnos-con-coste
+enunciado:
+  es: Hay 25 procesos listos por turnos. Cada cambio cuesta 0,2 ms. Se quiere que ninguno espere más de
+    125 ms desde que deja el procesador hasta que lo vuelve a tener. ¿Cuál es el mayor quantum posible,
+    en ms? ¿Qué porcentaje del procesador se aprovecha entonces? Con un decimal.
+  en: There are 25 ready processes in round robin. Each switch costs 0.2 ms. None should wait more than
+    125 ms from leaving the processor until having it again. What is the largest possible quantum, in
+    ms? What percentage of the processor is then useful? With one decimal.
+casillas:
+- nombre:
+    es: Quantum
+    en: Quantum
+  respuesta: 5
+- nombre:
+    es: Porcentaje
+    en: Percentage
+  respuesta: 96.2
+pistas:
+- es: Entre medias van 24 turnos y 25 cambios.
+  en: In between come 24 turns and 25 switches.
+explicacion:
+  es: (125 − 25 · 0,2) / 24 = 5. Y 5 / 5,2 = 96,2 %. Ver [[turnos-con-coste]].
+  en: (125 − 25 · 0.2) / 24 = 5. And 5 / 5.2 = 96.2%. See [[turnos-con-coste]].

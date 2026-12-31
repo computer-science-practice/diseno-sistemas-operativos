@@ -1,0 +1,22 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- media-y-peor-caso
+enunciado:
+  es: 'Tiempos de respuesta en ms: 30, 25, 28, 900, 27, 31, 26, 29, 24, 30. ¿Cuál es la media? ¿Y el peor?'
+  en: 'Response times in ms: 30, 25, 28, 900, 27, 31, 26, 29, 24, 30. What is the average? And the worst?'
+casillas:
+- nombre:
+    es: Media
+    en: Average
+  respuesta: 115
+- nombre:
+    es: Peor
+    en: Worst
+  respuesta: 900
+pistas:
+- es: Suma y divide entre 10.
+  en: Add them up and divide by 10.
+explicacion:
+  es: La media (115) no se parece a ninguno. Ver [[media-y-peor-caso]].
+  en: The average (115) looks like none of them. See [[media-y-peor-caso]].

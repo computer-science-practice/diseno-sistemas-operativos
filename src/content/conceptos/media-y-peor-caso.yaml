@@ -1,0 +1,7 @@
+nombre: { es: "Media, peor caso y percentil", en: "Average, worst case and percentile" }
+tipo: regla
+definicion:
+  es: "Una media buena puede esconder casos malos: se mira también el peor o un percentil."
+  en: "A good average may hide bad cases: the worst or a percentile is also looked at."
+alias: { es: ["percentil"], en: ["percentile"] }
+relacionados: [vuelta-normalizada]

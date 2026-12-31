@@ -1,0 +1,16 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- ley-de-little
+enunciado:
+  es: Llegan 120 peticiones por segundo y cada una está dentro 0,25 s de media. ¿Cuántas hay dentro de
+    media?
+  en: 120 requests arrive per second and each stays inside 0.25 s on average. How many are inside on average?
+casillas:
+- respuesta: 30
+pistas:
+- es: N = λ · T.
+  en: N = λ · T.
+explicacion:
+  es: 120 · 0,25. Ver [[ley-de-little]].
+  en: 120 · 0.25. See [[ley-de-little]].

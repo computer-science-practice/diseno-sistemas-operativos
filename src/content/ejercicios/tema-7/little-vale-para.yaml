@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- ley-de-little
+enunciado:
+  es: Se cambia el algoritmo de reparto, y siguen llegando y acabando los mismos por segundo. ¿Sigue valiendo
+    la ley de Little?
+  en: The scheduling algorithm is changed, and the same number keep arriving and ending per second. Does
+    Little's law still hold?
+opciones:
+- texto:
+    es: No, solo para el de llegada
+    en: No, only for first come, first served
+  porque:
+    es: No depende del orden.
+    en: It does not depend on the order.
+- texto:
+    es: Solo si no se expulsa
+    en: Only without preemption
+  porque:
+    es: Vale también con expulsión.
+    en: It also holds with preemption.
+- texto:
+    es: Solo con un procesador
+    en: Only with one processor
+  porque:
+    es: Vale con varios.
+    en: It holds with several.
+- texto:
+    es: Sí, vale para cualquiera
+    en: Yes, it holds for any
+  correcta: true
+  porque:
+    es: No depende del orden.
+    en: It does not depend on the order.
+pistas:
+- es: La fórmula no habla del algoritmo.
+  en: The formula does not mention the algorithm.
+explicacion:
+  es: Ver [[ley-de-little]].
+  en: See [[ley-de-little]].

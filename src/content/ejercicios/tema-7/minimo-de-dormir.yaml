@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- comparacion-de-algoritmos
+- turnos-con-coste
+enunciado:
+  es: Todos los procesos necesitan lo mismo y llegan a la vez. ¿Qué algoritmo da menor vuelta media, contando
+    el coste de los cambios?
+  en: All processes need the same and arrive at once. Which algorithm gives the lowest average turnaround,
+    counting the cost of switches?
+opciones:
+- texto:
+    es: 'Por turnos: así avanzan todos a la vez'
+    en: 'Round robin: that way all advance at once'
+  porque:
+    es: Avanzar a la vez retrasa los finales.
+    en: Advancing together delays the ends.
+- texto:
+    es: 'Al que menos le queda: siempre es distinto'
+    en: 'Shortest remaining time: it is always different'
+  porque:
+    es: Aquí hace lo mismo que por llegada.
+    en: Here it does the same as first come, first served.
+- texto:
+    es: 'Da igual: la suma del trabajo no cambia'
+    en: 'It makes no difference: the total work is the same'
+  porque:
+    es: Los finales sí cambian.
+    en: The ends do change.
+- texto:
+    es: 'Por llegada: acaban uno a uno y se cambia poco'
+    en: 'First come, first served: they end one by one with few switches'
+  correcta: true
+  porque:
+    es: Por turnos acaban casi todos al final.
+    en: In round robin nearly all end at the close.
+pistas:
+- es: Dibuja tres procesos de 3.
+  en: Draw three processes of 3.
+explicacion:
+  es: Ver [[comparacion-de-algoritmos]].
+  en: See [[comparacion-de-algoritmos]].
