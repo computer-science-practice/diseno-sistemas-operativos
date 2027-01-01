@@ -26,8 +26,8 @@ opciones:
     es: Esa espera no atiende señales.
     en: That wait ignores signals.
 - texto:
-    es: Reinicia el aparato
-    en: It resets the device
+    es: El aparato se reinicia y avisa
+    en: The device resets and signals
   porque:
     es: No lo toca.
     en: It does not touch it.

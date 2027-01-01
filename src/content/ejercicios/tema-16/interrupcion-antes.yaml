@@ -23,8 +23,8 @@ opciones:
     es: Puede llegar en cuanto se pide.
     en: It may arrive as soon as it is requested.
 - texto:
-    es: Si dos programas abren el archivo
-    en: If two programs open the file
+    es: Si dos programas abren el archivo a la vez
+    en: If two programs open the file at the same time
   porque:
     es: Aún no existe.
     en: It does not exist yet.

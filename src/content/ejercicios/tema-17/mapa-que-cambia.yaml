@@ -20,8 +20,8 @@ opciones:
     es: Eso es de los RAID.
     en: That is for RAIDs.
 - texto:
-    es: En la memoria del núcleo
-    en: In the kernel's memory
+    es: En el mismo sitio, tras borrar la página
+    en: In the same place, after erasing the page
   porque:
     es: Está en el SSD.
     en: It is on the SSD.

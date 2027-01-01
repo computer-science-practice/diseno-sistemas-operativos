@@ -26,8 +26,8 @@ opciones:
     es: Se parten igual.
     en: They split all the same.
 - texto:
-    es: El SSD los junta solo
-    en: The SSD joins them by itself
+    es: El SSD los junta él solo al leer
+    en: The SSD joins them by itself on reading
   porque:
     es: No sabe de archivos.
     en: It knows nothing about files.

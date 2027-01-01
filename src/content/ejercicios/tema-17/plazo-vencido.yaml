@@ -26,8 +26,8 @@ opciones:
     es: Luego sigue por sector.
     en: Then it goes on by sector.
 - texto:
-    es: Le da otro plazo
-    en: It gives it another deadline
+    es: Le da otro plazo más largo
+    en: It gives it another, longer deadline
   porque:
     es: Esperaría siempre.
     en: It would wait for ever.

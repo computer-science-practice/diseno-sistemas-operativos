@@ -19,8 +19,8 @@ opciones:
     es: Nada las sustituye.
     en: Nothing replaces them.
 - texto:
-    es: El tiempo de rellenarlo
-    en: The time to fill it
+    es: El tiempo de copiar los datos en él
+    en: The time to copy the data onto it
   porque:
     es: Hay que rellenarlo igual.
     en: It still has to be filled.

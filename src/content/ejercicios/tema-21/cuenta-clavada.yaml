@@ -19,8 +19,8 @@ opciones:
     es: Es una comprobación más.
     en: It is one more check.
 - texto:
-    es: Para saber cuántos la han usado
-    en: To know how many have used it
+    es: Para saber cuántos la han usado en total
+    en: To know how many have used it in total
   porque:
     es: Justo eso se pierde.
     en: That is exactly what is lost.

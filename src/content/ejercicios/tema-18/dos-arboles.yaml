@@ -19,8 +19,8 @@ opciones:
     es: Gasta más.
     en: It uses more.
 - texto:
-    es: Para saber quién los usó
-    en: To know who used them
+    es: Para saber qué archivo los usó
+    en: To know which file used them
   porque:
     es: Están libres.
     en: They are free.

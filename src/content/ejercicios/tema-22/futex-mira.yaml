@@ -13,8 +13,8 @@ opciones:
     es: Eso se dice aparte.
     en: That is said separately.
 - texto:
-    es: Para saber qué hilo lo llama
-    en: To know which thread is calling
+    es: Para saber qué hilo lo está llamando
+    en: To know which thread is calling it
   porque:
     es: El núcleo ya lo sabe.
     en: The kernel already knows.

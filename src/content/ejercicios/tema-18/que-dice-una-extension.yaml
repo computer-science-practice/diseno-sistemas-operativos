@@ -7,8 +7,8 @@ enunciado:
   en: What does an extent hold?
 opciones:
 - texto:
-    es: El número de cada bloque
-    en: The number of each block
+    es: El número de cada uno de sus bloques
+    en: The number of each one of its blocks
   porque:
     es: Eso son los punteros.
     en: Those are the pointers.

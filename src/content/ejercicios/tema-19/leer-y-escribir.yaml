@@ -13,8 +13,8 @@ opciones:
     es: No cambian.
     en: They do not change.
 - texto:
-    es: Para vaciar la caché
-    en: To empty the cache
+    es: Para vaciar la caché de páginas
+    en: To empty the page cache
   porque:
     es: Lo leído se puede soltar sin más.
     en: What was read can just be dropped.

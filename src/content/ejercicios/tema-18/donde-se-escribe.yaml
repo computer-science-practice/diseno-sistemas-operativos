@@ -26,8 +26,8 @@ opciones:
     es: Eso hace ext4.
     en: That is what ext4 does.
 - texto:
-    es: Al grupo de su carpeta
-    en: To its folder's group
+    es: Al grupo en el que está su carpeta
+    en: To the group its folder is in
   porque:
     es: No hay grupos que elegir.
     en: There are no groups to choose.

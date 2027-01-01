@@ -19,8 +19,8 @@ opciones:
     es: Se usarían para datos.
     en: They would be used for data.
 - texto:
-    es: 'Nada: todo estaría más cerca'
-    en: 'Nothing: everything would be closer'
+    es: 'Nada: todo estaría más cerca del inodo'
+    en: 'Nothing: everything would be closer to the inode'
   porque:
     es: En 128 MiB no cabe todo.
     en: Not everything fits in 128 MiB.

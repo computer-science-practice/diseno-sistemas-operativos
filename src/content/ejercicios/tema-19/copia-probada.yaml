@@ -26,8 +26,8 @@ opciones:
     es: Podría estar llena de errores.
     en: It could be full of errors.
 - texto:
-    es: Porque no dio avisos
-    en: Because it gave no warnings
+    es: Porque acabó sin dar avisos
+    en: Because it ended with no warnings
   porque:
     es: No basta.
     en: That is not enough.

@@ -20,8 +20,8 @@ opciones:
     es: Leer el corto cuesta una lectura menos.
     en: Reading the short one takes one read less.
 - texto:
-    es: El largo no se puede crear
-    en: The long one cannot be created
+    es: El corto es un enlace duro, y el largo, simbólico
+    en: The short one is a hard link, and the long one, symbolic
   porque:
     es: Sí se puede.
     en: It can.

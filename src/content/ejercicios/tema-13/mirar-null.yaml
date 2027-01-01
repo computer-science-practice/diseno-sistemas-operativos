@@ -14,14 +14,14 @@ opciones:
     es: Puede fallar.
     en: It may fail.
 - texto:
-    es: Ponerse a dormir
-    en: Go to sleep
+    es: Dormir un rato antes de usarla
+    en: Sleep a while before using it
   porque:
     es: Ya ha esperado, si podía.
     en: It has already waited, if it could.
 - texto:
-    es: Llamar a `vmalloc`
-    en: Call `vmalloc`
+    es: Llamar también a `vmalloc`
+    en: Call `vmalloc` as well
   porque:
     es: Es otra forma de pedir.
     en: It is another way of asking.

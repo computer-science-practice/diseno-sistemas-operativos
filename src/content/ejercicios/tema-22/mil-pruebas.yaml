@@ -26,8 +26,8 @@ opciones:
     es: Habría que ver todos los estados.
     en: Every state would have to be seen.
 - texto:
-    es: Que no usa cerrojos
-    en: That it uses no locks
+    es: Que no le hace falta ningún cerrojo
+    en: That it does not need any lock
   porque:
     es: No se sabe por probarlo.
     en: Testing does not tell.
