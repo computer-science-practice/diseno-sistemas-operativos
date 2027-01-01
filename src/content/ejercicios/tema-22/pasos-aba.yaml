@@ -1,0 +1,24 @@
+tipo: ordenar
+dificultad: alta
+conceptos:
+- problema-aba
+enunciado:
+  es: Ordena cómo falla sacar de una pila A, B, C sin cerrojo.
+  en: Order how popping from a stack A, B, C without a lock fails.
+pasos:
+- es: Un hilo apunta que la cima es A y la siguiente, B
+  en: A thread notes that the top is A and the next, B
+- es: Otro saca A
+  en: Another pops A
+- es: El otro saca B
+  en: The other pops B
+- es: El otro vuelve a meter A
+  en: The other pushes A again
+- es: El primero compara, ve A y pone B de cima
+  en: The first compares, sees A and sets B as the top
+pistas:
+- es: Empieza el que luego se equivoca.
+  en: It starts with the one who later gets it wrong.
+explicacion:
+  es: Ver [[problema-aba]].
+  en: See [[problema-aba]].

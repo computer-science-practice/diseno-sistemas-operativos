@@ -1,0 +1,47 @@
+tipo: test
+dificultad: media
+conceptos:
+- pedir-varios-de-una-vez
+enunciado:
+  es: Cada hilo espera una cantidad distinta. Completa.
+  en: Each thread waits for a different amount. Complete.
+figura:
+  codigo:
+    es: "pthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;\npthread_cond_t hay = PTHREAD_COND_INITIALIZER;\n\
+      int libres = 10;\n\nvoid devuelve(int n) {\n    pthread_mutex_lock(&m);\n    libres += n;\n    ____;\n\
+      \    pthread_mutex_unlock(&m);\n}"
+    en: "pthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;\npthread_cond_t hay = PTHREAD_COND_INITIALIZER;\n\
+      int libres = 10;\n\nvoid devuelve(int n) {\n    pthread_mutex_lock(&m);\n    libres += n;\n    ____;\n\
+      \    pthread_mutex_unlock(&m);\n}"
+opciones:
+- texto:
+    es: '`pthread_cond_signal(&hay)`'
+    en: '`pthread_cond_signal(&hay)`'
+  porque:
+    es: Podría despertar a uno al que no le basta.
+    en: It might wake one for whom it is not enough.
+- texto:
+    es: '`if (libres == 10) pthread_cond_signal(&hay)`'
+    en: '`if (libres == 10) pthread_cond_signal(&hay)`'
+  porque:
+    es: Casi nunca avisa.
+    en: It hardly ever signals.
+- texto:
+    es: '`while (n--) pthread_cond_signal(&hay)`'
+    en: '`while (n--) pthread_cond_signal(&hay)`'
+  porque:
+    es: Despierta a n, pero quizá a ninguno de los que pueden.
+    en: It wakes n, but perhaps none of those who can.
+- texto:
+    es: '`pthread_cond_broadcast(&hay)`'
+    en: '`pthread_cond_broadcast(&hay)`'
+  correcta: true
+  porque:
+    es: Cada uno mira si le basta.
+    en: Each one checks if it is enough.
+pistas:
+- es: No se sabe a quién le basta.
+  en: It is not known for whom it is enough.
+explicacion:
+  es: Ver [[pedir-varios-de-una-vez]].
+  en: See [[pedir-varios-de-una-vez]].

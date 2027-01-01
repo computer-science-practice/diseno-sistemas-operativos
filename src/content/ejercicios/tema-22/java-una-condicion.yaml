@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- monitores-en-java
+enunciado:
+  es: ¿Por qué en Java se usa casi siempre `notifyAll` y no `notify`?
+  en: Why is `notifyAll` nearly always used in Java rather than `notify`?
+opciones:
+- texto:
+    es: Porque es más rápido
+    en: Because it is faster
+  porque:
+    es: 'Es más lento: despierta a todos.'
+    en: 'It is slower: it wakes everyone.'
+- texto:
+    es: Todas las esperas comparten condición
+    en: All waits share one condition
+  correcta: true
+  porque:
+    es: '`notify` podría despertar al que no toca.'
+    en: '`notify` might wake the wrong one.'
+- texto:
+    es: Porque así se puede mirar con `if`
+    en: Because that way `if` can be used
+  porque:
+    es: Hace aún más falta `while`.
+    en: '`while` is needed even more.'
+- texto:
+    es: Porque `notify` no suelta el cerrojo
+    en: Because `notify` does not release the lock
+  porque:
+    es: Ninguno de los dos lo suelta.
+    en: Neither releases it.
+pistas:
+- es: ¿Cuántas condiciones tiene un objeto?
+  en: How many conditions does an object have?
+explicacion:
+  es: Ver [[monitores-en-java]].
+  en: See [[monitores-en-java]].

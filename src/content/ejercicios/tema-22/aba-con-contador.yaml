@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- problema-aba
+enunciado:
+  es: Se junta a la cima un contador que suma en cada cambio, y se comparan los dos a la vez. ¿Por qué
+    se arregla ABA?
+  en: A counter that goes up on each change is attached to the top, and both are compared at once. Why
+    does this fix ABA?
+opciones:
+- texto:
+    es: El contador dice cuántas piezas quedan en la pila
+    en: The counter says how many pieces are left in the stack
+  porque:
+    es: Cuenta cambios, no piezas.
+    en: It counts changes, not pieces.
+- texto:
+    es: El contador impide que otro hilo saque mientras tanto
+    en: The counter stops another thread from popping meanwhile
+  porque:
+    es: Puede sacar, pero se nota.
+    en: It can pop, but it shows.
+- texto:
+    es: Aunque la cima vuelva a ser A, el contador es otro
+    en: Even if the top is A again, the counter is different
+  correcta: true
+  porque:
+    es: La comparación falla y se vuelve a leer.
+    en: The comparison fails and it is read again.
+- texto:
+    es: Las piezas ya no se pueden volver a usar
+    en: Pieces can no longer be reused
+  porque:
+    es: Sí se pueden.
+    en: They can.
+pistas:
+- es: ¿Qué vería el que se paró?
+  en: What would the one that stopped see?
+explicacion:
+  es: Ver [[problema-aba]].
+  en: See [[problema-aba]].

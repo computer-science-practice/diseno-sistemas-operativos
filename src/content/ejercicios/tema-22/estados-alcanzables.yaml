@@ -1,0 +1,28 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- contar-los-estados
+enunciado:
+  es: 'Dos hilos se turnan. Cada uno tiene 3 pasos: girar mientras no sea su turno, estar dentro y dar
+    el turno al otro. La variable `turno` vale 0 o 1. ¿Cuántas combinaciones hay? ¿A cuántas se puede
+    llegar si los dos empiezan girando y `turno` vale 0?'
+  en: 'Two threads take turns. Each has 3 steps: spin while it is not its turn, be inside and give the
+    turn to the other. The variable `turno` is 0 or 1. How many combinations are there? How many can be
+    reached if both start spinning and `turno` is 0?'
+casillas:
+- nombre:
+    es: Combinaciones
+    en: Combinations
+  respuesta: 18
+- nombre:
+    es: Alcanzables
+    en: Reachable
+  respuesta: 6
+pistas:
+- es: Mientras no es su turno, un hilo no se mueve del primer paso.
+  en: While it is not its turn, a thread does not move from the first step.
+explicacion:
+  es: Con cada valor de `turno`, el que lo tiene puede estar en 3 pasos, y el otro solo en el primero.
+    Ver [[contar-los-estados]].
+  en: For each value of `turno`, the one that has it can be at 3 steps, and the other only at the first.
+    See [[contar-los-estados]].

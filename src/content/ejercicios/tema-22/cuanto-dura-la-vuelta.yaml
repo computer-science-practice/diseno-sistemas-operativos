@@ -1,0 +1,26 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- espera-limitada-por-turno
+- algoritmo-de-la-panaderia
+enunciado:
+  es: Hay 8 hilos que quieren entrar una y otra vez, cada uno está dentro 2 ms, y el que sale elige por
+    turno. ¿Cada cuántos ms entra un mismo hilo? ¿Cuántas veces entra en 1,6 segundos?
+  en: There are 8 threads that want to go in again and again, each is inside for 2 ms, and the one leaving
+    chooses by turns. How many ms are there between one thread's entries? How many times does it go in
+    in 1.6 seconds?
+casillas:
+- nombre:
+    es: Cada
+    en: Every
+  respuesta: 16
+- nombre:
+    es: Veces
+    en: Times
+  respuesta: 100
+pistas:
+- es: Entran todos antes de que vuelva a tocarle.
+  en: All go in before its turn comes again.
+explicacion:
+  es: Ver [[espera-limitada-por-turno]].
+  en: See [[espera-limitada-por-turno]].

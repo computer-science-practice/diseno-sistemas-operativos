@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- seguridad-y-viveza
+enunciado:
+  es: ¿Es de seguridad o de viveza? Escribe `seguridad` o `viveza`.
+  en: Is it safety or liveness? Write `seguridad` (safety) or `viveza` (liveness).
+columnas:
+- es: Propiedad
+  en: Property
+- es: Clase
+  en: Kind
+filas:
+- - es: Nunca se saca de un búfer vacío
+    en: An empty buffer is never taken from
+  - ?seguridad
+- - es: Quien pide el cerrojo acaba teniéndolo
+    en: Whoever asks for the lock gets it eventually
+  - ?viveza
+- - es: El saldo no baja de 0
+    en: The balance does not go below 0
+  - ?seguridad
+- - es: Cada canción pedida suena alguna vez
+    en: Each requested song plays some day
+  - ?viveza
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: ¿Nunca pasa algo malo o al final pasa algo bueno?
+  en: Does something bad never happen or something good happen in the end?
+explicacion:
+  es: Ver [[seguridad-y-viveza]].
+  en: See [[seguridad-y-viveza]].

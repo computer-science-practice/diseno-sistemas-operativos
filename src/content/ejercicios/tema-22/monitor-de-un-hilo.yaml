@@ -1,0 +1,26 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- monitores-en-java
+enunciado:
+  es: Un cerrojo que el mismo hilo puede volver a cerrar, como el de Java. ¿Qué escribe?
+  en: A lock the same thread can lock again, like Java's. What does it write?
+salida: '11001'
+figura:
+  codigo:
+    es: "int dueno = -1, veces;\n\nint cierra(int yo) {\n    if (dueno != -1 && dueno != yo)\n       \
+      \ return 0;\n    dueno = yo;\n    veces++;\n    return 1;\n}\n\nvoid abre(void) {\n    if (--veces\
+      \ == 0)\n        dueno = -1;\n}\n\nint main(void) {\n    printf(\"%d\", cierra(1));\n    printf(\"\
+      %d\", cierra(1));\n    printf(\"%d\", cierra(2));\n    abre();\n    printf(\"%d\", cierra(2));\n\
+      \    abre();\n    printf(\"%d\\n\", cierra(2));\n    return 0;\n}"
+    en: "int dueno = -1, veces;\n\nint cierra(int yo) {\n    if (dueno != -1 && dueno != yo)\n       \
+      \ return 0;\n    dueno = yo;\n    veces++;\n    return 1;\n}\n\nvoid abre(void) {\n    if (--veces\
+      \ == 0)\n        dueno = -1;\n}\n\nint main(void) {\n    printf(\"%d\", cierra(1));\n    printf(\"\
+      %d\", cierra(1));\n    printf(\"%d\", cierra(2));\n    abre();\n    printf(\"%d\", cierra(2));\n\
+      \    abre();\n    printf(\"%d\\n\", cierra(2));\n    return 0;\n}"
+pistas:
+- es: Hay que abrirlo tantas veces como se cerró.
+  en: It must be unlocked as many times as it was locked.
+explicacion:
+  es: Ver [[monitores-en-java]].
+  en: See [[monitores-en-java]].

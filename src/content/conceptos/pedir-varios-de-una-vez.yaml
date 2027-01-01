@@ -1,0 +1,6 @@
+nombre: { es: "Pedir varios de una vez", en: "Asking for several at once" }
+tipo: metodo
+definicion:
+  es: "Cada uno espera una cantidad distinta: se avisa a todos. Para que el que pide mucho no pase hambre, por orden de llegada."
+  en: "Each waits for a different amount: signal everyone. So that the one asking for a lot does not go hungry, in order of arrival."
+relacionados: [una-condicion-por-espera]

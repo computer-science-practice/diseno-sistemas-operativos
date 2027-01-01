@@ -1,0 +1,26 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- pila-sin-cerrojo
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '2413'
+figura:
+  codigo:
+    es: "struct pieza { int n; struct pieza *sig; };\n_Atomic(struct pieza *) cima;\n\nvoid mete(struct\
+      \ pieza *p) {\n    p->sig = atomic_load(&cima);\n    while (!atomic_compare_exchange_weak(&cima,\
+      \ &p->sig, p))\n        ;\n}\n\nint main(void) {\n    struct pieza v[4] = {{3, 0}, {1, 0}, {4, 0},\
+      \ {2, 0}};\n    for (int i = 0; i < 4; i++)\n        mete(&v[i]);\n    for (struct pieza *p = cima;\
+      \ p; p = p->sig)\n        printf(\"%d\", p->n);\n    printf(\"\\n\");\n    return 0;\n}"
+    en: "struct pieza { int n; struct pieza *sig; };\n_Atomic(struct pieza *) cima;\n\nvoid mete(struct\
+      \ pieza *p) {\n    p->sig = atomic_load(&cima);\n    while (!atomic_compare_exchange_weak(&cima,\
+      \ &p->sig, p))\n        ;\n}\n\nint main(void) {\n    struct pieza v[4] = {{3, 0}, {1, 0}, {4, 0},\
+      \ {2, 0}};\n    for (int i = 0; i < 4; i++)\n        mete(&v[i]);\n    for (struct pieza *p = cima;\
+      \ p; p = p->sig)\n        printf(\"%d\", p->n);\n    printf(\"\\n\");\n    return 0;\n}"
+pistas:
+- es: La última en entrar está arriba.
+  en: The last one in is on top.
+explicacion:
+  es: Ver [[pila-sin-cerrojo]].
+  en: See [[pila-sin-cerrojo]].

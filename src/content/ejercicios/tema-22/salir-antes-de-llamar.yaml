@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- un-monitor-dentro-de-otro
+enunciado:
+  es: Un monitor necesita un dato de otro. ¿Cuál es la forma más segura?
+  en: A monitor needs data from another. What is the safest way?
+opciones:
+- texto:
+    es: Llamar al segundo desde dentro, con `while`
+    en: Call the second from inside, with `while`
+  porque:
+    es: Si se duerme, el primero queda cerrado.
+    en: If it sleeps, the first stays locked.
+- texto:
+    es: Salir del primero y entonces llamar al segundo
+    en: Leave the first and then call the second
+  correcta: true
+  porque:
+    es: Nunca se tienen los dos.
+    en: Both are never held.
+- texto:
+    es: Usar el mismo cerrojo para todos los monitores
+    en: Use the same lock for all the monitors
+  porque:
+    es: Funciona, pero solo trabaja uno.
+    en: It works, but only one runs at a time.
+- texto:
+    es: Avisar al segundo antes de llamarlo
+    en: Signal the second before calling it
+  porque:
+    es: El aviso se perdería.
+    en: The signal would be lost.
+pistas:
+- es: ¿Qué queda cerrado al dormir en el segundo?
+  en: What stays locked when sleeping in the second?
+explicacion:
+  es: Ver [[un-monitor-dentro-de-otro]].
+  en: See [[un-monitor-dentro-de-otro]].

@@ -1,0 +1,7 @@
+nombre: { es: "Clientes y servidor", en: "Customers and server" }
+tipo: metodo
+definicion:
+  es: "Quien llega con todo lleno se va. Espera dos veces: a que le toque y a que acaben."
+  en: "Whoever arrives when it is full leaves. Waits twice: for their turn and for it to finish."
+alias: { es: ["barbero dormilón"], en: ["sleeping barber"] }
+relacionados: [una-condicion-por-espera]

@@ -1,0 +1,56 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- quien-sigue-al-avisar
+enunciado:
+  es: 'Un búfer de 2 sitios, vacío, hecho con un monitor y `while`. Van llegando muy seguidos: Leo mete,
+    Hugo mete, Omar mete, Ana saca, Eva saca, Iris saca. Cada uno que llega entra antes que los que ya
+    han sido despertados y esperan para volver a entrar. ¿En qué lugar consigue cada uno lo que quería,
+    según si el que avisa sigue o cede? Escribe 0 si se queda esperando.'
+  en: 'A buffer with 2 places, empty, made with a monitor and `while`. They arrive one right after another:
+    Leo puts in, Hugo puts in, Omar puts in, Ana takes out, Eva takes out, Iris takes out. Each one arriving
+    gets in before those already woken and waiting to get back in. In what place does each get what they
+    wanted, depending on whether the signaller continues or yields? Write 0 if left waiting.'
+columnas:
+- es: Quién
+  en: Who
+- es: Sigue
+  en: Continues
+- es: Cede
+  en: Yields
+filas:
+- - es: Leo
+    en: Leo
+  - ?1
+  - ?1
+- - es: Hugo
+    en: Hugo
+  - ?2
+  - ?2
+- - es: Omar
+    en: Omar
+  - ?5
+  - ?4
+- - es: Ana
+    en: Ana
+  - ?3
+  - ?3
+- - es: Eva
+    en: Eva
+  - ?4
+  - ?5
+- - es: Iris
+    en: Iris
+  - ?6
+  - ?6
+casillas:
+- texto
+- valor
+- valor
+titulos: true
+pistas:
+- es: Si sigue, los despertados vuelven a la cola. Si cede, entran al momento.
+  en: If it continues, the woken ones go back to the queue. If it yields, they get in at once.
+explicacion:
+  es: Ver [[quien-sigue-al-avisar]].
+  en: See [[quien-sigue-al-avisar]].

@@ -1,0 +1,22 @@
+tipo: ordenar
+dificultad: media
+conceptos:
+- un-monitor-dentro-de-otro
+enunciado:
+  es: Ordena cómo se quedan parados dos hilos con un monitor dentro de otro.
+  en: Order how two threads get stuck with one monitor inside another.
+pasos:
+- es: Ana entra en la emisora
+  en: Ana goes into the station
+- es: Desde dentro, llama a la cola
+  en: From inside, she calls the queue
+- es: La cola está vacía y Ana se duerme
+  en: The queue is empty and Ana sleeps
+- es: Leo quiere añadir y espera a que se abra la emisora
+  en: Leo wants to add and waits for the station to open
+pistas:
+- es: Dormir solo abre el segundo.
+  en: Sleeping only opens the second.
+explicacion:
+  es: Ver [[un-monitor-dentro-de-otro]].
+  en: See [[un-monitor-dentro-de-otro]].

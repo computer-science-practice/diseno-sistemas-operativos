@@ -1,0 +1,6 @@
+nombre: { es: "Problema ABA", en: "ABA problem" }
+tipo: definicion
+definicion:
+  es: "El valor es el mismo que antes, pero entre medias ha cambiado y ha vuelto. Se evita con un contador."
+  en: "The value is the same as before, but in between it has changed and come back. Avoided with a counter."
+relacionados: [comparar-y-cambiar, leer-sin-esperar]

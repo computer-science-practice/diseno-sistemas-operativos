@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- pasar-el-testigo
+enunciado:
+  es: Un programa pasa el testigo, pero por error **también** suelta el cerrojo después de despertar a
+    otro. ¿Qué puede pasar?
+  en: A program passes the baton, but by mistake **also** releases the lock after waking another. What
+    can happen?
+opciones:
+- texto:
+    es: 'Dos hilos dentro: el despertado y uno que llega'
+    en: 'Two threads inside: the woken one and one arriving'
+  correcta: true
+  porque:
+    es: El cerrojo estaba libre y con dueño a la vez.
+    en: The lock was free and owned at the same time.
+- texto:
+    es: 'Nada: soltar dos veces deja el cerrojo como estaba'
+    en: 'Nothing: releasing twice leaves the lock as it was'
+  porque:
+    es: Con un semáforo, sumaría de más.
+    en: With a semaphore, it would add one too many.
+- texto:
+    es: El aviso se pierde y el otro hilo no llega a despertar
+    en: The signal is lost and the other thread never wakes
+  porque:
+    es: El aviso ya se dio.
+    en: The signal was already given.
+- texto:
+    es: El despertado se queda esperando el cerrojo para siempre
+    en: The woken one waits for the lock forever
+  porque:
+    es: 'No lo pide: cree que ya lo tiene.'
+    en: 'It does not ask: it believes it already holds it.'
+pistas:
+- es: ¿Quién cree tener el cerrojo?
+  en: Who believes it holds the lock?
+explicacion:
+  es: Ver [[pasar-el-testigo]].
+  en: See [[pasar-el-testigo]].

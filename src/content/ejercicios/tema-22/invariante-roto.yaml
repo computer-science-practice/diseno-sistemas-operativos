@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- invariante-de-un-monitor
+enunciado:
+  es: 'En un monitor, `mete` hace por orden: `hay++`, esperar a que haya sitio, guardar la canción. ¿Qué
+    está mal?'
+  en: 'In a monitor, `mete` does in order: `hay++`, wait for room, store the song. What is wrong?'
+opciones:
+- texto:
+    es: Nada, porque al final los dos cambios se hacen
+    en: Nothing, as both changes are made in the end
+  porque:
+    es: Alguien mira entre medias.
+    en: Someone looks in between.
+- texto:
+    es: No se puede esperar dentro de un monitor
+    en: You cannot wait inside a monitor
+  porque:
+    es: Para eso están las condiciones.
+    en: That is what conditions are for.
+- texto:
+    es: Se duerme con `hay` contando una canción que no está
+    en: It sleeps with `hay` counting a song that is not there
+  correcta: true
+  porque:
+    es: Otro entraría y la intentaría sacar.
+    en: Another would get in and try to take it.
+- texto:
+    es: Falta avisar antes de sumar
+    en: A signal is missing before adding
+  porque:
+    es: Se avisa después de guardar.
+    en: The signal goes after storing.
+pistas:
+- es: ¿Se cumple el invariante al dormirse?
+  en: Does the invariant hold on going to sleep?
+explicacion:
+  es: Ver [[invariante-de-un-monitor]].
+  en: See [[invariante-de-un-monitor]].

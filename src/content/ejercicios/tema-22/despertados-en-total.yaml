@@ -1,0 +1,26 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- una-condicion-por-espera
+enunciado:
+  es: Hay 10 hilos dormidos que quieren sacar. Se meten 10 canciones, una a una, avisando a **todos**
+    cada vez, y entre una y otra da tiempo a que uno saque y los demás se vuelvan a dormir. ¿Cuántas veces
+    se despierta un hilo en total? ¿Cuántas sobran?
+  en: There are 10 threads asleep that want to take out. 10 songs are put in, one by one, signalling **everyone**
+    each time, and between them there is time for one to take out and the rest to go back to sleep. How
+    many times does a thread wake in all? How many are wasted?
+casillas:
+- nombre:
+    es: En total
+    en: In all
+  respuesta: 55
+- nombre:
+    es: Sobran
+    en: Wasted
+  respuesta: 45
+pistas:
+- es: Despiertan 10, luego 9, luego 8…
+  en: 10 wake, then 9, then 8…
+explicacion:
+  es: Ver [[una-condicion-por-espera]].
+  en: See [[una-condicion-por-espera]].

@@ -1,0 +1,19 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- invariante
+enunciado:
+  es: Un búfer de 10 usa los semáforos `huecos` (empieza en 10) y `llenos` (en 0). Meter resta de `huecos`
+    y, al acabar, suma en `llenos`; sacar, al revés. Ahora `huecos` vale 3 y `llenos` vale 5. ¿Cuántos
+    hilos hay a mitad de meter o de sacar?
+  en: A buffer of 10 uses the semaphores `huecos` (starting at 10) and `llenos` (at 0). Putting in decrements
+    `huecos` and, at the end, increments `llenos`; taking out, the other way round. Now `huecos` is 3
+    and `llenos` is 5. How many threads are halfway through putting in or taking out?
+casillas:
+- respuesta: 2
+pistas:
+- es: huecos + llenos + los que están a mitad = 10.
+  en: huecos + llenos + those halfway = 10.
+explicacion:
+  es: Ver [[invariante]].
+  en: See [[invariante]].

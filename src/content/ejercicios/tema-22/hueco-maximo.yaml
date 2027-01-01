@@ -1,0 +1,45 @@
+tipo: test
+dificultad: media
+conceptos:
+- comparar-y-cambiar
+enunciado:
+  es: Completa para guardar el mayor valor visto, sin cerrojo.
+  en: Complete to keep the largest value seen, without a lock.
+figura:
+  codigo:
+    es: "atomic_int maximo;\n\nvoid mira(int nuevo) {\n    int v = atomic_load(&maximo);\n    while (____\
+      \ && !atomic_compare_exchange_weak(&maximo, &v, nuevo))\n        ;\n}"
+    en: "atomic_int maximo;\n\nvoid mira(int nuevo) {\n    int v = atomic_load(&maximo);\n    while (____\
+      \ && !atomic_compare_exchange_weak(&maximo, &v, nuevo))\n        ;\n}"
+opciones:
+- texto:
+    es: '`v < nuevo`'
+    en: '`v < nuevo`'
+  correcta: true
+  porque:
+    es: Si ya hay uno mayor, no hay nada que hacer.
+    en: If there is already a larger one, there is nothing to do.
+- texto:
+    es: '`maximo == v`'
+    en: '`maximo == v`'
+  porque:
+    es: Cambiaría siempre, aunque sea menor.
+    en: It would always change it, even if smaller.
+- texto:
+    es: '`v != nuevo`'
+    en: '`v != nuevo`'
+  porque:
+    es: Podría bajar el máximo.
+    en: It could lower the maximum.
+- texto:
+    es: '`v > nuevo`'
+    en: '`v > nuevo`'
+  porque:
+    es: Guardaría el menor.
+    en: It would keep the smallest.
+pistas:
+- es: v se pone al día en cada fallo.
+  en: v is updated on each failure.
+explicacion:
+  es: Ver [[comparar-y-cambiar]].
+  en: See [[comparar-y-cambiar]].

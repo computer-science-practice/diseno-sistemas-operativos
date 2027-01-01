@@ -1,0 +1,33 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- un-monitor-dentro-de-otro
+enunciado:
+  es: L(x) cierra, U(x) abre, P(hay) espera a que haya algo (empieza en 0) y V(hay) avisa. ¿Pueden quedarse
+    parados los dos hilos? Escribe 1 si puede pasar y 0 si no.
+  en: L(x) locks, U(x) unlocks, P(hay) waits for there to be something (it starts at 0) and V(hay) signals.
+    Can the two threads get stuck? Write 1 if it can happen and 0 if not.
+columnas:
+- es: Hilos
+  en: Threads
+- es: ¿Parados?
+  en: Stuck?
+filas:
+- - L(e) L(q) U(q) U(e); L(e) L(q) U(q) U(e)
+  - ?0
+- - L(e) P(hay) U(e); L(e) V(hay) U(e)
+  - ?1
+- - L(e) U(e) P(hay); L(e) V(hay) U(e)
+  - ?0
+- - L(e) L(q) U(q) U(e); L(q) L(e) U(e) U(q)
+  - ?1
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: El malo es dormirse con algo cerrado que el otro necesita.
+  en: The bad thing is sleeping with something locked that the other needs.
+explicacion:
+  es: En el segundo, quien tiene que avisar no puede entrar en `e`. Ver [[un-monitor-dentro-de-otro]].
+  en: In the second, whoever has to signal cannot get into `e`. See [[un-monitor-dentro-de-otro]].

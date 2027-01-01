@@ -1,0 +1,47 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- pedir-varios-de-una-vez
+enunciado:
+  es: Quedan 2 micrófonos libres. Ana pide 6, Bea pide 2, Ciro pide 3, Dani pide 1; luego se devuelven
+    3, después 5 y después 2. ¿En qué lugar consigue cada uno los suyos si pasa cualquiera a quien le
+    basten, mirando la cola desde el principio? ¿Y por estricto orden de llegada? Escribe 0 si se queda
+    esperando.
+  en: 2 microphones are left. Ana asks for 6, Bea for 2, Ciro for 3, Dani for 1; then 3 are returned,
+    later 5 and later 2. In what place does each get theirs if anyone with enough goes ahead, checking
+    the queue from the start? And in strict order of arrival? Write 0 if left waiting.
+columnas:
+- es: Quién
+  en: Who
+- es: Si le basta
+  en: If enough
+- es: Por llegada
+  en: By arrival
+filas:
+- - es: Ana
+    en: Ana
+  - ?4
+  - ?1
+- - es: Bea
+    en: Bea
+  - ?1
+  - ?2
+- - es: Ciro
+    en: Ciro
+  - ?2
+  - ?3
+- - es: Dani
+    en: Dani
+  - ?3
+  - ?4
+casillas:
+- texto
+- valor
+- valor
+titulos: true
+pistas:
+- es: Por llegada, si al primero no le basta, los de detrás esperan.
+  en: By arrival, if the first does not have enough, those behind wait.
+explicacion:
+  es: Ver [[pedir-varios-de-una-vez]].
+  en: See [[pedir-varios-de-una-vez]].

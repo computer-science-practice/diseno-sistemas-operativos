@@ -1,0 +1,52 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- quien-pasa-primero
+enunciado:
+  es: 'Llegan lectores (L) y escritores (E), en estos minutos: L1 en el 0; E1 en el 2; L2 en el 3; L3
+    en el 6. Un lector está dentro 4 minutos, y un escritor, 5. ¿En qué minuto entra cada uno con cada
+    preferencia?'
+  en: 'Readers (L) and writers (E) arrive at these minutes: L1 at 0; E1 at 2; L2 at 3; L3 at 6. A reader
+    is inside for 4 minutes, and a writer, 5. At which minute does each get in with each preference?'
+columnas:
+- es: Quién
+  en: Who
+- es: Lectores
+  en: Readers
+- es: Escritores
+  en: Writers
+- es: Por llegada
+  en: By arrival
+filas:
+- - es: L1
+    en: L1
+  - ?0
+  - ?0
+  - ?0
+- - es: E1
+    en: E1
+  - ?10
+  - ?4
+  - ?4
+- - es: L2
+    en: L2
+  - ?3
+  - ?9
+  - ?9
+- - es: L3
+    en: L3
+  - ?6
+  - ?9
+  - ?9
+casillas:
+- texto
+- valor
+- valor
+- valor
+titulos: true
+pistas:
+- es: Varios lectores pueden estar dentro a la vez.
+  en: Several readers can be inside at once.
+explicacion:
+  es: Ver [[quien-pasa-primero]].
+  en: See [[quien-pasa-primero]].

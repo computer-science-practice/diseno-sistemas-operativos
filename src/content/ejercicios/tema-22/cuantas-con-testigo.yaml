@@ -1,0 +1,23 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- pasar-el-testigo
+enunciado:
+  es: Los hilos se ejecutan a la vez y cada uno escribe letras. ¿Cuántas salidas distintas son posibles?
+  en: The threads run at once and each one writes letters. How many different outputs are possible?
+casillas:
+- respuesta: 2
+figura:
+  codigo:
+    es: "sem_t a;  // empieza en 1\nsem_t b;  // empieza en 0\n\nvoid *uno(void *arg) {\n    sem_wait(&a);\n\
+      \    printf(\"A\\n\");\n    sem_post(&b);\n    printf(\"B\\n\");\n    return NULL;\n}\n\nvoid *dos(void\
+      \ *arg) {\n    sem_wait(&b);\n    printf(\"C\\n\");\n    return NULL;\n}"
+    en: "sem_t a;  // starts at 1\nsem_t b;  // starts at 0\n\nvoid *uno(void *arg) {\n    sem_wait(&a);\n\
+      \    printf(\"A\\n\");\n    sem_post(&b);\n    printf(\"B\\n\");\n    return NULL;\n}\n\nvoid *dos(void\
+      \ *arg) {\n    sem_wait(&b);\n    printf(\"C\\n\");\n    return NULL;\n}"
+pistas:
+- es: Después de A, B y C van en cualquier orden.
+  en: After A, B and C go in any order.
+explicacion:
+  es: ABC y ACB. Ver [[pasar-el-testigo]].
+  en: ABC and ACB. See [[pasar-el-testigo]].

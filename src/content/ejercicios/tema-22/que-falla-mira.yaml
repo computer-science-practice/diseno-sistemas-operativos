@@ -1,0 +1,37 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- contar-los-estados
+- seguridad-y-viveza
+enunciado:
+  es: Dos hilos usan esta entrada a la región crítica. Al empezar todo vale 0. ¿Qué puede pasar?
+  en: Two threads use this entry to the critical section. At the start everything is 0. What can happen?
+figura:
+  codigo:
+    es: "while (quiere[otro])\n    ;\nquiere[yo] = 1;\n/* dentro */\nquiere[yo] = 0;"
+    en: "while (quiere[otro])\n    ;\nquiere[yo] = 1;\n/* inside */\nquiere[yo] = 0;"
+columnas:
+- es: Puede pasar
+  en: It can happen
+- es: ¿Sí o no?
+  en: Yes (sí) or no?
+filas:
+- - es: Están los dos dentro
+    en: Both are inside
+  - ?sí
+- - es: Se quedan los dos fuera para siempre
+    en: Both stay outside forever
+  - ?no
+- - es: Uno no puede entrar porque el otro no quiere entrar más
+    en: One cannot get in because the other no longer wants to
+  - ?no
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: Prueba a pararte en cada línea y deja correr al otro.
+  en: Try stopping at each line and let the other run.
+explicacion:
+  es: Ver [[seguridad-y-viveza]].
+  en: See [[seguridad-y-viveza]].

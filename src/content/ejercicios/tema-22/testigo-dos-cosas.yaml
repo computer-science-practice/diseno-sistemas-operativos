@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- pasar-el-testigo
+enunciado:
+  es: Al pasar el testigo, ¿qué hace con el cerrojo el que sale y ha despertado a otro?
+  en: When passing the baton, what does the one leaving, having woken another, do with the lock?
+opciones:
+- texto:
+    es: Lo suelta y avisa también
+    en: Releases it and signals too
+  porque:
+    es: Habría dos dentro.
+    en: There would be two inside.
+- texto:
+    es: Lo borra
+    en: Deletes it
+  porque:
+    es: Hace falta después.
+    en: It is needed later.
+- texto:
+    es: Lo vuelve a pedir
+    en: Asks for it again
+  porque:
+    es: Se quedaría parado.
+    en: It would get stuck.
+- texto:
+    es: 'No lo suelta: se lo deja'
+    en: 'Does not release it: leaves it to the other'
+  correcta: true
+  porque:
+    es: El despertado ya lo tiene.
+    en: The woken one already holds it.
+pistas:
+- es: Una de las dos cosas, nunca las dos.
+  en: One of the two, never both.
+explicacion:
+  es: Ver [[pasar-el-testigo]].
+  en: See [[pasar-el-testigo]].

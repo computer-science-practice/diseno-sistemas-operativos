@@ -1,0 +1,355 @@
+---
+title: 'Topic 22. Critical regions and monitors'
+description: 'How to prove that a solution does not fail, what a semaphore and a mutex are like inside, what can be done without locks, and how to design a monitor: its queues, who goes on after signalling and who is woken.'
+sidebar:
+  label: '22. Critical regions and monitors'
+  order: 22
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+Operating Systems showed the tools: [[sistemas-operativos/mutex|mutexes]], [[sistemas-operativos/semaforo|semaphores]] and [[sistemas-operativos/variable-de-condicion|condition variables]]. Here we change sides: how they are **made**, and how to know they are right.
+
+## Proving it does not fail
+
+<Explica concepto="contar-los-estados">
+
+
+Testing a program a thousand times proves nothing: the bad order may come up on the thousand and first. What does prove it is looking at **every state** that can be reached. A state says which line each thread is on and what each variable is worth.
+
+**Example.** [[sistemas-operativos/peterson|Peterson]] with two threads, each with 5 steps: announce, yield, look, be inside and remove the announcement. There are 5 · 5 lines, 2 · 2 announcements and 2 turns: 200 combinations. Starting from the beginning only **26** are reached, and in none are both inside. It is proved, for those steps.
+
+If the first two lines are swapped, 50 are reached, and in some both are inside. That is why it must also be ensured that the processor [[publicar-un-puntero|does not swap them]].
+
+With more threads and variables, states explode. There are programs that go through them by themselves.
+
+
+</Explica>
+
+<Explica concepto="invariante">
+
+
+An **invariant** is something that holds in every state. It is the other way of proving: check that it holds at the start and that **each step keeps it**. That way there is no need to go through them.
+
+**Example.** In a semaphore starting at *k*, always:
+
+**value = k + times it was incremented − times it was decremented**
+
+and it is never negative. If it starts at 1, those inside are the ones that have decremented and not yet incremented: inside = 1 − value. As the value does not go below 0, there is **at most one** inside.
+
+
+</Explica>
+
+<Explica concepto="seguridad-y-viveza">
+
+
+What is asked of a program with threads is of two kinds:
+
+| | Says | Example | Seen to fail |
+|---|---|---|---|
+| **Safety** | Something bad never happens | There are never two inside | At a specific moment |
+| **Liveness** | Something good happens in the end | Whoever waits gets in eventually | Only by watching forever |
+
+Doing nothing is very safe: whoever never lets anyone in satisfies mutual exclusion. That is why both must be asked for.
+
+
+</Explica>
+
+## Going in by order
+
+<Explica concepto="algoritmo-de-la-panaderia">
+
+
+Peterson only works for two. For *n* threads, with no special instruction, there is the **bakery algorithm**: on arriving, each takes a number greater than all those it sees, and the lowest goes in.
+
+As taking a number is not a single step, two can take **the same one**. Then the thread with the lower index goes first. And while someone is choosing, the others wait for it.
+
+**Example.** Threads 1, 2, 3 and 4 have numbers 7, 5, 7 and 6. They go in in this order: 2, 4, 1 and 3.
+
+It is not really used, because processors have [[sistemas-operativos/operacion-atomica|atomic operations]], but it proves that it can be done without them.
+
+
+</Explica>
+
+<Explica concepto="espera-limitada-por-turno">
+
+
+[[sistemas-operativos/test-and-set|Test-and-set]] satisfies mutual exclusion, but not bounded waiting: each time it is released, anyone gets in. It is fixed by having **the one leaving choose**: it looks at the threads in a circle, starting from the one after its own, and lets through the first one waiting. The lock is never actually released.
+
+That way nobody waits more than **n − 1** turns.
+
+
+</Explica>
+
+## Without locks
+
+<Explica concepto="comparar-y-cambiar">
+
+
+**Compare and swap** is the instruction almost everything else is made with. In one go: "if *this* is still here, put *that*". It says whether it did.
+
+```c
+atomic_int oyentes = 10;
+int visto = 10;
+printf("%d\n", atomic_compare_exchange_strong(&oyentes, &visto, 11));   // it is still 10
+visto = 10;
+printf("%d %d\n", atomic_compare_exchange_strong(&oyentes, &visto, 11), visto);   // ya no; not any more; `visto` gets what there is
+```
+
+```text
+1
+0 11
+```
+
+It is always used the same way: **read, compute and try**. If someone has slipped in, repeat.
+
+```c
+int v = atomic_load(&maximo);
+while (v < nuevo && !atomic_compare_exchange_weak(&maximo, &v, nuevo))
+    ;                                     // `v` already has the current value
+```
+
+Whenever one fails it is because **another has succeeded**: they never all get stuck. A particular one, though, might fail many times.
+
+
+</Explica>
+
+<Explica concepto="pila-sin-cerrojo">
+
+
+A stack made of linked pieces can be used without a lock, because everything goes through **a single pointer**, the top. Pushing is:
+
+```c
+p->sig = atomic_load(&cima);
+while (!atomic_compare_exchange_weak(&cima, &p->sig, p))
+    ;
+```
+
+With two places to change at once, as in a queue, it is already much harder. The usual thing is to use a well-tested library, or a lock.
+
+
+</Explica>
+
+<Explica concepto="problema-aba">
+
+
+Popping from that stack has a trap. Compare and swap looks at whether the value **is the same**, not whether something has happened in between.
+
+**Example.** The stack is A → B → C. A thread is going to pop A: it notes that the top is A and the next is B. Before it tries, another pops A, pops B, and pushes A again. Now the stack is A → C. The first compares: the top **is A**. It changes the top to B, which was no longer there. C has been lost.
+
+It is called **ABA**. It is avoided by attaching to the pointer a **counter** that goes up on each change, or by not reusing a piece while someone may be looking at it, as [[leer-sin-esperar|RCU]] does.
+
+
+</Explica>
+
+## On the inside
+
+<Explica concepto="semaforo-por-dentro">
+
+
+A semaphore is a number, a queue and a spinlock that protects them for a moment:
+
+| Decrement (wait) | Increment (signal) |
+|---|---|
+| Subtract 1 | Add 1 |
+| If it goes negative, join the queue and sleep | If it is still not above 0, wake the first in the queue |
+
+Seen this way, a **negative** value says how many are waiting. −3 is three in the queue.
+
+The spinlock is only held for those few lines, not while inside. So there is little spinning and a lot of sleeping.
+
+
+</Explica>
+
+<Explica concepto="mutex-por-dentro">
+
+
+Going into the kernel to lock a free mutex would be a waste of time. In Linux, a program's mutex is a number that can be:
+
+- **0**: free.
+- **1**: locked, and nobody waiting.
+- **2**: locked, and someone may be asleep.
+
+Locking a free one is changing 0 to 1, **with no system call**. Only if it is taken is it set to 2 and `futex` called, which tells the kernel: "put me to sleep if there is **still** a 2 here". On unlocking it is set to 0, and only if there was a 2 is a call made to wake one.
+
+**Example.** A mutex is locked and unlocked a million times, and it was taken in 1000 of them: about 2000 system calls are needed, not two million.
+
+That `futex` checks the value is what stops the signal from being lost: if it was unlocked just before, there is no longer a 2 and it does not sleep.
+
+
+</Explica>
+
+<Explica concepto="pasar-el-testigo">
+
+
+When waking someone with semaphores, between releasing the lock and the woken one getting in someone else may slip through. It is avoided by **passing the baton**: the one leaving **does not release** the lock, but leaves it to the one it wakes. The woken one already holds it, and does not ask for it again.
+
+There is a single rule: on leaving, if there is someone who can go on, wake them; if not, release the lock. **One of the two, never both.**
+
+
+</Explica>
+
+## What a monitor is like
+
+<Explica concepto="monitor-por-dentro">
+
+
+A [[sistemas-operativos/monitor|monitor]] brings together some data and the only functions that touch it. It has several queues:
+
+- The **entry** one: those who want to use it. There is one inside at most.
+- One for each **condition**: those who got in, saw they could not go on and are asleep.
+
+Sleeping on a condition **leaves** the monitor **free**. Otherwise, nobody could get in to change what is being waited for.
+
+Unlike a semaphore, signalling a condition on which nobody sleeps **leaves no trace**. That is why the data is always checked before sleeping.
+
+
+</Explica>
+
+<Explica concepto="quien-sigue-al-avisar">
+
+
+One is inside and signals. The woken one wants to be inside too, and there is only room for one. There are two answers:
+
+| | The signaller **continues** | The signaller **yields** |
+|---|---|---|
+| Also called | Mesa | Hoare |
+| The woken one | Goes to the entry queue | Gets in at once |
+| On getting in, the condition | May no longer hold | Holds for sure |
+| It is checked with | `while` | `if` is enough |
+| Who does it | C, Java, Python… | Books |
+
+**Example.** An empty buffer. Ana wants to take out and goes to sleep. Leo puts in a song and signals. Before Ana gets in, Eva arrives and takes it. If the signaller continues, Ana gets in and **there is nothing**: with `while` she goes back to sleep, and with `if` she would take from an empty buffer.
+
+Yielding costs more task switches: you leave on signalling and come back later. That is why hardly anyone uses it.
+
+
+</Explica>
+
+<Explica concepto="invariante-de-un-monitor">
+
+
+A monitor is proved with an [[invariante|invariant]] too. It must hold **whenever nobody is inside**: on entering, on leaving and **on going to sleep**. Halfway through a function it may not hold, because nobody else sees it.
+
+**Example.** In the monitor of a buffer of 8: "there are between 0 and 8, and it matches the songs stored". `mete` can store the song and then add one. What it cannot do is go to sleep between the two.
+
+It is useful for finding mistakes: at each point where it sleeps, check whether it holds.
+
+
+</Explica>
+
+## Designing a monitor
+
+<Explica concepto="una-condicion-por-espera">
+
+
+The steps to make one:
+
+1. Write the **data** and the invariant.
+2. For each function, say **when** it can be done.
+3. One condition for each **reason** for waiting.
+4. At each change, ask who cares, and signal them.
+
+**Example.** In the buffer there are two reasons for waiting: for there to be room and for there to be something. With two conditions, `mete` signals those who want to take out. With a single one for everybody, a signal may wake another that also wanted to put in: it goes back to sleep, and the signal has been lost. Then **everyone** must be signalled.
+
+
+</Explica>
+
+<Explica concepto="pedir-varios-de-una-vez">
+
+
+A room has 10 microphones and each programme asks for those it needs. Not everyone waiting is waiting for the same thing:
+
+```c
+void pide(int n) {
+    pthread_mutex_lock(&m);
+    while (libres < n)
+        pthread_cond_wait(&hay, &m);
+    libres -= n;
+    pthread_mutex_unlock(&m);
+}
+
+void devuelve(int n) {
+    pthread_mutex_lock(&m);
+    libres += n;
+    pthread_cond_broadcast(&hay);       // it is not known who has enough
+    pthread_mutex_unlock(&m);
+}
+```
+
+With `signal` it might wake the one asking for 8 when the 2 available were enough for the next one.
+
+Even so, the one asking for 8 may wait forever, while others take 2 each time. If that matters, they must be served **in order of arrival**, even if some microphone is idle for a while.
+
+
+</Explica>
+
+<Explica concepto="elegir-a-quien-despertar">
+
+
+In some monitors, a **number** is given on going to sleep, and the one with the lowest number is woken first. With it, the program decides the order: by deadline, by size…
+
+In C it can be imitated with a condition **for each thread**: each sleeps on its own, and the signaller looks at the list and chooses.
+
+**Example.** A monitor acting as an alarm clock: each thread says at what time, sleeps with that number and, at each tick, only the first is woken. If it is not its time yet, the others are not looked at.
+
+
+</Explica>
+
+<Explica concepto="quien-pasa-primero">
+
+
+[[sistemas-operativos/lectores-y-escritores|Readers and writers]] can be done in three ways, and the difference lies in **one condition**:
+
+| Preference | A reader waits if… | May go hungry |
+|---|---|---|
+| Readers | There is a writer inside | The writer |
+| Writers | There is a writer inside **or waiting** | The readers |
+| By arrival | There is someone ahead | Nobody |
+
+**Example.** A reader is inside. A writer and another reader arrive, in that order. With preference for readers, the second reader gets in at once. With the other two, it waits.
+
+The third lets readers that are **next to each other** in the queue in together: it does not lose as much as it seems.
+
+
+</Explica>
+
+<Explica concepto="clientes-y-servidor">
+
+
+At the station there is a technician who takes calls and 3 waiting lines. If there are no calls, the technician sleeps. Whoever calls with the lines full hangs up.
+
+It differs from the buffer in one thing: the caller **does not wait for there to be room**, but looks and leaves. And they have to wait **twice**: for their turn and for the call to be finished. These are two different conditions.
+
+With one technician and 3 lines there are at most 4 people at once: one being served and three waiting.
+
+
+</Explica>
+
+<Explica concepto="un-monitor-dentro-de-otro">
+
+
+A function of a monitor calls one of **another** monitor, and that one goes to sleep. Sleeping leaves the second free, but **not the first**. If whoever has to signal needs to go through the first, nobody will ever wake up.
+
+**Example.** `Emisora.pon()` holds the station locked and calls `Cola.saca()`, which goes to sleep because it is empty. To fill it, `Emisora.anade()` must be called, which waits for the station to be unlocked. Both are stuck.
+
+The simplest thing: do not call another monitor while holding your own. Go in, copy what is needed, leave, and then call.
+
+
+</Explica>
+
+<Explica concepto="monitores-en-java">
+
+
+In Java, any object can be a monitor: functions marked `synchronized` lock it on entering and unlock it on leaving, even if there is an error. `wait`, `notify` and `notifyAll` are sleep, signal one and signal all.
+
+Each object has **a single condition**. That is why, with several reasons for waiting, `notifyAll` must be used and the check made with `while`. To have several there is `ReentrantLock`, with `newCondition`.
+
+Java's lock can be locked again **by the same thread**: a `synchronized` function can call another of the same object without getting stuck.
+
+
+</Explica>
+
+## To practise
+
+Unless stated otherwise, the signaller continues (as in C and Java), each written step is atomic and those waiting are woken in order of arrival.

@@ -1,0 +1,33 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- elegir-a-quien-despertar
+enunciado:
+  es: 'Un monitor hace de despertador: cada hilo duerme con su hora y, en cada tic, se despierta a los
+    que ya les toca, de menor a mayor. A duerme hasta las 7, B hasta las 5, C hasta las 9 y D hasta las
+    6. Los tics mirados son a las 4, a las 6 y a las 10. ¿Cuántos despiertan en cada uno?'
+  en: 'A monitor acts as an alarm clock: each thread sleeps with its time and, at each tick, those whose
+    time has come are woken, lowest first. A sleeps until 7, B until 5, C until 9 and D until 6. The ticks
+    looked at are at 4, 6 and 10. How many wake at each?'
+columnas:
+- es: Tic
+  en: Tick
+- es: Despiertan
+  en: Wake
+filas:
+- - '4'
+  - ?0
+- - '6'
+  - ?2
+- - '10'
+  - ?2
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Al que le toca justo a esa hora también despierta.
+  en: One whose time is exactly then wakes too.
+explicacion:
+  es: Ver [[elegir-a-quien-despertar]].
+  en: See [[elegir-a-quien-despertar]].

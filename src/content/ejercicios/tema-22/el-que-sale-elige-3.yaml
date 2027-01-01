@@ -1,0 +1,42 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- espera-limitada-por-turno
+enunciado:
+  es: Hay 6 hilos, del 0 al 5. Dentro está el 3 y esperan 1, 2, 5. El que sale mira en círculo desde el
+    siguiente al suyo. Después de que entre el primero, pide el cerrojo el 4, y después del segundo, el
+    0. ¿En qué orden entran?
+  en: There are 6 threads, from 0 to 5. 3 is inside and 1, 2, 5 are waiting. The one leaving looks in
+    a circle from the one after its own. After the first gets in, 4 asks for the lock, and after the second,
+    0. In which order do they go in?
+columnas:
+- es: Entra
+  en: Goes in
+- es: Hilo
+  en: Thread
+filas:
+- - es: 1.º
+    en: No. 1
+  - ?5
+- - es: 2.º
+    en: No. 2
+  - ?1
+- - es: 3.º
+    en: No. 3
+  - ?2
+- - es: 4.º
+    en: No. 4
+  - ?4
+- - es: 5.º
+    en: No. 5
+  - ?0
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Después del 5 va el 0.
+  en: After 5 comes 0.
+explicacion:
+  es: Ver [[espera-limitada-por-turno]].
+  en: See [[espera-limitada-por-turno]].

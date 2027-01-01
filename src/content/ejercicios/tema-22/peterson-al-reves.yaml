@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- contar-los-estados
+enunciado:
+  es: En Peterson se cambian de orden "quiero entrar" y "cedo el turno". ¿Cómo se llega a estar los dos
+    dentro?
+  en: In Peterson "I want to get in" and "I give up the turn" are swapped. How do both end up inside?
+opciones:
+- texto:
+    es: 'No se puede: el orden de dos escrituras seguidas da igual'
+    en: 'It cannot happen: the order of two writes in a row does not matter'
+  porque:
+    es: Al otro hilo sí le importa.
+    en: It does matter to the other thread.
+- texto:
+    es: El segundo en ceder no ve el aviso del otro, y el otro tiene el turno
+    en: The second to yield sees no notice from the other, and the other has the turn
+  correcta: true
+  porque:
+    es: Falta el aviso del primero cuando mira el segundo.
+    en: The first one's notice is missing when the second looks.
+- texto:
+    es: Uno entra, sale y vuelve a entrar sin que el otro haya podido
+    en: One gets in, leaves and gets in again before the other could
+  porque:
+    es: Eso no son dos dentro.
+    en: That is not two inside.
+- texto:
+    es: Los dos avisan a la vez y el turno se queda sin valor
+    en: Both announce at once and the turn is left with no value
+  porque:
+    es: El turno siempre vale algo.
+    en: The turn always has a value.
+pistas:
+- es: Para al primero entre las dos líneas.
+  en: Stop the first between the two lines.
+explicacion:
+  es: El turno queda a favor del primero, que avisa y entra también. Ver [[contar-los-estados]].
+  en: The turn is left in favour of the first, which announces and gets in too. See [[contar-los-estados]].

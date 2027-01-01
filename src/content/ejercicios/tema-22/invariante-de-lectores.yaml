@@ -1,0 +1,42 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- invariante-de-un-monitor
+- quien-pasa-primero
+enunciado:
+  es: En un monitor de lectores y escritores, `leen` y `escriben` dicen cuántos hay dentro. ¿Cuáles de
+    estos valores pueden darse cuando no hay nadie dentro del monitor?
+  en: In a readers and writers monitor, `leen` and `escriben` say how many are inside reading and writing.
+    Which of these values can occur when nobody is inside the monitor?
+columnas:
+- leen
+- escriben
+- es: ¿Puede? (sí/no)
+  en: Possible? (sí = yes, no)
+filas:
+- - '0'
+  - '0'
+  - ?sí
+- - '5'
+  - '0'
+  - ?sí
+- - '0'
+  - '1'
+  - ?sí
+- - '1'
+  - '1'
+  - ?no
+- - '0'
+  - '2'
+  - ?no
+casillas:
+- texto
+- texto
+- texto
+titulos: true
+pistas:
+- es: Varios lectores, o un solo escritor.
+  en: Several readers, or a single writer.
+explicacion:
+  es: Ver [[invariante-de-un-monitor]].
+  en: See [[invariante-de-un-monitor]].

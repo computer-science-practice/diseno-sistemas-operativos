@@ -69,6 +69,6 @@ Each topic builds on the previous ones, so it is best to follow the order.
 ### Concurrency
 
 21. [Synchronising inside the kernel](temario/tema-21/) · [summary](resumen/tema-21/) · [exercises](ejercicios/tema-21/) · [exam](ejercicios/tema-21/examen/)
-22. Critical regions and monitors
+22. [Critical regions and monitors](temario/tema-22/) · [summary](resumen/tema-22/) · [exercises](ejercicios/tema-22/) · [exam](ejercicios/tema-22/examen/)
 23. Deadlocks in depth
 

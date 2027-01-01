@@ -1,0 +1,26 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- invariante
+enunciado:
+  es: 'Dos semáforos, `a` empieza en 2 y `b` en 0. Los hilos de un tipo hacen: restar de `a`, escribir
+    X, sumar en `b`. Los del otro: restar de `b` dos veces, escribir Y, sumar en `a` dos veces. Se han
+    escrito 9 Y completas. ¿Cuántas X se han podido escribir como mucho? ¿Y como poco?'
+  en: 'Two semaphores, `a` starts at 2 and `b` at 0. Threads of one kind do: decrement `a`, write X, increment
+    `b`. Those of the other: decrement `b` twice, write Y, increment `a` twice. 9 Ys have been fully written,
+    with their increments done. How many Xs may have been written at most? And at least?'
+casillas:
+- nombre:
+    es: Como mucho
+    en: At most
+  respuesta: 20
+- nombre:
+    es: Como poco
+    en: At least
+  respuesta: 18
+pistas:
+- es: Cada Y gasta dos X y devuelve dos permisos.
+  en: Each Y uses two Xs and gives back two permits.
+explicacion:
+  es: X ≤ 2 + 2 · 9, y X ≥ 2 · 9. Ver [[invariante]].
+  en: X ≤ 2 + 2 · 9, and X ≥ 2 · 9. See [[invariante]].

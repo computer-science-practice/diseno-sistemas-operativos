@@ -1,0 +1,22 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- espera-limitada-por-turno
+enunciado:
+  es: El que sale busca al siguiente. ¿Qué escribe?
+  en: The one leaving looks for the next. What does it write?
+salida: '0'
+figura:
+  codigo:
+    es: "int main(void) {\n    int espera[6] = {1, 0, 1, 0, 0, 0}, yo = 3, j;\n    for (j = (yo + 1) %\
+      \ 6; j != yo && !espera[j]; j = (j + 1) % 6)\n        ;\n    printf(\"%d\\n\", j);\n    return 0;\n\
+      }"
+    en: "int main(void) {\n    int espera[6] = {1, 0, 1, 0, 0, 0}, yo = 3, j;\n    for (j = (yo + 1) %\
+      \ 6; j != yo && !espera[j]; j = (j + 1) % 6)\n        ;\n    printf(\"%d\\n\", j);\n    return 0;\n\
+      }"
+pistas:
+- es: Mira 4, 5, 0…
+  en: It looks at 4, 5, 0…
+explicacion:
+  es: Ver [[espera-limitada-por-turno]].
+  en: See [[espera-limitada-por-turno]].

@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- clientes-y-servidor
+enunciado:
+  es: Hay 2 técnicos y 5 líneas de espera. ¿Cuántas personas puede haber a la vez, entre hablando y esperando?
+  en: There are 2 technicians and 5 waiting lines. How many people can there be at once, talking or waiting?
+casillas:
+- respuesta: 7
+pistas:
+- es: Cada técnico habla con una.
+  en: Each technician talks to one.
+explicacion:
+  es: Ver [[clientes-y-servidor]].
+  en: See [[clientes-y-servidor]].

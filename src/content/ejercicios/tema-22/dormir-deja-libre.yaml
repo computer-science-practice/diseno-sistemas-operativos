@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- monitor-por-dentro
+enunciado:
+  es: Un hilo se duerme en una condición dentro de un monitor. ¿Qué pasa con el monitor?
+  en: A thread sleeps on a condition inside a monitor. What happens to the monitor?
+opciones:
+- texto:
+    es: Sigue cerrado hasta que despierte
+    en: It stays locked until it wakes
+  porque:
+    es: Nadie podría avisarle.
+    en: Nobody could signal it.
+- texto:
+    es: Se cierra para siempre
+    en: It is locked forever
+  porque:
+    es: Solo si se hace mal.
+    en: Only if done wrong.
+- texto:
+    es: Entra el que lleve más tiempo dormido
+    en: The one asleep longest gets in
+  porque:
+    es: Necesita un aviso.
+    en: It needs a signal.
+- texto:
+    es: Queda libre
+    en: It becomes free
+  correcta: true
+  porque:
+    es: Alguien tiene que entrar a cambiar lo que se espera.
+    en: Someone has to get in to change what is awaited.
+pistas:
+- es: ¿Quién puede despertarlo?
+  en: Who can wake it?
+explicacion:
+  es: Ver [[monitor-por-dentro]].
+  en: See [[monitor-por-dentro]].

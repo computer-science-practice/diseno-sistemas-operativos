@@ -1,0 +1,6 @@
+nombre: { es: "El que sale elige", en: "The one leaving chooses" }
+tipo: metodo
+definicion:
+  es: "Recorre los hilos en círculo y deja pasar al primero que espera. Nadie espera más de n − 1 turnos."
+  en: "Goes round the threads in a circle and lets through the first one waiting. Nobody waits more than n − 1 turns."
+relacionados: [algoritmo-de-la-panaderia]

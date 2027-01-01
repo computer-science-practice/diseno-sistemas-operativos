@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- monitores-en-java
+enunciado:
+  es: ¿Qué hace `synchronized` en una función de Java?
+  en: What does `synchronized` do on a Java function?
+opciones:
+- texto:
+    es: Crea un hilo nuevo para cada llamada a la función
+    en: Creates a new thread for each call to the function
+  porque:
+    es: No crea hilos.
+    en: It creates no threads.
+- texto:
+    es: Guarda los datos en la memoria principal del disco
+    en: Saves the data to the disk's main memory
+  porque:
+    es: No tiene que ver.
+    en: It is unrelated.
+- texto:
+    es: Hace que todos los hilos la empiecen a la vez
+    en: Makes all threads start it at the same time
+  porque:
+    es: 'Al contrario: van de uno en uno.'
+    en: 'On the contrary: they go one at a time.'
+- texto:
+    es: Cierra el objeto al entrar y lo abre al salir
+    en: Locks the object on entering and unlocks it on leaving
+  correcta: true
+  porque:
+    es: También si hay un error.
+    en: Even if there is an error.
+pistas:
+- es: Es lo que en C se hace con el mutex.
+  en: It is what the mutex does in C.
+explicacion:
+  es: Ver [[monitores-en-java]].
+  en: See [[monitores-en-java]].

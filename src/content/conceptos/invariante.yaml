@@ -1,0 +1,6 @@
+nombre: { es: "Invariante", en: "Invariant" }
+tipo: definicion
+definicion:
+  es: "Lo que se cumple en todos los estados. Se comprueba al empezar y que cada paso lo mantiene."
+  en: "What holds in every state. Check it at the start and that each step keeps it."
+relacionados: [invariante-de-un-monitor, contar-los-estados]

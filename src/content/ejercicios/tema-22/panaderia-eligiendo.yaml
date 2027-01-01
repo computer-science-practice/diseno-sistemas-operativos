@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- algoritmo-de-la-panaderia
+enunciado:
+  es: En la panadería, ¿por qué hay que esperar a los que están eligiendo número?
+  en: In the bakery, why must those choosing a number be waited for?
+opciones:
+- texto:
+    es: Porque si no, no se acuerdan de su número
+    en: Because otherwise they forget their number
+  porque:
+    es: Cada uno guarda el suyo.
+    en: Each keeps its own.
+- texto:
+    es: Para que los números no crezcan demasiado
+    en: So that numbers do not grow too much
+  porque:
+    es: Crecen igual.
+    en: They grow anyway.
+- texto:
+    es: Para que no haya nunca dos números iguales
+    en: So that there are never two equal numbers
+  porque:
+    es: Puede haberlos.
+    en: There can be.
+- texto:
+    es: Podrían acabar con un número igual y un índice menor
+    en: They might end up with the same number and a lower index
+  correcta: true
+  porque:
+    es: Y entrarían estando otro dentro.
+    en: And would go in with another inside.
+pistas:
+- es: Elegir número no es un solo paso.
+  en: Choosing a number is not a single step.
+explicacion:
+  es: Ver [[algoritmo-de-la-panaderia]].
+  en: See [[algoritmo-de-la-panaderia]].

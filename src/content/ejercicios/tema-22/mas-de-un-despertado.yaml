@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- quien-sigue-al-avisar
+enunciado:
+  es: Un monitor en C usa `broadcast` en vez de `signal` en todos los sitios, y siempre mira con `while`.
+    ¿Qué cambia?
+  en: A monitor in C uses `broadcast` instead of `signal` everywhere, and always checks with `while`.
+    What changes?
+opciones:
+- texto:
+    es: Sigue siendo correcto, pero despierta a hilos para nada
+    en: It is still correct, but wakes threads for nothing
+  correcta: true
+  porque:
+    es: Los que no pueden seguir se duermen otra vez.
+    en: Those who cannot go on sleep again.
+- texto:
+    es: Deja de ser correcto, porque entran varios a la vez
+    en: It stops being correct, as several get in at once
+  porque:
+    es: El cerrojo deja pasar de uno en uno.
+    en: The lock lets them through one at a time.
+- texto:
+    es: Los que esperan pasan por orden de llegada
+    en: Those waiting go in order of arrival
+  porque:
+    es: Nada lo asegura.
+    en: Nothing guarantees it.
+- texto:
+    es: Es más rápido, porque nadie espera a que le avisen
+    en: It is faster, as nobody waits to be signalled
+  porque:
+    es: Hay más cambios de tarea.
+    en: There are more task switches.
+pistas:
+- es: ¿Qué hace el que despierta sin poder seguir?
+  en: What does one do on waking when it cannot go on?
+explicacion:
+  es: Ver [[quien-sigue-al-avisar]].
+  en: See [[quien-sigue-al-avisar]].

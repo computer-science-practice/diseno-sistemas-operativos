@@ -1,0 +1,49 @@
+tipo: test
+dificultad: media
+conceptos:
+- una-condicion-por-espera
+enunciado:
+  es: Un búfer de 8 con dos condiciones. Completa `mete`.
+  en: A buffer of 8 with two conditions. Complete `mete`.
+figura:
+  codigo:
+    es: "pthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;\npthread_cond_t sitio = PTHREAD_COND_INITIALIZER,\
+      \ algo = PTHREAD_COND_INITIALIZER;\nint hay;\n\nvoid mete(void) {\n    pthread_mutex_lock(&m);\n\
+      \    while (hay == 8)\n        pthread_cond_wait(&sitio, &m);\n    hay++;\n    ____;\n    pthread_mutex_unlock(&m);\n\
+      }"
+    en: "pthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;\npthread_cond_t sitio = PTHREAD_COND_INITIALIZER,\
+      \ algo = PTHREAD_COND_INITIALIZER;\nint hay;\n\nvoid mete(void) {\n    pthread_mutex_lock(&m);\n\
+      \    while (hay == 8)\n        pthread_cond_wait(&sitio, &m);\n    hay++;\n    ____;\n    pthread_mutex_unlock(&m);\n\
+      }"
+opciones:
+- texto:
+    es: '`pthread_cond_wait(&algo, &m)`'
+    en: '`pthread_cond_wait(&algo, &m)`'
+  porque:
+    es: Se duerme en vez de avisar.
+    en: It sleeps instead of signalling.
+- texto:
+    es: '`pthread_cond_broadcast(&sitio)`'
+    en: '`pthread_cond_broadcast(&sitio)`'
+  porque:
+    es: Despierta a quien no puede seguir.
+    en: It wakes those who cannot go on.
+- texto:
+    es: '`pthread_cond_signal(&algo)`'
+    en: '`pthread_cond_signal(&algo)`'
+  correcta: true
+  porque:
+    es: Al meter, le interesa a quien quiere sacar.
+    en: On putting in, whoever wants to take out cares.
+- texto:
+    es: '`pthread_cond_signal(&sitio)`'
+    en: '`pthread_cond_signal(&sitio)`'
+  porque:
+    es: Hay menos sitio que antes.
+    en: There is less room than before.
+pistas:
+- es: ¿Quién espera a que haya algo?
+  en: Who is waiting for there to be something?
+explicacion:
+  es: Ver [[una-condicion-por-espera]].
+  en: See [[una-condicion-por-espera]].

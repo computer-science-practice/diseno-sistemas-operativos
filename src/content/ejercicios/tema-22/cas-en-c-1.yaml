@@ -1,0 +1,20 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- comparar-y-cambiar
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 0 5 5
+figura:
+  codigo:
+    es: "int main(void) {\n    atomic_int x = 5;\n    int v = 4;\n    int fue = atomic_compare_exchange_strong(&x,\
+      \ &v, 9);\n    printf(\"%d %d %d\\n\", fue, x, v);\n    return 0;\n}"
+    en: "int main(void) {\n    atomic_int x = 5;\n    int v = 4;\n    int fue = atomic_compare_exchange_strong(&x,\
+      \ &v, 9);\n    printf(\"%d %d %d\\n\", fue, x, v);\n    return 0;\n}"
+pistas:
+- es: Se esperaba un 4 y había un 5.
+  en: A 4 was expected and there was a 5.
+explicacion:
+  es: No cambia `x`, y `v` pasa a valer lo que había. Ver [[comparar-y-cambiar]].
+  en: It does not change `x`, and `v` becomes what was there. See [[comparar-y-cambiar]].

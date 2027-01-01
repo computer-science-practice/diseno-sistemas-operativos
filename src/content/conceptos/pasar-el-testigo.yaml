@@ -1,0 +1,6 @@
+nombre: { es: "Pasar el testigo", en: "Passing the baton" }
+tipo: metodo
+definicion:
+  es: "Al salir, se despierta a uno dejándole el cerrojo, o se suelta. Nunca las dos cosas."
+  en: "On leaving, wake one leaving it the lock, or release it. Never both."
+relacionados: [quien-sigue-al-avisar]

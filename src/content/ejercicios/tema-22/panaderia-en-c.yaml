@@ -1,0 +1,24 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- algoritmo-de-la-panaderia
+enunciado:
+  es: Quién entra primero en la panadería. ¿Qué escribe?
+  en: Who goes into the bakery first. What does it write?
+salida: '2403'
+figura:
+  codigo:
+    es: "int main(void) {\n    int num[5] = {6, 0, 4, 9, 4};       // 0: no quiere entrar\n    for (int\
+      \ vez = 0; vez < 4; vez++) {\n        int k = -1;\n        for (int i = 0; i < 5; i++)\n       \
+      \     if (num[i] && (k < 0 || num[i] < num[k]))\n                k = i;\n        printf(\"%d\",\
+      \ k);\n        num[k] = 0;\n    }\n    printf(\"\\n\");\n    return 0;\n}"
+    en: "int main(void) {\n    int num[5] = {6, 0, 4, 9, 4};       // 0: does not want to go in\n    for\
+      \ (int vez = 0; vez < 4; vez++) {\n        int k = -1;\n        for (int i = 0; i < 5; i++)\n  \
+      \          if (num[i] && (k < 0 || num[i] < num[k]))\n                k = i;\n        printf(\"\
+      %d\", k);\n        num[k] = 0;\n    }\n    printf(\"\\n\");\n    return 0;\n}"
+pistas:
+- es: En el empate se queda el de menor índice.
+  en: On a tie the lower index stays.
+explicacion:
+  es: Ver [[algoritmo-de-la-panaderia]].
+  en: See [[algoritmo-de-la-panaderia]].

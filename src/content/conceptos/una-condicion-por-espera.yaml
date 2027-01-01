@@ -1,0 +1,6 @@
+nombre: { es: "Una condición por motivo de espera", en: "One condition per reason for waiting" }
+tipo: metodo
+definicion:
+  es: "Datos, cuándo se puede hacer cada cosa, una condición por motivo y avisar a quien le interese."
+  en: "Data, when each thing can be done, one condition per reason and signal whoever cares."
+relacionados: [pedir-varios-de-una-vez]

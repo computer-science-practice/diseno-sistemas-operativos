@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- mutex-por-dentro
+enunciado:
+  es: ¿Por qué se le da a `futex` el valor que se espera encontrar?
+  en: Why is `futex` given the value expected to be there?
+opciones:
+- texto:
+    es: Para despertar a más de uno
+    en: To wake more than one
+  porque:
+    es: Eso se dice aparte.
+    en: That is said separately.
+- texto:
+    es: Para saber qué hilo lo llama
+    en: To know which thread is calling
+  porque:
+    es: El núcleo ya lo sabe.
+    en: The kernel already knows.
+- texto:
+    es: Para que el núcleo lo cambie
+    en: So that the kernel changes it
+  porque:
+    es: Solo lo mira.
+    en: It only looks at it.
+- texto:
+    es: Por si lo abren justo antes de dormir
+    en: In case it is unlocked just before sleeping
+  correcta: true
+  porque:
+    es: Si no, se dormiría sin nadie que lo despierte.
+    en: Otherwise it would sleep with nobody to wake it.
+pistas:
+- es: Piensa en lo que puede pasar entre mirar y dormir.
+  en: Think of what can happen between looking and sleeping.
+explicacion:
+  es: Ver [[mutex-por-dentro]].
+  en: See [[mutex-por-dentro]].

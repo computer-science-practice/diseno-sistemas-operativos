@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- semaforo-por-dentro
+enunciado:
+  es: Por dentro, un semáforo vale −4. ¿Qué quiere decir?
+  en: On the inside, a semaphore is −4. What does it mean?
+opciones:
+- texto:
+    es: Que hay un error
+    en: That there is an error
+  porque:
+    es: Es lo normal.
+    en: It is normal.
+- texto:
+    es: Que 4 hilos están dentro
+    en: That 4 threads are inside
+  porque:
+    es: No se sabe cuántos hay dentro.
+    en: How many are inside is not known.
+- texto:
+    es: Que 4 hilos esperan
+    en: That 4 threads are waiting
+  correcta: true
+  porque:
+    es: Cada uno restó y se durmió.
+    en: Each decremented and slept.
+- texto:
+    es: Que se ha sumado de más
+    en: That it was incremented too much
+  porque:
+    es: Entonces sería alto.
+    en: Then it would be high.
+pistas:
+- es: ¿Qué pasa al restar cuando vale 0?
+  en: What happens on decrementing when it is 0?
+explicacion:
+  es: Ver [[semaforo-por-dentro]].
+  en: See [[semaforo-por-dentro]].

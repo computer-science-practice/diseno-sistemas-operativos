@@ -1,0 +1,47 @@
+tipo: test
+dificultad: alta
+conceptos:
+- elegir-a-quien-despertar
+enunciado:
+  es: Cada hilo duerme en su condición, con su hora. Completa el aviso del que toca antes.
+  en: Each thread sleeps on its condition, with its time. Complete the signal to the earliest one.
+figura:
+  codigo:
+    es: "struct espera { int hora; pthread_cond_t c; } v[8];\nint n;\n\nvoid avisa(void) {\n    int k\
+      \ = 0;\n    for (int i = 1; i < n; i++)\n        if (____)\n            k = i;\n    if (n > 0)\n\
+      \        pthread_cond_signal(&v[k].c);\n}"
+    en: "struct espera { int hora; pthread_cond_t c; } v[8];\nint n;\n\nvoid avisa(void) {\n    int k\
+      \ = 0;\n    for (int i = 1; i < n; i++)\n        if (____)\n            k = i;\n    if (n > 0)\n\
+      \        pthread_cond_signal(&v[k].c);\n}"
+opciones:
+- texto:
+    es: '`v[i].hora > v[k].hora`'
+    en: '`v[i].hora > v[k].hora`'
+  porque:
+    es: Avisa al último.
+    en: It signals the last one.
+- texto:
+    es: '`v[i].hora < v[k].hora`'
+    en: '`v[i].hora < v[k].hora`'
+  correcta: true
+  porque:
+    es: Se queda con la hora más baja.
+    en: It keeps the lowest time.
+- texto:
+    es: '`v[i].hora < i`'
+    en: '`v[i].hora < i`'
+  porque:
+    es: Compara una hora con una posición.
+    en: It compares a time with a position.
+- texto:
+    es: '`v[i].hora != v[k].hora`'
+    en: '`v[i].hora != v[k].hora`'
+  porque:
+    es: Se queda con el último distinto.
+    en: It keeps the last different one.
+pistas:
+- es: k es el mejor hasta ahora.
+  en: k is the best so far.
+explicacion:
+  es: Ver [[elegir-a-quien-despertar]].
+  en: See [[elegir-a-quien-despertar]].

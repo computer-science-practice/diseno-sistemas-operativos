@@ -1,0 +1,22 @@
+tipo: ordenar
+dificultad: media
+conceptos:
+- mutex-por-dentro
+enunciado:
+  es: Ordena cómo se cierra en Linux un mutex que está cogido.
+  en: Order how a taken mutex is locked in Linux.
+pasos:
+- es: Probar a cambiar 0 por 1, y fallar
+  en: Try to change 0 to 1, and fail
+- es: Poner un 2
+  en: Set it to 2
+- es: Llamar a `futex` diciendo que se espera un 2
+  en: Call `futex` saying a 2 is expected
+- es: El núcleo mira que sigue habiendo un 2 y duerme al hilo
+  en: The kernel checks there is still a 2 and puts the thread to sleep
+pistas:
+- es: El 2 avisa de que alguien duerme.
+  en: The 2 says that someone is asleep.
+explicacion:
+  es: Ver [[mutex-por-dentro]].
+  en: See [[mutex-por-dentro]].

@@ -1,0 +1,6 @@
+nombre: { es: "Seguridad y viveza", en: "Safety and liveness" }
+tipo: definicion
+definicion:
+  es: "Seguridad: nunca pasa algo malo. Viveza: al final pasa algo bueno."
+  en: "Safety: something bad never happens. Liveness: something good happens in the end."
+relacionados: [sistemas-operativos/condiciones-de-una-solucion]

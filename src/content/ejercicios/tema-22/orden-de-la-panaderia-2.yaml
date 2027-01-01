@@ -1,0 +1,37 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- algoritmo-de-la-panaderia
+enunciado:
+  es: En el algoritmo de la panadería, los hilos 1 a 4 tienen los números 6, 3, 6, 5, en ese orden, y
+    ya nadie más llega. ¿En qué orden entran?
+  en: In the bakery algorithm, threads 1 to 4 have the numbers 6, 3, 6, 5, in that order, and nobody else
+    arrives. In which order do they go in?
+columnas:
+- es: Entra
+  en: Goes in
+- es: Hilo
+  en: Thread
+filas:
+- - es: 1.º
+    en: No. 1
+  - ?2
+- - es: 2.º
+    en: No. 2
+  - ?4
+- - es: 3.º
+    en: No. 3
+  - ?1
+- - es: 4.º
+    en: No. 4
+  - ?3
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: El menor primero; si empatan, el de menor índice.
+  en: The lowest first; on a tie, the lower index.
+explicacion:
+  es: Ver [[algoritmo-de-la-panaderia]].
+  en: See [[algoritmo-de-la-panaderia]].

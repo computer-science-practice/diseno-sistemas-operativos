@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- pedir-varios-de-una-vez
+enunciado:
+  es: Con `broadcast` y `while (libres < n)`, ¿qué le puede pasar al programa que pide 8 micrófonos de
+    10?
+  en: With `broadcast` and `while (libres < n)`, what can happen to the programme asking for 8 microphones
+    out of 10?
+opciones:
+- texto:
+    es: Que nunca haya 8 libres, porque otros se los van llevando
+    en: That there are never 8 free, as others keep taking them
+  correcta: true
+  porque:
+    es: Es seguro, pero no hay viveza para él.
+    en: It is safe, but there is no liveness for it.
+- texto:
+    es: Que no le llegue el aviso por estar el último de la cola
+    en: That the signal does not reach it for being last in the queue
+  porque:
+    es: Se avisa a todos.
+    en: Everyone is signalled.
+- texto:
+    es: Que se quede con 2 y espere los demás, y se paren todos
+    en: That it keeps 2 and waits for the rest, and everyone gets stuck
+  porque:
+    es: No coge ninguno hasta tener los 8.
+    en: It takes none until it has all 8.
+- texto:
+    es: Que `libres` llegue a ser negativo si despiertan varios
+    en: That `libres` goes negative if several wake up
+  porque:
+    es: Cada uno vuelve a mirar.
+    en: Each one checks again.
+pistas:
+- es: Seguridad y viveza.
+  en: Safety and liveness.
+explicacion:
+  es: Ver [[pedir-varios-de-una-vez]].
+  en: See [[pedir-varios-de-una-vez]].

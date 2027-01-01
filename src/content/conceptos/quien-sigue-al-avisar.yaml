@@ -1,0 +1,10 @@
+nombre: { es: "Quién sigue al avisar", en: "Who goes on after signalling" }
+tipo: regla
+definicion:
+  es: "Si sigue el que avisa (Mesa), el despertado vuelve a mirar con `while`. Si cede (Hoare), entra ya y basta `if`."
+  en: "If the signaller continues (Mesa), the woken one checks again with `while`. If it yields (Hoare), it gets in at once and `if` is enough."
+alias: { es: ["Mesa"], en: ["Mesa"] }
+relacionados: [monitor-por-dentro]
+errores:
+  - es: "Mirar con `if` en C o en Java: cuando entra el despertado, otro puede haberse llevado lo que esperaba."
+    en: "Checking with `if` in C or Java: when the woken one gets in, another may have taken what it was waiting for."

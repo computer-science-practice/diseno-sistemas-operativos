@@ -1,0 +1,26 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- clientes-y-servidor
+enunciado:
+  es: Un técnico atiende llamadas de 6 minutos y hay 2 líneas de espera. Llaman en los minutos 0, 1, 5,
+    7, 8, 13, 20. Quien encuentra las líneas llenas, cuelga. ¿Cuántos cuelgan? ¿En qué minuto acaba la
+    última llamada?
+  en: A technician takes calls lasting 6 minutes and there are 2 waiting lines. Calls arrive at minutes
+    0, 1, 5, 7, 8, 13, 20. Whoever finds the lines full hangs up. How many hang up? At which minute does
+    the last call end?
+casillas:
+- nombre:
+    es: Cuelgan
+    en: Hang up
+  respuesta: 1
+- nombre:
+    es: Acaba
+    en: Ends
+  respuesta: 36
+pistas:
+- es: Al que está hablando no lo cuentes en las líneas.
+  en: Do not count the one talking in the lines.
+explicacion:
+  es: Ver [[clientes-y-servidor]].
+  en: See [[clientes-y-servidor]].

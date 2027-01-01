@@ -1,0 +1,7 @@
+nombre: { es: "Comparar y cambiar", en: "Compare and swap" }
+tipo: definicion
+definicion:
+  es: "En un solo paso: si sigue habiendo lo esperado, pone lo nuevo. Se usa leyendo, calculando y probando hasta que sale."
+  en: "In a single step: if what was expected is still there, sets the new value. Used by reading, computing and trying until it works."
+alias: { es: ["CAS"], en: ["CAS"] }
+relacionados: [pila-sin-cerrojo, problema-aba]

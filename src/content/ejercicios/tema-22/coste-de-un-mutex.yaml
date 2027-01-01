@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- mutex-por-dentro
+enunciado:
+  es: Cerrar y abrir sin entrar en el núcleo cuesta 20 ns. Si está ocupado, la pareja cuesta 5000 ns.
+    Está ocupado el 2 % de las veces. ¿Cuántos ns cuesta de media?
+  en: Locking and unlocking without entering the kernel costs 20 ns. If it is taken, the pair costs 5000
+    ns. It is taken 2% of the time. How many ns does it cost on average?
+casillas:
+- respuesta: 119.6
+pistas:
+- es: Cada caso por su parte.
+  en: Each case times its share.
+explicacion:
+  es: Ver [[mutex-por-dentro]].
+  en: See [[mutex-por-dentro]].

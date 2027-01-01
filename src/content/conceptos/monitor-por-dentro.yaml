@@ -1,0 +1,6 @@
+nombre: { es: "Colas de un monitor", en: "Queues of a monitor" }
+tipo: regla
+definicion:
+  es: "Una de entrada y una por condición. Dormir en una condición deja libre el monitor. Un aviso sin nadie dormido se pierde."
+  en: "One for entry and one per condition. Sleeping on a condition leaves the monitor free. A signal with nobody asleep is lost."
+relacionados: [quien-sigue-al-avisar, sistemas-operativos/monitor]

@@ -1,0 +1,43 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- semaforo-por-dentro
+enunciado:
+  es: Un semáforo por dentro empieza en 0, y puede ser negativo. ¿Cuánto vale tras cada cosa, y cuántos
+    esperan al final?
+  en: A semaphore on the inside starts at 0, and can be negative. What is its value after each thing,
+    and how many are waiting at the end?
+columnas:
+- es: Pasa
+  en: Happens
+- es: Valor
+  en: Value
+filas:
+- - es: el hilo 1 resta
+    en: thread 1 decrements
+  - ?-1
+- - es: alguien suma
+    en: someone increments
+  - ?0
+- - es: alguien suma
+    en: someone increments
+  - ?1
+- - es: el hilo 2 resta
+    en: thread 2 decrements
+  - ?0
+- - es: el hilo 3 resta
+    en: thread 3 decrements
+  - ?-1
+- - es: Esperan al final
+    en: Waiting at the end
+  - ?1
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Restar siempre resta, aunque haya que esperar.
+  en: Decrementing always subtracts, even if waiting is needed.
+explicacion:
+  es: Ver [[semaforo-por-dentro]].
+  en: See [[semaforo-por-dentro]].

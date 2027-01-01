@@ -1,0 +1,47 @@
+tipo: test
+dificultad: alta
+conceptos:
+- mutex-por-dentro
+enunciado:
+  es: Completa la parte rápida de cerrar un mutex.
+  en: Complete the fast part of locking a mutex.
+figura:
+  codigo:
+    es: "atomic_int mut;      // 0 libre, 1 cerrado, 2 cerrado y esperan\nvoid despacio(void);\n\nvoid\
+      \ cierra(void) {\n    int v = ____;\n    if (!atomic_compare_exchange_strong(&mut, &v, 1))\n   \
+      \     despacio();\n}"
+    en: "atomic_int mut;      // 0 free, 1 locked, 2 locked and waiting\nvoid despacio(void);\n\nvoid\
+      \ cierra(void) {\n    int v = ____;\n    if (!atomic_compare_exchange_strong(&mut, &v, 1))\n   \
+      \     despacio();\n}"
+opciones:
+- texto:
+    es: '`1`'
+    en: '`1`'
+  porque:
+    es: Lo daría por cogido estando cerrado.
+    en: It would take it as held while locked.
+- texto:
+    es: '`2`'
+    en: '`2`'
+  porque:
+    es: Solo entraría cuando hay gente esperando.
+    en: It would only get in when someone is waiting.
+- texto:
+    es: '`0`'
+    en: '`0`'
+  correcta: true
+  porque:
+    es: Solo vale si estaba libre.
+    en: It is only valid if it was free.
+- texto:
+    es: '`atomic_load(&mut)`'
+    en: '`atomic_load(&mut)`'
+  porque:
+    es: Cerrado o no, pondría un 1.
+    en: Locked or not, it would set a 1.
+pistas:
+- es: ¿Qué valor tiene un mutex libre?
+  en: What is the value of a free mutex?
+explicacion:
+  es: Ver [[mutex-por-dentro]].
+  en: See [[mutex-por-dentro]].

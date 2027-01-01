@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- mutex-por-dentro
+enunciado:
+  es: Un mutex vale 0, 1 o 2, como en Linux. El hilo 1 cierra y abre, luego el 2 cierra y abre, y luego
+    el 1 otra vez. Nunca coinciden. ¿Cuántas llamadas a `futex` se hacen, entre dormir y despertar?
+  en: A mutex is 0, 1 or 2, as in Linux. Thread 1 locks and unlocks, then 2 locks and unlocks, and then
+    1 again. They never coincide. How many calls to `futex` are made, between sleeping and waking?
+casillas:
+- respuesta: 0
+pistas:
+- es: Al abrir se llama si había un 2, aunque no haya nadie.
+  en: On unlocking a call is made if there was a 2, even if there is nobody.
+explicacion:
+  es: Ver [[mutex-por-dentro]].
+  en: See [[mutex-por-dentro]].

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- elegir-a-quien-despertar
+enunciado:
+  es: Cuatro hilos duermen en un monitor con los números 30, 12, 45 y 20. Hay un aviso. ¿A quién despierta?
+  en: Four threads sleep in a monitor with the numbers 30, 12, 45 and 20. There is a signal. Who does
+    it wake?
+opciones:
+- texto:
+    es: Al del 12
+    en: The one with 12
+  correcta: true
+  porque:
+    es: El más bajo.
+    en: The lowest.
+- texto:
+    es: Al del 30
+    en: The one with 30
+  porque:
+    es: Fue el primero en dormirse, pero manda el número.
+    en: It slept first, but the number rules.
+- texto:
+    es: Al del 45
+    en: The one with 45
+  porque:
+    es: Es el último.
+    en: It is the last.
+- texto:
+    es: A los cuatro
+    en: All four
+  porque:
+    es: Un aviso despierta a uno.
+    en: One signal wakes one.
+pistas:
+- es: No es por orden de llegada.
+  en: It is not in order of arrival.
+explicacion:
+  es: Ver [[elegir-a-quien-despertar]].
+  en: See [[elegir-a-quien-despertar]].

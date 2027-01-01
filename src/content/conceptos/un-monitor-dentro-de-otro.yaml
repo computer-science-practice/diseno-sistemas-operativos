@@ -1,0 +1,6 @@
+nombre: { es: "Un monitor dentro de otro", en: "A monitor inside another" }
+tipo: regla
+definicion:
+  es: "Dormir en el segundo no deja libre el primero, y quien tiene que avisar no puede entrar."
+  en: "Sleeping in the second does not free the first, and whoever has to signal cannot get in."
+relacionados: [monitor-por-dentro, sistemas-operativos/interbloqueo]

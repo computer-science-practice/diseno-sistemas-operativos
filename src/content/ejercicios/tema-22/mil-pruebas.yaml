@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- contar-los-estados
+enunciado:
+  es: Un programa con dos hilos ha funcionado bien un millón de veces. ¿Qué se sabe?
+  en: A program with two threads has worked well a million times. What is known?
+opciones:
+- texto:
+    es: Que no hay viveza
+    en: That there is no liveness
+  porque:
+    es: No tiene que ver.
+    en: It is unrelated.
+- texto:
+    es: Que los órdenes que salieron van bien
+    en: That the orders that came up work
+  correcta: true
+  porque:
+    es: Puede quedar uno malo sin salir.
+    en: A bad one may not have come up yet.
+- texto:
+    es: Que está demostrado
+    en: That it is proved
+  porque:
+    es: Habría que ver todos los estados.
+    en: Every state would have to be seen.
+- texto:
+    es: Que no usa cerrojos
+    en: That it uses no locks
+  porque:
+    es: No se sabe por probarlo.
+    en: Testing does not tell.
+pistas:
+- es: ¿Salieron todos los órdenes?
+  en: Did every order come up?
+explicacion:
+  es: Ver [[contar-los-estados]].
+  en: See [[contar-los-estados]].

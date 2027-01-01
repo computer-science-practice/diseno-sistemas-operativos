@@ -1,0 +1,49 @@
+tipo: test
+dificultad: alta
+conceptos:
+- quien-pasa-primero
+enunciado:
+  es: Completa para que los escritores tengan preferencia.
+  en: Complete so that writers have preference.
+figura:
+  codigo:
+    es: "pthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;\npthread_cond_t leer = PTHREAD_COND_INITIALIZER;\n\
+      int leyendo, escribiendo, esperan;       // esperan: escritores en espera\n\nvoid empieza_a_leer(void)\
+      \ {\n    pthread_mutex_lock(&m);\n    while (____)\n        pthread_cond_wait(&leer, &m);\n    leyendo++;\n\
+      \    pthread_mutex_unlock(&m);\n}"
+    en: "pthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;\npthread_cond_t leer = PTHREAD_COND_INITIALIZER;\n\
+      int leyendo, escribiendo, esperan;       // esperan: writers waiting\n\nvoid empieza_a_leer(void)\
+      \ {\n    pthread_mutex_lock(&m);\n    while (____)\n        pthread_cond_wait(&leer, &m);\n    leyendo++;\n\
+      \    pthread_mutex_unlock(&m);\n}"
+opciones:
+- texto:
+    es: '`leyendo > 0 || esperan > 0`'
+    en: '`leyendo > 0 || esperan > 0`'
+  porque:
+    es: Dos no podrían leer a la vez, y sí con uno escribiendo.
+    en: Two could not read at once, yet one could during a write.
+- texto:
+    es: '`escribiendo && esperan > 0`'
+    en: '`escribiendo && esperan > 0`'
+  porque:
+    es: Deja leer mientras otro escribe solo.
+    en: It allows reading while another writes alone.
+- texto:
+    es: '`escribiendo`'
+    en: '`escribiendo`'
+  porque:
+    es: Es preferencia a los lectores.
+    en: That is preference for readers.
+- texto:
+    es: '`escribiendo || esperan > 0`'
+    en: '`escribiendo || esperan > 0`'
+  correcta: true
+  porque:
+    es: Basta con que un escritor esté esperando.
+    en: It is enough for a writer to be waiting.
+pistas:
+- es: ¿A quién hay que dejar pasar?
+  en: Who must be let through?
+explicacion:
+  es: Ver [[quien-pasa-primero]].
+  en: See [[quien-pasa-primero]].

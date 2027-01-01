@@ -1,0 +1,30 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- problema-aba
+enunciado:
+  es: La pila A, B, C y un sacar que se para a mitad. ¿Qué escribe?
+  en: The stack A, B, C and a pop that stops halfway. What does it write?
+salida: B
+figura:
+  codigo:
+    es: "struct pieza { char c; struct pieza *sig; };\n\nint main(void) {\n    struct pieza c = {'C',\
+      \ NULL}, b = {'B', &c}, a = {'A', &b};\n    struct pieza *cima = &a;\n    struct pieza *vista =\
+      \ cima, *despues = cima->sig;\n    cima = cima->sig;       // otro saca A\n    cima = cima->sig;\
+      \       // y saca B\n    a.sig = cima;           // y mete A\n    cima = &a;\n    b.sig = NULL;\
+      \           // B se usa para otra cosa\n    if (cima == vista)\n        cima = despues;\n    for\
+      \ (struct pieza *p = cima; p; p = p->sig)\n        printf(\"%c\", p->c);\n    printf(\"\\n\");\n\
+      \    return 0;\n}"
+    en: "struct pieza { char c; struct pieza *sig; };\n\nint main(void) {\n    struct pieza c = {'C',\
+      \ NULL}, b = {'B', &c}, a = {'A', &b};\n    struct pieza *cima = &a;\n    struct pieza *vista =\
+      \ cima, *despues = cima->sig;\n    cima = cima->sig;       // another pops A\n    cima = cima->sig;\
+      \       // and pops B\n    a.sig = cima;           // and pushes A\n    cima = &a;\n    b.sig =\
+      \ NULL;           // B is used for something else\n    if (cima == vista)\n        cima = despues;\n\
+      \    for (struct pieza *p = cima; p; p = p->sig)\n        printf(\"%c\", p->c);\n    printf(\"\\\
+      n\");\n    return 0;\n}"
+pistas:
+- es: La cima vuelve a ser A, así que la comparación sale bien.
+  en: The top is A again, so the comparison succeeds.
+explicacion:
+  es: C se ha perdido, y B está en la pila sin deber. Ver [[problema-aba]].
+  en: C has been lost, and B is in the stack when it should not be. See [[problema-aba]].

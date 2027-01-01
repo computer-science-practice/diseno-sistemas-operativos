@@ -1,0 +1,6 @@
+nombre: { es: "Semáforo por dentro", en: "Inside a semaphore" }
+tipo: metodo
+definicion:
+  es: "Número, cola y cerrojo de giro corto. Si baja de 0, duerme; un valor negativo dice cuántos esperan."
+  en: "Number, queue and brief spinlock. If it goes below 0, sleep; a negative value says how many wait."
+relacionados: [mutex-por-dentro]

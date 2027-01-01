@@ -1,0 +1,6 @@
+nombre: { es: "Dormir con un número", en: "Sleeping with a number" }
+tipo: metodo
+definicion:
+  es: "Se despierta primero al del número más bajo. En C, una condición para cada hilo."
+  en: "The one with the lowest number is woken first. In C, a condition for each thread."
+relacionados: [una-condicion-por-espera]

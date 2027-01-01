@@ -46,5 +46,5 @@ Versión condensada de cada tema, pensada para repasar.
 ## Concurrencia
 
 21. [Sincronizar dentro del núcleo](tema-21/)
-22. Regiones críticas y monitores
+22. [Regiones críticas y monitores](tema-22/)
 23. Interbloqueos a fondo

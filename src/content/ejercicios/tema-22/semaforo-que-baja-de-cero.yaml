@@ -1,0 +1,22 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- semaforo-por-dentro
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: -3 3
+figura:
+  codigo:
+    es: "int valor = 2, esperan;\n\nvoid resta(void) {\n    if (--valor < 0)\n        esperan++;\n}\n\n\
+      int main(void) {\n    for (int i = 0; i < 5; i++)\n        resta();\n    printf(\"%d %d\\n\", valor,\
+      \ esperan);\n    return 0;\n}"
+    en: "int valor = 2, esperan;\n\nvoid resta(void) {\n    if (--valor < 0)\n        esperan++;\n}\n\n\
+      int main(void) {\n    for (int i = 0; i < 5; i++)\n        resta();\n    printf(\"%d %d\\n\", valor,\
+      \ esperan);\n    return 0;\n}"
+pistas:
+- es: Pasan dos y los demás esperan.
+  en: Two get through and the rest wait.
+explicacion:
+  es: Ver [[semaforo-por-dentro]].
+  en: See [[semaforo-por-dentro]].

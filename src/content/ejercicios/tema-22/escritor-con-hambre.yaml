@@ -1,0 +1,26 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- quien-pasa-primero
+enunciado:
+  es: Con preferencia a los lectores, llega un lector cada 4 ms y cada uno está dentro 5 ms. El primero
+    llega en el instante 0, el escritor en el 1, y el último de los 100 lectores, en el 396. ¿En qué ms
+    entra el escritor? ¿Y con preferencia a los escritores?
+  en: With preference for readers, a reader arrives every 4 ms and each is inside for 5 ms. The first
+    arrives at time 0, the writer at 1, and the last of the 100 readers, at 396. At which ms does the
+    writer get in? And with preference for writers?
+casillas:
+- nombre:
+    es: Lectores primero
+    en: Readers first
+  respuesta: 401
+- nombre:
+    es: Escritores primero
+    en: Writers first
+  respuesta: 5
+pistas:
+- es: Siempre hay un lector dentro cuando llega el siguiente.
+  en: There is always a reader inside when the next arrives.
+explicacion:
+  es: Ver [[quien-pasa-primero]].
+  en: See [[quien-pasa-primero]].

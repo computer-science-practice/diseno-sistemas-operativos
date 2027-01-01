@@ -1,0 +1,6 @@
+nombre: { es: "`futex`", en: "`futex`" }
+tipo: regla
+definicion:
+  es: "El mutex vale 0 (libre), 1 (cerrado) o 2 (cerrado y puede que alguien duerma). Solo con un 2 se llama al núcleo."
+  en: "The mutex is 0 (free), 1 (locked) or 2 (locked and someone may be asleep). Only with a 2 is the kernel called."
+relacionados: [semaforo-por-dentro]

@@ -1,0 +1,36 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- monitor-por-dentro
+enunciado:
+  es: Un búfer de 2 sitios está hecho con un monitor. Di si cada uno `sigue` o se `duerme`.
+  en: A buffer with 2 places is made with a monitor. Say whether each one goes on (`sigue`) or sleeps
+    (`duerme`).
+columnas:
+- es: Llega
+  en: Arrives
+- es: ¿Qué hace?
+  en: What does it do?
+filas:
+- - es: Uno a sacar, con 0 canciones
+    en: One to take out, with 0 songs
+  - ?duerme
+- - es: Uno a meter, con 0 canciones
+    en: One to put in, with 0 songs
+  - ?sigue
+- - es: Uno a meter, con 2 canciones
+    en: One to put in, with 2 songs
+  - ?duerme
+- - es: Uno a sacar, con 2 canciones
+    en: One to take out, with 2 songs
+  - ?sigue
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: Meter necesita sitio; sacar, que haya algo.
+  en: Putting in needs room; taking out, something there.
+explicacion:
+  es: Ver [[monitor-por-dentro]].
+  en: See [[monitor-por-dentro]].

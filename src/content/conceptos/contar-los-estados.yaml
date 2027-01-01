@@ -1,0 +1,6 @@
+nombre: { es: "Recorrer todos los estados", en: "Going through all the states" }
+tipo: metodo
+definicion:
+  es: "Un estado: por dónde va cada hilo y cuánto vale cada variable. Si en ninguno de los alcanzables hay dos dentro, está demostrado."
+  en: "A state: where each thread is and what each variable is worth. If no reachable one has two inside, it is proved."
+relacionados: [invariante]

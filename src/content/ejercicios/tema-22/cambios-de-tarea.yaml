@@ -1,0 +1,26 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- quien-sigue-al-avisar
+enunciado:
+  es: 'Un aviso despierta a alguien. Si el que avisa sigue, hay un cambio de tarea: cuando sale, entra
+    el otro. Si cede, hay dos: al despertado y de vuelta. Cada cambio cuesta 3 µs y hay 20 000 avisos
+    así por segundo. ¿Cuántos ms por segundo gasta cada forma?'
+  en: 'A signal wakes someone. If the signaller continues, there is one task switch: when it leaves, the
+    other gets in. If it yields, there are two: to the woken one and back. Each switch costs 3 µs and
+    there are 20,000 such signals per second. How many ms per second does each way cost?'
+casillas:
+- nombre:
+    es: Sigue
+    en: Continues
+  respuesta: 60
+- nombre:
+    es: Cede
+    en: Yields
+  respuesta: 120
+pistas:
+- es: 1 ms son 1000 µs.
+  en: 1 ms is 1000 µs.
+explicacion:
+  es: Ver [[quien-sigue-al-avisar]].
+  en: See [[quien-sigue-al-avisar]].

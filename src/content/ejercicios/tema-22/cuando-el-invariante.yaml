@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- invariante-de-un-monitor
+enunciado:
+  es: ¿En qué momento **puede** no cumplirse el invariante de un monitor?
+  en: At what moment **may** a monitor's invariant not hold?
+opciones:
+- texto:
+    es: Al salir
+    en: On leaving
+  porque:
+    es: El siguiente lo encontraría mal.
+    en: The next would find it broken.
+- texto:
+    es: Al dormirse
+    en: On going to sleep
+  porque:
+    es: Dormirse deja entrar a otro.
+    en: Sleeping lets another in.
+- texto:
+    es: A mitad de una función
+    en: Halfway through a function
+  correcta: true
+  porque:
+    es: Nadie más lo ve.
+    en: Nobody else sees it.
+- texto:
+    es: Cuando no hay nadie dentro
+    en: When nobody is inside
+  porque:
+    es: Es justo cuando debe cumplirse.
+    en: That is exactly when it must hold.
+pistas:
+- es: ¿Cuándo puede mirar otro?
+  en: When can someone else look?
+explicacion:
+  es: Ver [[invariante-de-un-monitor]].
+  en: See [[invariante-de-un-monitor]].

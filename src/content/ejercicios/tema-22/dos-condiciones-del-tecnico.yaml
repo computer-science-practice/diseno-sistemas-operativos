@@ -1,0 +1,39 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- clientes-y-servidor
+enunciado:
+  es: Con un técnico y quienes llaman, ¿quién espera cada cosa, y quién avisa? Escribe `técnico` o `llama`.
+  en: With a technician and callers, who waits for each thing, and who signals? Write `técnico` (technician)
+    or `llama` (caller).
+columnas:
+- es: Se espera a que…
+  en: Waiting for…
+- es: Espera
+  en: Waits
+- es: Avisa
+  en: Signals
+filas:
+- - es: Haya una llamada
+    en: There to be a call
+  - ?técnico
+  - ?llama
+- - es: Le toque hablar
+    en: Their turn to talk
+  - ?llama
+  - ?técnico
+- - es: Acabe la conversación
+    en: The conversation to end
+  - ?llama
+  - ?técnico
+casillas:
+- texto
+- texto
+- texto
+titulos: true
+pistas:
+- es: El técnico duerme si no hay trabajo.
+  en: The technician sleeps if there is no work.
+explicacion:
+  es: Ver [[clientes-y-servidor]].
+  en: See [[clientes-y-servidor]].

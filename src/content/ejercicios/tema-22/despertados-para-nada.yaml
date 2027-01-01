@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- una-condicion-por-espera
+enunciado:
+  es: En un búfer con una sola condición duermen 6 que quieren sacar y ninguno que quiera meter. Uno mete
+    1 canción y avisa a todos. ¿Cuántos despiertan? ¿Cuántos se vuelven a dormir?
+  en: In a buffer with a single condition, 6 who want to take out are asleep and nobody who wants to put
+    in. One puts in 1 song and signals everyone. How many wake? How many go back to sleep?
+casillas:
+- nombre:
+    es: Despiertan
+    en: Wake
+  respuesta: 6
+- nombre:
+    es: Se duermen
+    en: Sleep again
+  respuesta: 5
+pistas:
+- es: Solo hay una canción.
+  en: There is only one song.
+explicacion:
+  es: Ver [[una-condicion-por-espera]].
+  en: See [[una-condicion-por-espera]].

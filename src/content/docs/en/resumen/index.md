@@ -46,5 +46,5 @@ A condensed version of each topic, for revision.
 ## Concurrency
 
 21. [Synchronising inside the kernel](tema-21/)
-22. Critical regions and monitors
+22. [Critical regions and monitors](tema-22/)
 23. Deadlocks in depth

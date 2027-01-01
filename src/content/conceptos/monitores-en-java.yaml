@@ -1,0 +1,6 @@
+nombre: { es: "Monitores en Java", en: "Monitors in Java" }
+tipo: regla
+definicion:
+  es: "`synchronized`, `wait`, `notify` y `notifyAll`. Una sola condición por objeto; el mismo hilo puede volver a cerrar."
+  en: "`synchronized`, `wait`, `notify` and `notifyAll`. A single condition per object; the same thread can lock again."
+relacionados: [quien-sigue-al-avisar]

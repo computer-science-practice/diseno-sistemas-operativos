@@ -1,0 +1,26 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- comparar-y-cambiar
+enunciado:
+  es: Seis hilos leen un contador a la vez y prueban a cambiarlo a la vez con comparar y cambiar. En cada
+    ronda solo lo consigue uno, y los demás vuelven a leer y a probar juntos. ¿Cuántas veces se prueba
+    en total hasta que acaban los seis? ¿Cuántas de ellas fallan?
+  en: Six threads read a counter at once and try to change it at once with compare and swap. In each round
+    only one succeeds, and the others read again and try together. How many tries are there in all until
+    all six finish? How many of them fail?
+casillas:
+- nombre:
+    es: Pruebas
+    en: Tries
+  respuesta: 21
+- nombre:
+    es: Fallan
+    en: Fail
+  respuesta: 15
+pistas:
+- es: 6 + 5 + 4…
+  en: 6 + 5 + 4…
+explicacion:
+  es: Ver [[comparar-y-cambiar]].
+  en: See [[comparar-y-cambiar]].

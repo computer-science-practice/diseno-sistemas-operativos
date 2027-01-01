@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- espera-limitada-por-turno
+enunciado:
+  es: Hay 12 hilos, el que sale elige por turno, y cada uno está dentro 3 ms como mucho. ¿Cuántos ms puede
+    esperar uno, como mucho, desde que lo pide?
+  en: There are 12 threads, the one leaving chooses by turns, and each is inside for 3 ms at most. How
+    many ms can one wait, at most, from asking?
+casillas:
+- respuesta: 33
+pistas:
+- es: Pueden entrar antes todos los demás.
+  en: All the others may go in first.
+explicacion:
+  es: 11 · 3. Ver [[espera-limitada-por-turno]].
+  en: 11 · 3. See [[espera-limitada-por-turno]].

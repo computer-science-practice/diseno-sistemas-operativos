@@ -1,0 +1,49 @@
+tipo: test
+dificultad: baja
+conceptos:
+- clientes-y-servidor
+enunciado:
+  es: Quien llama con las 3 líneas llenas cuelga. Completa.
+  en: Whoever calls with all 3 lines full hangs up. Complete.
+figura:
+  codigo:
+    es: "pthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;\npthread_cond_t llamada = PTHREAD_COND_INITIALIZER;\n\
+      int esperan;\n\nint llama(void) {\n    int bien = 0;\n    pthread_mutex_lock(&m);\n    ____ {\n\
+      \        esperan++;\n        pthread_cond_signal(&llamada);\n        bien = 1;\n    }\n    pthread_mutex_unlock(&m);\n\
+      \    return bien;\n}"
+    en: "pthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;\npthread_cond_t llamada = PTHREAD_COND_INITIALIZER;\n\
+      int esperan;\n\nint llama(void) {\n    int bien = 0;\n    pthread_mutex_lock(&m);\n    ____ {\n\
+      \        esperan++;\n        pthread_cond_signal(&llamada);\n        bien = 1;\n    }\n    pthread_mutex_unlock(&m);\n\
+      \    return bien;\n}"
+opciones:
+- texto:
+    es: '`while (esperan < 3)`'
+    en: '`while (esperan < 3)`'
+  porque:
+    es: Ocuparía todas las líneas.
+    en: It would take all the lines.
+- texto:
+    es: '`if (esperan == 3)`'
+    en: '`if (esperan == 3)`'
+  porque:
+    es: Está al revés.
+    en: It is the wrong way round.
+- texto:
+    es: '`while (esperan == 3)`'
+    en: '`while (esperan == 3)`'
+  porque:
+    es: Daría vueltas con el cerrojo cogido.
+    en: It would loop holding the lock.
+- texto:
+    es: '`if (esperan < 3)`'
+    en: '`if (esperan < 3)`'
+  correcta: true
+  porque:
+    es: Mira una vez y, si no hay sitio, se va.
+    en: It looks once and, if there is no room, leaves.
+pistas:
+- es: No espera a que haya sitio.
+  en: It does not wait for room.
+explicacion:
+  es: Ver [[clientes-y-servidor]].
+  en: See [[clientes-y-servidor]].

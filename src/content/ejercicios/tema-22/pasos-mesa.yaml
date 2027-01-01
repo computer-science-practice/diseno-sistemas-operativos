@@ -1,0 +1,24 @@
+tipo: ordenar
+dificultad: baja
+conceptos:
+- quien-sigue-al-avisar
+enunciado:
+  es: Ana espera en un búfer vacío y Leo mete. Ordena lo que pasa en C.
+  en: Ana waits on an empty buffer and Leo puts in. Order what happens in C.
+pasos:
+- es: Ana ve que no hay nada y se duerme
+  en: Ana sees there is nothing and sleeps
+- es: Leo cierra el mutex y mete
+  en: Leo locks the mutex and puts in
+- es: Leo avisa
+  en: Leo signals
+- es: Leo abre el mutex
+  en: Leo unlocks the mutex
+- es: Ana vuelve a tener el mutex y mira otra vez
+  en: Ana has the mutex again and checks once more
+pistas:
+- es: El que avisa sigue hasta que abre.
+  en: The signaller goes on until it unlocks.
+explicacion:
+  es: Ver [[quien-sigue-al-avisar]].
+  en: See [[quien-sigue-al-avisar]].

@@ -1,0 +1,6 @@
+nombre: { es: "Quién pasa primero", en: "Who goes first" }
+tipo: regla
+definicion:
+  es: "Lectores primero: el escritor puede pasar hambre. Escritores primero: los lectores. Por llegada: nadie."
+  en: "Readers first: the writer may go hungry. Writers first: the readers. By arrival: nobody."
+relacionados: [sistemas-operativos/rwlock]

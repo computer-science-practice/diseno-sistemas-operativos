@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- comparar-y-cambiar
+enunciado:
+  es: Varios hilos usan a la vez un contador con comparar y cambiar en un bucle. ¿Qué es seguro?
+  en: Several threads use a counter at once with compare and swap in a loop. What is certain?
+opciones:
+- texto:
+    es: Nadie falla más de una vez
+    en: Nobody fails more than once
+  porque:
+    es: No hay límite.
+    en: There is no limit.
+- texto:
+    es: Entran por orden de llegada
+    en: They go in order of arrival
+  porque:
+    es: No hay orden.
+    en: There is no order.
+- texto:
+    es: En cada momento, alguno avanza
+    en: At each moment, some thread gets ahead
+  correcta: true
+  porque:
+    es: Uno falla solo si otro lo ha logrado.
+    en: One fails only if another has succeeded.
+- texto:
+    es: Todos acaban en el mismo número de vueltas
+    en: All finish in the same number of rounds
+  porque:
+    es: Unos pueden fallar más.
+    en: Some may fail more.
+pistas:
+- es: ¿Por qué falla uno?
+  en: Why does one fail?
+explicacion:
+  es: Ver [[comparar-y-cambiar]].
+  en: See [[comparar-y-cambiar]].

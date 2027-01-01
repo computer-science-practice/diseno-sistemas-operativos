@@ -1,0 +1,22 @@
+tipo: ordenar
+dificultad: baja
+conceptos:
+- una-condicion-por-espera
+enunciado:
+  es: Ordena los pasos para diseñar un monitor.
+  en: Order the steps to design a monitor.
+pasos:
+- es: Escribir los datos y su invariante
+  en: Write the data and its invariant
+- es: Decir cuándo se puede hacer cada función
+  en: Say when each function can be done
+- es: Poner una condición por cada motivo de espera
+  en: Put one condition per reason for waiting
+- es: Decidir a quién se avisa en cada cambio
+  en: Decide who is signalled at each change
+pistas:
+- es: De los datos a los avisos.
+  en: From data to signals.
+explicacion:
+  es: Ver [[una-condicion-por-espera]].
+  en: See [[una-condicion-por-espera]].

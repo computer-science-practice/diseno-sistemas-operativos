@@ -1,0 +1,47 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- pasar-el-testigo
+enunciado:
+  es: Los hilos se ejecutan a la vez y cada uno escribe letras. ¿Puede salir cada una de estas, leídas
+    seguidas? Escribe 1 si puede y 0 si no.
+  en: The threads run at once and each one writes letters. Can each of these come out, read in a row?
+    Write 1 if so and 0 if not.
+figura:
+  codigo:
+    es: "sem_t a;  // empieza en 1\nsem_t b;  // empieza en 0\nsem_t c;  // empieza en 0\n\nvoid *uno(void\
+      \ *arg) {\n    sem_wait(&a);\n    printf(\"A\\n\");\n    sem_post(&b);\n    return NULL;\n}\n\n\
+      void *dos(void *arg) {\n    sem_wait(&b);\n    printf(\"B\\n\");\n    sem_post(&c);\n    return\
+      \ NULL;\n}\n\nvoid *tres(void *arg) {\n    sem_wait(&c);\n    printf(\"C\\n\");\n    return NULL;\n\
+      }\n\nvoid *cuatro(void *arg) {\n    printf(\"D\\n\");\n    return NULL;\n}"
+    en: "sem_t a;  // starts at 1\nsem_t b;  // starts at 0\nsem_t c;  // starts at 0\n\nvoid *uno(void\
+      \ *arg) {\n    sem_wait(&a);\n    printf(\"A\\n\");\n    sem_post(&b);\n    return NULL;\n}\n\n\
+      void *dos(void *arg) {\n    sem_wait(&b);\n    printf(\"B\\n\");\n    sem_post(&c);\n    return\
+      \ NULL;\n}\n\nvoid *tres(void *arg) {\n    sem_wait(&c);\n    printf(\"C\\n\");\n    return NULL;\n\
+      }\n\nvoid *cuatro(void *arg) {\n    printf(\"D\\n\");\n    return NULL;\n}"
+columnas:
+- es: Salida
+  en: Output
+- es: ¿Puede?
+  en: Possible?
+filas:
+- - ABCD
+  - ?1
+- - ABDC
+  - ?1
+- - ACBD
+  - ?0
+- - ADBC
+  - ?1
+- - CADB
+  - ?0
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: A, B y C van en fila; D, suelta.
+  en: A, B and C go in line; D is on its own.
+explicacion:
+  es: Cada uno despierta justo al siguiente. Ver [[pasar-el-testigo]].
+  en: Each one wakes exactly the next. See [[pasar-el-testigo]].

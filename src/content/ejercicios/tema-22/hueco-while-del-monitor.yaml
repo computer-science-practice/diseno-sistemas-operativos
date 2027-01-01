@@ -1,0 +1,47 @@
+tipo: test
+dificultad: baja
+conceptos:
+- quien-sigue-al-avisar
+enunciado:
+  es: Completa este monitor en C.
+  en: Complete this monitor in C.
+figura:
+  codigo:
+    es: "pthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;\npthread_cond_t algo = PTHREAD_COND_INITIALIZER;\n\
+      int hay;\n\nvoid saca(void) {\n    pthread_mutex_lock(&m);\n    ____\n        pthread_cond_wait(&algo,\
+      \ &m);\n    hay--;\n    pthread_mutex_unlock(&m);\n}"
+    en: "pthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;\npthread_cond_t algo = PTHREAD_COND_INITIALIZER;\n\
+      int hay;\n\nvoid saca(void) {\n    pthread_mutex_lock(&m);\n    ____\n        pthread_cond_wait(&algo,\
+      \ &m);\n    hay--;\n    pthread_mutex_unlock(&m);\n}"
+opciones:
+- texto:
+    es: '`if (hay > 0)`'
+    en: '`if (hay > 0)`'
+  porque:
+    es: Está al revés.
+    en: It is the wrong way round.
+- texto:
+    es: '`while (hay == 0)`'
+    en: '`while (hay == 0)`'
+  correcta: true
+  porque:
+    es: Al despertar se vuelve a mirar.
+    en: On waking it checks again.
+- texto:
+    es: '`while (hay > 0)`'
+    en: '`while (hay > 0)`'
+  porque:
+    es: Duerme cuando sí hay.
+    en: It sleeps when there is some.
+- texto:
+    es: '`if (hay == 0)`'
+    en: '`if (hay == 0)`'
+  porque:
+    es: Otro puede haberse llevado lo que había.
+    en: Another may have taken what there was.
+pistas:
+- es: En C, el que avisa sigue.
+  en: In C, the signaller continues.
+explicacion:
+  es: Ver [[quien-sigue-al-avisar]].
+  en: See [[quien-sigue-al-avisar]].

@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- invariante
+enunciado:
+  es: Un semáforo empieza en 4 y deja entrar a una sala. Ahora vale 1. ¿Cuántos hay dentro?
+  en: A semaphore starts at 4 and lets people into a room. It is now 1. How many are inside?
+casillas:
+- respuesta: 3
+pistas:
+- es: Cada uno que entra resta 1.
+  en: Each one going in subtracts 1.
+explicacion:
+  es: Ver [[invariante]].
+  en: See [[invariante]].

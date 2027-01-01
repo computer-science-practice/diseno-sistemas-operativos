@@ -1,0 +1,359 @@
+---
+title: 'Tema 22. Regiones críticas y monitores'
+description: 'Cómo se demuestra que una solución no falla, cómo son por dentro un semáforo y un mutex, qué se puede hacer sin cerrojos, y cómo se diseña un monitor: sus colas, quién sigue al avisar y a quién se despierta.'
+sidebar:
+  label: '22. Regiones críticas y monitores'
+  order: 22
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+En Sistemas Operativos se vieron las herramientas: [[sistemas-operativos/mutex|mutex]], [[sistemas-operativos/semaforo|semáforos]] y [[sistemas-operativos/variable-de-condicion|variables de condición]]. Aquí se cambia de lado: cómo se **hacen**, y cómo se sabe que están bien.
+
+## Demostrar que no falla
+
+<Explica concepto="contar-los-estados">
+
+
+Probar un programa mil veces no demuestra nada: el orden malo puede salir a la mil una. Lo que sí demuestra es mirar **todos los estados** a los que se puede llegar. Un estado dice por qué línea va cada hilo y cuánto vale cada variable.
+
+**Ejemplo.** [[sistemas-operativos/peterson|Peterson]] con dos hilos, cada uno con 5 pasos: avisar, ceder, mirar, estar dentro y quitar el aviso. Hay 5 · 5 líneas, 2 · 2 avisos y 2 turnos: 200 combinaciones. Empezando por el principio solo se llega a **26**, y en ninguna están los dos dentro. Queda demostrado, para esos pasos.
+
+
+Si se cambian de orden las dos primeras líneas, se llega a 50, y en alguna sí están los dos. Por eso también hay que asegurar que el procesador [[publicar-un-puntero|no las cambie]].
+
+
+Con más hilos y variables, los estados se disparan. Hay programas que los recorren solos.
+
+
+</Explica>
+
+<Explica concepto="invariante">
+
+
+Un **invariante** es algo que se cumple en todos los estados. Es la otra forma de demostrar: se comprueba que se cumple al empezar y que **cada paso lo mantiene**. Así no hace falta recorrerlos.
+
+**Ejemplo.** En un semáforo que empieza en *k*, siempre:
+
+**valor = k + veces que se ha sumado − veces que se ha restado**
+
+y nunca es negativo. Si empieza en 1, los que están dentro son los que han restado y aún no han sumado: dentro = 1 − valor. Como el valor no baja de 0, dentro hay **como mucho uno**.
+
+
+</Explica>
+
+<Explica concepto="seguridad-y-viveza">
+
+
+Lo que se le pide a un programa con hilos es de dos clases:
+
+| | Dice | Ejemplo | Se ve que falla |
+|---|---|---|---|
+| **Seguridad** | Nunca pasa algo malo | Nunca hay dos dentro | En un momento concreto |
+| **Viveza** | Al final pasa algo bueno | Quien espera acaba entrando | Solo mirando para siempre |
+
+No hacer nada es muy seguro: quien nunca deja entrar cumple la exclusión mutua. Por eso hay que pedir las dos.
+
+
+</Explica>
+
+## Entrar por orden
+
+<Explica concepto="algoritmo-de-la-panaderia">
+
+
+Peterson solo sirve para dos. Para *n* hilos, sin ninguna instrucción especial, está el **algoritmo de la panadería**: al llegar, cada uno coge un número mayor que todos los que ve, y pasa el menor.
+
+Como coger número no es un solo paso, dos pueden coger **el mismo**. Entonces pasa primero el hilo de menor índice. Y mientras alguien está eligiendo, los demás lo esperan.
+
+**Ejemplo.** Los hilos 1, 2, 3 y 4 tienen los números 7, 5, 7 y 6. Entran por este orden: 2, 4, 1 y 3.
+
+
+No se usa de verdad, porque los procesadores tienen [[sistemas-operativos/operacion-atomica|operaciones atómicas]], pero demuestra que se puede sin ellas.
+
+
+</Explica>
+
+<Explica concepto="espera-limitada-por-turno">
+
+
+[[sistemas-operativos/test-and-set|Test-and-set]] cumple la exclusión mutua, pero no la espera limitada: cada vez que se suelta, entra cualquiera. Se arregla haciendo que **el que sale elija**: mira los hilos en círculo, empezando por el siguiente al suyo, y deja pasar al primero que espere. El cerrojo no llega a soltarse.
+
+Así nadie espera más de **n − 1** turnos.
+
+
+</Explica>
+
+## Sin cerrojos
+
+<Explica concepto="comparar-y-cambiar">
+
+
+**Comparar y cambiar** es la instrucción con la que se hace casi todo lo demás. De una vez: "si aquí sigue habiendo *esto*, pon *lo otro*". Dice si lo ha hecho.
+
+```c
+atomic_int oyentes = 10;
+int visto = 10;
+printf("%d\n", atomic_compare_exchange_strong(&oyentes, &visto, 11));   // sigue habiendo 10
+visto = 10;
+printf("%d %d\n", atomic_compare_exchange_strong(&oyentes, &visto, 11), visto);   // ya no; en `visto` queda lo que hay
+```
+
+```text
+1
+0 11
+```
+
+Se usa siempre igual: **leer, calcular y probar**. Si alguien se ha colado, se repite.
+
+```c
+int v = atomic_load(&maximo);
+while (v < nuevo && !atomic_compare_exchange_weak(&maximo, &v, nuevo))
+    ;                                     // `v` ya tiene el valor actual
+```
+
+Siempre que uno falla es porque **otro lo ha conseguido**: nunca se paran todos. Uno concreto, en cambio, podría fallar muchas veces.
+
+
+</Explica>
+
+<Explica concepto="pila-sin-cerrojo">
+
+
+Una pila hecha de piezas enlazadas se puede usar sin cerrojo, porque todo pasa por **un solo puntero**, la cima. Meter es:
+
+```c
+p->sig = atomic_load(&cima);
+while (!atomic_compare_exchange_weak(&cima, &p->sig, p))
+    ;
+```
+
+Con dos sitios que cambiar a la vez, como en una cola, ya es mucho más difícil. Lo normal es usar una biblioteca que esté probada, o un cerrojo.
+
+
+</Explica>
+
+<Explica concepto="problema-aba">
+
+
+Sacar de esa pila tiene una trampa. Comparar y cambiar mira si el valor **es el mismo**, no si ha pasado algo entre medias.
+
+**Ejemplo.** La pila es A → B → C. Un hilo va a sacar A: apunta que la cima es A y que la siguiente es B. Antes de que pruebe, otro saca A, saca B, y vuelve a meter A. Ahora la pila es A → C. El primero compara: la cima **es A**. Cambia la cima por B, que ya no estaba. C se ha perdido.
+
+Se llama **ABA**. Se evita juntando al puntero un **contador** que suma en cada cambio, o no reutilizando una pieza mientras alguien la pueda estar mirando, como hace [[leer-sin-esperar|RCU]].
+
+
+</Explica>
+
+## Por dentro
+
+<Explica concepto="semaforo-por-dentro">
+
+
+Un semáforo es un número, una cola y un cerrojo de giro que los protege un momento:
+
+| Restar (esperar) | Sumar (avisar) |
+|---|---|
+| Resta 1 | Suma 1 |
+| Si queda negativo, se apunta en la cola y duerme | Si aún no pasa de 0, despierta al primero de la cola |
+
+Visto así, un valor **negativo** dice cuántos esperan. El −3 son tres en la cola.
+
+El cerrojo de giro solo se tiene esas pocas líneas, no mientras se está dentro. Así se gira poco y se duerme mucho.
+
+
+</Explica>
+
+<Explica concepto="mutex-por-dentro">
+
+
+Entrar en el núcleo para cerrar un mutex que está libre sería tirar el tiempo. En Linux, un mutex de los programas es un número que puede valer:
+
+- **0**: libre.
+- **1**: cerrado, y nadie espera.
+- **2**: cerrado, y puede que alguien duerma.
+
+Cerrar uno libre es cambiar 0 por 1, **sin llamar al sistema**. Solo si está ocupado se pone un 2 y se llama a `futex`, que dice al núcleo: "duérmeme si aquí **sigue habiendo** un 2". Al abrir se pone un 0, y solo si había un 2 se llama para despertar a uno.
+
+**Ejemplo.** Un mutex se cierra y se abre un millón de veces, y 1000 de ellas estaba ocupado: hacen falta unas 2000 llamadas al sistema, no dos millones.
+
+Que `futex` mire el valor es lo que impide que se pierda el aviso: si lo abrieron justo antes, ya no hay un 2 y no se duerme.
+
+
+</Explica>
+
+<Explica concepto="pasar-el-testigo">
+
+
+Al despertar a alguien con semáforos, entre que se suelta el cerrojo y entra el despertado puede colarse otro. Se evita **pasando el testigo**: el que sale **no suelta** el cerrojo, sino que se lo deja al que despierta. El despertado ya lo tiene, y no lo vuelve a pedir.
+
+La regla es una sola: al salir, si hay alguien que pueda seguir, se le despierta; si no, se suelta el cerrojo. **Una de las dos cosas, nunca las dos.**
+
+
+</Explica>
+
+## Cómo es un monitor
+
+<Explica concepto="monitor-por-dentro">
+
+
+Un [[sistemas-operativos/monitor|monitor]] junta unos datos y las únicas funciones que los tocan. Tiene varias colas:
+
+- La de **entrada**: los que quieren usarlo. Dentro hay uno como mucho.
+- Una por cada **condición**: los que entraron, vieron que no podían seguir y duermen.
+
+Dormir en una condición **deja libre** el monitor. Si no, nadie podría entrar a cambiar lo que se espera.
+
+A diferencia de un semáforo, avisar en una condición en la que no duerme nadie **no deja rastro**. Por eso antes de dormir siempre se mira el dato.
+
+
+</Explica>
+
+<Explica concepto="quien-sigue-al-avisar">
+
+
+Uno está dentro y avisa. El despertado también quiere estar dentro, y solo cabe uno. Hay dos respuestas:
+
+| | El que avisa **sigue** | El que avisa **cede** |
+|---|---|---|
+| También se llama | Mesa | Hoare |
+| El despertado | Va a la cola de entrada | Entra ya |
+| Al entrar, la condición | Puede no cumplirse ya | Se cumple seguro |
+| Se mira con | `while` | Basta `if` |
+| Quién lo hace | C, Java, Python… | Los libros |
+
+**Ejemplo.** Un búfer vacío. Ana quiere sacar y se duerme. Leo mete una canción y avisa. Antes de que Ana entre, llega Eva y saca. Si el que avisa sigue, Ana entra y **no hay nada**: con `while` se vuelve a dormir, y con `if` sacaría de un búfer vacío.
+
+
+Ceder cuesta más cambios de tarea: se sale al avisar y se vuelve después. Por eso casi nadie lo usa.
+
+
+</Explica>
+
+<Explica concepto="invariante-de-un-monitor">
+
+
+Un monitor también se demuestra con un [[invariante|invariante]]. Tiene que cumplirse **siempre que nadie esté dentro**: al entrar, al salir y **al dormirse**. A mitad de una función puede no cumplirse, porque nadie más lo ve.
+
+**Ejemplo.** En el monitor de un búfer de 8: "hay entre 0 y 8, y coincide con las canciones guardadas". `mete` puede guardar la canción y luego sumar. Lo que no puede es dormirse entre las dos cosas.
+
+Sirve para encontrar fallos: en cada punto donde se duerme, se mira si se cumple.
+
+
+</Explica>
+
+## Diseñar un monitor
+
+<Explica concepto="una-condicion-por-espera">
+
+
+Los pasos para hacer uno:
+
+1. Escribir los **datos** y el invariante.
+2. Para cada función, decir **cuándo** se puede hacer.
+3. Una condición por cada **motivo** de espera.
+4. En cada cambio, preguntarse a quién le interesa, y avisarle.
+
+**Ejemplo.** En el búfer se espera por dos motivos: que haya sitio y que haya algo. Con dos condiciones, `mete` avisa a quien quiere sacar. Con una sola para todos, un aviso puede despertar a otro que también quería meter: se vuelve a dormir, y el aviso se ha perdido. Entonces hay que avisar a **todos**.
+
+
+</Explica>
+
+<Explica concepto="pedir-varios-de-una-vez">
+
+
+Una sala tiene 10 micrófonos y cada programa pide los que necesita. No todos los que esperan esperan lo mismo:
+
+```c
+void pide(int n) {
+    pthread_mutex_lock(&m);
+    while (libres < n)
+        pthread_cond_wait(&hay, &m);
+    libres -= n;
+    pthread_mutex_unlock(&m);
+}
+
+void devuelve(int n) {
+    pthread_mutex_lock(&m);
+    libres += n;
+    pthread_cond_broadcast(&hay);       // no se sabe a quién le basta
+    pthread_mutex_unlock(&m);
+}
+```
+
+Con `signal` podría despertar al que pide 8 cuando al de al lado le bastaban los 2 que hay.
+
+Aun así, el que pide 8 puede esperar siempre, mientras otros se llevan 2 cada vez. Si eso importa, hay que atender **por orden de llegada**, aunque algún micrófono quede parado un rato.
+
+
+</Explica>
+
+<Explica concepto="elegir-a-quien-despertar">
+
+
+En algunos monitores, al dormir se da un **número**, y se despierta primero al de número más bajo. Con él, el orden lo decide el programa: por plazo, por tamaño…
+
+En C se puede imitar con una condición **para cada hilo**: cada uno duerme en la suya, y el que avisa mira la lista y elige.
+
+**Ejemplo.** Un monitor que hace de despertador: cada hilo dice a qué hora, duerme con ese número y, en cada tic, se despierta solo al primero. Si no le toca aún, no se mira a los demás.
+
+
+</Explica>
+
+<Explica concepto="quien-pasa-primero">
+
+
+[[sistemas-operativos/lectores-y-escritores|Lectores y escritores]] se puede hacer de tres maneras, y la diferencia está en **una condición**:
+
+| Preferencia | Un lector espera si… | Puede pasar hambre |
+|---|---|---|
+| Los lectores | Hay un escritor dentro | El escritor |
+| Los escritores | Hay un escritor dentro **o esperando** | Los lectores |
+| Por llegada | Hay alguien delante | Nadie |
+
+**Ejemplo.** Un lector está dentro. Llegan, por orden, un escritor y otro lector. Con preferencia a los lectores, el segundo lector entra ya. Con las otras dos, espera.
+
+La tercera deja entrar juntos a los lectores **seguidos** en la cola: no pierde tanto como parece.
+
+
+</Explica>
+
+<Explica concepto="clientes-y-servidor">
+
+
+En la emisora hay un técnico que atiende llamadas y 3 líneas de espera. Si no hay llamadas, duerme. Quien llama con las líneas llenas, cuelga.
+
+Es distinto del búfer en una cosa: el que llama **no espera a que haya sitio**, mira y se va. Y tiene que esperar **dos** veces: a que le toque y a que acaben de atenderlo. Son dos condiciones distintas.
+
+Con un técnico y 3 líneas hay como mucho 4 personas a la vez: una atendida y tres esperando.
+
+
+</Explica>
+
+<Explica concepto="un-monitor-dentro-de-otro">
+
+
+Una función de un monitor llama a otra de **otro** monitor, y esa se duerme. Dormir deja libre el segundo, pero **no el primero**. Si quien tiene que avisar necesita pasar por el primero, nadie despertará nunca.
+
+**Ejemplo.** `Emisora.pon()` tiene cerrada la emisora y llama a `Cola.saca()`, que se duerme porque está vacía. Para llenarla hay que llamar a `Emisora.anade()`, que espera a que se abra la emisora. Parados los dos.
+
+Lo más sencillo: no llamar a otro monitor con el propio cerrado. Se entra, se copia lo que haga falta, se sale, y entonces se llama.
+
+
+</Explica>
+
+<Explica concepto="monitores-en-java">
+
+
+En Java, cualquier objeto puede ser un monitor: las funciones marcadas con `synchronized` cierran su cerrojo al entrar y lo abren al salir, también si hay un error. `wait`, `notify` y `notifyAll` son dormir, avisar a uno y avisar a todos.
+
+Cada objeto tiene **una sola condición**. Por eso con varios motivos de espera hay que usar `notifyAll` y mirar con `while`. Para tener varias está `ReentrantLock`, con `newCondition`.
+
+El cerrojo de Java se puede volver a cerrar **por el mismo hilo**: una función `synchronized` puede llamar a otra del mismo objeto sin quedarse parada.
+
+
+</Explica>
+
+## Para practicar
+
+Salvo que se diga otra cosa, el que avisa sigue (como en C y en Java), cada paso escrito es atómico y los que esperan se despiertan por orden de llegada.

@@ -1,0 +1,6 @@
+nombre: { es: "Pila sin cerrojo", en: "Lock-free stack" }
+tipo: regla
+definicion:
+  es: "Todo cambia en un solo puntero, la cima, con comparar y cambiar."
+  en: "Everything changes in a single pointer, the top, with compare and swap."
+relacionados: [comparar-y-cambiar]

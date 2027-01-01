@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- invariante
+enunciado:
+  es: Un semáforo empieza en 3. Se ha sumado 7 veces y se ha restado, sin quedarse esperando, 9. ¿Cuánto
+    vale?
+  en: A semaphore starts at 3. It has been incremented 7 times and decremented, without being left waiting,
+    9 times. What is its value?
+casillas:
+- respuesta: 1
+pistas:
+- es: Inicial, más sumas, menos restas.
+  en: Initial, plus increments, minus decrements.
+explicacion:
+  es: Ver [[invariante]].
+  en: See [[invariante]].

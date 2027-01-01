@@ -1,0 +1,6 @@
+nombre: { es: "Algoritmo de la panadería", en: "Bakery algorithm" }
+tipo: metodo
+definicion:
+  es: "Cada hilo coge un número mayor que los que ve; entra el menor y, si empatan, el de menor índice."
+  en: "Each thread takes a number greater than those it sees; the lowest goes in and, on a tie, the one with the lower index."
+relacionados: [espera-limitada-por-turno, cerrojo-con-turno]

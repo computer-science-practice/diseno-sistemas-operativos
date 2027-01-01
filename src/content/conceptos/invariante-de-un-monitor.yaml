@@ -1,0 +1,6 @@
+nombre: { es: "Invariante de un monitor", en: "Invariant of a monitor" }
+tipo: metodo
+definicion:
+  es: "Se cumple siempre que nadie está dentro: al entrar, al salir y al dormirse."
+  en: "Holds whenever nobody is inside: on entering, on leaving and on going to sleep."
+relacionados: [invariante]

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- mutex-por-dentro
+enunciado:
+  es: ¿Cuántas llamadas al sistema hacen falta en Linux para cerrar un mutex que está libre?
+  en: How many system calls are needed in Linux to lock a free mutex?
+opciones:
+- texto:
+    es: Depende de cuántos hilos haya
+    en: It depends on how many threads there are
+  porque:
+    es: Depende de si está libre.
+    en: It depends on whether it is free.
+- texto:
+    es: Ninguna
+    en: None
+  correcta: true
+  porque:
+    es: Basta con cambiar 0 por 1.
+    en: Changing 0 to 1 is enough.
+- texto:
+    es: Dos
+    en: Two
+  porque:
+    es: Tampoco al abrir, si nadie espera.
+    en: Not on unlocking either, if nobody waits.
+- texto:
+    es: Una
+    en: One
+  porque:
+    es: Solo si hay que dormir.
+    en: Only if it has to sleep.
+pistas:
+- es: ¿Hace falta el núcleo?
+  en: Is the kernel needed?
+explicacion:
+  es: Ver [[mutex-por-dentro]].
+  en: See [[mutex-por-dentro]].

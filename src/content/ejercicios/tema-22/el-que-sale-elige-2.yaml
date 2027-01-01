@@ -1,0 +1,37 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- espera-limitada-por-turno
+enunciado:
+  es: Hay 8 hilos, del 0 al 7. Dentro está el 5 y esperan 1, 4, 6, 7. El que sale mira en círculo desde
+    el siguiente al suyo. ¿En qué orden entran?
+  en: There are 8 threads, from 0 to 7. 5 is inside and 1, 4, 6, 7 are waiting. The one leaving looks
+    in a circle from the one after its own. In which order do they go in?
+columnas:
+- es: Entra
+  en: Goes in
+- es: Hilo
+  en: Thread
+filas:
+- - es: 1.º
+    en: No. 1
+  - ?6
+- - es: 2.º
+    en: No. 2
+  - ?7
+- - es: 3.º
+    en: No. 3
+  - ?1
+- - es: 4.º
+    en: No. 4
+  - ?4
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Después del 7 va el 0.
+  en: After 7 comes 0.
+explicacion:
+  es: Ver [[espera-limitada-por-turno]].
+  en: See [[espera-limitada-por-turno]].

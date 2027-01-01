@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- contar-los-estados
+enunciado:
+  es: Hay 3 hilos con 6 pasos cada uno y 4 variables compartidas, que pueden valer 2, 2, 2, 3 cosas. ¿Cuántas
+    combinaciones de pasos y valores hay, se pueda llegar a ellas o no?
+  en: There are 3 threads with 6 steps each and 4 shared variables, which can take 2, 2, 2, 3 values.
+    How many combinations of steps and values are there, whether reachable or not?
+casillas:
+- respuesta: 5184
+pistas:
+- es: Se multiplica todo.
+  en: Multiply everything.
+explicacion:
+  es: Ver [[contar-los-estados]].
+  en: See [[contar-los-estados]].

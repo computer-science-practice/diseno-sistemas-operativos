@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- una-condicion-por-espera
+enunciado:
+  es: Un búfer de 1 sitio usa una sola condición para todos, y avisa a **uno** cada vez. Duermen Ana,
+    que quiere sacar, y Hugo, que quiere meter. Leo saca y avisa. ¿Qué puede salir mal?
+  en: A buffer with 1 place uses a single condition for everyone, and signals **one** each time. Ana,
+    who wants to take out, and Hugo, who wants to put in, are asleep. Leo takes out and signals. What
+    may go wrong?
+opciones:
+- texto:
+    es: El búfer queda con −1 canciones
+    en: The buffer is left with −1 songs
+  porque:
+    es: Con `while` no pasa.
+    en: With `while` it does not happen.
+- texto:
+    es: Despierta a Ana, y Hugo no se entera
+    en: It wakes Ana, and Hugo never knows
+  correcta: true
+  porque:
+    es: El aviso se ha gastado.
+    en: The signal has been used up.
+- texto:
+    es: Despierta a los dos y meten a la vez
+    en: It wakes both and they put in at once
+  porque:
+    es: Solo despierta a uno.
+    en: It only wakes one.
+- texto:
+    es: Leo se queda parado al avisar
+    en: Leo gets stuck on signalling
+  porque:
+    es: Avisar no espera.
+    en: Signalling does not wait.
+pistas:
+- es: ¿A quién le sirve que haya sitio?
+  en: Who benefits from there being room?
+explicacion:
+  es: Se arregla con dos condiciones o avisando a todos. Ver [[una-condicion-por-espera]].
+  en: It is fixed with two conditions or by signalling everyone. See [[una-condicion-por-espera]].
