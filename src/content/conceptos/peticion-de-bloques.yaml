@@ -1,0 +1,6 @@
+nombre: { es: "Petición de bloques", en: "Block request" }
+tipo: definicion
+definicion:
+  es: "Disco, operación, primer sector, memoria y a quién avisar. Los sectores son siempre de 512 bytes."
+  en: "Disk, operation, first sector, memory and whom to tell. Sectors are always 512 bytes."
+relacionados: [juntar-peticiones]

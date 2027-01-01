@@ -1,0 +1,26 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- juntar-peticiones
+enunciado:
+  es: 'Estas peticiones de sectores esperan en la cola de un disco: leer 16 desde el 200; leer 8 desde
+    el 232; leer 16 desde el 216; leer 8 desde el 248. Tras juntar las que se pueda, ¿cuántas van al disco
+    y cuántos sectores tiene la mayor?'
+  en: 'These sector requests are waiting in a disk''s queue: read 16 from 200; read 8 from 232; read 16
+    from 216; read 8 from 248. After merging all that can be, how many go to the disk and how many sectors
+    does the largest have?'
+casillas:
+- nombre:
+    es: Peticiones
+    en: Requests
+  respuesta: 2
+- nombre:
+    es: Sectores de la mayor
+    en: Sectors in the largest
+  respuesta: 40
+pistas:
+- es: Ordénalas por sector. Solo se juntan dos lecturas o dos escrituras.
+  en: Sort them by sector. Only two reads or two writes are merged.
+explicacion:
+  es: 'Quedan: leer de 200 a 239; leer de 248 a 255. Ver [[juntar-peticiones]].'
+  en: 'Left: read 200 to 239; read 248 to 255. See [[juntar-peticiones]].'

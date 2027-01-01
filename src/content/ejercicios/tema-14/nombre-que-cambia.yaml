@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cargar-el-modulo-que-toca
+enunciado:
+  es: La emisora monta su disco de canciones como `/dev/sdb`, y un día aparece otro en su lugar. ¿Qué
+    conviene usar?
+  en: The station mounts its song disk as `/dev/sdb`, and one day another is in its place. What should
+    be used?
+opciones:
+- texto:
+    es: '`/dev/sdc`'
+    en: '`/dev/sdc`'
+  porque:
+    es: Puede cambiar igual.
+    en: It may change too.
+- texto:
+    es: El número mayor
+    en: The major number
+  porque:
+    es: Lo comparten todos los `sd`.
+    en: All the `sd` ones share it.
+- texto:
+    es: '`/dev/disk/by-uuid/…`'
+    en: '`/dev/disk/by-uuid/…`'
+  correcta: true
+  porque:
+    es: Ese nombre va con el sistema de archivos.
+    en: That name goes with the file system.
+- texto:
+    es: '`/sys/block/sdb`'
+    en: '`/sys/block/sdb`'
+  porque:
+    es: Ahí hay ajustes, no el disco.
+    en: That holds settings, not the disk.
+pistas:
+- es: Las letras dependen del orden en que aparecen.
+  en: The letters depend on the order in which they appear.
+explicacion:
+  es: Ver [[cargar-el-modulo-que-toca]].
+  en: See [[cargar-el-modulo-que-toca]].

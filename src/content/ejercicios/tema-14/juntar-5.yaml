@@ -1,0 +1,26 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- juntar-peticiones
+enunciado:
+  es: 'Estas peticiones de sectores esperan en la cola de un disco: escribir 8 desde el 500; escribir
+    8 desde el 516; leer 8 desde el 508; escribir 4 desde el 524; escribir 8 desde el 492. Tras juntar
+    las que se pueda, ¿cuántas van al disco y cuántos sectores tiene la mayor?'
+  en: 'These sector requests are waiting in a disk''s queue: write 8 from 500; write 8 from 516; read
+    8 from 508; write 4 from 524; write 8 from 492. After merging all that can be, how many go to the
+    disk and how many sectors does the largest have?'
+casillas:
+- nombre:
+    es: Peticiones
+    en: Requests
+  respuesta: 3
+- nombre:
+    es: Sectores de la mayor
+    en: Sectors in the largest
+  respuesta: 16
+pistas:
+- es: Ordénalas por sector. Solo se juntan dos lecturas o dos escrituras.
+  en: Sort them by sector. Only two reads or two writes are merged.
+explicacion:
+  es: 'Quedan: escribir de 492 a 507; leer de 508 a 515; escribir de 516 a 527. Ver [[juntar-peticiones]].'
+  en: 'Left: write 492 to 507; read 508 to 515; write 516 to 527. See [[juntar-peticiones]].'

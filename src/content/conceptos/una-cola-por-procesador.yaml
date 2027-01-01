@@ -1,0 +1,6 @@
+nombre: { es: "Una cola por procesador", en: "One queue per processor" }
+tipo: regla
+definicion:
+  es: "Cada procesador entrega por su cola, sin cerrojos comunes, y cada petición lleva una etiqueta para saber cuál ha acabado."
+  en: "Each processor hands over through its own queue, with no shared locks, and each request carries a tag to know which has finished."
+relacionados: [cuantas-a-la-vez]

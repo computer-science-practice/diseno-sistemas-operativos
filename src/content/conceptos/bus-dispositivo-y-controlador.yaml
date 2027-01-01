@@ -1,0 +1,7 @@
+nombre: { es: "Unir dispositivo y controlador", en: "Binding device and driver" }
+tipo: regla
+definicion:
+  es: "Cada bus compara los números del dispositivo con las tablas de los controladores. Si coinciden, llama a `probe`."
+  en: "Each bus compares the device's numbers with the drivers' tables. If they match, it calls `probe`."
+alias: { es: ["probe"], en: ["probe"] }
+relacionados: [cargar-el-modulo-que-toca]

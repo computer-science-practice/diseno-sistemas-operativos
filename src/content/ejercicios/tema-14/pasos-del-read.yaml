@@ -1,0 +1,25 @@
+tipo: ordenar
+dificultad: baja
+conceptos:
+- camino-de-un-read
+enunciado:
+  es: Un programa lee una canción que no está en memoria. Ordena por dónde pasa la petición, de arriba
+    abajo.
+  en: A program reads a song that is not in memory. Order what the request goes through, from top to bottom.
+pasos:
+- es: Archivos en general (VFS)
+  en: Files in general (VFS)
+- es: Caché de páginas
+  en: Page cache
+- es: Sistema de archivos
+  en: File system
+- es: Capa de bloques
+  en: Block layer
+- es: Controlador del disco
+  en: Disk driver
+pistas:
+- es: De lo que entiende el programa a lo que entiende el aparato.
+  en: From what the program understands to what the device understands.
+explicacion:
+  es: Ver [[camino-de-un-read]].
+  en: See [[camino-de-un-read]].

@@ -1,0 +1,6 @@
+nombre: { es: "Planificadores de peticiones", en: "I/O schedulers" }
+tipo: regla
+definicion:
+  es: "`none`, `mq-deadline`, `bfq` y `kyber`. Ordenar compensa en discos lentos; en SSD rápidos, casi nunca."
+  en: "`none`, `mq-deadline`, `bfq` and `kyber`. Sorting is worth it on slow disks; on fast SSDs, hardly ever."
+relacionados: [una-cola-por-procesador]

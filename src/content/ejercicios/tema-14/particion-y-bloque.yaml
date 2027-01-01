@@ -1,0 +1,18 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- peticion-de-bloques
+- camino-de-un-read
+enunciado:
+  es: Una partición empieza en el sector 2048 del disco. Su sistema de archivos usa bloques de 4 KiB.
+    ¿En qué sector del disco empieza su bloque 100?
+  en: A partition starts at sector 2048 of the disk. Its file system uses 4 KiB blocks. At which sector
+    of the disk does its block 100 start?
+casillas:
+- respuesta: 2848
+pistas:
+- es: El sistema de archivos cuenta desde el principio de la partición.
+  en: The file system counts from the start of the partition.
+explicacion:
+  es: 2048 + 100 · 8 = 2848. Ver [[peticion-de-bloques]].
+  en: 2048 + 100 · 8 = 2848. See [[peticion-de-bloques]].

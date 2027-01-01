@@ -1,0 +1,17 @@
+tipo: numero
+dificultad: media
+conceptos:
+- mayor-y-menor
+enunciado:
+  es: 'El dispositivo `254, 3` se guarda en 32 bits: 12 para el mayor y 20 para el menor. Escribe el número
+    en hexadecimal.'
+  en: 'Device `254, 3` is stored in 32 bits: 12 for the major and 20 for the minor. Write the number in
+    hexadecimal.'
+base: 16
+solucion: fe00003
+pistas:
+- es: 254 es 0xfe.
+  en: 254 is 0xfe.
+explicacion:
+  es: 0x0fe y 0x00003. Ver [[mayor-y-menor]].
+  en: 0x0fe and 0x00003. See [[mayor-y-menor]].

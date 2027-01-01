@@ -1,0 +1,6 @@
+nombre: { es: "El camino de un read", en: "The path of a read" }
+tipo: regla
+definicion:
+  es: "VFS, caché de páginas, sistema de archivos, capa de bloques, controlador. Cada capa solo habla con sus vecinas."
+  en: "VFS, page cache, file system, block layer, driver. Each layer only talks to its neighbours."
+relacionados: [lo-comun-y-lo-propio, peticion-de-bloques]

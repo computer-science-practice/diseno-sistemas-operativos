@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- planificador-de-peticiones
+enunciado:
+  es: ¿Qué hace el planificador `none`?
+  en: What does the `none` scheduler do?
+opciones:
+- texto:
+    es: Las reparte entre programas
+    en: It shares them among programs
+  porque:
+    es: Eso es `bfq`.
+    en: That is `bfq`.
+- texto:
+    es: No entrega ninguna
+    en: It hands over none
+  porque:
+    es: El disco no serviría.
+    en: The disk would be useless.
+- texto:
+    es: Las ordena por sector
+    en: It sorts them by sector
+  porque:
+    es: Eso es `mq-deadline`.
+    en: That is `mq-deadline`.
+- texto:
+    es: Entrega las peticiones según llegan
+    en: It hands over requests as they arrive
+  correcta: true
+  porque:
+    es: Para SSD rápidos.
+    en: For fast SSDs.
+pistas:
+- es: Es el más sencillo.
+  en: It is the simplest one.
+explicacion:
+  es: Ver [[planificador-de-peticiones]].
+  en: See [[planificador-de-peticiones]].

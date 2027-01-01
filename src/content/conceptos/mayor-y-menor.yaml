@@ -1,0 +1,6 @@
+nombre: { es: "Número mayor y menor", en: "Major and minor number" }
+tipo: definicion
+definicion:
+  es: "El mayor dice qué controlador lleva el dispositivo; el menor, cuál de los suyos es. En el núcleo, 12 y 20 bits."
+  en: "The major says which driver handles the device; the minor, which of its own it is. In the kernel, 12 and 20 bits."
+relacionados: [operaciones-de-cada-archivo]

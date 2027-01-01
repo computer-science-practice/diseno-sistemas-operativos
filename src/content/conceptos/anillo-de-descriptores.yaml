@@ -1,0 +1,6 @@
+nombre: { es: "Anillo de descriptores", en: "Descriptor ring" }
+tipo: definicion
+definicion:
+  es: "Tabla circular en memoria con las órdenes para el dispositivo. Pendientes: (c − d) mod N. Caben N − 1."
+  en: "Circular table in memory with the commands for the device. Pending: (c − d) mod N. N − 1 fit."
+relacionados: [interrumpir-o-mirar]

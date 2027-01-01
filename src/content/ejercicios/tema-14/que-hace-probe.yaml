@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- bus-dispositivo-y-controlador
+enunciado:
+  es: ¿Cuándo se llama a la función `probe` de un controlador?
+  en: When is a driver's `probe` function called?
+opciones:
+- texto:
+    es: En cada lectura
+    en: On each read
+  porque:
+    es: Solo al unirlos.
+    en: Only on binding.
+- texto:
+    es: Al apagar el ordenador
+    en: On switching the computer off
+  porque:
+    es: Para quitarlo hay otra función.
+    en: There is another function for removal.
+- texto:
+    es: Al aparecer un dispositivo de los suyos
+    en: When one of its devices appears
+  correcta: true
+  porque:
+    es: Lo comprueba y lo prepara.
+    en: It checks it and sets it up.
+- texto:
+    es: Cuando un programa hace `open`
+    en: When a program calls `open`
+  porque:
+    es: Mucho antes.
+    en: Much earlier.
+pistas:
+- es: Los números ya han coincidido.
+  en: The numbers have already matched.
+explicacion:
+  es: Ver [[bus-dispositivo-y-controlador]].
+  en: See [[bus-dispositivo-y-controlador]].

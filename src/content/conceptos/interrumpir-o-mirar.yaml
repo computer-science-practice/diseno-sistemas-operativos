@@ -1,0 +1,6 @@
+nombre: { es: "Agrupar interrupciones o mirar", en: "Grouping interrupts or polling" }
+tipo: regla
+definicion:
+  es: "Con muchas peticiones por segundo, el dispositivo avisa cada varias, o se apagan los avisos y el núcleo mira."
+  en: "With many requests per second, the device gives notice every several, or notices are turned off and the kernel polls."
+relacionados: [anillo-de-descriptores]

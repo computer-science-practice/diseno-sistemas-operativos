@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- anillo-de-descriptores
+enunciado:
+  es: Un anillo tiene 512 filas de 16 bytes. ¿Cuántas órdenes caben pendientes a la vez, y cuántos KiB
+    ocupa?
+  en: A ring has 512 rows of 16 bytes. How many commands can be pending at once, and how many KiB does
+    it take up?
+casillas:
+- nombre:
+    es: Órdenes
+    en: Commands
+  respuesta: 511
+- nombre:
+    es: KiB
+    en: KiB
+  respuesta: 8
+pistas:
+- es: Lleno y vacío no se pueden confundir.
+  en: Full and empty must not be confused.
+explicacion:
+  es: Ver [[anillo-de-descriptores]].
+  en: See [[anillo-de-descriptores]].

@@ -1,0 +1,6 @@
+nombre: { es: "Qué va en el controlador", en: "What goes in the driver" }
+tipo: regla
+definicion:
+  es: "Solo lo propio del aparato: registros, órdenes, avisos y errores. Lo que vale para muchos va en el código común."
+  en: "Only what is specific to the device: registers, commands, notifications and errors. What is useful for many goes in the common code."
+relacionados: [camino-de-un-read]

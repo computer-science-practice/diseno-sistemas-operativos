@@ -1,0 +1,6 @@
+nombre: { es: "Operaciones de un archivo abierto", en: "Operations of an open file" }
+tipo: regla
+definicion:
+  es: "La ficha del archivo abierto apunta a la tabla de funciones de su sistema de archivos o controlador. Lo que no encaja va por `ioctl`."
+  en: "The open file's record points to the function table of its file system or driver. What does not fit goes through `ioctl`."
+relacionados: [mayor-y-menor]

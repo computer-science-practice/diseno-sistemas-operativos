@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- cuantas-a-la-vez
+enunciado:
+  es: Un SSD puede dar 400 000 lecturas de 4 KiB por segundo, y tarda 80 µs en cada una. ¿Cuántas tiene
+    que haber siempre en marcha para llegar? Con 64, ¿cuántos µs tarda cada una?
+  en: An SSD can give 400,000 reads of 4 KiB per second, and takes 80 µs for each one. How many must always
+    be in progress to get there? With 64, how many µs does each take?
+casillas:
+- nombre:
+    es: En marcha
+    en: In progress
+  respuesta: 32
+- nombre:
+    es: µs con 64
+    en: µs with 64
+  respuesta: 160
+pistas:
+- es: 'El disco no pasa de 400 000: lo demás es espera.'
+  en: 'The disk does not go above 400,000: the rest is waiting.'
+explicacion:
+  es: 400 000 · 80 µs = 32 y 64 / 400 000 = 160 µs. Ver [[cuantas-a-la-vez]].
+  en: 400,000 · 80 µs = 32 and 64 / 400,000 = 160 µs. See [[cuantas-a-la-vez]].

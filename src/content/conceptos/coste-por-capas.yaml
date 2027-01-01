@@ -1,0 +1,6 @@
+nombre: { es: "Lo que cuestan las capas", en: "What the layers cost" }
+tipo: regla
+definicion:
+  es: "El tiempo del núcleo por petición es fijo: no se nota en un disco lento y pesa mucho en uno rápido."
+  en: "The kernel's time per request is fixed: it goes unnoticed on a slow disk and weighs a lot on a fast one."
+relacionados: [camino-de-un-read]

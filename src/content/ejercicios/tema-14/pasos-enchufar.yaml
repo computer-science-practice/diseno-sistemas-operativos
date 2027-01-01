@@ -1,0 +1,25 @@
+tipo: ordenar
+dificultad: media
+conceptos:
+- cargar-el-modulo-que-toca
+- bus-dispositivo-y-controlador
+enunciado:
+  es: Se enchufa una tarjeta de sonido USB cuyo controlador es un módulo sin cargar. Ordena lo que pasa.
+  en: A USB sound card is plugged in whose driver is a module not yet loaded. Order what happens.
+pasos:
+- es: El bus pregunta al aparato su fabricante y su modelo
+  en: The bus asks the device for its vendor and model
+- es: Ningún controlador cargado los tiene en su tabla
+  en: No loaded driver has them in its table
+- es: El núcleo avisa a `udev` con el modalias
+  en: The kernel tells `udev`, giving the modalias
+- es: '`udev` carga el módulo que lo declara'
+  en: '`udev` loads the module declaring it'
+- es: El bus llama a la función `probe` del módulo
+  en: The bus calls the module's `probe` function
+pistas:
+- es: Al cargar un controlador se vuelven a mirar los dispositivos.
+  en: When a driver is loaded, devices are checked again.
+explicacion:
+  es: Ver [[cargar-el-modulo-que-toca]].
+  en: See [[cargar-el-modulo-que-toca]].

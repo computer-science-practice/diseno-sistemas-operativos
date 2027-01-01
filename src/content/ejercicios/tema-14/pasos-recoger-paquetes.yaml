@@ -1,0 +1,24 @@
+tipo: ordenar
+dificultad: alta
+conceptos:
+- interrumpir-o-mirar
+enunciado:
+  es: Empieza a llegar una ráfaga de paquetes a una tarjeta de red. Ordena lo que hace Linux.
+  en: A burst of packets starts reaching a network card. Order what Linux does.
+pasos:
+- es: Llega el primer paquete y la tarjeta interrumpe
+  en: The first packet arrives and the card interrupts
+- es: El controlador apaga los avisos de la tarjeta
+  en: The driver turns off the card's notifications
+- es: Recoge un grupo de hasta 64 paquetes
+  en: It collects a group of up to 64 packets
+- es: Vuelve a mirar y no queda ninguno
+  en: It looks again and there are none left
+- es: Enciende otra vez los avisos
+  en: It turns the notifications on again
+pistas:
+- es: Mientras hay trabajo, no hace falta que avisen.
+  en: While there is work, no notice is needed.
+explicacion:
+  es: Ver [[interrumpir-o-mirar]].
+  en: See [[interrumpir-o-mirar]].

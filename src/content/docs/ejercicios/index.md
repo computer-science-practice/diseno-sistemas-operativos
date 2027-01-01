@@ -30,3 +30,7 @@ número, las casillas de una tabla o lo que muestra un programa. Se corrigen al 
 11. [Algoritmos de reemplazo](tema-11/) · [examen](tema-11/examen/)
 12. [Cuánta memoria dar a cada proceso](tema-12/) · [examen](tema-12/examen/)
 13. [La memoria del propio núcleo](tema-13/) · [examen](tema-13/examen/)
+
+## Entrada y salida
+
+14. [Las capas de la entrada y salida](tema-14/) · [examen](tema-14/examen/)

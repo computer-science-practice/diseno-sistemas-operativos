@@ -1,0 +1,24 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- anillo-de-descriptores
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 0 3 2
+figura:
+  codigo:
+    es: "#define N 4\nint c, d, perdidos;\n\nvoid llega(void) {\n    if ((c + 1) % N == d)\n        perdidos++;\n\
+      \    else\n        c = (c + 1) % N;\n}\n\nvoid atiende(void) {\n    if (c != d)\n        d = (d\
+      \ + 1) % N;\n}\n\nint main(void) {\n    for (char *p = \"++++-++--\"; *p; p++)\n        *p == '+'\
+      \ ? llega() : atiende();\n    printf(\"%d %d %d\\n\", c, d, perdidos);\n    return 0;\n}"
+    en: "#define N 4\nint c, d, perdidos;\n\nvoid llega(void) {\n    if ((c + 1) % N == d)\n        perdidos++;\n\
+      \    else\n        c = (c + 1) % N;\n}\n\nvoid atiende(void) {\n    if (c != d)\n        d = (d\
+      \ + 1) % N;\n}\n\nint main(void) {\n    for (char *p = \"++++-++--\"; *p; p++)\n        *p == '+'\
+      \ ? llega() : atiende();\n    printf(\"%d %d %d\\n\", c, d, perdidos);\n    return 0;\n}"
+pistas:
+- es: Caben 3. Las que llegan con el anillo lleno se pierden.
+  en: 3 fit. Those arriving with the ring full are lost.
+explicacion:
+  es: Se pierden la cuarta y la sexta que llegan. Ver [[anillo-de-descriptores]].
+  en: The fourth and the sixth to arrive are lost. See [[anillo-de-descriptores]].

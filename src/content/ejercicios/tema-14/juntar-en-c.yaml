@@ -1,0 +1,26 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- juntar-peticiones
+enunciado:
+  es: Un modelo que solo prueba a juntar cada petición con la última de la cola. ¿Qué escribe?
+  en: A model that only tries to merge each request with the last one in the queue. What does it write?
+salida: 3 8 6
+figura:
+  codigo:
+    es: "int desde[8], n[8], cuantas;\n\nvoid pide(int s, int k) {\n    if (cuantas && desde[cuantas -\
+      \ 1] + n[cuantas - 1] == s) {\n        n[cuantas - 1] += k;\n        return;\n    }\n    desde[cuantas]\
+      \ = s;\n    n[cuantas++] = k;\n}\n\nint main(void) {\n    pide(10, 4);\n    pide(14, 4);\n    pide(30,\
+      \ 4);\n    pide(18, 4);\n    pide(22, 2);\n    printf(\"%d %d %d\\n\", cuantas, n[0], n[2]);\n \
+      \   return 0;\n}"
+    en: "int desde[8], n[8], cuantas;\n\nvoid pide(int s, int k) {\n    if (cuantas && desde[cuantas -\
+      \ 1] + n[cuantas - 1] == s) {\n        n[cuantas - 1] += k;\n        return;\n    }\n    desde[cuantas]\
+      \ = s;\n    n[cuantas++] = k;\n}\n\nint main(void) {\n    pide(10, 4);\n    pide(14, 4);\n    pide(30,\
+      \ 4);\n    pide(18, 4);\n    pide(22, 2);\n    printf(\"%d %d %d\\n\", cuantas, n[0], n[2]);\n \
+      \   return 0;\n}"
+pistas:
+- es: La del sector 18 iría bien con la primera, pero no es la última.
+  en: The one at sector 18 would go well with the first, but that is not the last one.
+explicacion:
+  es: Quedan 10 a 17, 30 a 33 y 18 a 23. Linux mira también por sector. Ver [[juntar-peticiones]].
+  en: 'Left: 10 to 17, 30 to 33 and 18 to 23. Linux also looks up by sector. See [[juntar-peticiones]].'

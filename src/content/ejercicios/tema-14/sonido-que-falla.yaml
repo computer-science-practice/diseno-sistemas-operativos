@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- errores-por-capas
+enunciado:
+  es: La tarjeta de sonido pierde unas muestras en mitad de la emisión. ¿Qué debe hacer el controlador?
+  en: The sound card loses a few samples in the middle of the broadcast. What should the driver do?
+opciones:
+- texto:
+    es: Parar la emisión con `EIO`
+    en: Stop the broadcast with `EIO`
+  porque:
+    es: Es mucho peor que un hueco.
+    en: That is much worse than a gap.
+- texto:
+    es: Mandar otra vez las perdidas
+    en: Send the lost ones again
+  porque:
+    es: Sonarían tarde, y todo detrás.
+    en: They would sound late, and everything after them.
+- texto:
+    es: Esperar 30 segundos y reiniciar
+    en: Wait 30 seconds and reset
+  porque:
+    es: Eso vale para un disco.
+    en: That is for a disk.
+- texto:
+    es: Seguir con las siguientes
+    en: Go on with the next ones
+  correcta: true
+  porque:
+    es: Un hueco corto se nota menos que un retraso.
+    en: A short gap is less noticeable than a delay.
+pistas:
+- es: Un disco y un sonido no tienen la misma prisa.
+  en: A disk and a sound are not in the same hurry.
+explicacion:
+  es: Ver [[errores-por-capas]].
+  en: See [[errores-por-capas]].

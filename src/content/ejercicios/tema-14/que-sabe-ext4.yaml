@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- camino-de-un-read
+enunciado:
+  es: ¿Qué sabe ext4 del disco en el que está?
+  en: What does ext4 know about the disk it is on?
+opciones:
+- texto:
+    es: 'Nada: habla con el programa'
+    en: 'Nothing: it talks to the program'
+  porque:
+    es: Con el programa habla el VFS.
+    en: The VFS talks to the program.
+- texto:
+    es: Qué registros tiene
+    en: Which registers it has
+  porque:
+    es: Eso, el controlador.
+    en: The driver knows that.
+- texto:
+    es: Si es un SSD o gira
+    en: Whether it is an SSD or spins
+  porque:
+    es: Eso lo sabe el controlador.
+    en: The driver knows that.
+- texto:
+    es: Que tiene bloques numerados
+    en: That it has numbered blocks
+  correcta: true
+  porque:
+    es: Lo demás lo saben las capas de abajo.
+    en: The rest is known by the layers below.
+pistas:
+- es: Cada capa solo ve a sus vecinas.
+  en: Each layer only sees its neighbours.
+explicacion:
+  es: Ver [[camino-de-un-read]].
+  en: See [[camino-de-un-read]].

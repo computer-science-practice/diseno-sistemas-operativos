@@ -1,0 +1,26 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- interrumpir-o-mirar
+enunciado:
+  es: Una tarjeta avisa cada 20 paquetes o a los 50 µs de llegar el primero, lo que pase antes. Con 1
+    000 000 de paquetes por segundo, ¿cuántos µs pasan desde que llega el primero de un grupo hasta que
+    se avisa? ¿Y con 100 000?
+  en: A card gives notice every 20 packets or 50 µs after the first one arrives, whichever comes first.
+    With 1,000,000 packets per second, how many µs pass from the arrival of the first of a group until
+    notice is given? And with 100,000?
+casillas:
+- nombre:
+    es: Con 1 000 000
+    en: With 1,000,000
+  respuesta: 19
+- nombre:
+    es: Con 100 000
+    en: With 100,000
+  respuesta: 50
+pistas:
+- es: Del primero al vigésimo hay 19 huecos.
+  en: From the first to the twentieth there are 19 gaps.
+explicacion:
+  es: 'Con 100 000, los 20 tardarían 190 µs: salta antes el tiempo. Ver [[interrumpir-o-mirar]].'
+  en: 'With 100,000, the 20 would take 190 µs: the time runs out first. See [[interrumpir-o-mirar]].'

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- una-cola-por-procesador
+enunciado:
+  es: ¿Por qué lleva cada petición una etiqueta?
+  en: Why does each request carry a tag?
+opciones:
+- texto:
+    es: Para saber qué procesador tiene más trabajo
+    en: To know which processor has more work
+  porque:
+    es: No se usa para eso.
+    en: It is not used for that.
+- texto:
+    es: El disco puede acabarlas en otro orden
+    en: The disk may finish them in another order
+  correcta: true
+  porque:
+    es: Hay que saber cuál ha sido.
+    en: It must be known which one it was.
+- texto:
+    es: Para cifrar los datos de cada una
+    en: To encrypt the data of each one
+  porque:
+    es: No tiene relación.
+    en: It is unrelated.
+- texto:
+    es: Para que se atiendan en orden de llegada
+    en: So that they are served in order of arrival
+  porque:
+    es: 'Al contrario: permite que no.'
+    en: 'On the contrary: it allows otherwise.'
+pistas:
+- es: Hay muchas en marcha a la vez.
+  en: Many are in progress at once.
+explicacion:
+  es: Ver [[una-cola-por-procesador]].
+  en: See [[una-cola-por-procesador]].

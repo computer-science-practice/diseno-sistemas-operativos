@@ -1,0 +1,45 @@
+tipo: test
+dificultad: media
+conceptos:
+- anillo-de-descriptores
+enunciado:
+  es: 'Completa para que diga cuántas filas están pendientes: 3 y 2.'
+  en: 'Complete so that it says how many rows are pending: 3 and 2.'
+figura:
+  codigo:
+    es: "int pendientes(int c, int d, int n) {\n    return ____;\n}\n\nint main(void) {\n    printf(\"\
+      %d %d\\n\", pendientes(5, 2, 8), pendientes(1, 7, 8));\n    return 0;\n}"
+    en: "int pendientes(int c, int d, int n) {\n    return ____;\n}\n\nint main(void) {\n    printf(\"\
+      %d %d\\n\", pendientes(5, 2, 8), pendientes(1, 7, 8));\n    return 0;\n}"
+opciones:
+- texto:
+    es: '`(c - d + n) % n`'
+    en: '`(c - d + n) % n`'
+  correcta: true
+  porque:
+    es: La suma evita el resto negativo de C.
+    en: Adding n avoids C's negative remainder.
+- texto:
+    es: '`(c - d) % n`'
+    en: '`(c - d) % n`'
+  porque:
+    es: En C, −6 % 8 es −6.
+    en: In C, −6% 8 is −6.
+- texto:
+    es: '`(d - c + n) % n`'
+    en: '`(d - c + n) % n`'
+  porque:
+    es: 'Da las que faltan hasta la vuelta: 5 y 6.'
+    en: 'It gives what is left to go round: 5 and 6.'
+- texto:
+    es: '`c - d`'
+    en: '`c - d`'
+  porque:
+    es: Falla cuando el núcleo ya ha dado la vuelta.
+    en: It fails once the kernel has gone round.
+pistas:
+- es: Prueba con c menor que d.
+  en: Try with c smaller than d.
+explicacion:
+  es: Ver [[anillo-de-descriptores]].
+  en: See [[anillo-de-descriptores]].

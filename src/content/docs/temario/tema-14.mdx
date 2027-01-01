@@ -1,0 +1,362 @@
+---
+title: 'Tema 14. Las capas de la entrada y salida'
+description: 'El camino de un `read` dentro del núcleo: qué hace cada capa, cómo encuentra cada dispositivo su controlador y cómo se juntan y se reparten las peticiones.'
+sidebar:
+  label: '14. Las capas de la entrada y salida'
+  order: 14
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+En [[sistemas-operativos/capas-de-la-entrada-y-salida|Sistemas Operativos]] se vio que la entrada y salida va por capas. Aquí se mira cada una por dentro, con los nombres de Linux. La emisora sirve de ejemplo: lee una canción del disco y la manda a la tarjeta de sonido y a la red.
+
+## De arriba abajo
+
+<Explica concepto="camino-de-un-read">
+
+
+Un `read` de una canción, cuando no está en memoria, baja por estas capas:
+
+| Capa | Qué recibe | Qué entrega a la de abajo |
+|---|---|---|
+| Archivos en general (VFS) | Descriptor, dirección y bytes | Archivo y posición |
+| Caché de páginas | Archivo y posición | Páginas que faltan |
+| Sistema de archivos (ext4) | Páginas del archivo | Bloques del disco |
+| Capa de bloques | Bloques del disco | Peticiones juntadas y ordenadas |
+| Controlador | Peticiones | Órdenes que entiende el dispositivo |
+
+Cada una solo habla con la de arriba y la de abajo. ext4 no sabe si el disco es un SSD o un disco dentro de una máquina virtual. El controlador no sabe qué es un archivo.
+
+
+</Explica>
+
+<Explica concepto="lo-comun-y-lo-propio">
+
+
+La regla para decidir dónde va algo: **si vale para muchos dispositivos, no va en el controlador**.
+
+| En el código común | En el controlador |
+|---|---|
+| Nombres y permisos | Qué registros tiene y qué significan |
+| Memorias intermedias | Cómo se le da una orden |
+| Juntar y ordenar peticiones | Cómo se sabe que ha acabado |
+| Repartir entre programas | Qué errores da |
+
+Más de la mitad del código de Linux son controladores. Cuanto menos tenga que hacer cada uno, menos fallos hay.
+
+
+</Explica>
+
+<Explica concepto="mayor-y-menor">
+
+
+Un archivo de `/dev` no guarda datos. Guarda si es de bloques o de caracteres y **dos números**:
+
+```text
+crw-rw-rw- 1 root root 1, 3 /dev/null
+crw-rw-rw- 1 root root 1, 8 /dev/random
+brw-rw---- 1 root disk 8, 1 /dev/sda1
+```
+
+- El **mayor** dice qué controlador lo lleva. El 1 son los de memoria.
+- El **menor** lo usa ese controlador para saber cuál de los suyos es.
+
+Dentro del núcleo van juntos en 32 bits: 12 para el mayor y 20 para el menor.
+
+```c
+unsigned junta(unsigned mayor, unsigned menor) {
+    return mayor << 20 | menor;
+}
+
+int main(void) {
+    unsigned d = junta(8, 1);
+    printf("0x%x %u %u\n", d, d >> 20, d & 0xfffff);
+    return 0;
+}
+```
+
+```text
+0x800001 8 1
+```
+
+
+</Explica>
+
+<Explica concepto="operaciones-de-cada-archivo">
+
+
+Al abrir, el núcleo crea una ficha del archivo abierto (`struct file`). Dentro lleva un puntero a la [[tabla-de-operaciones|tabla de operaciones]] que le toca: la de ext4 si es una canción, la del sonido si es `/dev/snd/…`, la de los tubos si es un tubo.
+
+```c
+ssize_t lee(struct file *f, char *donde, size_t n)
+{
+    if (!(f->f_mode & FMODE_READ))
+        return -EBADF;                           // no se abrió para leer
+    if (!f->f_op->read)
+        return -EINVAL;                          // esto no se puede leer
+    return f->f_op->read(f, donde, n, &f->f_pos);
+}
+```
+
+Por eso `read` sirve para todo. Para lo que no encaja en leer y escribir, como cambiar el volumen, está `ioctl`: un número de orden y un argumento, que cada controlador entiende a su manera.
+
+
+</Explica>
+
+## Un controlador para cada dispositivo
+
+<Explica concepto="descubrir-dispositivos">
+
+
+Antes de usar un dispositivo hay que saber que está:
+
+- **PCI y USB** se pueden preguntar. Cada dispositivo contesta con dos números: el del **fabricante** y el del **modelo**.
+- Muchos aparatos de dentro de un móvil o una placa pequeña no contestan a nada. Se describen en un archivo que se pasa al núcleo al arrancar: el **árbol de dispositivos** (*device tree*).
+
+
+</Explica>
+
+<Explica concepto="bus-dispositivo-y-controlador">
+
+
+Linux tiene, por cada bus, dos listas: la de **dispositivos** que hay y la de **controladores** que conoce.
+
+- Llega un dispositivo: se recorre la lista de controladores.
+- Se carga un controlador: se recorre la lista de dispositivos.
+
+Cada controlador trae una tabla con los números que sabe manejar. Si coinciden, el núcleo llama a su función `probe`, que comprueba el dispositivo y lo prepara. Si devuelve 0, quedan unidos.
+
+Da igual quién llegue antes. Es lo que permite enchufar un aparato con el ordenador en marcha.
+
+
+</Explica>
+
+<Explica concepto="cargar-el-modulo-que-toca">
+
+
+¿Y si el controlador es un módulo que aún no está cargado? El dispositivo tiene un texto que lo describe, el **modalias**:
+
+```text
+virtio:d00000001v00001AF4
+```
+
+Aquí, en una máquina virtual, es el dispositivo 1 (una tarjeta de red) del fabricante 1AF4. Al aparecer, el núcleo avisa a un programa normal, `udev`, que busca en la lista de módulos cuál declara ese texto y lo carga.
+
+`udev` también pone el dueño, los permisos y los nombres que no cambian. `/dev/sda` puede ser otro disco en el próximo arranque; `/dev/disk/by-uuid/…`, no.
+
+
+</Explica>
+
+<Explica concepto="arbol-de-sys">
+
+
+Todo esto se ve en `/sys`, que no está en ningún disco: el núcleo lo inventa al leerlo.
+
+| Carpeta | Qué hay |
+|---|---|
+| `/sys/bus` | Cada bus, con sus dispositivos y controladores |
+| `/sys/block` | Los discos y los ajustes de sus colas |
+| `/sys/class` | Lo mismo, por lo que hacen: `net`, `sound`, `input`… |
+
+Cada archivo suele tener **un solo dato**. Así, leer `/sys/block/vda/queue/rotational` da un 1 si el disco dice que gira.
+
+
+</Explica>
+
+## La capa de bloques
+
+<Explica concepto="peticion-de-bloques">
+
+
+El sistema de archivos pide con una ficha (`struct bio`) que dice: qué disco, leer o escribir, desde qué **sector**, qué trozos de memoria y a quién avisar al acabar. Los sectores se cuentan siempre de **512 bytes**, aunque el disco use otros por dentro.
+
+**Ejemplo.** El bloque 300 de un sistema de archivos con bloques de 4 KiB empieza en el sector 300 · 8 = 2400.
+
+
+Quien pide no espera dentro de la petición: la entrega y sigue. Cuando el disco acaba, se llama a la función de aviso.
+
+
+</Explica>
+
+<Explica concepto="juntar-peticiones">
+
+
+Una petición grande cuesta casi lo mismo que una pequeña. Por eso la capa de bloques **junta** las que van seguidas: si una acaba en el sector 2407 y otra empieza en el 2408, y las dos leen, salen como una.
+
+**Ejemplo.** Llegan lecturas de 8 sectores en el 100, el 116, el 108 y el 300. Las tres primeras se juntan en una de 24. Al disco van 2 peticiones.
+
+
+Para dar ocasión a juntar, el núcleo retiene un momento las peticiones de una misma tarea y las suelta de golpe. Hay un tamaño máximo por petición, que se ve en `max_sectors_kb`.
+
+
+</Explica>
+
+<Explica concepto="leer-las-cuentas-del-disco">
+
+
+`/sys/block/vda/stat` cuenta lo que ha pasado desde el arranque. Los cuatro primeros números son de lecturas:
+
+```text
+    2434     1715   132762      206
+```
+
+Peticiones servidas, peticiones **juntadas** con otra, sectores leídos y milisegundos.
+
+**Ejemplo.** Son 132 762 · 512 bytes, unos 65 MiB. La petición media fue de 54,5 sectores, unos 27 KiB. Llegaron 2434 + 1715 = 4149 y se ahorró el 41 %.
+
+
+
+</Explica>
+
+<Explica concepto="planificador-de-peticiones">
+
+
+Entre la cola y el controlador puede haber un planificador. Se elige por disco, en `/sys/block/vda/queue/scheduler`:
+
+| Nombre | Qué hace | Para |
+|---|---|---|
+| `none` | Nada: según llegan | SSD rápidos |
+| `mq-deadline` | Ordena por sector, con un plazo para cada petición | Discos que giran y SSD sencillos |
+| `bfq` | Reparte el disco entre los programas | Equipos de escritorio |
+| `kyber` | Limita cuántas hay a la vez para que cada una tarde poco | SSD rápidos |
+
+`mq-deadline` da a las lecturas medio segundo de plazo y a las escrituras, 5. Quien lee suele estar esperando; quien escribe, no. Son plazos que procura cumplir, sin prometerlo.
+
+Ordenar cuesta tiempo de procesador. Con un disco que atiende una petición en 10 µs, no compensa.
+
+
+</Explica>
+
+<Explica concepto="una-cola-por-procesador">
+
+
+Un disco antiguo atendía las peticiones de una en una y bastaba una cola. Un SSD de hoy atiende miles a la vez, y una sola cola con su cerrojo sería el atasco.
+
+Linux tiene **una cola de entrada por procesador**, y por debajo las colas que tenga el dispositivo. Un SSD NVMe suele tener una para cada procesador: nadie espera a nadie.
+
+Cada petición entregada lleva una **etiqueta**, un número. El dispositivo las acaba en el orden que quiera y dice la etiqueta de la que ha terminado.
+
+
+</Explica>
+
+<Explica concepto="cuantas-a-la-vez">
+
+
+La [[ley-de-little|ley de Little]] vale también aquí. Con $n$ peticiones siempre en marcha y un tiempo $T$ para cada una:
+
+$$\text{peticiones por segundo} = \frac{n}{T}$$
+
+**Ejemplo.** Un SSD tarda 100 µs en cada lectura de 4 KiB. De una en una salen 10 000 por segundo, 41 MB/s. Con 32 a la vez, si el disco puede, 320 000: 1,3 GB/s.
+
+
+El mismo disco es 32 veces más rápido si se le pide bien. Llega un punto en que ya no puede más: a partir de ahí, pedir más a la vez solo hace que cada una espere más.
+
+
+</Explica>
+
+## Cerca del aparato
+
+<Explica concepto="anillo-de-descriptores">
+
+
+¿Cómo se entregan muchas órdenes sin escribir en los registros para cada una? Con una **tabla circular en memoria**, que ven los dos. El núcleo va llenando filas por un lado; el dispositivo las va vaciando por el otro, con DMA.
+
+Cada fila (**descriptor**) dice dónde están los datos y cuánto ocupan. Con $N$ filas, la próxima que llena el núcleo en $c$ y la próxima que atiende el dispositivo en $d$:
+
+$$\text{pendientes} = (c - d) \bmod N$$
+
+Como $c = d$ significa que está vacía, se deja siempre una fila sin usar: caben $N - 1$.
+
+**Ejemplo.** Con 8 filas, $c = 2$ y $d = 6$: hay 4 pendientes y caben 3 más.
+
+
+Así trabajan las tarjetas de red y los SSD NVMe.
+
+
+</Explica>
+
+<Explica concepto="interrumpir-o-mirar">
+
+
+Una interrupción por petición es lo natural. Con cientos de miles por segundo, el procesador no haría otra cosa. Hay tres salidas:
+
+- **Agrupar.** El dispositivo avisa cada cierto número de peticiones, o pasado un tiempo corto.
+- **Pasar a mirar.** La red de Linux, tras la primera interrupción, las apaga y va recogiendo paquetes de 64 en 64. Cuando no quedan, las vuelve a encender.
+- **Mirar siempre.** Solo con dispositivos tan rápidos que dormir cueste más que esperar.
+
+**Ejemplo.** 200 000 paquetes por segundo y 2 µs por interrupción: el 40 % de un procesador. Agrupando de 64 en 64 son 3125 interrupciones: el 0,6 %.
+
+
+Agrupar tiene un precio: el primer paquete del grupo espera.
+
+
+</Explica>
+
+<Explica concepto="coste-por-capas">
+
+
+Cada capa añade tiempo de procesador. Con un disco lento no se nota; con uno rápido, sí.
+
+**Ejemplo.** Las capas del núcleo cuestan 4 µs por lectura.
+
+| Dispositivo | Tarda | El núcleo es |
+|---|---|---|
+| Disco que gira | 8 ms | El 0,05 % |
+| SSD normal | 100 µs | El 4 % |
+| SSD muy rápido | 10 µs | El 29 % |
+
+
+Por eso se ha rehecho esta parte del núcleo: lo que antes sobraba ahora es casi un tercio.
+
+
+</Explica>
+
+<Explica concepto="dispositivos-apilados">
+
+
+Como todos los discos se usan igual, se puede poner uno **encima de otro**. Un dispositivo de bloques que no es ningún aparato recibe peticiones, las cambia y las pasa abajo:
+
+- **Cifrar**: cambia los datos.
+- **Volúmenes**: cambia el número de sector. Así un disco grande puede estar hecho de varios trozos.
+- **RAID**: convierte una petición en varias.
+- **`loop`**: convierte un archivo en un disco.
+
+ext4 no nota la diferencia. En Linux se hacen con el *device mapper* y `md`.
+
+**Ejemplo.** Un volumen tiene 1000 sectores del disco A, desde el 5000, y detrás 2000 del disco B, desde el 0. El sector 1200 del volumen es el 200 del disco B.
+
+
+
+</Explica>
+
+<Explica concepto="errores-por-capas">
+
+
+Los errores suben por las mismas capas, y cada una intenta arreglarlos con lo que sabe:
+
+1. El **dispositivo** vuelve a leer por su cuenta.
+2. El **controlador**: si en 30 segundos no hay respuesta, reinicia el dispositivo y repite.
+3. Un **RAID** lee la copia del otro disco.
+4. El **sistema de archivos**, si no puede escribir sus tablas, se pone en solo lectura para no estropear más.
+5. Al programa le llega `EIO`.
+
+Repetir no siempre es bueno. La tarjeta de sonido no quiere una muestra vieja: mejor un hueco que ir con retraso.
+
+
+</Explica>
+
+<Explica concepto="la-red-va-aparte">
+
+
+Una tarjeta de red no tiene archivo en `/dev`. No es ni de bloques ni de caracteres: los paquetes llegan **sin que nadie los pida**, y no son de ningún programa hasta que se mira a qué puerto van.
+
+Tiene sus propias capas: el controlador entrega paquetes, encima está IP, luego TCP o UDP, y arriba los *sockets*, que sí tienen descriptor y se usan con `read` y `write`.
+
+Cada paquete va en una ficha (`struct sk_buff`) que pasa de capa en capa. Al bajar, cada una pone su cabecera delante, en un hueco que se dejó al principio. **Así no se copian los datos.**
+
+
+</Explica>
+
+## Para practicar
+
+Hay ejercicios de juntar peticiones, de anillos y de cuentas de tiempo. En los de juntar, se supone que todas están en la cola antes de que salga ninguna y que no hay tamaño máximo, salvo que se diga.

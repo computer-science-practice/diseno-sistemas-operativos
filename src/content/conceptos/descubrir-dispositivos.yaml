@@ -1,0 +1,7 @@
+nombre: { es: "Descubrir dispositivos", en: "Discovering devices" }
+tipo: regla
+definicion:
+  es: "PCI y USB contestan con fabricante y modelo. Los que no contestan se describen en el árbol de dispositivos."
+  en: "PCI and USB answer with vendor and model. Those that do not answer are described in the device tree."
+alias: { es: ["device tree"], en: ["device tree"] }
+relacionados: [bus-dispositivo-y-controlador]

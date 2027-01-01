@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- anillo-de-descriptores
+enunciado:
+  es: Un anillo tiene 16 filas. El núcleo va a llenar la 3 y el dispositivo va a atender la 13. ¿Cuántas
+    órdenes hay pendientes y cuántas caben aún?
+  en: A ring has 16 rows. The kernel is about to fill row 3 and the device is about to serve row 13. How
+    many commands are pending and how many more fit?
+casillas:
+- nombre:
+    es: Pendientes
+    en: Pending
+  respuesta: 6
+- nombre:
+    es: Caben
+    en: Fit
+  respuesta: 9
+pistas:
+- es: Siempre queda una fila sin usar.
+  en: One row is always left unused.
+explicacion:
+  es: (3 − 13) mod 16 = 6. Ver [[anillo-de-descriptores]].
+  en: (3 − 13) mod 16 = 6. See [[anillo-de-descriptores]].

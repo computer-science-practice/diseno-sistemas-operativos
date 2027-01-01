@@ -30,3 +30,7 @@ number, the cells of a table or what a program shows. They are checked instantly
 11. [Replacement algorithms](tema-11/) · [exam](tema-11/examen/)
 12. [How much memory to give each process](tema-12/) · [exam](tema-12/examen/)
 13. [The kernel's own memory](tema-13/) · [exam](tema-13/examen/)
+
+## Input and output
+
+14. [The layers of input and output](tema-14/) · [exam](tema-14/examen/)

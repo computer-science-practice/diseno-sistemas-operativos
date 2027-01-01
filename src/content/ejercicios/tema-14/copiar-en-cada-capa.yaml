@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- la-red-va-aparte
+- coste-por-capas
+enunciado:
+  es: Si cada capa de la red copiara el paquete para añadir su cabecera, ¿qué se notaría más?
+  en: If each network layer copied the packet to add its header, what would be noticed most?
+opciones:
+- texto:
+    es: Más interrupciones de la tarjeta de red
+    en: More interrupts from the network card
+  porque:
+    es: Dependen de los paquetes.
+    en: They depend on the packets.
+- texto:
+    es: Más trabajo de procesador y de memoria por cada byte
+    en: More processor and memory work for each byte
+  correcta: true
+  porque:
+    es: Tres capas, tres copias del mismo sonido.
+    en: Three layers, three copies of the same sound.
+- texto:
+    es: Paquetes más largos en el cable de la red
+    en: Longer packets on the network cable
+  porque:
+    es: Salen iguales.
+    en: They go out the same.
+- texto:
+    es: Que los paquetes llegan desordenados
+    en: Packets arriving out of order
+  porque:
+    es: No tiene que ver.
+    en: It is unrelated.
+pistas:
+- es: El contenido no cambia al bajar.
+  en: The content does not change on the way down.
+explicacion:
+  es: Ver [[la-red-va-aparte]].
+  en: See [[la-red-va-aparte]].

@@ -1,0 +1,24 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- operaciones-de-cada-archivo
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 7 -1 4
+figura:
+  codigo:
+    es: "struct ops { int (*lee)(void); };\n\nint del_disco(void) { return 4; }\nint del_mando(void) {\
+      \ return 7; }\n\nstruct ops disco = {del_disco}, mando = {del_mando}, altavoz = {NULL};\n\nint lee(struct\
+      \ ops *o) {\n    return o->lee ? o->lee() : -1;\n}\n\nint main(void) {\n    printf(\"%d %d %d\\\
+      n\", lee(&mando), lee(&altavoz), lee(&disco));\n    return 0;\n}"
+    en: "struct ops { int (*lee)(void); };\n\nint del_disco(void) { return 4; }\nint del_mando(void) {\
+      \ return 7; }\n\nstruct ops disco = {del_disco}, mando = {del_mando}, altavoz = {NULL};\n\nint lee(struct\
+      \ ops *o) {\n    return o->lee ? o->lee() : -1;\n}\n\nint main(void) {\n    printf(\"%d %d %d\\\
+      n\", lee(&mando), lee(&altavoz), lee(&disco));\n    return 0;\n}"
+pistas:
+- es: Del altavoz no se puede leer.
+  en: The speaker cannot be read from.
+explicacion:
+  es: Ver [[operaciones-de-cada-archivo]].
+  en: See [[operaciones-de-cada-archivo]].

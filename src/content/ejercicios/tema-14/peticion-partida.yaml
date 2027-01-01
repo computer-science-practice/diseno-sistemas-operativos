@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- dispositivos-apilados
+enunciado:
+  es: Un volumen tiene 1000 sectores del disco A, desde el 5000, y detrás 2000 del disco B, desde el 0.
+    Llega una lectura de 64 sectores desde el 980. ¿Cuántos sectores se leen de cada disco?
+  en: A volume has 1000 sectors of disk A, from 5000, and then 2000 of disk B, from 0. A read of 64 sectors
+    from 980 arrives. How many sectors are read from each disk?
+casillas:
+- nombre:
+    es: Disco A
+    en: Disk A
+  respuesta: 20
+- nombre:
+    es: Disco B
+    en: Disk B
+  respuesta: 44
+pistas:
+- es: El trozo de A acaba en el sector 999 del volumen.
+  en: The A piece ends at sector 999 of the volume.
+explicacion:
+  es: La petición se parte en dos. Ver [[dispositivos-apilados]].
+  en: The request is split in two. See [[dispositivos-apilados]].

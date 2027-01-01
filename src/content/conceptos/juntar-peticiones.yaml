@@ -1,0 +1,6 @@
+nombre: { es: "Juntar peticiones", en: "Merging requests" }
+tipo: metodo
+definicion:
+  es: "Si una acaba donde empieza otra y hacen lo mismo, salen como una sola."
+  en: "If one ends where another starts and they do the same, they go out as one."
+relacionados: [peticion-de-bloques, leer-las-cuentas-del-disco]

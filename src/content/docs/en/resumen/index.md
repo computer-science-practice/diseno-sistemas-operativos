@@ -32,7 +32,7 @@ A condensed version of each topic, for revision.
 
 ## Input and output
 
-14. The layers of input and output
+14. [The layers of input and output](tema-14/)
 15. Buffers, and synchronous and asynchronous operations
 16. Writing a driver for Linux
 

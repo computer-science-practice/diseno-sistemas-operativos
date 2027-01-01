@@ -1,0 +1,37 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- errores-por-capas
+enunciado:
+  es: 'Un sector de un disco ya no se lee nunca. Los datos están en un RAID con copia. Completa qué recibe
+    cada capa de la que tiene debajo: `error` o `datos`.'
+  en: 'A sector of a disk can no longer be read at all. The data is on a RAID with a copy. Complete what
+    each layer receives from the one below: `error` or `datos` (data).'
+columnas:
+- es: Capa
+  en: Layer
+- es: Recibe
+  en: Receives
+filas:
+- - es: Controlador del disco
+    en: Disk driver
+  - ?error
+- - es: RAID
+    en: RAID
+  - ?error
+- - es: Sistema de archivos
+    en: File system
+  - ?datos
+- - es: Programa
+    en: Program
+  - ?datos
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: ¿Qué capa tiene de dónde sacar los datos?
+  en: Which layer has somewhere to get the data from?
+explicacion:
+  es: El RAID lee la copia, y los de arriba no se enteran. Ver [[errores-por-capas]].
+  en: The RAID reads the copy, and those above do not notice. See [[errores-por-capas]].

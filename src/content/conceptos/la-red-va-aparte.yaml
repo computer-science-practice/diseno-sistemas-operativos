@@ -1,0 +1,6 @@
+nombre: { es: "La red va aparte", en: "The network is separate" }
+tipo: regla
+definicion:
+  es: "Los paquetes llegan sin pedirlos. Sin archivo en `/dev`; capas propias y una ficha por paquete que no se copia al bajar."
+  en: "Packets arrive unasked. No file in `/dev`; its own layers and one record per packet that is not copied on the way down."
+relacionados: [anillo-de-descriptores]

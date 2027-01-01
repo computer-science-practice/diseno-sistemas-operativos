@@ -1,0 +1,25 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- juntar-peticiones
+- peticion-de-bloques
+enunciado:
+  es: Un programa lee 3 MiB seguidos en trozos de 4 KiB. El disco admite como mucho 512 KiB por petición.
+    ¿Cuántas peticiones llegan a la capa de bloques y cuántas, como poco, van al disco?
+  en: A program reads 3 MiB in a row in pieces of 4 KiB. The disk takes at most 512 KiB per request. How
+    many requests reach the block layer and how many, at least, go to the disk?
+casillas:
+- nombre:
+    es: Llegan
+    en: Arrive
+  respuesta: 768
+- nombre:
+    es: Van al disco
+    en: Go to the disk
+  respuesta: 6
+pistas:
+- es: Se juntan hasta llenar cada petición.
+  en: They are merged until each request is full.
+explicacion:
+  es: 3072 / 4 = 768 y 3072 / 512 = 6. Ver [[juntar-peticiones]].
+  en: 3072 / 4 = 768 and 3072 / 512 = 6. See [[juntar-peticiones]].

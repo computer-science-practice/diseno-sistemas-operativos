@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- una-cola-por-procesador
+- cuantas-a-la-vez
+enunciado:
+  es: Un SSD admite 32 etiquetas y ya hay 32 peticiones en marcha. Llega otra. ¿Qué pasa?
+  en: An SSD takes 32 tags and there are already 32 requests in progress. Another arrives. What happens?
+opciones:
+- texto:
+    es: Se junta con cualquiera de las otras
+    en: It is merged with any of the others
+  porque:
+    es: Ya están entregadas.
+    en: They have already been handed over.
+- texto:
+    es: Usa la etiqueta de la más antigua
+    en: It uses the tag of the oldest one
+  porque:
+    es: No se sabría cuál ha acabado.
+    en: It could not be told which has finished.
+- texto:
+    es: El programa recibe `EIO`
+    en: The program gets `EIO`
+  porque:
+    es: No es un error.
+    en: It is not an error.
+- texto:
+    es: Espera en el núcleo hasta que una acabe
+    en: It waits in the kernel until one finishes
+  correcta: true
+  porque:
+    es: Entonces queda una etiqueta libre.
+    en: Then a tag becomes free.
+pistas:
+- es: Dos en marcha no pueden llevar la misma.
+  en: Two in progress cannot carry the same one.
+explicacion:
+  es: Ver [[una-cola-por-procesador]].
+  en: See [[una-cola-por-procesador]].

@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- coste-por-capas
+enunciado:
+  es: Las capas del núcleo cuestan 5 µs por lectura y el dispositivo tarda 95 µs. ¿Qué tanto por ciento
+    del tiempo total es del núcleo?
+  en: The kernel's layers cost 5 µs per read and the device takes 95 µs. What percentage of the total
+    time is the kernel's?
+casillas:
+- respuesta: 5
+pistas:
+- es: El total es la suma.
+  en: The total is the sum.
+explicacion:
+  es: 5 / 100. Ver [[coste-por-capas]].
+  en: 5 / 100. See [[coste-por-capas]].

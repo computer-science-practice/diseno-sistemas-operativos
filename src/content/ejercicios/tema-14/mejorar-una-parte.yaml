@@ -1,0 +1,28 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- coste-por-capas
+enunciado:
+  es: Una lectura cuesta 6 µs de núcleo y 90 de un SSD. Se puede dejar el núcleo en 3 µs o cambiar el
+    SSD por uno de 20. ¿Cuántos µs tarda cada lectura con cada cambio, y con los dos?
+  en: A read costs 6 µs of kernel and 90 of an SSD. The kernel can be brought down to 3 µs or the SSD
+    changed for one of 20. How many µs does each read take with each change, and with both?
+casillas:
+- nombre:
+    es: Solo el núcleo
+    en: Kernel only
+  respuesta: 93
+- nombre:
+    es: Solo el SSD
+    en: SSD only
+  respuesta: 26
+- nombre:
+    es: Los dos
+    en: Both
+  respuesta: 23
+pistas:
+- es: Suma las dos partes en cada caso.
+  en: Add the two parts in each case.
+explicacion:
+  es: Con el SSD lento, arreglar el núcleo ahorra un 3 %; con el rápido, casi un 12 %. Ver [[coste-por-capas]].
+  en: With the slow SSD, fixing the kernel saves 3%; with the fast one, almost 12%. See [[coste-por-capas]].

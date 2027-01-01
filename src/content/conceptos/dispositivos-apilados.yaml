@@ -1,0 +1,6 @@
+nombre: { es: "Dispositivos apilados", en: "Stacked devices" }
+tipo: regla
+definicion:
+  es: "Un dispositivo de bloques que pasa las peticiones a otros: cifrado, volúmenes, RAID o `loop`."
+  en: "A block device that passes requests on to others: encryption, volumes, RAID or `loop`."
+relacionados: [peticion-de-bloques, errores-por-capas]

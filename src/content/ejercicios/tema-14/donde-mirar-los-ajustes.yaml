@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- arbol-de-sys
+enunciado:
+  es: ¿Dónde se mira qué planificador usa un disco?
+  en: Where do you see which scheduler a disk uses?
+opciones:
+- texto:
+    es: En `/sys/block`
+    en: In `/sys/block`
+  correcta: true
+  porque:
+    es: En `queue/scheduler`.
+    en: In `queue/scheduler`.
+- texto:
+    es: En `/dev/sda`
+    en: In `/dev/sda`
+  porque:
+    es: Ahí está el contenido del disco.
+    en: That is the disk's contents.
+- texto:
+    es: En `/boot`
+    en: In `/boot`
+  porque:
+    es: Ahí está el núcleo.
+    en: That holds the kernel.
+- texto:
+    es: En `/etc/passwd`
+    en: In `/etc/passwd`
+  porque:
+    es: Ahí están los usuarios.
+    en: That holds the users.
+pistas:
+- es: Un dato por archivo.
+  en: One piece of data per file.
+explicacion:
+  es: Ver [[arbol-de-sys]].
+  en: See [[arbol-de-sys]].

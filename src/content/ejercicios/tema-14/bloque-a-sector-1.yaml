@@ -1,0 +1,16 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- peticion-de-bloques
+enunciado:
+  es: Un sistema de archivos usa bloques de 4 KiB. ¿En qué sector empieza el bloque 25? El primero es
+    el bloque 0.
+  en: A file system uses 4 KiB blocks. At which sector does block 25 start? The first one is block 0.
+casillas:
+- respuesta: 200
+pistas:
+- es: En la capa de bloques, los sectores son de 512 bytes.
+  en: In the block layer, sectors are 512 bytes.
+explicacion:
+  es: 25 · 8 = 200. Ver [[peticion-de-bloques]].
+  en: 25 · 8 = 200. See [[peticion-de-bloques]].

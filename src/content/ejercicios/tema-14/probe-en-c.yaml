@@ -1,0 +1,26 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- bus-dispositivo-y-controlador
+enunciado:
+  es: Un modelo de un bus. ¿Qué escribe?
+  en: A model of a bus. What does it write?
+salida: c-b
+figura:
+  codigo:
+    es: "struct ctl { int fab, mod; char letra; };\nstruct ctl lista[3] = {{0x10, 1, 'a'}, {0x1a, 1, 'b'},\
+      \ {0x1a, 2, 'c'}};\n\nvoid llega(int fab, int mod) {\n    for (int i = 0; i < 3; i++)\n        if\
+      \ (lista[i].fab == fab && lista[i].mod == mod) {\n            putchar(lista[i].letra);\n       \
+      \     return;\n        }\n    putchar('-');\n}\n\nint main(void) {\n    llega(0x1a, 2);\n    llega(0x10,\
+      \ 2);\n    llega(0x1a, 1);\n    putchar('\\n');\n    return 0;\n}"
+    en: "struct ctl { int fab, mod; char letra; };\nstruct ctl lista[3] = {{0x10, 1, 'a'}, {0x1a, 1, 'b'},\
+      \ {0x1a, 2, 'c'}};\n\nvoid llega(int fab, int mod) {\n    for (int i = 0; i < 3; i++)\n        if\
+      \ (lista[i].fab == fab && lista[i].mod == mod) {\n            putchar(lista[i].letra);\n       \
+      \     return;\n        }\n    putchar('-');\n}\n\nint main(void) {\n    llega(0x1a, 2);\n    llega(0x10,\
+      \ 2);\n    llega(0x1a, 1);\n    putchar('\\n');\n    return 0;\n}"
+pistas:
+- es: Tienen que coincidir los dos números.
+  en: Both numbers must match.
+explicacion:
+  es: 'El segundo no tiene controlador: nadie declara ese modelo. Ver [[bus-dispositivo-y-controlador]].'
+  en: 'The second has no driver: no one declares that model. See [[bus-dispositivo-y-controlador]].'

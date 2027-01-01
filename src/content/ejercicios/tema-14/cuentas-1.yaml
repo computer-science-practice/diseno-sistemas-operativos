@@ -1,0 +1,29 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- leer-las-cuentas-del-disco
+enunciado:
+  es: 'Las cuentas de lectura de un disco dicen: 600 servidas, 200 juntadas y 9600 sectores. ¿Cuántas
+    peticiones llegaron, qué tanto por ciento se ahorró y de cuántos KiB fue, de media, cada petición
+    servida?'
+  en: 'A disk''s read counters say: 600 served, 200 merged and 9600 sectors. How many requests arrived,
+    what percentage was saved and how many KiB was each request served, on average?'
+casillas:
+- nombre:
+    es: Llegaron
+    en: Arrived
+  respuesta: 800
+- nombre:
+    es: '% ahorrado'
+    en: '% saved'
+  respuesta: 25
+- nombre:
+    es: KiB por petición
+    en: KiB per request
+  respuesta: 8
+pistas:
+- es: Las juntadas no se sirven aparte.
+  en: Merged ones are not served separately.
+explicacion:
+  es: Ver [[leer-las-cuentas-del-disco]].
+  en: See [[leer-las-cuentas-del-disco]].

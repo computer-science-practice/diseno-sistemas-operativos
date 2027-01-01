@@ -1,0 +1,25 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- la-red-va-aparte
+enunciado:
+  es: Un paquete lleva 1000 bytes de sonido. Al bajar, UDP pone 8 bytes de cabecera, IP, 20, y la tarjeta,
+    14. ¿Cuántos bytes ocupa al salir y cuántos hay que dejar libres delante para no mover el sonido?
+  en: A packet carries 1000 bytes of sound. On the way down, UDP adds an 8-byte header, IP, 20, and the
+    card, 14. How many bytes does it take up on leaving and how many must be left free in front so as
+    not to move the sound?
+casillas:
+- nombre:
+    es: Al salir
+    en: On leaving
+  respuesta: 1042
+- nombre:
+    es: Libres delante
+    en: Free in front
+  respuesta: 42
+pistas:
+- es: Cada cabecera va delante de la anterior.
+  en: Each header goes in front of the previous one.
+explicacion:
+  es: 8 + 20 + 14 = 42. Ver [[la-red-va-aparte]].
+  en: 8 + 20 + 14 = 42. See [[la-red-va-aparte]].

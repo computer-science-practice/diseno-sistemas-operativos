@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- interrumpir-o-mirar
+enunciado:
+  es: Llegan 100000 paquetes por segundo y cada interrupción cuesta 3 µs. ¿Qué tanto por ciento de un
+    procesador se va en interrupciones con una por paquete? ¿Y con una cada 10 paquetes?
+  en: 100000 packets arrive per second and each interrupt costs 3 µs. What percentage of a processor goes
+    on interrupts with one per packet? And with one every 10 packets?
+casillas:
+- nombre:
+    es: Una por paquete
+    en: One per packet
+  respuesta: 30
+- nombre:
+    es: Una cada 10
+    en: One every 10
+  respuesta: 3
+pistas:
+- es: Multiplica interrupciones por segundo y µs, y divide entre 10 000.
+  en: Multiply interrupts per second by µs, and divide by 10,000.
+explicacion:
+  es: Ver [[interrumpir-o-mirar]].
+  en: See [[interrumpir-o-mirar]].

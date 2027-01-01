@@ -1,0 +1,6 @@
+nombre: { es: "Peticiones por segundo", en: "Requests per second" }
+tipo: metodo
+definicion:
+  es: "$n / T$: las que hay en marcha a la vez entre lo que tarda cada una, mientras el disco pueda."
+  en: "$n / T$: those in progress at once divided by what each takes, as long as the disk can manage."
+relacionados: [una-cola-por-procesador]

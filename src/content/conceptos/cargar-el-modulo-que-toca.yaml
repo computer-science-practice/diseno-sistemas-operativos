@@ -1,0 +1,9 @@
+nombre: { es: "udev y modalias", en: "udev and modalias" }
+tipo: regla
+definicion:
+  es: "El núcleo avisa de un dispositivo nuevo con su modalias; `udev` carga el módulo que lo declara y pone nombre y permisos."
+  en: "The kernel announces a new device with its modalias; `udev` loads the module declaring it and sets name and permissions."
+relacionados: [bus-dispositivo-y-controlador]
+errores:
+  - es: "Contar con que `/dev/sda` sea siempre el mismo disco."
+    en: "Relying on `/dev/sda` always being the same disk."

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- bus-dispositivo-y-controlador
+enunciado:
+  es: Se carga el módulo de una tarjeta que aún no está enchufada. ¿Qué pasa?
+  en: The module of a card not yet plugged in is loaded. What happens?
+opciones:
+- texto:
+    es: Queda en la lista, y se une cuando llegue la tarjeta
+    en: It stays on the list, and is bound when the card arrives
+  correcta: true
+  porque:
+    es: Al llegar se recorren los controladores.
+    en: On arrival the drivers are gone through.
+- texto:
+    es: Da error, porque `probe` no encuentra nada
+    en: It gives an error, as `probe` finds nothing
+  porque:
+    es: Ni se llama a `probe`.
+    en: '`probe` is not even called.'
+- texto:
+    es: El núcleo lo quita al momento
+    en: The kernel removes it at once
+  porque:
+    es: Se queda.
+    en: It stays.
+- texto:
+    es: Habrá que cargarlo otra vez al enchufarla
+    en: It will have to be loaded again on plugging it in
+  porque:
+    es: 'No: ya está en la lista.'
+    en: 'No: it is already on the list.'
+pistas:
+- es: Hay dos listas, y se miran en los dos sentidos.
+  en: There are two lists, checked both ways.
+explicacion:
+  es: Ver [[bus-dispositivo-y-controlador]].
+  en: See [[bus-dispositivo-y-controlador]].

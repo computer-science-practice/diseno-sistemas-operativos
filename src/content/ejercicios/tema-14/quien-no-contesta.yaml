@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- descubrir-dispositivos
+enunciado:
+  es: Un botón soldado en una placa pequeña no contesta a ninguna pregunta. ¿Cómo sabe el núcleo que está?
+  en: A button soldered on a small board answers no questions. How does the kernel know it is there?
+opciones:
+- texto:
+    es: Por el árbol de dispositivos
+    en: From the device tree
+  correcta: true
+  porque:
+    es: Se le pasa al arrancar.
+    en: It is passed to it at boot.
+- texto:
+    es: Por su número de fabricante
+    en: From its vendor number
+  porque:
+    es: 'No contesta: no lo da.'
+    en: 'It does not answer: it gives none.'
+- texto:
+    es: Por su archivo en `/dev`
+    en: From its file in `/dev`
+  porque:
+    es: Aparece después de conocerlo.
+    en: It appears after it is known.
+- texto:
+    es: Por el bus USB
+    en: From the USB bus
+  porque:
+    es: No está en ese bus.
+    en: It is not on that bus.
+pistas:
+- es: Alguien lo tiene que haber escrito antes.
+  en: Someone must have written it down beforehand.
+explicacion:
+  es: Ver [[descubrir-dispositivos]].
+  en: See [[descubrir-dispositivos]].

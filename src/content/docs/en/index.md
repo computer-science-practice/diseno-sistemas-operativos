@@ -55,7 +55,7 @@ Each topic builds on the previous ones, so it is best to follow the order.
 
 ### Input and output
 
-14. The layers of input and output
+14. [The layers of input and output](temario/tema-14/) · [summary](resumen/tema-14/) · [exercises](ejercicios/tema-14/) · [exam](ejercicios/tema-14/examen/)
 15. Buffers, and synchronous and asynchronous operations
 16. Writing a driver for Linux
 

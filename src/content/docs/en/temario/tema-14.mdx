@@ -1,0 +1,354 @@
+---
+title: 'Topic 14. The layers of input and output'
+description: 'The path of a `read` inside the kernel: what each layer does, how each device finds its driver and how requests are merged and shared out.'
+sidebar:
+  label: '14. The layers of input and output'
+  order: 14
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+[[sistemas-operativos/capas-de-la-entrada-y-salida|Operating Systems]] showed that input and output goes in layers. Here each one is seen from the inside, with Linux's names. The radio station serves as an example: it reads a song from disk and sends it to the sound card and the network.
+
+## From top to bottom
+
+<Explica concepto="camino-de-un-read">
+
+
+A `read` of a song, when it is not in memory, goes down these layers:
+
+| Layer | What it receives | What it hands to the one below |
+|---|---|---|
+| Files in general (VFS) | Descriptor, address and bytes | File and position |
+| Page cache | File and position | Missing pages |
+| File system (ext4) | Pages of the file | Disk blocks |
+| Block layer | Disk blocks | Requests merged and sorted |
+| Driver | Requests | Commands the device understands |
+
+Each one only talks to the one above and the one below. ext4 does not know whether the disk is an SSD or a disk inside a virtual machine. The driver does not know what a file is.
+
+
+</Explica>
+
+<Explica concepto="lo-comun-y-lo-propio">
+
+
+The rule to decide where something goes: **if it is useful for many devices, it does not go in the driver**.
+
+| In the common code | In the driver |
+|---|---|
+| Names and permissions | What registers it has and what they mean |
+| Buffers | How it is given a command |
+| Merging and sorting requests | How to tell it has finished |
+| Sharing between programs | Which errors it gives |
+
+More than half of Linux's code is drivers. The less each one has to do, the fewer bugs there are.
+
+
+</Explica>
+
+<Explica concepto="mayor-y-menor">
+
+
+A file in `/dev` holds no data. It holds whether it is a block or character device and **two numbers**:
+
+```text
+crw-rw-rw- 1 root root 1, 3 /dev/null
+crw-rw-rw- 1 root root 1, 8 /dev/random
+brw-rw---- 1 root disk 8, 1 /dev/sda1
+```
+
+- The **major** says which driver handles it. 1 is for the memory ones.
+- The **minor** is used by that driver to know which of its own it is.
+
+Inside the kernel they go together in 32 bits: 12 for the major and 20 for the minor.
+
+```c
+unsigned junta(unsigned mayor, unsigned menor) {
+    return mayor << 20 | menor;
+}
+
+int main(void) {
+    unsigned d = junta(8, 1);
+    printf("0x%x %u %u\n", d, d >> 20, d & 0xfffff);
+    return 0;
+}
+```
+
+```text
+0x800001 8 1
+```
+
+
+</Explica>
+
+<Explica concepto="operaciones-de-cada-archivo">
+
+
+On opening, the kernel creates a record of the open file (`struct file`). Inside it has a pointer to the [[tabla-de-operaciones|operations table]] it needs: ext4's if it is a song, the sound one if it is `/dev/snd/…`, the one for pipes if it is a pipe.
+
+```c
+ssize_t lee(struct file *f, char *donde, size_t n)
+{
+    if (!(f->f_mode & FMODE_READ))
+        return -EBADF;                           // not opened for reading
+    if (!f->f_op->read)
+        return -EINVAL;                          // this cannot be read
+    return f->f_op->read(f, donde, n, &f->f_pos);
+}
+```
+
+That is why `read` works for everything. For what does not fit into reading and writing, such as changing the volume, there is `ioctl`: a command number and an argument, which each driver understands in its own way.
+
+
+</Explica>
+
+## A driver for each device
+
+<Explica concepto="descubrir-dispositivos">
+
+
+Before using a device you have to know it is there:
+
+- **PCI and USB** can be asked. Each device answers with two numbers: that of the **vendor** and that of the **model**.
+- Many parts inside a phone or a small board do not answer anything. They are described in a file passed to the kernel at boot: the **device tree**.
+
+
+</Explica>
+
+<Explica concepto="bus-dispositivo-y-controlador">
+
+
+Linux has, for each bus, two lists: that of the **devices** present and that of the **drivers** it knows.
+
+- A device arrives: the list of drivers is gone through.
+- A driver is loaded: the list of devices is gone through.
+
+Each driver brings a table with the numbers it can handle. If they match, the kernel calls its `probe` function, which checks the device and sets it up. If it returns 0, they are bound.
+
+It does not matter who comes first. That is what allows plugging something in with the computer running.
+
+
+</Explica>
+
+<Explica concepto="cargar-el-modulo-que-toca">
+
+
+What if the driver is a module not loaded yet? The device has a text describing it, the **modalias**:
+
+```text
+virtio:d00000001v00001AF4
+```
+
+Here, in a virtual machine, it is device 1 (a network card) from vendor 1AF4. When it appears, the kernel tells an ordinary program, `udev`, which looks in the list of modules for the one declaring that text and loads it.
+
+`udev` also sets the owner, the permissions and the names that do not change. `/dev/sda` may be another disk on the next boot; `/dev/disk/by-uuid/…` will not.
+
+
+</Explica>
+
+<Explica concepto="arbol-de-sys">
+
+
+All this can be seen in `/sys`, which is not on any disk: the kernel makes it up when it is read.
+
+| Folder | What is there |
+|---|---|
+| `/sys/bus` | Each bus, with its devices and drivers |
+| `/sys/block` | The disks and the settings of their queues |
+| `/sys/class` | The same, by what they do: `net`, `sound`, `input`… |
+
+Each file usually has **a single piece of data**. So reading `/sys/block/vda/queue/rotational` gives 1 if the disk says it spins.
+
+
+</Explica>
+
+## The block layer
+
+<Explica concepto="peticion-de-bloques">
+
+
+The file system asks with a record (`struct bio`) that says: which disk, read or write, from which **sector**, which pieces of memory and whom to tell on finishing. Sectors are always counted as **512 bytes**, even if the disk uses others inside.
+
+**Example.** Block 300 of a file system with 4 KiB blocks starts at sector 300 · 8 = 2400.
+
+Whoever asks does not wait inside the request: they hand it over and go on. When the disk finishes, the notification function is called.
+
+
+</Explica>
+
+<Explica concepto="juntar-peticiones">
+
+
+A large request costs almost the same as a small one. That is why the block layer **merges** those that go in a row: if one ends at sector 2407 and another starts at 2408, and both read, they go out as one.
+
+**Example.** Reads of 8 sectors arrive at 100, 116, 108 and 300. The first three are merged into one of 24. 2 requests go to the disk.
+
+To give merging a chance, the kernel holds back a task's requests for a moment and lets them go all at once. There is a maximum size per request, seen in `max_sectors_kb`.
+
+
+</Explica>
+
+<Explica concepto="leer-las-cuentas-del-disco">
+
+
+`/sys/block/vda/stat` counts what has happened since boot. The first four numbers are about reads:
+
+```text
+    2434     1715   132762      206
+```
+
+Requests served, requests **merged** with another, sectors read and milliseconds.
+
+**Example.** That is 132,762 · 512 bytes, about 65 MiB. The average request was 54.5 sectors, about 27 KiB. 2434 + 1715 = 4149 arrived and 41% were saved.
+
+
+</Explica>
+
+<Explica concepto="planificador-de-peticiones">
+
+
+Between the queue and the driver there may be a scheduler. It is chosen per disk, in `/sys/block/vda/queue/scheduler`:
+
+| Name | What it does | For |
+|---|---|---|
+| `none` | Nothing: as they arrive | Fast SSDs |
+| `mq-deadline` | Sorts by sector, with a deadline for each request | Spinning disks and simple SSDs |
+| `bfq` | Shares the disk among programs | Desktop computers |
+| `kyber` | Limits how many there are at once so that each takes little time | Fast SSDs |
+
+`mq-deadline` gives reads a deadline of half a second, and writes, 5. Whoever reads is usually waiting; whoever writes is not. They are deadlines it tries to meet, with no promise.
+
+Sorting takes processor time. With a disk that serves a request in 10 µs, it is not worth it.
+
+
+</Explica>
+
+<Explica concepto="una-cola-por-procesador">
+
+
+An old disk served requests one at a time and one queue was enough. Today's SSD serves thousands at once, and a single queue with its lock would be the bottleneck.
+
+Linux has **one input queue per processor**, and below it as many queues as the device has. An NVMe SSD usually has one for each processor: nobody waits for anybody.
+
+Each request handed over carries a **tag**, a number. The device finishes them in whatever order it likes and gives the tag of the one it has finished.
+
+
+</Explica>
+
+<Explica concepto="cuantas-a-la-vez">
+
+
+[[ley-de-little|Little's law]] holds here too. With $n$ requests always in progress and a time $T$ for each:
+
+$$\text{requests per second} = \frac{n}{T}$$
+
+**Example.** An SSD takes 100 µs for each 4 KiB read. One at a time, 10,000 per second come out, 41 MB/s. With 32 at once, if the disk can manage, 320,000: 1.3 GB/s.
+
+The same disk is 32 times faster if it is asked properly. There comes a point where it can do no more: from there on, asking for more at once only makes each one wait longer.
+
+
+</Explica>
+
+## Close to the device
+
+<Explica concepto="anillo-de-descriptores">
+
+
+How are many commands handed over without writing to the registers for each one? With a **circular table in memory**, seen by both. The kernel fills rows on one side; the device empties them on the other, with DMA.
+
+Each row (**descriptor**) says where the data is and how much it takes up. With $N$ rows, the next one the kernel fills at $c$ and the next one the device serves at $d$:
+
+$$\text{pending} = (c - d) \bmod N$$
+
+As $c = d$ means it is empty, one row is always left unused: $N - 1$ fit.
+
+**Example.** With 8 rows, $c = 2$ and $d = 6$: there are 4 pending and 3 more fit.
+
+Network cards and NVMe SSDs work this way.
+
+
+</Explica>
+
+<Explica concepto="interrumpir-o-mirar">
+
+
+One interrupt per request is the natural thing. With hundreds of thousands per second, the processor would do nothing else. There are three ways out:
+
+- **Grouping.** The device gives notice every so many requests, or after a short time.
+- **Switching to polling.** Linux's network, after the first interrupt, turns them off and collects packets 64 at a time. When there are none left, it turns them on again.
+- **Always polling.** Only with devices so fast that sleeping costs more than waiting.
+
+**Example.** 200,000 packets per second and 2 µs per interrupt: 40% of a processor. Grouping them by 64 there are 3125 interrupts: 0.6%.
+
+Grouping has a price: the first packet in the group waits.
+
+
+</Explica>
+
+<Explica concepto="coste-por-capas">
+
+
+Each layer adds processor time. With a slow disk it is not noticed; with a fast one, it is.
+
+**Example.** The kernel's layers cost 4 µs per read.
+
+| Device | Takes | The kernel is |
+|---|---|---|
+| Spinning disk | 8 ms | 0.05% |
+| Ordinary SSD | 100 µs | 4% |
+| Very fast SSD | 10 µs | 29% |
+
+That is why this part of the kernel has been redone: what used to be negligible is now almost a third.
+
+
+</Explica>
+
+<Explica concepto="dispositivos-apilados">
+
+
+As all disks are used in the same way, one can be put **on top of another**. A block device that is not a piece of hardware receives requests, changes them and passes them down:
+
+- **Encryption**: changes the data.
+- **Volumes**: changes the sector number. That way a large disk can be made of several pieces.
+- **RAID**: turns one request into several.
+- **`loop`**: turns a file into a disk.
+
+ext4 does not notice the difference. In Linux they are made with the *device mapper* and `md`.
+
+**Example.** A volume has 1000 sectors of disk A, from 5000 on, followed by 2000 of disk B, from 0 on. Sector 1200 of the volume is 200 of disk B.
+
+
+</Explica>
+
+<Explica concepto="errores-por-capas">
+
+
+Errors go up through the same layers, and each one tries to fix them with what it knows:
+
+1. The **device** reads again on its own.
+2. The **driver**: if there is no answer in 30 seconds, it resets the device and repeats.
+3. A **RAID** reads the copy on the other disk.
+4. The **file system**, if it cannot write its tables, goes read-only so as not to damage more.
+5. The program gets `EIO`.
+
+Repeating is not always good. The sound card does not want an old sample: a gap is better than running late.
+
+
+</Explica>
+
+<Explica concepto="la-red-va-aparte">
+
+
+A network card has no file in `/dev`. It is neither a block nor a character device: packets arrive **without anyone asking for them**, and belong to no program until it is seen which port they are for.
+
+It has its own layers: the driver hands over packets, above it is IP, then TCP or UDP, and at the top the *sockets*, which do have a descriptor and are used with `read` and `write`.
+
+Each packet goes in a record (`struct sk_buff`) that passes from layer to layer. On the way down, each one puts its header in front, in a gap left at the start. **That way the data is not copied.**
+
+
+</Explica>
+
+## To practise
+
+There are exercises on merging requests, rings and time calculations. In the merging ones, all requests are assumed to be in the queue before any goes out and there is no maximum size, unless stated.

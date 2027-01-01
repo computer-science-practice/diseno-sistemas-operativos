@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- lo-comun-y-lo-propio
+- dispositivos-apilados
+enunciado:
+  es: Se quiere que los discos se puedan cifrar. ¿Dónde va ese código?
+  en: Disks should be able to be encrypted. Where does that code go?
+opciones:
+- texto:
+    es: En la tabla de números del bus
+    en: In the bus's table of numbers
+  porque:
+    es: Son datos, no código.
+    en: That is data, not code.
+- texto:
+    es: En una capa encima de los controladores
+    en: In a layer above the drivers
+  correcta: true
+  porque:
+    es: Vale para cualquier disco.
+    en: It works for any disk.
+- texto:
+    es: En el controlador de cada disco
+    en: In each disk's driver
+  porque:
+    es: Habría que escribirlo muchas veces.
+    en: It would have to be written many times.
+- texto:
+    es: En la función `probe` de cada uno
+    en: In each one's `probe` function
+  porque:
+    es: Solo se usa al prepararlo.
+    en: It is only used when setting it up.
+pistas:
+- es: ¿Depende del aparato?
+  en: Does it depend on the device?
+explicacion:
+  es: Ver [[lo-comun-y-lo-propio]].
+  en: See [[lo-comun-y-lo-propio]].

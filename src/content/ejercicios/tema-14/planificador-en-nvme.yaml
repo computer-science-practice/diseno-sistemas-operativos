@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- planificador-de-peticiones
+enunciado:
+  es: Con un SSD de 10 µs por lectura, se cambia `none` por `mq-deadline` y salen menos lecturas por segundo.
+    ¿Por qué?
+  en: With an SSD of 10 µs per read, `none` is changed to `mq-deadline` and fewer reads per second come
+    out. Why?
+opciones:
+- texto:
+    es: Ordenar cuesta tiempo y a este disco no le ayuda
+    en: Sorting takes time and does not help this disk
+  correcta: true
+  porque:
+    es: No hay brazo que mover.
+    en: There is no arm to move.
+- texto:
+    es: El plazo de medio segundo retrasa cada lectura
+    en: The half-second deadline delays each read
+  porque:
+    es: Es un tope, no una espera.
+    en: It is a limit, not a wait.
+- texto:
+    es: '`none` no comprueba los errores'
+    en: '`none` does not check for errors'
+  porque:
+    es: Los errores no son cosa suya.
+    en: Errors are not its business.
+- texto:
+    es: '`mq-deadline` no deja que las peticiones se junten'
+    en: '`mq-deadline` does not let requests be merged'
+  porque:
+    es: Sí deja.
+    en: It does.
+pistas:
+- es: ¿Para qué se ordenaba por sector?
+  en: What was sorting by sector for?
+explicacion:
+  es: Ver [[planificador-de-peticiones]].
+  en: See [[planificador-de-peticiones]].

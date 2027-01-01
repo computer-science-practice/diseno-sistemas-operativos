@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- cuantas-a-la-vez
+enunciado:
+  es: Un SSD tarda 125 µs en cada lectura, y el programa tiene siempre 64 en marcha. El disco puede con
+    ellas. ¿Cuántas lecturas por segundo salen?
+  en: An SSD takes 125 µs for each read, and the program always has 64 in progress. The disk can manage
+    them. How many reads per second come out?
+casillas:
+- respuesta: 512000
+pistas:
+- es: Un segundo son 1 000 000 µs.
+  en: One second is 1,000,000 µs.
+explicacion:
+  es: 64 / 125 µs. Ver [[cuantas-a-la-vez]].
+  en: 64 / 125 µs. See [[cuantas-a-la-vez]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- la-red-va-aparte
+enunciado:
+  es: ¿En qué archivo de `/dev` está la tarjeta de red?
+  en: In which `/dev` file is the network card?
+opciones:
+- texto:
+    es: En `/dev/net0`
+    en: In `/dev/net0`
+  porque:
+    es: No existe.
+    en: It does not exist.
+- texto:
+    es: En `/dev/null`
+    en: In `/dev/null`
+  porque:
+    es: Ahí se tira lo que sobra.
+    en: That is where leftovers are thrown.
+- texto:
+    es: En ninguno
+    en: In none
+  correcta: true
+  porque:
+    es: Se usa con *sockets*.
+    en: It is used with *sockets*.
+- texto:
+    es: En `/dev/sda`
+    en: In `/dev/sda`
+  porque:
+    es: Eso es un disco.
+    en: That is a disk.
+pistas:
+- es: Los paquetes llegan sin pedirlos.
+  en: Packets arrive unasked.
+explicacion:
+  es: Ver [[la-red-va-aparte]].
+  en: See [[la-red-va-aparte]].

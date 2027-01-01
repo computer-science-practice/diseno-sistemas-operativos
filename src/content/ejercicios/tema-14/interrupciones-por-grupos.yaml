@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- interrumpir-o-mirar
+enunciado:
+  es: Llegan 120 000 paquetes por segundo y la tarjeta avisa cada 24. ¿Cuántas interrupciones hay por
+    segundo?
+  en: 120,000 packets arrive per second and the card gives notice every 24. How many interrupts are there
+    per second?
+casillas:
+- respuesta: 5000
+pistas:
+- es: Una por grupo.
+  en: One per group.
+explicacion:
+  es: 120 000 / 24 = 5000. Ver [[interrumpir-o-mirar]].
+  en: 120,000 / 24 = 5000. See [[interrumpir-o-mirar]].

@@ -1,0 +1,25 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- juntar-peticiones
+enunciado:
+  es: 'Estas peticiones de sectores esperan en la cola de un disco: leer 8 desde el 40; leer 8 desde el
+    48; leer 8 desde el 80. Tras juntar las que se pueda, ¿cuántas van al disco y cuántos sectores tiene
+    la mayor?'
+  en: 'These sector requests are waiting in a disk''s queue: read 8 from 40; read 8 from 48; read 8 from
+    80. After merging all that can be, how many go to the disk and how many sectors does the largest have?'
+casillas:
+- nombre:
+    es: Peticiones
+    en: Requests
+  respuesta: 2
+- nombre:
+    es: Sectores de la mayor
+    en: Sectors in the largest
+  respuesta: 16
+pistas:
+- es: Ordénalas por sector. Solo se juntan dos lecturas o dos escrituras.
+  en: Sort them by sector. Only two reads or two writes are merged.
+explicacion:
+  es: 'Quedan: leer de 40 a 55; leer de 80 a 87. Ver [[juntar-peticiones]].'
+  en: 'Left: read 40 to 55; read 80 to 87. See [[juntar-peticiones]].'

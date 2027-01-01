@@ -32,7 +32,7 @@ Versión condensada de cada tema, pensada para repasar.
 
 ## Entrada y salida
 
-14. Las capas de la entrada y salida
+14. [Las capas de la entrada y salida](tema-14/)
 15. Memorias intermedias, y operaciones síncronas y asíncronas
 16. Escribir un controlador para Linux
 

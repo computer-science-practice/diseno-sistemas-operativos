@@ -1,0 +1,6 @@
+nombre: { es: "Las cuentas de un disco", en: "A disk's counters" }
+tipo: regla
+definicion:
+  es: "En `/sys/block/*/stat`: peticiones servidas, juntadas, sectores y milisegundos, primero de lectura y luego de escritura."
+  en: "In `/sys/block/*/stat`: requests served, merged, sectors and milliseconds, first for reads and then for writes."
+relacionados: [juntar-peticiones]

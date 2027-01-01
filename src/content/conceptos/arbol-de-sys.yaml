@@ -1,0 +1,6 @@
+nombre: { es: "La carpeta /sys", en: "The /sys folder" }
+tipo: regla
+definicion:
+  es: "Buses, dispositivos, controladores y ajustes, con un dato por archivo. No está en ningún disco."
+  en: "Buses, devices, drivers and settings, with one piece of data per file. It is not on any disk."
+relacionados: [bus-dispositivo-y-controlador]

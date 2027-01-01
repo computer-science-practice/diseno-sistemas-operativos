@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- juntar-peticiones
+enunciado:
+  es: El núcleo retiene un instante las peticiones de una tarea antes de entregarlas. ¿Cuándo sale ganando?
+  en: The kernel holds back a task's requests for an instant before handing them over. When does it gain?
+opciones:
+- texto:
+    es: Cuando pide un solo bloque y espera a tenerlo
+    en: When it asks for a single block and waits for it
+  porque:
+    es: No hay con qué juntarlo.
+    en: There is nothing to merge it with.
+- texto:
+    es: Cuando mezcla lecturas y escrituras seguidas
+    en: When it mixes adjacent reads and writes
+  porque:
+    es: No se juntan entre sí.
+    en: They are not merged with each other.
+- texto:
+    es: Cuando pide trozos seguidos uno tras otro
+    en: When it asks for adjacent pieces one after another
+  correcta: true
+  porque:
+    es: Salen juntos en una sola.
+    en: They go out together as one.
+- texto:
+    es: Cuando pide bloques sueltos por todo el disco
+    en: When it asks for scattered blocks all over the disk
+  porque:
+    es: No van seguidos.
+    en: They are not adjacent.
+pistas:
+- es: ¿Qué se necesita para juntar dos?
+  en: What is needed to merge two?
+explicacion:
+  es: Ver [[juntar-peticiones]].
+  en: See [[juntar-peticiones]].

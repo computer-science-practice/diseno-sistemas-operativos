@@ -1,0 +1,6 @@
+nombre: { es: "Los errores suben por capas", en: "Errors go up through the layers" }
+tipo: regla
+definicion:
+  es: "Dispositivo, controlador, RAID y sistema de archivos intentan arreglarlo; si nadie puede, el programa recibe `EIO`."
+  en: "Device, driver, RAID and file system try to fix it; if no one can, the program gets `EIO`."
+relacionados: [dispositivos-apilados]
