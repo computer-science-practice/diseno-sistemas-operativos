@@ -1,0 +1,6 @@
+nombre: { es: "Tamaño del búfer", en: "Buffer size" }
+tipo: metodo
+definicion:
+  es: "Velocidad por el retraso que hay que aguantar. Lo mismo que aguanta, lo añade de retraso."
+  en: "Speed times the delay to hold out. What it can hold out, it also adds as delay."
+relacionados: [tiempo-con-buferes]

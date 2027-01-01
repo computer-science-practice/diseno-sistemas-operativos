@@ -1,0 +1,19 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- solapar-el-trabajo
+enunciado:
+  es: Hay que leer 12 trozos de 6 ms, y el disco solo puede con 4 a la vez. Mientras, el programa tiene
+    10 ms de cuentas que no dependen de ellos, y al final 5 ms que sí. ¿Cuántos ms tarda todo si se solapa
+    lo que se puede?
+  en: 12 pieces of 6 ms must be read, and the disk can only manage 4 at once. Meanwhile, the program has
+    10 ms of calculations that do not depend on them, and at the end 5 ms that do. How many ms does everything
+    take if all that can be is overlapped?
+casillas:
+- respuesta: 23
+pistas:
+- es: Son 3 tandas de lecturas.
+  en: There are 3 rounds of reads.
+explicacion:
+  es: máx(18, 10) + 5 = 23. Ver [[solapar-el-trabajo]].
+  en: max(18, 10) + 5 = 23. See [[solapar-el-trabajo]].

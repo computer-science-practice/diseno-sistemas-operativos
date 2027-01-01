@@ -1,0 +1,9 @@
+nombre: { es: "Síncrono y bloqueante", en: "Synchronous and blocking" }
+tipo: definicion
+definicion:
+  es: "Bloqueante: la llamada duerme si no hay datos. Síncrona: al volver, el trabajo está hecho."
+  en: "Blocking: the call sleeps if there is no data. Synchronous: on return, the work is done."
+relacionados: [listo-no-es-acabado]
+errores:
+  - es: "Usar \"no bloqueante\" y \"asíncrono\" como si fueran lo mismo."
+    en: "Using \"non-blocking\" and \"asynchronous\" as if they were the same."

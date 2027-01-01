@@ -1,0 +1,6 @@
+nombre: { es: "O_DIRECT", en: "O_DIRECT" }
+tipo: regla
+definicion:
+  es: "Del disco al programa sin pasar por la caché. Tamaños y posiciones, múltiplos del bloque."
+  en: "From the disk to the program without going through the cache. Sizes and positions, multiples of the block."
+relacionados: [copias-de-mas]

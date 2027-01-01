@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- por-que-epoll
+enunciado:
+  es: Hay 8000 conexiones y en cada vuelta 3 tienen datos. ¿Cuántos descriptores mira `poll` en 10 vueltas,
+    y cuántos devuelve `epoll`?
+  en: There are 8000 connections and on each round 3 have data. How many descriptors does `poll` check
+    in 10 rounds, and how many does `epoll` return?
+casillas:
+- nombre:
+    es: poll
+    en: poll
+  respuesta: 80000
+- nombre:
+    es: epoll
+    en: epoll
+  respuesta: 30
+pistas:
+- es: '`poll` recorre la lista entera.'
+  en: '`poll` goes through the whole list.'
+explicacion:
+  es: Ver [[por-que-epoll]].
+  en: See [[por-que-epoll]].

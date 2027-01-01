@@ -1,0 +1,7 @@
+nombre: { es: "Copias de más", en: "Unnecessary copies" }
+tipo: regla
+definicion:
+  es: "`read` y `write` hacen dos copias con el procesador; `sendfile`, ninguna."
+  en: "`read` and `write` make two copies with the processor; `sendfile`, none."
+alias: { es: ["sendfile"], en: ["sendfile"] }
+relacionados: [saltarse-la-cache]

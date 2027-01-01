@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- sincrono-y-bloqueante
+enunciado:
+  es: Una llamada es asíncrona. ¿Qué significa?
+  en: A call is asynchronous. What does that mean?
+opciones:
+- texto:
+    es: Duerme hasta tener los datos
+    en: It sleeps until it has the data
+  porque:
+    es: Eso es bloqueante.
+    en: That is blocking.
+- texto:
+    es: Solo se usa con archivos
+    en: It is only used with files
+  porque:
+    es: También con la red.
+    en: With the network too.
+- texto:
+    es: Vuelve siempre con los datos
+    en: It always returns with the data
+  porque:
+    es: Eso es síncrona.
+    en: That is synchronous.
+- texto:
+    es: Vuelve con el trabajo solo encargado
+    en: It returns with the work only ordered
+  correcta: true
+  porque:
+    es: Avisan al acabar.
+    en: Notice comes on finishing.
+pistas:
+- es: ¿Está hecho al volver?
+  en: Is it done on return?
+explicacion:
+  es: Ver [[sincrono-y-bloqueante]].
+  en: See [[sincrono-y-bloqueante]].

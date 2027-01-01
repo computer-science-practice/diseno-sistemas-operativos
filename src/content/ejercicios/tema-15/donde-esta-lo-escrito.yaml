@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- escribir-mas-tarde
+enunciado:
+  es: '`write` acaba de volver sin error. ¿Dónde están los datos?'
+  en: '`write` has just returned with no error. Where is the data?'
+opciones:
+- texto:
+    es: En la caché, sin guardar aún
+    en: In the cache, not yet saved
+  correcta: true
+  porque:
+    es: Van al disco más tarde.
+    en: It goes to disk later.
+- texto:
+    es: En el búfer del programa nada más
+    en: Only in the program's buffer
+  porque:
+    es: Ya se han copiado.
+    en: It has already been copied.
+- texto:
+    es: En el disco, seguro
+    en: On the disk, for sure
+  porque:
+    es: Para eso está `fsync`.
+    en: That is what `fsync` is for.
+- texto:
+    es: En el área de intercambio
+    en: In the swap area
+  porque:
+    es: No tiene que ver.
+    en: It is unrelated.
+pistas:
+- es: El núcleo marca la página como modificada.
+  en: The kernel marks the page as dirty.
+explicacion:
+  es: Ver [[escribir-mas-tarde]].
+  en: See [[escribir-mas-tarde]].

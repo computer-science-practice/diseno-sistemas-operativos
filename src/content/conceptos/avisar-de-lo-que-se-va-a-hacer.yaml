@@ -1,0 +1,6 @@
+nombre: { es: "posix_fadvise", en: "posix_fadvise" }
+tipo: regla
+definicion:
+  es: "Consejos al núcleo sobre un archivo: se leerá seguido, a saltos, pronto o ya no."
+  en: "Advice to the kernel about a file: it will be read in a row, in jumps, soon or no longer."
+relacionados: [leer-por-adelantado]

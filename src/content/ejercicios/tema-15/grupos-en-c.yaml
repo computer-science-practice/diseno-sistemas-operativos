@@ -1,0 +1,22 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- leer-por-adelantado
+enunciado:
+  es: Las cuentas de la lectura adelantada para un archivo de 50 páginas. ¿Qué escribe?
+  en: The readahead calculations for a file of 50 pages. What does it write?
+salida: '4 8 16 22 '
+figura:
+  codigo:
+    es: "int main(void) {\n    int quedan = 50, grupo = 4;\n    while (quedan > 0) {\n        int n =\
+      \ quedan < grupo ? quedan : grupo;\n        printf(\"%d \", n);\n        quedan -= n;\n        if\
+      \ (grupo < 32)\n            grupo *= 2;\n    }\n    printf(\"\\n\");\n    return 0;\n}"
+    en: "int main(void) {\n    int quedan = 50, grupo = 4;\n    while (quedan > 0) {\n        int n =\
+      \ quedan < grupo ? quedan : grupo;\n        printf(\"%d \", n);\n        quedan -= n;\n        if\
+      \ (grupo < 32)\n            grupo *= 2;\n    }\n    printf(\"\\n\");\n    return 0;\n}"
+pistas:
+- es: El último grupo no pasa del final del archivo.
+  en: The last group does not go past the end of the file.
+explicacion:
+  es: 4 + 8 + 16 + 22 = 50. Ver [[leer-por-adelantado]].
+  en: 4 + 8 + 16 + 22 = 50. See [[leer-por-adelantado]].

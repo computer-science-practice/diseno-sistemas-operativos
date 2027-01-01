@@ -1,0 +1,6 @@
+nombre: { es: "Leer para escribir", en: "Reading in order to write" }
+tipo: regla
+definicion:
+  es: "El disco escribe bloques enteros: para cambiar una parte hay que leer el bloque, cambiarlo y escribirlo."
+  en: "The disk writes whole blocks: to change part of one you must read the block, change it and write it."
+relacionados: [escribir-mas-tarde]

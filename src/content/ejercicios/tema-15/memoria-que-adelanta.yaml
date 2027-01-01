@@ -1,0 +1,41 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- leer-por-adelantado
+- bufer-para-los-retrasos
+enunciado:
+  es: Un programa usa una página de 4 KiB cada 2 ms. El disco tarda 20 ms en dar cualquier grupo, y se
+    pide el siguiente al empezar a usar el anterior. ¿Espera el programa con cada tamaño de grupo?
+  en: A program uses a 4 KiB page every 2 ms. The disk takes 20 ms to give any group, and the next is
+    asked for on starting to use the previous one. Does the program wait with each group size?
+columnas:
+- es: Páginas por grupo
+  en: Pages per group
+- es: ms que duran
+  en: ms they last
+- es: ms de espera
+  en: ms of waiting
+filas:
+- - '4'
+  - ?8
+  - ?12
+- - '8'
+  - ?16
+  - ?4
+- - '16'
+  - ?32
+  - ?0
+- - '32'
+  - ?64
+  - ?0
+casillas:
+- texto
+- valor
+- valor
+titulos: true
+pistas:
+- es: Mientras se usa un grupo, llega el siguiente.
+  en: While one group is used, the next arrives.
+explicacion:
+  es: 'Por eso crecen: con 16 ya no se espera. Ver [[leer-por-adelantado]].'
+  en: 'That is why they grow: with 16 there is no more waiting. See [[leer-por-adelantado]].'

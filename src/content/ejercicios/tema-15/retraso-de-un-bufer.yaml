@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- bufer-para-los-retrasos
+enunciado:
+  es: Una llamada usa 64 000 bytes por segundo y un búfer de 16 000 bytes siempre lleno. ¿Cuántos ms de
+    retraso añade? ¿De cuántos bytes tendría que ser para añadir solo 40 ms?
+  en: A call uses 64,000 bytes per second and a buffer of 16,000 bytes that is always full. How many ms
+    of delay does it add? How many bytes should it be to add only 40 ms?
+casillas:
+- nombre:
+    es: Retraso (ms)
+    en: Delay (ms)
+  respuesta: 250
+- nombre:
+    es: Bytes
+    en: Bytes
+  respuesta: 2560
+pistas:
+- es: Lo que entra espera a que salga todo lo de delante.
+  en: What goes in waits for everything in front to come out.
+explicacion:
+  es: 16 000 / 64 000 s. Ver [[bufer-para-los-retrasos]].
+  en: 16,000 / 64,000 s. See [[bufer-para-los-retrasos]].

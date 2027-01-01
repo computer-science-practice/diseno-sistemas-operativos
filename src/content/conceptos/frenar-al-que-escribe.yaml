@@ -1,0 +1,6 @@
+nombre: { es: "Frenar a quien escribe", en: "Slowing down the writer" }
+tipo: regla
+definicion:
+  es: "Al llegar al 20 % modificado, el programa va a la velocidad del disco."
+  en: "On reaching 20% dirty, the program goes at the disk's speed."
+relacionados: [escribir-mas-tarde]

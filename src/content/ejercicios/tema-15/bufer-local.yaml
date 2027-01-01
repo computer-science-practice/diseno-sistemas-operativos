@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- de-quien-es-el-bufer
+enunciado:
+  es: Una función declara `char b[512]`, encarga una lectura asíncrona en `b` y vuelve. ¿Qué puede pasar?
+  en: A function declares `char b[512]`, orders an asynchronous read into `b` and returns. What can happen?
+opciones:
+- texto:
+    es: El núcleo pisa las variables de otra función
+    en: The kernel overwrites another function's variables
+  correcta: true
+  porque:
+    es: Ese trozo de pila ya es de otra.
+    en: That piece of stack now belongs to another.
+- texto:
+    es: 'Nada: `b` se guarda hasta que acabe la lectura'
+    en: 'Nothing: `b` is kept until the read finishes'
+  porque:
+    es: La pila se reutiliza enseguida.
+    en: The stack is reused at once.
+- texto:
+    es: El compilador no lo deja
+    en: The compiler does not allow it
+  porque:
+    es: No lo ve.
+    en: It does not see it.
+- texto:
+    es: La lectura se cancela al volver
+    en: The read is cancelled on return
+  porque:
+    es: El núcleo no se entera.
+    en: The kernel does not notice.
+pistas:
+- es: ¿Cuánto vive una variable local?
+  en: How long does a local variable live?
+explicacion:
+  es: Ver [[de-quien-es-el-bufer]].
+  en: See [[de-quien-es-el-bufer]].

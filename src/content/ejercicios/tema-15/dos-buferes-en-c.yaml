@@ -1,0 +1,24 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- tiempo-con-buferes
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: omar radi
+figura:
+  codigo:
+    es: "char bufer[2][4];\n\nint main(void) {\n    char *cinta = \"radiomar\";\n    int lleno = 0;\n\
+      \    for (int k = 0; k < 2; k++) {\n        for (int i = 0; i < 4; i++)\n            bufer[lleno][i]\
+      \ = *cinta++;\n        lleno = !lleno;\n    }\n    printf(\"%.4s %.4s\\n\", bufer[1], bufer[0]);\n\
+      \    return 0;\n}"
+    en: "char bufer[2][4];\n\nint main(void) {\n    char *cinta = \"radiomar\";\n    int lleno = 0;\n\
+      \    for (int k = 0; k < 2; k++) {\n        for (int i = 0; i < 4; i++)\n            bufer[lleno][i]\
+      \ = *cinta++;\n        lleno = !lleno;\n    }\n    printf(\"%.4s %.4s\\n\", bufer[1], bufer[0]);\n\
+      \    return 0;\n}"
+pistas:
+- es: Primero se llena el búfer 0.
+  en: Buffer 0 is filled first.
+explicacion:
+  es: Ver [[tiempo-con-buferes]].
+  en: See [[tiempo-con-buferes]].

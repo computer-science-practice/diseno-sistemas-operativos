@@ -1,0 +1,26 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- copias-de-mas
+enunciado:
+  es: La emisora manda 200 MB cada segundo a sus oyentes. El procesador copia a 5000 MB/s. ¿Qué tanto
+    por ciento de un procesador se va en copias con `read` y `write`? ¿Y si antes de mandar los datos
+    hay que cifrarlos, leyéndolos con `mmap`?
+  en: The station sends 200 MB every second to its listeners. The processor copies at 5000 MB/s. What
+    percentage of a processor goes on copies with `read` and `write`? And if the data must be encrypted
+    before sending, reading it with `mmap`?
+casillas:
+- nombre:
+    es: read y write
+    en: read and write
+  respuesta: 8
+- nombre:
+    es: mmap y write
+    en: mmap and write
+  respuesta: 4
+pistas:
+- es: Cuenta solo las copias, no el cifrado.
+  en: Count only the copies, not the encryption.
+explicacion:
+  es: 200 / 5000 = 4 % por copia. Ver [[copias-de-mas]].
+  en: 200 / 5000 = 4% per copy. See [[copias-de-mas]].

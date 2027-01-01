@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- bufer-para-los-retrasos
+enunciado:
+  es: La emisión gasta 192000 bytes por segundo y el disco puede tardar 125 ms. ¿Cuántos bytes tiene que
+    haber guardados para que no se corte?
+  en: The broadcast uses 192000 bytes per second and the disk may take 125 ms. How many bytes must be
+    stored so that it does not cut out?
+casillas:
+- respuesta: 24000
+pistas:
+- es: Velocidad por retraso.
+  en: Speed times delay.
+explicacion:
+  es: 192000 · 125 / 1000 = 24000. Ver [[bufer-para-los-retrasos]].
+  en: 192000 · 125 / 1000 = 24000. See [[bufer-para-los-retrasos]].

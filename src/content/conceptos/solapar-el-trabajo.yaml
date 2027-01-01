@@ -1,0 +1,6 @@
+nombre: { es: "Solapar el trabajo", en: "Overlapping the work" }
+tipo: metodo
+definicion:
+  es: "Uno tras otro, se suman los tiempos; a la vez, cuenta el mayor."
+  en: "One after another, times add up; at once, the largest counts."
+relacionados: [tiempo-con-buferes]

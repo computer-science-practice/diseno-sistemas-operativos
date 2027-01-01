@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- cuanto-se-puede-perder
+enunciado:
+  es: Hay que guardar 600 mensajes y cada `fsync` tarda 4 ms. ¿Cuántos ms se van en `fsync` con uno por
+    mensaje, y con uno cada 60?
+  en: 600 messages must be saved and each `fsync` takes 4 ms. How many ms go on `fsync` with one per message,
+    and with one every 60?
+casillas:
+- nombre:
+    es: Uno por mensaje
+    en: One per message
+  respuesta: 2400
+- nombre:
+    es: Uno cada 60
+    en: One every 60
+  respuesta: 40
+pistas:
+- es: Cuenta cuántas veces se llama.
+  en: Count how many times it is called.
+explicacion:
+  es: Ver [[cuanto-se-puede-perder]].
+  en: See [[cuanto-se-puede-perder]].

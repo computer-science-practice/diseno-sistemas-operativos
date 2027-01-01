@@ -1,0 +1,6 @@
+nombre: { es: "Esperar a que acabe", en: "Waiting for completion" }
+tipo: regla
+definicion:
+  es: "El núcleo entrega la petición y duerme a la tarea; la interrupción la despierta."
+  en: "The kernel hands over the request and puts the task to sleep; the interrupt wakes it."
+relacionados: [sincrono-y-bloqueante]

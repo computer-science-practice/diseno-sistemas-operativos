@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- sincrono-y-bloqueante
+- listo-no-es-acabado
+enunciado:
+  es: Un programa pide 100 bytes de la red, que aún no han llegado. ¿En qué estado vuelve cada llamada?
+    Contesta `hecho`, `nada` o `encargado`.
+  en: A program asks for 100 bytes from the network, not yet arrived. In what state does each call return?
+    Answer `hecho` (done), `nada` (nothing) or `encargado` (ordered).
+columnas:
+- es: Llamada
+  en: Call
+- es: Al volver
+  en: On return
+filas:
+- - es: '`read` bloqueante'
+    en: Blocking `read`
+  - ?hecho
+- - es: '`read` con `O_NONBLOCK`'
+    en: '`read` with `O_NONBLOCK`'
+  - ?nada
+- - es: Encargo de `io_uring`
+    en: '`io_uring` order'
+  - ?encargado
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: ¿Cuál de ellas duerme?
+  en: Which of them sleeps?
+explicacion:
+  es: Ver [[sincrono-y-bloqueante]].
+  en: See [[sincrono-y-bloqueante]].

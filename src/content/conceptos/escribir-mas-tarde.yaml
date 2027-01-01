@@ -1,0 +1,7 @@
+nombre: { es: "Escritura retrasada", en: "Delayed writing" }
+tipo: regla
+definicion:
+  es: "`write` solo marca la página como modificada. Va al disco a los 30 s, o antes si lo modificado pasa del 10 %."
+  en: "`write` only marks the page as dirty. It goes to disk after 30 s, or earlier if dirty data goes above 10%."
+alias: { es: ["writeback"], en: ["writeback"] }
+relacionados: [frenar-al-que-escribe, cuanto-se-puede-perder]

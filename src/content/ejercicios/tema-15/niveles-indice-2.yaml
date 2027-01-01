@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- buscar-en-la-cache-de-paginas
+enunciado:
+  es: ¿Cuántas páginas de 4 KiB tiene un archivo de 3 MiB, y cuántos niveles necesita su índice, con 64
+    hijos por nodo?
+  en: How many 4 KiB pages does a file of 3 MiB have, and how many levels does its index need, with 64
+    children per node?
+casillas:
+- nombre:
+    es: Páginas
+    en: Pages
+  respuesta: 768
+- nombre:
+    es: Niveles
+    en: Levels
+  respuesta: 2
+pistas:
+- es: Con k niveles se llega a 64^k páginas.
+  en: k levels reach 64^k pages.
+explicacion:
+  es: 64^1 = 64 y 64^2 = 4096. Ver [[buscar-en-la-cache-de-paginas]].
+  en: 64^1 = 64 and 64^2 = 4096. See [[buscar-en-la-cache-de-paginas]].

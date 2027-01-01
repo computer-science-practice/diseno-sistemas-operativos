@@ -1,0 +1,28 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- solapar-el-trabajo
+enunciado:
+  es: Hay que leer 6 trozos, 10 ms cada uno, y hacer 30 ms de cuentas que no dependen de ellos. El SSD
+    puede con todos a la vez. ¿Cuántos ms se tarda de cada forma?
+  en: 6 pieces must be read, 10 ms each, and 30 ms of calculations done that do not depend on them. The
+    SSD can manage all of them at once. How many ms does each way take?
+casillas:
+- nombre:
+    es: Uno tras otro
+    en: One after another
+  respuesta: 90
+- nombre:
+    es: A la vez y esperar
+    en: At once and wait
+  respuesta: 40
+- nombre:
+    es: A la vez y cuentas
+    en: At once and calculations
+  respuesta: 30
+pistas:
+- es: Lo que va a la vez cuenta una sola vez.
+  en: What goes on at once counts only once.
+explicacion:
+  es: Ver [[solapar-el-trabajo]].
+  en: See [[solapar-el-trabajo]].

@@ -1,0 +1,25 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- tiempo-con-buferes
+enunciado:
+  es: Leer un bloque son 20 ms; usarlo, 11, y copiarlo, 1. Hay 500 bloques. Sin contar el arranque, ¿cuántos
+    segundos se ahorran con dos búferes respecto a ninguno? ¿Y si el programa tardara 30 ms en usarlo?
+  en: Reading a block takes 20 ms; using it, 11, and copying it, 1. There are 500 blocks. Ignoring the
+    start, how many seconds are saved with two buffers compared with none? And if the program took 30
+    ms to use it?
+casillas:
+- nombre:
+    es: Con 11 ms
+    en: With 11 ms
+  respuesta: 5.5
+- nombre:
+    es: Con 30 ms
+    en: With 30 ms
+  respuesta: 9.5
+pistas:
+- es: Resta los dos tiempos por bloque y multiplica.
+  en: Subtract the two times per block and multiply.
+explicacion:
+  es: 31 − 20 = 11 ms y 50 − 31 = 19 ms. Ver [[tiempo-con-buferes]].
+  en: 31 − 20 = 11 ms and 50 − 31 = 19 ms. See [[tiempo-con-buferes]].

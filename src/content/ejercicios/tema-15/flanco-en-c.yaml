@@ -1,0 +1,26 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- por-que-epoll
+enunciado:
+  es: Un modelo de los dos avisos de `epoll`, leyendo un byte en cada vuelta. ¿Qué escribe?
+  en: A model of the two `epoll` notices, reading one byte on each round. What does it write?
+salida: 4 2
+figura:
+  codigo:
+    es: "int leidos(char *llegan, int flanco) {\n    int hay = 0, total = 0;\n    for (; *llegan; llegan++)\
+      \ {\n        int nuevos = *llegan - '0';\n        hay += nuevos;\n        int avisa = flanco ? nuevos\
+      \ > 0 : hay > 0;\n        if (avisa) {\n            hay--;\n            total++;\n        }\n  \
+      \  }\n    return total;\n}\n\nint main(void) {\n    printf(\"%d %d\\n\", leidos(\"300100\", 0),\
+      \ leidos(\"300100\", 1));\n    return 0;\n}"
+    en: "int leidos(char *llegan, int flanco) {\n    int hay = 0, total = 0;\n    for (; *llegan; llegan++)\
+      \ {\n        int nuevos = *llegan - '0';\n        hay += nuevos;\n        int avisa = flanco ? nuevos\
+      \ > 0 : hay > 0;\n        if (avisa) {\n            hay--;\n            total++;\n        }\n  \
+      \  }\n    return total;\n}\n\nint main(void) {\n    printf(\"%d %d\\n\", leidos(\"300100\", 0),\
+      \ leidos(\"300100\", 1));\n    return 0;\n}"
+pistas:
+- es: Cada cifra es lo que llega en una vuelta.
+  en: Each digit is what arrives on a round.
+explicacion:
+  es: Por nivel se leen los 4; por flanco, 2, y se quedan 2 sin leer. Ver [[por-que-epoll]].
+  en: Level-triggered reads all 4; edge-triggered, 2, and 2 are left unread. See [[por-que-epoll]].

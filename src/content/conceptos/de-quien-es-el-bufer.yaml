@@ -1,0 +1,6 @@
+nombre: { es: "De quién es el búfer", en: "Whose buffer it is" }
+tipo: regla
+definicion:
+  es: "Hasta que avisen, la memoria de una operación asíncrona no se lee, no se cambia y no se suelta."
+  en: "Until notice arrives, the memory of an asynchronous operation is not read, changed or released."
+relacionados: [dos-anillos-con-el-nucleo]

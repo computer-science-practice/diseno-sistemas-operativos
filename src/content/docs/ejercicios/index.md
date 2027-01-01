@@ -34,3 +34,4 @@ número, las casillas de una tabla o lo que muestra un programa. Se corrigen al 
 ## Entrada y salida
 
 14. [Las capas de la entrada y salida](tema-14/) · [examen](tema-14/examen/)
+15. [Memorias intermedias, y operaciones síncronas y asíncronas](tema-15/) · [examen](tema-15/examen/)

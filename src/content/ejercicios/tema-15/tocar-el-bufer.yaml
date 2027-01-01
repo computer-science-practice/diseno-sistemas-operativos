@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- de-quien-es-el-bufer
+enunciado:
+  es: Hay una escritura asíncrona en marcha. ¿Cuándo se puede cambiar su búfer?
+  en: An asynchronous write is in progress. When can its buffer be changed?
+opciones:
+- texto:
+    es: Cuando avisen de que ha acabado
+    en: When notice comes that it has finished
+  correcta: true
+  porque:
+    es: Antes saldría una mezcla.
+    en: Before that a mixture would go out.
+- texto:
+    es: En cuanto vuelve la llamada
+    en: As soon as the call returns
+  porque:
+    es: Solo está encargada.
+    en: It is only ordered.
+- texto:
+    es: Nunca más
+    en: Never again
+  porque:
+    es: Tras el aviso, sí.
+    en: After the notice, yes.
+- texto:
+    es: 'Siempre: el núcleo tiene una copia'
+    en: 'Always: the kernel has a copy'
+  porque:
+    es: Usa el mismo.
+    en: It uses the same one.
+pistas:
+- es: ¿De quién es mientras tanto?
+  en: Whose is it meanwhile?
+explicacion:
+  es: Ver [[de-quien-es-el-bufer]].
+  en: See [[de-quien-es-el-bufer]].

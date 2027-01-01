@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- leer-para-escribir
+enunciado:
+  es: Un archivo grande tiene bloques de 4096 bytes y nada está en la caché. Se cambian 8192 bytes a partir
+    de la posición 8192. ¿Cuántos bloques hay que leer y cuántos escribir?
+  en: A large file has blocks of 4096 bytes and nothing is in the cache. 8192 bytes are changed from position
+    8192 on. How many blocks must be read and how many written?
+casillas:
+- nombre:
+    es: Leer
+    en: Read
+  respuesta: 0
+- nombre:
+    es: Escribir
+    en: Write
+  respuesta: 2
+pistas:
+- es: Un bloque que se cambia entero no hace falta leerlo.
+  en: A block that is changed whole need not be read.
+explicacion:
+  es: Toca del bloque 2 al 3. Ver [[leer-para-escribir]].
+  en: It touches blocks 2 to 3. See [[leer-para-escribir]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- cuanto-se-puede-perder
+enunciado:
+  es: El disco se estropea y un `write` anterior no se ha podido guardar. ¿Cómo se entera el programa?
+  en: The disk breaks and an earlier `write` could not be saved. How does the program find out?
+opciones:
+- texto:
+    es: Con el error que devuelve `fsync`
+    en: From the error `fsync` returns
+  correcta: true
+  porque:
+    es: Es quien espera al disco.
+    en: It is the one that waits for the disk.
+- texto:
+    es: Con el valor que da `exit`
+    en: From the value `exit` gives
+  porque:
+    es: No devuelve nada.
+    en: It returns nothing.
+- texto:
+    es: Con una señal `SIGSEGV`
+    en: From a `SIGSEGV` signal
+  porque:
+    es: No es un error de memoria.
+    en: It is not a memory error.
+- texto:
+    es: Con el valor que dio aquel `write`
+    en: From the value that `write` gave
+  porque:
+    es: Dijo que todo iba bien.
+    en: It said all was well.
+pistas:
+- es: El error llega mucho después.
+  en: The error arrives much later.
+explicacion:
+  es: Ver [[cuanto-se-puede-perder]].
+  en: See [[cuanto-se-puede-perder]].

@@ -1,0 +1,9 @@
+nombre: { es: "Lo que cuesta un fsync", en: "What an fsync costs" }
+tipo: regla
+definicion:
+  es: "Sin `fsync` se pueden perder unos 35 s; con él, se espera al disco. Agrupar varias escrituras por `fsync` sale mucho mejor."
+  en: "Without `fsync` about 35 s may be lost; with it, you wait for the disk. Grouping several writes per `fsync` is much better."
+relacionados: [escribir-mas-tarde]
+errores:
+  - es: "Creer que `write` avisa de los errores del disco."
+    en: "Believing that `write` reports disk errors."

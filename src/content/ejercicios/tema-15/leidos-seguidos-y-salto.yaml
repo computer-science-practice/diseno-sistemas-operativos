@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- leer-por-adelantado
+enunciado:
+  es: Un programa lee seguido un archivo y de pronto salta a otra parte. ¿Qué hace la lectura adelantada?
+  en: A program reads a file in a row and suddenly jumps elsewhere. What does readahead do?
+opciones:
+- texto:
+    es: Se apaga para siempre en ese archivo
+    en: It turns off for good on that file
+  porque:
+    es: Solo con `RANDOM`.
+    en: Only with `RANDOM`.
+- texto:
+    es: Lee todo lo que hay entre los dos sitios
+    en: It reads everything between the two places
+  porque:
+    es: Podrían ser gigas.
+    en: That could be gigabytes.
+- texto:
+    es: Sigue adelantando grupos de 32 en el sitio viejo
+    en: It keeps reading groups of 32 at the old place
+  porque:
+    es: Nadie los pide ya.
+    en: No one asks for them any more.
+- texto:
+    es: Vuelve a empezar con poco, si se sigue leyendo seguido
+    en: It starts small again, if reading goes on in a row
+  correcta: true
+  porque:
+    es: No sabe si habrá más saltos.
+    en: It does not know if there will be more jumps.
+pistas:
+- es: Solo adelanta si acierta a menudo.
+  en: It only reads ahead if it is often right.
+explicacion:
+  es: Ver [[leer-por-adelantado]].
+  en: See [[leer-por-adelantado]].

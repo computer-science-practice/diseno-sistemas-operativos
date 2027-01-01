@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- avisar-de-lo-que-se-va-a-hacer
+enunciado:
+  es: Un programa va a leer trozos sueltos de un archivo enorme. ¿Qué consejo le da al núcleo?
+  en: A program is going to read scattered pieces of a huge file. What advice does it give the kernel?
+opciones:
+- texto:
+    es: '`POSIX_FADV_SEQUENTIAL`'
+    en: '`POSIX_FADV_SEQUENTIAL`'
+  porque:
+    es: Adelantaría el doble.
+    en: It would read ahead twice as much.
+- texto:
+    es: '`POSIX_FADV_DONTNEED`'
+    en: '`POSIX_FADV_DONTNEED`'
+  porque:
+    es: Eso suelta páginas.
+    en: That releases pages.
+- texto:
+    es: '`POSIX_FADV_RANDOM`'
+    en: '`POSIX_FADV_RANDOM`'
+  correcta: true
+  porque:
+    es: Así no adelanta.
+    en: That way nothing is read ahead.
+- texto:
+    es: '`O_APPEND`'
+    en: '`O_APPEND`'
+  porque:
+    es: Es para escribir al final.
+    en: It is for writing at the end.
+pistas:
+- es: Adelantar sería leer para tirar.
+  en: Reading ahead would be reading to throw away.
+explicacion:
+  es: Ver [[avisar-de-lo-que-se-va-a-hacer]].
+  en: See [[avisar-de-lo-que-se-va-a-hacer]].

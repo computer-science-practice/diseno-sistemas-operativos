@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- dos-anillos-con-el-nucleo
+enunciado:
+  es: Un programa hace 4800 lecturas. Con `read`, una por llamada; con `io_uring`, en grupos de 48. Cada
+    entrada al núcleo cuesta 0,5 µs. ¿Cuántos µs se van en entrar, de cada forma?
+  en: A program makes 4800 reads. With `read`, one per call; with `io_uring`, in groups of 48. Each entry
+    into the kernel costs 0.5 µs. How many µs go on entering, each way?
+casillas:
+- nombre:
+    es: read
+    en: read
+  respuesta: 2400
+- nombre:
+    es: io_uring
+    en: io_uring
+  respuesta: 50
+pistas:
+- es: Una llamada por grupo.
+  en: One call per group.
+explicacion:
+  es: Ver [[dos-anillos-con-el-nucleo]].
+  en: See [[dos-anillos-con-el-nucleo]].

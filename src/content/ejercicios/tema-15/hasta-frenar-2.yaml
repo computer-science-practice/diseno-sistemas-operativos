@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- frenar-al-que-escribe
+enunciado:
+  es: Un programa escribe a 900 MB/s, el disco guarda a 150 MB/s desde el principio, y el tope de lo pendiente
+    es de 3000 MB. ¿A los cuántos segundos se frena?
+  en: A program writes at 900 MB/s, the disk saves at 150 MB/s from the start, and the limit for pending
+    data is 3000 MB. After how many seconds is it slowed down?
+casillas:
+- respuesta: 4
+pistas:
+- es: Lo pendiente crece a la diferencia de las dos velocidades.
+  en: What is pending grows at the difference between the two speeds.
+explicacion:
+  es: Ver [[frenar-al-que-escribe]].
+  en: See [[frenar-al-que-escribe]].

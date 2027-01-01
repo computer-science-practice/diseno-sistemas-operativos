@@ -1,0 +1,6 @@
+nombre: { es: "Tiempo por bloque con búferes", en: "Time per block with buffers" }
+tipo: metodo
+definicion:
+  es: "T: leer; C: usar; M: copiar. Sin búfer, $T + C$; con uno, $\\max(T, C) + M$; con dos, $\\max(T, C + M)$."
+  en: "T: read; C: use; M: copy. No buffer, $T + C$; with one, $\\max(T, C) + M$; with two, $\\max(T, C + M)$."
+relacionados: [bufer-para-los-retrasos]

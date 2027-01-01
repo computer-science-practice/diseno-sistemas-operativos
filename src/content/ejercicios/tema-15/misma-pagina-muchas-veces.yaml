@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- escribir-mas-tarde
+enunciado:
+  es: Un programa cambia la misma página de 4 KiB 20 veces por segundo durante un minuto, y el núcleo
+    la guarda cada 30 s. ¿Cuántas escrituras hace el programa y cuántas llegan al disco?
+  en: A program changes the same 4 KiB page 20 times per second for a minute, and the kernel saves it
+    every 30 s. How many writes does the program make and how many reach the disk?
+casillas:
+- nombre:
+    es: El programa
+    en: The program
+  respuesta: 1200
+- nombre:
+    es: Al disco
+    en: To the disk
+  respuesta: 2
+pistas:
+- es: Al disco va la página como esté en ese momento.
+  en: What goes to disk is the page as it is at that moment.
+explicacion:
+  es: Ver [[escribir-mas-tarde]].
+  en: See [[escribir-mas-tarde]].

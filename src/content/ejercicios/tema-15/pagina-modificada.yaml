@@ -1,0 +1,26 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- escribir-mas-tarde
+enunciado:
+  es: Un modelo de la escritura retrasada, con páginas de 4 bytes. ¿Qué escribe?
+  en: A model of delayed writing, with pages of 4 bytes. What does it write?
+salida: '3'
+figura:
+  codigo:
+    es: "int sucia[3], al_disco;\n\nvoid escribe(int pos, int n) {\n    for (int i = pos; i < pos + n;\
+      \ i++)\n        sucia[i / 4] = 1;\n}\n\nvoid guarda(void) {\n    for (int p = 0; p < 3; p++) {\n\
+      \        al_disco += sucia[p];\n        sucia[p] = 0;\n    }\n}\n\nint main(void) {\n    escribe(0,\
+      \ 3);\n    escribe(3, 2);\n    escribe(5, 1);\n    guarda();\n    escribe(1, 1);\n    guarda();\n\
+      \    guarda();\n    printf(\"%d\\n\", al_disco);\n    return 0;\n}"
+    en: "int sucia[3], al_disco;\n\nvoid escribe(int pos, int n) {\n    for (int i = pos; i < pos + n;\
+      \ i++)\n        sucia[i / 4] = 1;\n}\n\nvoid guarda(void) {\n    for (int p = 0; p < 3; p++) {\n\
+      \        al_disco += sucia[p];\n        sucia[p] = 0;\n    }\n}\n\nint main(void) {\n    escribe(0,\
+      \ 3);\n    escribe(3, 2);\n    escribe(5, 1);\n    guarda();\n    escribe(1, 1);\n    guarda();\n\
+      \    guarda();\n    printf(\"%d\\n\", al_disco);\n    return 0;\n}"
+pistas:
+- es: Tres escrituras pueden caer en dos páginas.
+  en: Three writes may fall in two pages.
+explicacion:
+  es: 2 páginas, luego 1 y luego ninguna. Ver [[escribir-mas-tarde]].
+  en: 2 pages, then 1 and then none. See [[escribir-mas-tarde]].

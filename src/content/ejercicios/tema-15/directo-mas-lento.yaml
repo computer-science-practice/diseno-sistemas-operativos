@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- saltarse-la-cache
+enunciado:
+  es: Un programa copia un archivo con `O_DIRECT` de 4 KiB en 4 KiB, esperando cada vez, y va mucho más
+    lento que antes. ¿Por qué?
+  en: A program copies a file with `O_DIRECT` 4 KiB at a time, waiting each time, and is much slower than
+    before. Why?
+opciones:
+- texto:
+    es: Porque 4 KiB no es múltiplo del bloque
+    en: Because 4 KiB is not a multiple of the block
+  porque:
+    es: Daría error, no lentitud.
+    en: That would give an error, not slowness.
+- texto:
+    es: Porque el DMA no funciona con `O_DIRECT`
+    en: Because DMA does not work with `O_DIRECT`
+  porque:
+    es: Es justo lo que usa.
+    en: It is precisely what it uses.
+- texto:
+    es: Porque los datos se copian dos veces más
+    en: Because the data is copied twice more
+  porque:
+    es: Se copian menos.
+    en: It is copied less.
+- texto:
+    es: Ya nadie adelanta ni agrupa las peticiones
+    en: No one reads ahead or groups requests any more
+  correcta: true
+  porque:
+    es: Cada trozo espera al disco.
+    en: Each piece waits for the disk.
+pistas:
+- es: ¿Qué hacía la caché por el programa?
+  en: What did the cache do for the program?
+explicacion:
+  es: Ver [[saltarse-la-cache]].
+  en: See [[saltarse-la-cache]].

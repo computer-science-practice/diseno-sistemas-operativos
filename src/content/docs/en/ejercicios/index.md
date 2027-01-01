@@ -34,3 +34,4 @@ number, the cells of a table or what a program shows. They are checked instantly
 ## Input and output
 
 14. [The layers of input and output](tema-14/) · [exam](tema-14/examen/)
+15. [Buffers, and synchronous and asynchronous operations](tema-15/) · [exam](tema-15/examen/)

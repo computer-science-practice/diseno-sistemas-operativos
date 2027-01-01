@@ -1,0 +1,314 @@
+---
+title: 'Topic 15. Buffers, and synchronous and asynchronous operations'
+description: 'How much a buffer gains, how the kernel reads ahead and writes later, and the difference between not waiting and being told when it is done.'
+sidebar:
+  label: '15. Buffers, and synchronous and asynchronous operations'
+  order: 15
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+A buffer is a place where data waits. [[sistemas-operativos/bufer-de-datos|Operating Systems]] covered what it is for. Now we work out how much is gained, look inside the disk cache and see what a program can do so as not to stand still.
+
+## The calculations
+
+<Explica concepto="tiempo-con-buferes">
+
+
+A program reads blocks and works on each one. The disk takes $T$ to give a block, the program $C$ to use it, and copying it from one memory to another costs $M$. With many blocks, each one costs:
+
+| Kernel buffers | Per block | Why |
+|---|---|---|
+| None | $T + C$ | Either one works or the other does |
+| One | $\max(T, C) + M$ | While the program uses a block, the next one arrives |
+| Two | $\max(T, C + M)$ | The disk need not even stop during the copy |
+
+**Example.** $T$ = 10 ms, $C$ = 6 ms and $M$ = 1 ms. With no buffer, 16 ms. With one, 11. With two, 10: the disk never stops.
+
+If $C + M$ is greater than $T$, the program is the limit, and more buffers do not fix it.
+
+
+</Explica>
+
+<Explica concepto="bufer-para-los-retrasos">
+
+
+So why more than two? For **delays**. If one side stops now and then, the buffer has to hold out meanwhile:
+
+$$\text{size} = \text{speed} \cdot \text{delay}$$
+
+**Example.** Sound uses 176,400 bytes per second. If the disk may take 200 ms to answer, 35,280 bytes must be stored.
+
+A large buffer has a price too: what goes in takes time to come out. In a call, 200 ms of buffer is 200 ms of delay.
+
+
+</Explica>
+
+<Explica concepto="leer-para-escribir">
+
+
+A disk only writes whole blocks. Changing 10 bytes of a 4 KiB block takes three steps: **reading** it, changing it in memory and **writing** it whole.
+
+**Example.** A program writes a file that already existed, of 4 KiB, in pieces of 100 bytes.
+
+- With no cache, each piece reads and writes the block: 41 reads and 41 writes. With a piece that crosses from one block to another, more.
+- With a cache, it is read once, changed 41 times in memory and written once.
+
+If the whole block is going to be changed, there is no need to read it.
+
+
+</Explica>
+
+## Inside the page cache
+
+<Explica concepto="buscar-en-la-cache-de-paginas">
+
+
+Each file has its own index of pages in memory. With the file and the page number you reach the frame, or nothing if it is not there.
+
+The index is a **tree** in which each node has 64 children: 6 bits of the page number per level.
+
+**Example.** A 1 GiB file has 262,144 pages: 18 bits, 3 levels. One of 10 MiB has 2560, and 2 are enough.
+
+That same page is the one used by `read`, `write` and `mmap`. That is why they always see the same thing, even if the disk is behind.
+
+
+</Explica>
+
+<Explica concepto="leer-por-adelantado">
+
+
+If a program reads the start of a file, it will almost certainly want what comes next. The kernel asks for it before being told. This is **readahead**.
+
+It starts small and grows while the program keeps reading in a row. With a limit of 128 KiB, which is the usual one, and reading page by page, the groups are of **4, 8, 16, 32, 32…** pages.
+
+Each group carries a mark. When the program reaches it, the next one is asked for **without waiting**: when one ends, the other is already there.
+
+**Example.** A file of 100 pages, this way: 4 + 8 + 16 + 32 + 32 + 8. That is 6 requests instead of 100.
+
+If the program jumps around, nothing is read ahead: it would be reading to throw away.
+
+
+</Explica>
+
+<Explica concepto="avisar-de-lo-que-se-va-a-hacer">
+
+
+The program can help with `posix_fadvise`:
+
+| Advice | What Linux does |
+|---|---|
+| `POSIX_FADV_SEQUENTIAL` | Reads ahead twice as much |
+| `POSIX_FADV_RANDOM` | Reads nothing ahead |
+| `POSIX_FADV_WILLNEED` | Starts reading that piece now |
+| `POSIX_FADV_DONTNEED` | Releases those pages, if they are saved |
+
+**Example.** The station knows which song comes next. Five seconds before, it calls `WILLNEED`, and there is no wait on changing song. On finishing one that will not be repeated, `DONTNEED`.
+
+It is advice: the kernel may ignore it.
+
+
+</Explica>
+
+<Explica concepto="escribir-mas-tarde">
+
+
+`write` copies to the cache, marks the page as **dirty** and returns. It goes to disk later, and the kernel decides when. In Linux, if nothing is changed:
+
+- Every **5 s** the writer wakes up and saves whatever has been dirty for more than **30 s**.
+- If dirty data goes above **10%** of available memory, it starts saving now.
+- If it goes above **20%**, it slows down the programs that write.
+
+**Example.** After writing 200 MiB at once, `/proc/meminfo` says:
+
+```text
+Dirty:            204936 kB
+```
+
+After `sync`, 68 kB. The 200 MiB were written at memory speed.
+
+Waiting has two advantages: many writes to the same page are merged, and files that are soon deleted never even reach the disk.
+
+
+</Explica>
+
+<Explica concepto="frenar-al-que-escribe">
+
+
+Why slow them down? Because if a program writes faster than the disk, what is pending grows without end. With a limit, the program ends up going at the disk's speed.
+
+**Example.** A program writes at 1000 MB/s, the disk saves at 200, and the limit is at 1600 MB. What is pending grows by 800 MB every second: after 2 s the program is slowed down, and from there on it goes at 200 MB/s.
+
+It is what you see when copying to a USB stick: the start flies and then it almost stops.
+
+
+</Explica>
+
+<Explica concepto="cuanto-se-puede-perder">
+
+
+What is dirty and not saved is lost if the power goes: with the values above, up to about **35 s** of work. `fsync` avoids that for one file, but it costs: you have to wait for the disk.
+
+**Example.** An `fsync` takes 5 ms. Saving 1000 listeners with an `fsync` for each is 5 s. With one every 100, 50 ms.
+
+`fsync` is also the **only** safe moment to find out about a write error. `write` already said all was well.
+
+
+</Explica>
+
+<Explica concepto="saltarse-la-cache">
+
+
+With `O_DIRECT`, data goes from the disk to the program's memory without going through the cache. Databases use it, as they have their own and know better what to keep.
+
+- Positions and sizes must be multiples of the disk's block. With others, `read` gives `EINVAL`.
+- There is no readahead and no delayed writing: the program does them or nobody does.
+
+For an ordinary program, it is almost always worse.
+
+
+</Explica>
+
+<Explica concepto="copias-de-mas">
+
+
+Sending a song over the network with `read` and `write` moves the data four times:
+
+1. From the disk to the cache, by DMA.
+2. From the cache to the program: done by the **processor**.
+3. From the program to the kernel: the **processor** again.
+4. From the kernel to the card, by DMA.
+
+If the program does not touch the data, the two in the middle are unnecessary. `sendfile(red, archivo, …)` tells the kernel to send it straight from the cache. That is 2 movements, none by the processor, and half the calls.
+
+`mmap` only avoids the second one.
+
+
+</Explica>
+
+## Waiting, checking or being told
+
+<Explica concepto="sincrono-y-bloqueante">
+
+
+They are two different questions:
+
+- **Blocking** or not: if there is no data yet, does the call put me to sleep or return `EAGAIN`?
+- **Synchronous** or not: when the call returns, is the work done, or just ordered?
+
+| | What happens on return |
+|---|---|
+| Synchronous and blocking | It is done. It is the usual `read` |
+| Synchronous and non-blocking | Either it is done, or it has not started: try again |
+| Asynchronous | It is ordered. Someone will tell you **when it is finished** |
+
+
+</Explica>
+
+<Explica concepto="por-debajo-todo-es-asincrono">
+
+
+The disk never waits for anyone. The kernel hands it the request, and much later an interrupt arrives. A blocking `read` is something built on top of that:
+
+```c
+struct completion fin;
+init_completion(&fin);
+entrega(peticion, &fin);                         // returns at once
+wait_for_completion(&fin);                       // the task sleeps here
+```
+
+The function serving the interrupt calls `complete(&fin)`, and the task wakes up. What looks simple is the top part; what is natural is the asynchronous one.
+
+
+</Explica>
+
+<Explica concepto="listo-no-es-acabado">
+
+
+There are two ways of being told:
+
+- **You can now** (`poll`, `epoll`): there is data on the network, and a `read` will not sleep. You do the `read`.
+- **It is done** (`io_uring`): the data is in your memory. There is nothing else to do.
+
+The first works very well with the network, pipes and the keyboard. **With files it is useless**: `poll` always says they are ready, even if the disk is needed, and `epoll` does not even accept them (`EPERM`).
+
+
+</Explica>
+
+<Explica concepto="por-que-epoll">
+
+
+With `poll`, the program passes the whole list on each call, and the kernel goes through all of it. With `epoll`, the list lives in the kernel: each descriptor is registered once, and when data arrives for one, it puts itself in the ready queue.
+
+**Example.** 10,000 listeners connected and 5 active on each round. `poll` checks 10,000 descriptors; `epoll` returns 5.
+
+`epoll` gives notice in two ways:
+
+- **Level-triggered**: while data is left, it keeps giving notice.
+- **Edge-triggered** (`EPOLLET`): it only gives notice when new data arrives. You must read until `EAGAIN`; otherwise, what is left is forgotten.
+
+
+</Explica>
+
+<Explica concepto="dos-anillos-con-el-nucleo">
+
+
+`io_uring` uses two [[anillo-de-descriptores|rings]] in memory shared by the program and the kernel: in one the program leaves **orders**, and in the other the kernel leaves **results**.
+
+- Many orders with **a single** system call, `io_uring_enter`.
+- Results are collected by reading memory, with no call.
+- It works the same for files, the network or opening and closing.
+
+**Example.** 320 reads: with `read`, 320 calls. With `io_uring` and groups of 32, 10.
+
+Each order carries a number chosen by the program, because they finish in any order. As it is a lot of new code with kernel permissions, it has had security bugs, and some places forbid it: inside a Docker container, for example, it gives `EPERM`.
+
+
+</Explica>
+
+<Explica concepto="de-quien-es-el-bufer">
+
+
+While an asynchronous operation is in progress, its memory **belongs to the kernel**. Until notice arrives:
+
+- In a read, it cannot be looked at: there will be half-finished data.
+- In a write, it cannot be changed: a mixture would go out.
+- In no case can it be released with `free`, nor can it be a local variable of a function that has already returned.
+
+
+</Explica>
+
+<Explica concepto="solapar-el-trabajo">
+
+
+What is gained is **overlap**: doing the calculations while the disk works.
+
+**Example.** 8 pieces must be read, 5 ms each, and then 20 ms of calculations done on something else.
+
+| How | Time |
+|---|---|
+| One after another | 8 · 5 + 20 = 60 ms |
+| All at once, and wait | 5 + 20 = 25 ms |
+| All at once, and the calculations meanwhile | max(5, 20) = 20 ms |
+
+With an SSD, all 8 at once may take the same as one. On a spinning disk they do not: there is only one arm.
+
+
+</Explica>
+
+<Explica concepto="hilos-para-no-parar">
+
+
+Another way not to stand still is to have **threads** that do stop. Each one uses the usual `read`, and only it goes to sleep.
+
+- The code is easier to read.
+- Each thread uses memory for its stack and context switches.
+
+**Example.** To read 4 files, 4 threads are the simplest thing. For 50,000 listeners, `epoll` or `io_uring`. Much of what is called asynchronous on the outside is a few threads on the inside.
+
+
+</Explica>
+
+## To practise
+
+The timing exercises assume many blocks, and ask what each one costs once things are under way. The readahead ones use groups of 4, 8, 16, 32 and 32.

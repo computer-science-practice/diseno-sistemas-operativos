@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- leer-por-adelantado
+enunciado:
+  es: Un programa lee entero, de página en página, un archivo de 1000 páginas que no está en memoria.
+    Los grupos son de 4, 8, 16, 32, 32… ¿Cuántas peticiones van al disco y de cuántas páginas es la última?
+  en: A program reads a whole file of 1000 pages, page by page, none of it in memory. The groups are 4,
+    8, 16, 32, 32… How many requests go to the disk and how many pages is the last one?
+casillas:
+- nombre:
+    es: Peticiones
+    en: Requests
+  respuesta: 34
+- nombre:
+    es: Páginas de la última
+    en: Pages in the last one
+  respuesta: 12
+pistas:
+- es: Las tres primeras suman 28.
+  en: The first three add up to 28.
+explicacion:
+  es: Ver [[leer-por-adelantado]].
+  en: See [[leer-por-adelantado]].

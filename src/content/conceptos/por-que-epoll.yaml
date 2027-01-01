@@ -1,0 +1,6 @@
+nombre: { es: "epoll", en: "epoll" }
+tipo: regla
+definicion:
+  es: "La lista vive en el núcleo y solo se devuelven los listos. Por nivel avisa mientras queden datos; por flanco, solo al llegar."
+  en: "The list lives in the kernel and only the ready ones are returned. Level-triggered gives notice while data is left; edge-triggered, only on arrival."
+relacionados: [listo-no-es-acabado]

@@ -1,0 +1,6 @@
+nombre: { es: "io_uring", en: "io_uring" }
+tipo: regla
+definicion:
+  es: "Un anillo de encargos y otro de resultados, en memoria compartida. Muchas operaciones con una llamada."
+  en: "One ring of orders and another of results, in shared memory. Many operations with one call."
+relacionados: [listo-no-es-acabado, de-quien-es-el-bufer]

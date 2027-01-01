@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- listo-no-es-acabado
+enunciado:
+  es: ¿Qué contesta `poll` sobre un archivo normal que no está en memoria?
+  en: What does `poll` answer about an ordinary file that is not in memory?
+opciones:
+- texto:
+    es: Que está listo
+    en: That it is ready
+  correcta: true
+  porque:
+    es: Siempre dice eso.
+    en: It always says so.
+- texto:
+    es: Que no existe
+    en: That it does not exist
+  porque:
+    es: Sí existe.
+    en: It does exist.
+- texto:
+    es: Cuánto tardará
+    en: How long it will take
+  porque:
+    es: No lo sabe.
+    en: It does not know.
+- texto:
+    es: Que hay que esperar
+    en: That one must wait
+  porque:
+    es: No lo distingue.
+    en: It does not tell them apart.
+pistas:
+- es: '`poll` no sirve para archivos.'
+  en: '`poll` is useless for files.'
+explicacion:
+  es: Ver [[listo-no-es-acabado]].
+  en: See [[listo-no-es-acabado]].

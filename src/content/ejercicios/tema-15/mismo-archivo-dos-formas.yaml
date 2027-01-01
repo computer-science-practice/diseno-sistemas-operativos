@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- buscar-en-la-cache-de-paginas
+enunciado:
+  es: Un programa cambia un byte de un archivo con `mmap` y `MAP_SHARED`, y otro lo lee enseguida con
+    `read`. ¿Qué ve?
+  en: One program changes a byte of a file through `mmap` with `MAP_SHARED`, and another reads it at once
+    with `read`. What does it see?
+opciones:
+- texto:
+    es: El viejo, hasta que se guarde en el disco
+    en: The old one, until it is saved to disk
+  porque:
+    es: '`read` mira antes la caché.'
+    en: '`read` checks the cache first.'
+- texto:
+    es: Un error, porque el archivo está en uso
+    en: An error, as the file is in use
+  porque:
+    es: Se puede usar a la vez.
+    en: It can be used at the same time.
+- texto:
+    es: El byte nuevo, aunque no esté en el disco
+    en: The new byte, even if it is not on disk
+  correcta: true
+  porque:
+    es: Los dos usan la misma página.
+    en: Both use the same page.
+- texto:
+    es: El viejo, hasta que se llame a `munmap`
+    en: The old one, until `munmap` is called
+  porque:
+    es: La página es la misma.
+    en: The page is the same.
+pistas:
+- es: ¿Cuántas copias hay en memoria?
+  en: How many copies are in memory?
+explicacion:
+  es: Con `MAP_PRIVATE` cada uno tendría la suya. Ver [[buscar-en-la-cache-de-paginas]].
+  en: With `MAP_PRIVATE` each would have its own. See [[buscar-en-la-cache-de-paginas]].

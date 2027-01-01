@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- por-que-epoll
+enunciado:
+  es: Llegan 300 bytes a una conexión apuntada en `epoll` por flanco. El programa lee 100 y vuelve a esperar.
+    No llega nada más. ¿Qué pasa?
+  en: 300 bytes arrive on a connection registered in `epoll` as edge-triggered. The program reads 100
+    and waits again. Nothing else arrives. What happens?
+opciones:
+- texto:
+    es: '`epoll` devuelve el error `EAGAIN`'
+    en: '`epoll` returns the `EAGAIN` error'
+  porque:
+    es: Eso lo da `read` si no hay nada.
+    en: '`read` gives that if there is nothing.'
+- texto:
+    es: Los 200 bytes se pierden de la conexión
+    en: The 200 bytes are lost from the connection
+  porque:
+    es: Siguen ahí.
+    en: They are still there.
+- texto:
+    es: '`epoll` avisa otra vez, porque quedan datos'
+    en: '`epoll` gives notice again, as data is left'
+  porque:
+    es: Eso es por nivel.
+    en: That is level-triggered.
+- texto:
+    es: Se queda esperando, con 200 bytes sin leer
+    en: It stays waiting, with 200 bytes unread
+  correcta: true
+  porque:
+    es: Solo avisa al llegar datos nuevos.
+    en: It only gives notice when new data arrives.
+pistas:
+- es: Hay que leer hasta `EAGAIN`.
+  en: You must read until `EAGAIN`.
+explicacion:
+  es: Ver [[por-que-epoll]].
+  en: See [[por-que-epoll]].

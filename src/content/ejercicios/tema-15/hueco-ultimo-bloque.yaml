@@ -1,0 +1,47 @@
+tipo: test
+dificultad: media
+conceptos:
+- leer-para-escribir
+enunciado:
+  es: 'Completa para que escriba cuántos bloques de 4096 bytes toca un cambio de `n` bytes desde `pos`:
+    1 y 2.'
+  en: 'Complete so that it writes how many blocks of 4096 bytes a change of `n` bytes from `pos` touches:
+    1 and 2.'
+figura:
+  codigo:
+    es: "int bloques(int pos, int n) {\n    return ____ - pos / 4096 + 1;\n}\n\nint main(void) {\n   \
+      \ printf(\"%d %d\\n\", bloques(0, 4096), bloques(4095, 2));\n    return 0;\n}"
+    en: "int bloques(int pos, int n) {\n    return ____ - pos / 4096 + 1;\n}\n\nint main(void) {\n   \
+      \ printf(\"%d %d\\n\", bloques(0, 4096), bloques(4095, 2));\n    return 0;\n}"
+opciones:
+- texto:
+    es: '`(pos + n - 1) / 4096`'
+    en: '`(pos + n - 1) / 4096`'
+  correcta: true
+  porque:
+    es: El bloque del último byte.
+    en: The block of the last byte.
+- texto:
+    es: '`n / 4096`'
+    en: '`n / 4096`'
+  porque:
+    es: No mira dónde empieza.
+    en: It ignores where it starts.
+- texto:
+    es: '`(pos + n) / 4096`'
+    en: '`(pos + n) / 4096`'
+  porque:
+    es: 'Con 0 y 4096 daría 2: cuenta un byte de más.'
+    en: 'With 0 and 4096 it would give 2: it counts one byte too many.'
+- texto:
+    es: '`(n - 1) / 4096`'
+    en: '`(n - 1) / 4096`'
+  porque:
+    es: Con 4095 y 2 daría 1.
+    en: With 4095 and 2 it would give 1.
+pistas:
+- es: ¿En qué bloque está el último byte?
+  en: Which block is the last byte in?
+explicacion:
+  es: Ver [[leer-para-escribir]].
+  en: See [[leer-para-escribir]].

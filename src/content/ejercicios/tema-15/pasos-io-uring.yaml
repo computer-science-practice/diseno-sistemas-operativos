@@ -1,0 +1,27 @@
+tipo: ordenar
+dificultad: alta
+conceptos:
+- dos-anillos-con-el-nucleo
+- de-quien-es-el-bufer
+enunciado:
+  es: Un programa hace dos lecturas con `io_uring`. Ordena lo que pasa.
+  en: A program makes two reads with `io_uring`. Order what happens.
+pasos:
+- es: El programa apunta los dos encargos en el primer anillo
+  en: The program writes both orders in the first ring
+- es: Llama una vez a `io_uring_enter`
+  en: It calls `io_uring_enter` once
+- es: El núcleo llena los dos búferes
+  en: The kernel fills both buffers
+- es: El núcleo apunta los resultados en el segundo anillo
+  en: The kernel writes the results in the second ring
+- es: El programa mira qué encargo es cada resultado
+  en: The program checks which order each result is for
+- es: El programa usa los datos
+  en: The program uses the data
+pistas:
+- es: Hasta ver el resultado, los búferes no se tocan.
+  en: Until the result is seen, the buffers are not touched.
+explicacion:
+  es: Ver [[dos-anillos-con-el-nucleo]].
+  en: See [[dos-anillos-con-el-nucleo]].

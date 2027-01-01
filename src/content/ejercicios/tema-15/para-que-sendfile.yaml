@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- copias-de-mas
+enunciado:
+  es: ¿Qué ahorra `sendfile`?
+  en: What does `sendfile` save?
+opciones:
+- texto:
+    es: Las cabeceras de los paquetes
+    en: The packets' headers
+  porque:
+    es: Hacen falta.
+    en: They are needed.
+- texto:
+    es: Leer los datos del disco la primera vez
+    en: Reading the data from disk the first time
+  porque:
+    es: Hay que leerlos.
+    en: They must be read.
+- texto:
+    es: Abrir el archivo
+    en: Opening the file
+  porque:
+    es: Hay que abrirlo.
+    en: It must be opened.
+- texto:
+    es: Copiar los datos al programa y de vuelta
+    en: Copying the data to the program and back
+  correcta: true
+  porque:
+    es: Van de la caché a la red.
+    en: They go from the cache to the network.
+pistas:
+- es: ¿Toca el programa los datos?
+  en: Does the program touch the data?
+explicacion:
+  es: Ver [[copias-de-mas]].
+  en: See [[copias-de-mas]].

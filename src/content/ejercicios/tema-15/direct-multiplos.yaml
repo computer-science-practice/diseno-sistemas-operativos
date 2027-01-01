@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- saltarse-la-cache
+enunciado:
+  es: Un programa lee con `O_DIRECT` de un disco con bloques de 4096 bytes. Quiere los bytes 5000 a 5099.
+    ¿Desde qué posición tiene que leer y cuántos bytes, como poco?
+  en: A program reads with `O_DIRECT` from a disk with blocks of 4096 bytes. It wants bytes 5000 to 5099.
+    From which position must it read and how many bytes, at least?
+casillas:
+- nombre:
+    es: Posición
+    en: Position
+  respuesta: 4096
+- nombre:
+    es: Bytes
+    en: Bytes
+  respuesta: 4096
+pistas:
+- es: Las dos cosas, múltiplos del bloque.
+  en: Both must be multiples of the block.
+explicacion:
+  es: Es el bloque 1 entero. Ver [[saltarse-la-cache]].
+  en: It is the whole of block 1. See [[saltarse-la-cache]].

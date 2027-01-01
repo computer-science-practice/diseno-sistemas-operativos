@@ -1,0 +1,26 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- cuanto-se-puede-perder
+enunciado:
+  es: Cada mensaje cuesta 0,1 ms de proceso, y cada `fsync`, 4 ms. ¿Cuántos mensajes por segundo se guardan
+    con un `fsync` por cada 10 mensajes? ¿Cuántos mensajes se pueden perder, como mucho, si se va la luz
+    justo antes de un `fsync`?
+  en: Each message costs 0.1 ms of processing, and each `fsync`, 4 ms. How many messages per second are
+    saved with one `fsync` every 10 messages? How many messages can be lost, at most, if the power goes
+    right before an `fsync`?
+casillas:
+- nombre:
+    es: Por segundo
+    en: Per second
+  respuesta: 2000
+- nombre:
+    es: Se pierden
+    en: Are lost
+  respuesta: 10
+pistas:
+- es: Un grupo de 10 cuesta 1 + 4 ms.
+  en: A group of 10 costs 1 + 4 ms.
+explicacion:
+  es: 10 mensajes cada 5 ms. Ver [[cuanto-se-puede-perder]].
+  en: 10 messages every 5 ms. See [[cuanto-se-puede-perder]].

@@ -1,0 +1,6 @@
+nombre: { es: "Hilos que esperan", en: "Threads that wait" }
+tipo: regla
+definicion:
+  es: "Un hilo por operación, con llamadas normales. Sencillo con pocas; caro con miles."
+  en: "One thread per operation, with ordinary calls. Simple with few; expensive with thousands."
+relacionados: [sincrono-y-bloqueante]

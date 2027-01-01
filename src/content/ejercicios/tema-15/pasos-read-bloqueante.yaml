@@ -1,0 +1,24 @@
+tipo: ordenar
+dificultad: baja
+conceptos:
+- por-debajo-todo-es-asincrono
+enunciado:
+  es: Un programa hace un `read` de un archivo que no está en memoria. Ordena lo que pasa.
+  en: A program does a `read` of a file not in memory. Order what happens.
+pasos:
+- es: El núcleo entrega la petición al disco
+  en: The kernel hands the request to the disk
+- es: La tarea se duerme
+  en: The task goes to sleep
+- es: El disco acaba e interrumpe
+  en: The disk finishes and interrupts
+- es: La interrupción despierta a la tarea
+  en: The interrupt wakes the task
+- es: Los datos se copian al programa
+  en: The data is copied to the program
+pistas:
+- es: Por debajo nadie espera al disco.
+  en: Underneath no one waits for the disk.
+explicacion:
+  es: Ver [[por-debajo-todo-es-asincrono]].
+  en: See [[por-debajo-todo-es-asincrono]].

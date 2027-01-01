@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- leer-por-adelantado
+enunciado:
+  es: ¿Cuándo adelanta el núcleo la lectura de un archivo?
+  en: When does the kernel read a file ahead?
+opciones:
+- texto:
+    es: Solo si lo pide `root`
+    en: Only if `root` asks for it
+  porque:
+    es: Es automático.
+    en: It is automatic.
+- texto:
+    es: Cuando el programa lo lee seguido
+    en: When the program reads it in a row
+  correcta: true
+  porque:
+    es: Así suele acertar.
+    en: That way it is usually right.
+- texto:
+    es: Cuando el programa salta mucho
+    en: When the program jumps a lot
+  porque:
+    es: Leería para tirar.
+    en: It would read to throw away.
+- texto:
+    es: Solo si el archivo cabe en la caché
+    en: Only if the file fits in the cache
+  porque:
+    es: No hace falta.
+    en: That is not needed.
+pistas:
+- es: ¿Cuándo se puede adivinar lo siguiente?
+  en: When can what comes next be guessed?
+explicacion:
+  es: Ver [[leer-por-adelantado]].
+  en: See [[leer-por-adelantado]].

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- hilos-para-no-parar
+- por-que-epoll
+enunciado:
+  es: Un servidor atiende a 30 000 oyentes con un hilo para cada uno. ¿Qué es lo primero que pesa?
+  en: A server handles 30,000 listeners with one thread each. What weighs first?
+opciones:
+- texto:
+    es: Que `read` tarda más con muchos hilos dormidos
+    en: That `read` takes longer with many sleeping threads
+  porque:
+    es: No le afectan.
+    en: They do not affect it.
+- texto:
+    es: La memoria de las pilas y los cambios de contexto
+    en: The memory for stacks and the context switches
+  correcta: true
+  porque:
+    es: Casi todos están dormidos, pero ocupan.
+    en: Almost all are asleep, but they take up room.
+- texto:
+    es: Que los hilos no comparten los archivos abiertos
+    en: That threads do not share open files
+  porque:
+    es: Sí los comparten.
+    en: They do share them.
+- texto:
+    es: Que un hilo no puede usar un `read` bloqueante
+    en: That a thread cannot use a blocking `read`
+  porque:
+    es: Es lo que usan.
+    en: It is what they use.
+pistas:
+- es: 30 000 · 16 KiB solo en el núcleo.
+  en: 30,000 · 16 KiB in the kernel alone.
+explicacion:
+  es: Ver [[hilos-para-no-parar]].
+  en: See [[hilos-para-no-parar]].

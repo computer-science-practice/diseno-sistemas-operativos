@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- hilos-para-no-parar
+enunciado:
+  es: Un programa tiene que leer 3 archivos a la vez, sin complicarse. ¿Qué le conviene?
+  en: A program has to read 3 files at once, without complications. What suits it?
+opciones:
+- texto:
+    es: Un `poll` antes de cada `read`
+    en: A `poll` before each `read`
+  porque:
+    es: Dirá que están listos.
+    en: It will say they are ready.
+- texto:
+    es: '`epoll`'
+    en: '`epoll`'
+  porque:
+    es: No admite archivos.
+    en: It does not accept files.
+- texto:
+    es: Tres hilos con el `read` de siempre
+    en: Three threads with the usual `read`
+  correcta: true
+  porque:
+    es: Es lo más sencillo.
+    en: It is the simplest thing.
+- texto:
+    es: '`O_NONBLOCK`'
+    en: '`O_NONBLOCK`'
+  porque:
+    es: En archivos no cambia nada.
+    en: With files it changes nothing.
+pistas:
+- es: Son solo 3.
+  en: There are only 3.
+explicacion:
+  es: Ver [[hilos-para-no-parar]].
+  en: See [[hilos-para-no-parar]].

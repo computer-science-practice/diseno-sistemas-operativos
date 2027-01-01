@@ -1,0 +1,28 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- tiempo-con-buferes
+enunciado:
+  es: El disco tarda 15 ms en dar un bloque, el programa 15 ms en usarlo y copiarlo cuesta 2 ms. ¿Cuántos
+    ms cuesta cada bloque sin búfer, con uno y con dos?
+  en: The disk takes 15 ms to give a block, the program 15 ms to use it and copying it costs 2 ms. How
+    many ms does each block cost with no buffer, with one and with two?
+casillas:
+- nombre:
+    es: Sin búfer
+    en: No buffer
+  respuesta: 30
+- nombre:
+    es: Con uno
+    en: With one
+  respuesta: 17
+- nombre:
+    es: Con dos
+    en: With two
+  respuesta: 17
+pistas:
+- es: Sin búfer no hay copia.
+  en: With no buffer there is no copy.
+explicacion:
+  es: Ver [[tiempo-con-buferes]].
+  en: See [[tiempo-con-buferes]].

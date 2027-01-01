@@ -1,0 +1,26 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- frenar-al-que-escribe
+enunciado:
+  es: Un programa escribe 7000 MB a 1200 MB/s hasta que lo frenan. El disco guarda a 400 MB/s desde el
+    principio, y el tope de lo pendiente es de 2000 MB. ¿Cuántos segundos tarda el programa en escribirlo
+    todo, y cuántos pasan hasta que todo está en el disco?
+  en: A program writes 7000 MB at 1200 MB/s until it is slowed down. The disk saves at 400 MB/s from the
+    start, and the limit for pending data is 2000 MB. How many seconds does the program take to write
+    it all, and how many go by until everything is on disk?
+casillas:
+- nombre:
+    es: El programa
+    en: The program
+  respuesta: 12.5
+- nombre:
+    es: En el disco
+    en: On disk
+  respuesta: 17.5
+pistas:
+- es: Cuando lo frenan, va a la velocidad del disco.
+  en: Once slowed down, it goes at the disk's speed.
+explicacion:
+  es: A los 2,5 s lleva 3000 MB; los otros 4000, a 400. Ver [[frenar-al-que-escribe]].
+  en: After 2.5 s it has done 3000 MB; the other 4000, at 400. See [[frenar-al-que-escribe]].

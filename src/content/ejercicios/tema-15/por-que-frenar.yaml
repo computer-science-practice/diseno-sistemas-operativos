@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- frenar-al-que-escribe
+enunciado:
+  es: ¿Por qué frena Linux a un programa que escribe muy deprisa?
+  en: Why does Linux slow down a program that writes very fast?
+opciones:
+- texto:
+    es: Lo pendiente llenaría la memoria
+    en: What is pending would fill memory
+  correcta: true
+  porque:
+    es: El disco no da abasto.
+    en: The disk cannot keep up.
+- texto:
+    es: El disco se estropearía
+    en: The disk would break
+  porque:
+    es: Va a su ritmo.
+    en: It goes at its own pace.
+- texto:
+    es: Por seguridad
+    en: For security
+  porque:
+    es: No tiene que ver.
+    en: It is unrelated.
+- texto:
+    es: Para que lea otro programa
+    en: So that another program can read
+  porque:
+    es: Eso es cosa de las colas.
+    en: That is up to the queues.
+pistas:
+- es: Entra más de lo que sale.
+  en: More comes in than goes out.
+explicacion:
+  es: Ver [[frenar-al-que-escribe]].
+  en: See [[frenar-al-que-escribe]].

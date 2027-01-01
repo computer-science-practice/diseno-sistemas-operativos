@@ -1,0 +1,6 @@
+nombre: { es: "Índice de la caché de páginas", en: "Page cache index" }
+tipo: regla
+definicion:
+  es: "Un árbol por archivo, con 64 hijos por nodo, que va del número de página al marco."
+  en: "One tree per file, with 64 children per node, going from page number to frame."
+relacionados: [leer-por-adelantado]

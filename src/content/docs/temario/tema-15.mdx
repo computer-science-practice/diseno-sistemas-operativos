@@ -1,0 +1,324 @@
+---
+title: 'Tema 15. Memorias intermedias, y operaciones síncronas y asíncronas'
+description: 'Cuánto se gana con una memoria intermedia, cómo lee el núcleo por adelantado y escribe más tarde, y qué diferencia hay entre no esperar y que te avisen al acabar.'
+sidebar:
+  label: '15. Memorias intermedias, y operaciones síncronas y asíncronas'
+  order: 15
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+Una memoria intermedia es un sitio donde los datos esperan. En [[sistemas-operativos/bufer-de-datos|Sistemas Operativos]] se vio para qué sirve. Ahora se calcula cuánto se gana, se mira la caché de disco por dentro y se ve qué puede hacer un programa para no quedarse parado.
+
+## Las cuentas
+
+<Explica concepto="tiempo-con-buferes">
+
+
+Un programa lee bloques y trabaja con cada uno. El disco tarda $T$ en dar un bloque, el programa $C$ en usarlo, y copiarlo de una memoria a otra cuesta $M$. Con muchos bloques, cada uno cuesta:
+
+| Búferes del núcleo | Por bloque | Por qué |
+|---|---|---|
+| Ninguno | $T + C$ | O trabaja uno o trabaja el otro |
+| Uno | $\max(T, C) + M$ | Mientras el programa usa un bloque, llega el siguiente |
+| Dos | $\max(T, C + M)$ | Ni siquiera hay que parar el disco durante la copia |
+
+**Ejemplo.** $T$ = 10 ms, $C$ = 6 ms y $M$ = 1 ms. Sin búfer, 16 ms. Con uno, 11. Con dos, 10: el disco no para nunca.
+
+
+Si $C + M$ es mayor que $T$, el que manda es el programa, y más búferes no lo arreglan.
+
+
+</Explica>
+
+<Explica concepto="bufer-para-los-retrasos">
+
+
+Entonces, ¿para qué más de dos? Para los **retrasos**. Si un lado se para de vez en cuando, el búfer tiene que aguantar mientras tanto:
+
+$$\text{tamaño} = \text{velocidad} \cdot \text{retraso}$$
+
+**Ejemplo.** El sonido gasta 176 400 bytes por segundo. Si el disco puede tardar 200 ms en contestar, hacen falta 35 280 bytes guardados.
+
+
+Un búfer grande también tiene un precio: lo que entra tarda en salir. En una llamada, 200 ms de búfer son 200 ms de retraso.
+
+
+</Explica>
+
+<Explica concepto="leer-para-escribir">
+
+
+Un disco solo escribe bloques enteros. Cambiar 10 bytes de un bloque de 4 KiB son tres pasos: **leerlo**, cambiarlo en memoria y **escribirlo** entero.
+
+**Ejemplo.** Un programa escribe un archivo que ya existía, de 4 KiB, en trozos de 100 bytes.
+
+- Sin caché, cada trozo lee y escribe el bloque: 41 lecturas y 41 escrituras. Con un trozo que pase de un bloque a otro, más.
+- Con caché, se lee una vez, se cambia 41 veces en memoria y se escribe una.
+
+
+Si se va a cambiar el bloque entero, no hace falta leerlo.
+
+
+</Explica>
+
+## La caché de páginas por dentro
+
+<Explica concepto="buscar-en-la-cache-de-paginas">
+
+
+Cada archivo tiene su propio índice de páginas en memoria. Con el archivo y el número de página se llega al marco, o a nada si no está.
+
+El índice es un **árbol** en el que cada nodo tiene 64 hijos: 6 bits del número de página por nivel.
+
+**Ejemplo.** Un archivo de 1 GiB tiene 262 144 páginas: 18 bits, 3 niveles. Uno de 10 MiB tiene 2560, y le bastan 2.
+
+
+Esa misma página es la que usan `read`, `write` y `mmap`. Por eso ven siempre lo mismo, aunque el disco esté atrasado.
+
+
+</Explica>
+
+<Explica concepto="leer-por-adelantado">
+
+
+Si un programa lee el principio de un archivo, casi seguro que querrá lo siguiente. El núcleo lo pide antes de que se lo digan. Es la **lectura adelantada** (*readahead*).
+
+Empieza con poco y va creciendo mientras el programa siga leyendo seguido. Con un tope de 128 KiB, que es lo habitual, y leyendo de página en página, los grupos son de **4, 8, 16, 32, 32…** páginas.
+
+Cada grupo lleva una marca. Cuando el programa llega a ella, se pide el siguiente **sin esperar**: al acabar uno, el otro ya está.
+
+**Ejemplo.** Un archivo de 100 páginas, así: 4 + 8 + 16 + 32 + 32 + 8. Son 6 peticiones en lugar de 100.
+
+
+Si el programa salta, no se adelanta nada: sería leer para tirar.
+
+
+</Explica>
+
+<Explica concepto="avisar-de-lo-que-se-va-a-hacer">
+
+
+El programa puede ayudar con `posix_fadvise`:
+
+| Aviso | Qué hace Linux |
+|---|---|
+| `POSIX_FADV_SEQUENTIAL` | Adelanta el doble |
+| `POSIX_FADV_RANDOM` | No adelanta nada |
+| `POSIX_FADV_WILLNEED` | Empieza a leer ya ese trozo |
+| `POSIX_FADV_DONTNEED` | Suelta esas páginas, si están guardadas |
+
+**Ejemplo.** La emisora sabe qué canción viene después. Cinco segundos antes llama a `WILLNEED`, y al cambiar de canción no hay espera. Al acabar una que no se repetirá, `DONTNEED`.
+
+Son consejos: el núcleo puede no hacer caso.
+
+
+</Explica>
+
+<Explica concepto="escribir-mas-tarde">
+
+
+`write` copia a la caché, marca la página como **modificada** y vuelve. Al disco va después, y lo decide el núcleo. En Linux, si no se cambia nada:
+
+- Cada **5 s** se despierta quien escribe y guarda lo que lleve más de **30 s** modificado.
+- Si lo modificado pasa del **10 %** de la memoria disponible, empieza a guardar ya.
+- Si pasa del **20 %**, frena a los programas que escriben.
+
+**Ejemplo.** Tras escribir 200 MiB de golpe, `/proc/meminfo` dice:
+
+```text
+Dirty:            204936 kB
+```
+
+Tras `sync`, 68 kB. Los 200 MiB se escribieron a la velocidad de la memoria.
+
+
+Esperar tiene dos ventajas: se juntan muchas escrituras de la misma página, y los archivos que se borran pronto ni llegan al disco.
+
+
+</Explica>
+
+<Explica concepto="frenar-al-que-escribe">
+
+
+¿Por qué frenar? Porque si un programa escribe más deprisa que el disco, lo pendiente crece sin parar. Con un tope, el programa acaba yendo a la velocidad del disco.
+
+**Ejemplo.** Un programa escribe a 1000 MB/s, el disco guarda a 200, y el tope está en 1600 MB. Lo pendiente crece 800 MB cada segundo: a los 2 s el programa se frena, y desde ahí va a 200 MB/s.
+
+
+Es lo que se ve al copiar a una memoria USB: el principio vuela y luego se queda casi parado.
+
+
+</Explica>
+
+<Explica concepto="cuanto-se-puede-perder">
+
+
+Lo que está modificado y sin guardar se pierde si se va la luz: con los valores de antes, hasta unos **35 s** de trabajo. `fsync` evita eso para un archivo, pero cuesta: hay que esperar al disco.
+
+**Ejemplo.** Un `fsync` tarda 5 ms. Guardar 1000 oyentes con un `fsync` por cada uno son 5 s. Con uno cada 100, 50 ms.
+
+
+`fsync` también es el **único** momento seguro para enterarse de un error al escribir. `write` ya dijo que todo iba bien.
+
+
+</Explica>
+
+<Explica concepto="saltarse-la-cache">
+
+
+Con `O_DIRECT`, los datos van del disco a la memoria del programa sin pasar por la caché. Lo usan las bases de datos, que tienen la suya y saben mejor qué guardar.
+
+- Las posiciones y los tamaños tienen que ser múltiplos del bloque del disco. Con otros, `read` da `EINVAL`.
+- No hay lectura adelantada ni escritura retrasada: las hace el programa o no las hace nadie.
+
+Para un programa normal, casi siempre sale peor.
+
+
+</Explica>
+
+<Explica concepto="copias-de-mas">
+
+
+Mandar una canción por la red con `read` y `write` mueve los datos cuatro veces:
+
+1. Del disco a la caché, por DMA.
+2. De la caché al programa: la hace el **procesador**.
+3. Del programa al núcleo: otra vez el **procesador**.
+4. Del núcleo a la tarjeta, por DMA.
+
+Si el programa no toca los datos, las dos del medio sobran. `sendfile(red, archivo, …)` le dice al núcleo que los mande directamente desde la caché. Son 2 movimientos, ninguno del procesador, y la mitad de llamadas.
+
+Con `mmap` se evita solo la segunda.
+
+
+</Explica>
+
+## Esperar, mirar o que te avisen
+
+<Explica concepto="sincrono-y-bloqueante">
+
+
+Son dos preguntas distintas:
+
+- **Bloqueante** o no: si aún no hay datos, ¿la llamada me duerme o vuelve con `EAGAIN`?
+- **Síncrona** o no: cuando la llamada vuelve, ¿el trabajo está hecho, o solo encargado?
+
+| | Qué pasa al volver |
+|---|---|
+| Síncrona y bloqueante | Está hecho. Es el `read` de siempre |
+| Síncrona y no bloqueante | O está hecho, o no se ha empezado: hay que volver a probar |
+| Asíncrona | Está encargado. Alguien avisará **cuando acabe** |
+
+
+</Explica>
+
+<Explica concepto="por-debajo-todo-es-asincrono">
+
+
+El disco nunca espera a nadie. El núcleo le entrega la petición, y mucho después llega una interrupción. Un `read` bloqueante es un apaño encima de eso:
+
+```c
+struct completion fin;
+init_completion(&fin);
+entrega(peticion, &fin);                         // vuelve enseguida
+wait_for_completion(&fin);                       // la tarea duerme aquí
+```
+
+La función que atiende la interrupción llama a `complete(&fin)`, y la tarea despierta. Lo que parece sencillo es lo de arriba; lo natural es lo asíncrono.
+
+
+</Explica>
+
+<Explica concepto="listo-no-es-acabado">
+
+
+Hay dos maneras de que te avisen:
+
+- **Ya puedes** (`poll`, `epoll`): hay datos en la red, y un `read` no se dormirá. El `read` lo haces tú.
+- **Ya está** (`io_uring`): los datos están en tu memoria. No hay que hacer nada más.
+
+La primera va muy bien con la red, los tubos y el teclado. **Con archivos no sirve**: `poll` dice siempre que están listos, aunque haya que ir al disco, y `epoll` ni los admite (`EPERM`).
+
+
+</Explica>
+
+<Explica concepto="por-que-epoll">
+
+
+Con `poll`, el programa pasa la lista entera en cada llamada, y el núcleo la recorre entera. Con `epoll`, la lista vive en el núcleo: se apunta cada descriptor una vez, y cuando a uno le llegan datos, él mismo se pone en la cola de listos.
+
+**Ejemplo.** 10 000 oyentes conectados y 5 activos en cada vuelta. `poll` mira 10 000 descriptores; `epoll` devuelve 5.
+
+`epoll` avisa de dos formas:
+
+- **Por nivel**: mientras queden datos, sigue avisando.
+- **Por flanco** (`EPOLLET`): avisa solo al llegar datos nuevos. Hay que leer hasta que dé `EAGAIN`; si no, lo que quede se olvida.
+
+
+</Explica>
+
+<Explica concepto="dos-anillos-con-el-nucleo">
+
+
+`io_uring` usa dos [[anillo-de-descriptores|anillos]] en memoria que comparten el programa y el núcleo: en uno el programa deja **encargos**, y en el otro el núcleo deja **resultados**.
+
+- Muchos encargos con **una sola** llamada al sistema, `io_uring_enter`.
+- Los resultados se recogen leyendo memoria, sin llamar.
+- Sirve igual para archivos, red o abrir y cerrar.
+
+**Ejemplo.** 320 lecturas: con `read`, 320 llamadas. Con `io_uring` y grupos de 32, 10.
+
+
+Cada encargo lleva un número que elige el programa, porque acaban en cualquier orden. Como es mucho código nuevo con permisos del núcleo, ha tenido fallos de seguridad, y algunos sitios lo prohíben: dentro de un contenedor de Docker, por ejemplo, da `EPERM`.
+
+
+</Explica>
+
+<Explica concepto="de-quien-es-el-bufer">
+
+
+Mientras una operación asíncrona está en marcha, su memoria **es del núcleo**. Hasta que llegue el aviso:
+
+- En una lectura, no se puede mirar: habrá datos a medias.
+- En una escritura, no se puede cambiar: saldría una mezcla.
+- En ningún caso se puede soltar con `free`, ni puede ser una variable local de una función que ya ha vuelto.
+
+
+</Explica>
+
+<Explica concepto="solapar-el-trabajo">
+
+
+Lo que se gana es **solapar**: hacer las cuentas mientras el disco trabaja.
+
+**Ejemplo.** Hay que leer 8 trozos, 5 ms cada uno, y luego hacer 20 ms de cuentas con otra cosa.
+
+| Cómo | Tiempo |
+|---|---|
+| Uno tras otro | 8 · 5 + 20 = 60 ms |
+| Todos a la vez, y esperar | 5 + 20 = 25 ms |
+| Todos a la vez, y las cuentas mientras | máx(5, 20) = 20 ms |
+
+
+Con un SSD, los 8 a la vez pueden ir en lo mismo que uno. En un disco que gira, no: solo hay un brazo.
+
+
+</Explica>
+
+<Explica concepto="hilos-para-no-parar">
+
+
+Otra forma de no quedarse parado es tener **hilos** que sí se paran. Cada uno usa el `read` de siempre, y se duerme él solo.
+
+- El código es más fácil de leer.
+- Cada hilo gasta memoria para su pila y cambios de contexto.
+
+**Ejemplo.** Para leer 4 archivos, 4 hilos son lo más sencillo. Para 50 000 oyentes, `epoll` o `io_uring`. Mucho de lo que se llama asíncrono por fuera son unos cuantos hilos por dentro.
+
+
+</Explica>
+
+## Para practicar
+
+Los ejercicios de tiempos suponen muchos bloques, y preguntan lo que cuesta cada uno cuando la cosa ya está en marcha. Los de lectura adelantada usan los grupos de 4, 8, 16, 32 y 32.

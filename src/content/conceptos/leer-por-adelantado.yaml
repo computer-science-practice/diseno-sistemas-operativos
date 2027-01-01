@@ -1,0 +1,7 @@
+nombre: { es: "Lectura adelantada", en: "Readahead" }
+tipo: regla
+definicion:
+  es: "Si el programa lee seguido, el núcleo pide grupos cada vez mayores: 4, 8, 16, 32, 32… páginas."
+  en: "If the program reads in a row, the kernel asks for larger and larger groups: 4, 8, 16, 32, 32… pages."
+alias: { es: ["readahead"], en: ["readahead"] }
+relacionados: [avisar-de-lo-que-se-va-a-hacer]

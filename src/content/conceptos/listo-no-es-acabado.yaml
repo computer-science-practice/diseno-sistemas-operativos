@@ -1,0 +1,6 @@
+nombre: { es: "Listo no es acabado", en: "Ready is not finished" }
+tipo: regla
+definicion:
+  es: "`epoll` avisa de que se puede leer sin dormir; `io_uring`, de que ya se ha leído. Los archivos siempre están \"listos\"."
+  en: "`epoll` tells you that you can read without sleeping; `io_uring`, that it has been read. Files are always \"ready\"."
+relacionados: [por-que-epoll, dos-anillos-con-el-nucleo]
