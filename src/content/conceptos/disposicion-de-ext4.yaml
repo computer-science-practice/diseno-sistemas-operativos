@@ -1,0 +1,7 @@
+nombre: { es: "Cómo se reparte un disco ext4", en: "How an ext4 disk is laid out" }
+tipo: regla
+definicion:
+  es: "Superbloque en el byte 1024, con copias en el grupo 1 y en las potencias de 3, 5 y 7. Raíz, inodo 2; diario, inodo 8."
+  en: "Superblock at byte 1024, with copies in group 1 and the powers of 3, 5 and 7. Root, inode 2; journal, inode 8."
+alias: { es: ["superbloque"], en: ["superblock"] }
+relacionados: [dueno-y-permisos-en-disco]

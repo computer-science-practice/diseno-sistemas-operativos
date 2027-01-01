@@ -1,0 +1,45 @@
+tipo: test
+dificultad: alta
+conceptos:
+- disposicion-de-ext4
+enunciado:
+  es: Completa para que `hay_copia` diga si un grupo mayor que 0 tiene copia del superbloque.
+  en: Complete so that `hay_copia` says whether a group above 0 has a copy of the superblock.
+figura:
+  codigo:
+    es: "int potencia(int g, int p) {\n    while (____)\n        g /= p;\n    return g == 1;\n}\n\nint\
+      \ hay_copia(int g) {\n    return potencia(g, 3) || potencia(g, 5) || potencia(g, 7);\n}"
+    en: "int potencia(int g, int p) {\n    while (____)\n        g /= p;\n    return g == 1;\n}\n\nint\
+      \ hay_copia(int g) {\n    return potencia(g, 3) || potencia(g, 5) || potencia(g, 7);\n}"
+opciones:
+- texto:
+    es: '`g % p == 0`'
+    en: '`g % p == 0`'
+  correcta: true
+  porque:
+    es: Divide mientras se pueda; si queda 1, era potencia.
+    en: Divide while possible; if 1 is left, it was a power.
+- texto:
+    es: '`g == p`'
+    en: '`g == p`'
+  porque:
+    es: 'Solo divide una vez: el 9 no saldría.'
+    en: 'It only divides once: 9 would not work.'
+- texto:
+    es: '`g % p != 0`'
+    en: '`g % p != 0`'
+  porque:
+    es: Divide cuando no toca.
+    en: It divides when it should not.
+- texto:
+    es: '`g > 1`'
+    en: '`g > 1`'
+  porque:
+    es: 'Divide aunque no sea exacto: el 10 acabaría en 1.'
+    en: 'It divides even if not exact: 10 would end at 1.'
+pistas:
+- es: Prueba con 9 y con 10.
+  en: Try 9 and 10.
+explicacion:
+  es: Ver [[disposicion-de-ext4]].
+  en: See [[disposicion-de-ext4]].

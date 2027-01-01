@@ -1,0 +1,30 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- todo-es-un-arbol
+enunciado:
+  es: 'Un modelo de las claves de Btrfs: objeto, qué es y posición. ¿Qué escribe?'
+  en: 'A model of Btrfs keys: object, what it is and position. What does it write?'
+salida: turmo
+figura:
+  codigo:
+    es: "struct clave { int objeto, tipo, lugar; char c; };\n\nint cmp(const void *x, const void *y) {\n\
+      \    const struct clave *a = x, *b = y;\n    if (a->objeto != b->objeto)\n        return a->objeto\
+      \ - b->objeto;\n    if (a->tipo != b->tipo)\n        return a->tipo - b->tipo;\n    return a->lugar\
+      \ - b->lugar;\n}\n\nint main(void) {\n    struct clave v[] = {{258, 1, 0, 'm'}, {257, 3, 4096, 'r'},\
+      \ {257, 1, 0, 't'}, {258, 3, 0, 'o'}, {257, 3, 0, 'u'}};\n    qsort(v, 5, sizeof v[0], cmp);\n \
+      \   for (int i = 0; i < 5; i++)\n        printf(\"%c\", v[i].c);\n    printf(\"\\n\");\n    return\
+      \ 0;\n}"
+    en: "struct clave { int objeto, tipo, lugar; char c; };\n\nint cmp(const void *x, const void *y) {\n\
+      \    const struct clave *a = x, *b = y;\n    if (a->objeto != b->objeto)\n        return a->objeto\
+      \ - b->objeto;\n    if (a->tipo != b->tipo)\n        return a->tipo - b->tipo;\n    return a->lugar\
+      \ - b->lugar;\n}\n\nint main(void) {\n    struct clave v[] = {{258, 1, 0, 'm'}, {257, 3, 4096, 'r'},\
+      \ {257, 1, 0, 't'}, {258, 3, 0, 'o'}, {257, 3, 0, 'u'}};\n    qsort(v, 5, sizeof v[0], cmp);\n \
+      \   for (int i = 0; i < 5; i++)\n        printf(\"%c\", v[i].c);\n    printf(\"\\n\");\n    return\
+      \ 0;\n}"
+pistas:
+- es: Primero manda el objeto, luego el tipo y luego la posición.
+  en: The object comes first, then the type and then the position.
+explicacion:
+  es: Ver [[todo-es-un-arbol]].
+  en: See [[todo-es-un-arbol]].

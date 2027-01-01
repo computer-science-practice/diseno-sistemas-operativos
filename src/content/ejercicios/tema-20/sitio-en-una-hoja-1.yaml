@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- todo-es-un-arbol
+enunciado:
+  es: 'Una hoja de Btrfs son 16 384 bytes: 101 de cabecera, 25 por elemento, y el contenido. Tiene 20
+    elementos con 2000 bytes de contenido en total. ¿Cuántos bytes quedan libres?'
+  en: 'A Btrfs leaf is 16,384 bytes: a 101-byte header, 25 per item, and the content. It has 20 items
+    with 2000 bytes of content in all. How many bytes are free?'
+casillas:
+- respuesta: 13783
+pistas:
+- es: Resta las tres cosas.
+  en: Subtract all three.
+explicacion:
+  es: Ver [[todo-es-un-arbol]].
+  en: See [[todo-es-un-arbol]].

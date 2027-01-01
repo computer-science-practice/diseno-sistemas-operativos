@@ -1,0 +1,6 @@
+nombre: { es: "Entrada de una carpeta FAT", en: "FAT folder entry" }
+tipo: regla
+definicion:
+  es: "32 bytes: nombre de 8 + 3, atributos, primer clúster, fecha y tamaño de 4 bytes. Sin dueño ni permisos."
+  en: "32 bytes: 8 + 3 name, attributes, first cluster, date and 4-byte size. No owner or permissions."
+relacionados: [nombres-largos-en-fat]

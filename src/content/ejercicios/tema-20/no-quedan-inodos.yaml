@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- todo-es-un-archivo
+enunciado:
+  es: Un servidor guarda millones de archivos de 200 bytes en ext4 y dice que no hay sitio, con medio
+    disco libre. ¿Por qué no pasaría en NTFS?
+  en: A server stores millions of 200-byte files on ext4 and says there is no room, with half the disk
+    free. Why would it not happen on NTFS?
+opciones:
+- texto:
+    es: Junta varios archivos pequeños en una misma fila
+    en: It joins several small files in the same row
+  porque:
+    es: Una fila es de un solo archivo.
+    en: A row belongs to a single file.
+- texto:
+    es: Su tabla de fichas es un archivo y puede crecer
+    en: Its table of records is a file and can grow
+  correcta: true
+  porque:
+    es: En ext4 el número de inodos es fijo.
+    en: In ext4 the number of inodes is fixed.
+- texto:
+    es: Sus clústeres son más pequeños que los bloques de ext4
+    en: Its clusters are smaller than ext4 blocks
+  porque:
+    es: Suelen ser iguales.
+    en: They are usually the same.
+- texto:
+    es: No necesita ninguna ficha para los archivos tan pequeños
+    en: It needs no record for such small files
+  porque:
+    es: Cada uno gasta su fila.
+    en: Each uses its row.
+pistas:
+- es: ¿Qué se ha acabado en ext4?
+  en: What has run out on ext4?
+explicacion:
+  es: Ver [[todo-es-un-archivo]].
+  en: See [[todo-es-un-archivo]].

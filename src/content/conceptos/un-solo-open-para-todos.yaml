@@ -1,0 +1,6 @@
+nombre: { es: "Un `open` para todos", en: "One `open` for all" }
+tipo: regla
+definicion:
+  es: "VFS llama a las operaciones de cada sistema. Al que no tiene inodos se los inventa su controlador."
+  en: "VFS calls each system's operations. For one with no inodes, its driver makes them up."
+relacionados: [comparar-los-cuatro, tabla-de-operaciones]

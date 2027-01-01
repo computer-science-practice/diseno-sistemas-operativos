@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- disposicion-de-fat
+enunciado:
+  es: Una memoria de 32 GiB con FAT32 usa clústeres de 32 KiB. Cada casilla son 4 bytes. ¿Cuántos clústeres
+    hay, aproximadamente, sin restar lo que ocupan las tablas? ¿Cuántos MiB ocupa **una** tabla?
+  en: A 32 GiB stick with FAT32 uses 32 KiB clusters. Each entry is 4 bytes. About how many clusters are
+    there, without subtracting what the tables take up? How many MiB does **one** table take up?
+casillas:
+- nombre:
+    es: Clústeres
+    en: Clusters
+  respuesta: 1048576
+- nombre:
+    es: MiB
+    en: MiB
+  respuesta: 4
+pistas:
+- es: 32 GiB entre 32 KiB.
+  en: 32 GiB divided by 32 KiB.
+explicacion:
+  es: Ver [[disposicion-de-fat]].
+  en: See [[disposicion-de-fat]].

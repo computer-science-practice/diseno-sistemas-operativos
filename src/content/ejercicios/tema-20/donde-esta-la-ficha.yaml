@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- todo-es-un-archivo
+enunciado:
+  es: ¿Dónde está la ficha de un archivo en NTFS?
+  en: Where is a file's record in NTFS?
+opciones:
+- texto:
+    es: En una fila de la MFT
+    en: In a row of the MFT
+  correcta: true
+  porque:
+    es: De 1 KiB.
+    en: Of 1 KiB.
+- texto:
+    es: En la carpeta que lo tiene
+    en: In the folder holding it
+  porque:
+    es: Eso es FAT.
+    en: That is FAT.
+- texto:
+    es: Al final de sus datos
+    en: At the end of its data
+  porque:
+    es: No se sabría dónde mirar.
+    en: There would be no knowing where to look.
+- texto:
+    es: En un inodo de su grupo
+    en: In an inode of its group
+  porque:
+    es: Eso es ext4.
+    en: That is ext4.
+pistas:
+- es: Una tabla con todos.
+  en: One table with all of them.
+explicacion:
+  es: Ver [[todo-es-un-archivo]].
+  en: See [[todo-es-un-archivo]].

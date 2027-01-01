@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- entrada-de-fat
+enunciado:
+  es: ¿Cuántas entradas de carpeta de FAT caben en un clúster de 4 KiB?
+  en: How many FAT folder entries fit in a 4 KiB cluster?
+casillas:
+- respuesta: 128
+pistas:
+- es: Cada una son 32 bytes.
+  en: Each is 32 bytes.
+explicacion:
+  es: Ver [[entrada-de-fat]].
+  en: See [[entrada-de-fat]].

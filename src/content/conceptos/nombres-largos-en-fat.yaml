@@ -1,0 +1,6 @@
+nombre: { es: "Nombres largos en FAT", en: "Long names in FAT" }
+tipo: regla
+definicion:
+  es: "Entradas de más delante de la normal, con 13 letras cada una."
+  en: "Extra entries before the normal one, with 13 letters each."
+relacionados: [entrada-de-fat]

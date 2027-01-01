@@ -1,0 +1,6 @@
+nombre: { es: "FAT32, ext4, NTFS y Btrfs", en: "FAT32, ext4, NTFS and Btrfs" }
+tipo: regla
+definicion:
+  es: "Ficha en la carpeta, en un inodo, en la MFT o en un árbol; ante un corte, `fsck`, diario, diario o nunca encima."
+  en: "Record in the folder, in an inode, in the MFT or in a tree; after a cut, `fsck`, journal, journal or never overwriting."
+relacionados: [cual-elegir]

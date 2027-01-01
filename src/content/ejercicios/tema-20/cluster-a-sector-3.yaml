@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- disposicion-de-fat
+enunciado:
+  es: Una memoria con FAT32 tiene 64 sectores reservados, dos tablas de 2048 sectores y clústeres de 64
+    sectores. ¿En qué sector empiezan los datos? ¿En cuál empieza el clúster 1002?
+  en: A FAT32 stick has 64 reserved sectors, two tables of 2048 sectors and clusters of 64 sectors. At
+    which sector does the data start? At which one does cluster 1002 start?
+casillas:
+- nombre:
+    es: Datos
+    en: Data
+  respuesta: 4160
+- nombre:
+    es: Clúster 1002
+    en: Cluster 1002
+  respuesta: 68160
+pistas:
+- es: El primer clúster es el 2.
+  en: The first cluster is 2.
+explicacion:
+  es: 4160 + 1000 · 64. Ver [[disposicion-de-fat]].
+  en: 4160 + 1000 · 64. See [[disposicion-de-fat]].

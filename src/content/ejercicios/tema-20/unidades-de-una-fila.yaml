@@ -1,0 +1,26 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- atributos-de-ntfs
+- tramos-de-ntfs
+enunciado:
+  es: En una fila de la MFT quedan 360 bytes para apuntar tramos. Un archivo muy partido gasta 4 bytes
+    por tramo. ¿Cuántos tramos caben en la fila? Si cada uno es de 5 clústeres de 4 KiB, ¿cuántos KiB
+    del archivo se pueden apuntar ahí?
+  en: An MFT row has 360 bytes left to record runs. A very fragmented file uses 4 bytes per run. How many
+    runs fit in the row? If each is 5 clusters of 4 KiB, how many KiB of the file can be recorded there?
+casillas:
+- nombre:
+    es: Tramos
+    en: Runs
+  respuesta: 90
+- nombre:
+    es: KiB
+    en: KiB
+  respuesta: 1800
+pistas:
+- es: Cada tramo cubre 20 KiB.
+  en: Each run covers 20 KiB.
+explicacion:
+  es: Si no caben, el archivo usa otra fila más. Ver [[tramos-de-ntfs]].
+  en: If they do not fit, the file uses another row. See [[tramos-de-ntfs]].

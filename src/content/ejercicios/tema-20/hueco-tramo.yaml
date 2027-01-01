@@ -1,0 +1,45 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tramos-de-ntfs
+enunciado:
+  es: 'Completa para que escriba dónde empieza cada tramo: 1000 1100 1050.'
+  en: 'Complete so that it writes where each run starts: 1000 1100 1050.'
+figura:
+  codigo:
+    es: "int main(void) {\n    int apuntado[] = {1000, 100, -50}, c = 0;\n    for (int i = 0; i < 3; i++)\
+      \ {\n        ____;\n        printf(\"%d \", c);\n    }\n    printf(\"\\n\");\n    return 0;\n}"
+    en: "int main(void) {\n    int apuntado[] = {1000, 100, -50}, c = 0;\n    for (int i = 0; i < 3; i++)\
+      \ {\n        ____;\n        printf(\"%d \", c);\n    }\n    printf(\"\\n\");\n    return 0;\n}"
+opciones:
+- texto:
+    es: '`c -= apuntado[i]`'
+    en: '`c -= apuntado[i]`'
+  porque:
+    es: Va al revés.
+    en: It goes the wrong way.
+- texto:
+    es: '`c = apuntado[0] + apuntado[i]`'
+    en: '`c = apuntado[0] + apuntado[i]`'
+  porque:
+    es: El primero da 2000.
+    en: The first gives 2000.
+- texto:
+    es: '`c = apuntado[i]`'
+    en: '`c = apuntado[i]`'
+  porque:
+    es: Da 1000 100 -50.
+    en: It gives 1000 100 -50.
+- texto:
+    es: '`c += apuntado[i]`'
+    en: '`c += apuntado[i]`'
+  correcta: true
+  porque:
+    es: Cada uno se cuenta desde el anterior.
+    en: Each is counted from the previous one.
+pistas:
+- es: Puede ser negativo.
+  en: It may be negative.
+explicacion:
+  es: Ver [[tramos-de-ntfs]].
+  en: See [[tramos-de-ntfs]].

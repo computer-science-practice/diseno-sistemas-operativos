@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- disposicion-de-ext4
+enunciado:
+  es: El superbloque original está roto. Los grupos son de 32 768 bloques. ¿En qué bloque está la primera
+    copia? ¿Y la del grupo 3?
+  en: The original superblock is broken. Groups are 32,768 blocks. At which block is the first copy? And
+    the one in group 3?
+casillas:
+- nombre:
+    es: Primera
+    en: First
+  respuesta: 32768
+- nombre:
+    es: Grupo 3
+    en: Group 3
+  respuesta: 98304
+pistas:
+- es: Está al principio de su grupo.
+  en: It is at the start of its group.
+explicacion:
+  es: Se usa con `e2fsck -b 32768`. Ver [[disposicion-de-ext4]].
+  en: It is used with `e2fsck -b 32768`. See [[disposicion-de-ext4]].

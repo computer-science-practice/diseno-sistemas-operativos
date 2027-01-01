@@ -1,0 +1,279 @@
+---
+title: 'Topic 20. Real systems: FAT, ext4, NTFS and Btrfs'
+description: 'Four file systems from the inside: FAT and exFAT, the ones on USB sticks; ext4, the usual one in Linux; NTFS, the one in Windows; and Btrfs, which never overwrites. How they are alike, how they differ, and which to choose.'
+sidebar:
+  label: '20. Real systems: FAT, ext4, NTFS and Btrfs'
+  order: 20
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+With what has been covered so far, a real disk can be opened and understood. This topic does so with four. They all answer the same questions: **where a file's record is**, **how its blocks are found**, **how it is known what is free** and **what happens if the power goes**.
+
+## FAT
+
+<Explica concepto="disposicion-de-fat">
+
+
+[[sistemas-operativos/fat|FAT]] is from the 1970s and almost every device understands it. A FAT32 disk has three parts:
+
+| Part | What is there |
+|---|---|
+| Reserved sectors | The first says what the disk is like |
+| Two copies of the table | A 4-byte entry per block |
+| Data | Files and folders |
+
+It calls blocks **clusters**, and numbers them **from 2**: entries 0 and 1 of the table have another use. To go from cluster to sector:
+
+**sector = first data sector + (cluster − 2) × sectors per cluster**
+
+**Example.** A stick with 32 reserved sectors, two tables of 1009 sectors and clusters of 1 sector. The data starts at 32 + 2 · 1009 = 2050, and cluster 5 is at sector 2053.
+
+There is no bitmap: a free cluster has a 0 in its entry.
+
+
+</Explica>
+
+<Explica concepto="entrada-de-fat">
+
+
+FAT has no inodes. Everything known about a file is in the **folder**, in a **32-byte** entry:
+
+| Bytes | What is there |
+|---|---|
+| 0 to 10 | Name: 8 letters and 3 of extension |
+| 11 | Whether it is a folder, hidden, read-only… |
+| 20-21 and 26-27 | First cluster |
+| 22 to 25 | Date of the last change |
+| 28 to 31 | Size |
+
+**Example.** This is how `guion.txt`, which is 5 bytes long and starts at cluster 3, looks on the disk. Numbers go with the small byte first:
+
+```text
+47 55 49 4f 4e 20 20 20  54 58 54 20 00 00 db 09    GUION   TXT
+21 5e 21 5e 00 00 db 09  21 5e 03 00 05 00 00 00
+```
+
+Several of its limits come from here:
+
+- The size takes 4 bytes: a file cannot be larger than **4 GiB minus one byte**.
+- There is no room for the owner or permissions: **it has none**.
+- As the record is the entry, a file cannot have **two names**.
+
+
+</Explica>
+
+<Explica concepto="nombres-largos-en-fat">
+
+
+Long names came later, and old programs must not break. They are stored in **extra entries**, before the normal one, with a mark that old programs do not understand and skip. Each holds **13 letters**.
+
+**Example.** "cancion de la marea.ogg" is 23 letters: 2 extra entries and the normal one, which has the short name `CANCIO~1.OGG`. In all, 96 bytes.
+
+
+</Explica>
+
+<Explica concepto="borrar-en-fat">
+
+
+On deleting, FAT changes the **first letter** of the name to a mark (the byte `E5`) and sets the entries of the chain to 0. The data is still there, and so are the first cluster and the size.
+
+That is why a deleted file can sometimes be recovered: if it was contiguous, starting at its first cluster is enough. If it was in pieces, there is no way to know where it went on. And only if nothing has been written over it.
+
+
+</Explica>
+
+<Explica concepto="exfat">
+
+
+**exFAT** is the version for large cards and sticks. It changes three things:
+
+- The size takes 8 bytes: no more 4 GiB limit.
+- What is free is recorded in a **bitmap**.
+- If a file is contiguous, a mark says so, and **the table is not used**: the first cluster and the size are enough.
+
+It still has no permissions and no journal. That is why the stick must be ejected before pulling it out.
+
+
+</Explica>
+
+## ext4
+
+<Explica concepto="disposicion-de-ext4">
+
+
+Almost everything in ext4 has been covered: [[grupos-de-bloques|groups]], [[arbol-de-extensiones|extents]], [[carpetas-enormes|folders with a tree]] and [[diario-por-dentro|journal]]. What is left is to see it together:
+
+| What | Where |
+|---|---|
+| **Superblock**: what the whole system is like | At byte 1024, with copies in some groups |
+| Record of each group: where its bitmaps and inodes are | After the superblock |
+| Bitmaps and inodes | Together, every 16 groups |
+| Root | Inode 2 |
+| Journal | Inode 8: it is just another file |
+| `lost+found` | Inode 11, the first normal one |
+
+Without the superblock not even the block size is known. That is why there are copies, but not in every group, which would be a waste: in group 1 and in those that are **powers of 3, 5 and 7**.
+
+**Example.** An 8 GiB disk has 64 groups, from 0 to 63. The copies are in 1, 3, 5, 7, 9, 25, 27 and 49.
+
+
+</Explica>
+
+<Explica concepto="dueno-y-permisos-en-disco">
+
+
+The ext4 inode is 256 bytes and holds the owner, the group, the permissions and the dates. As the name is elsewhere, in the folder, a file can have [[sistemas-operativos/enlace-duro|several names]].
+
+The owner is a **number**. If the disk is taken to another computer, user 1000 there owns what user 1000 here saved, even if they are different people.
+
+
+</Explica>
+
+## NTFS
+
+<Explica concepto="todo-es-un-archivo">
+
+
+In NTFS, the Windows system, **everything is a file**, including its tables. The main one is the **MFT**: a **1 KiB** row per file. The first ones belong to the system itself:
+
+| Row | File | What is there |
+|---|---|---|
+| 0 | `$MFT` | The table itself |
+| 1 | `$MFTMirr` | Copy of the first rows |
+| 2 | `$LogFile` | The journal |
+| 5 | `.` | The root |
+| 6 | `$Bitmap` | Which clusters are free |
+
+As the MFT is a file, it can **grow**: NTFS does not run out of records while there is disk left. In ext4, the number of inodes is decided when the disk is created.
+
+
+</Explica>
+
+<Explica concepto="atributos-de-ntfs">
+
+
+A row of the MFT is a list of **attributes**: dates, name, permissions and data. Each can be **inside** the row or outside, in clusters.
+
+**Example.** A row can hold the data of a 600-byte file, but not of a 700-byte one: the other things take up room too. With 600 bytes it uses no cluster, and is read in one go.
+
+Permissions are a [[sistemas-operativos/listas-de-acceso-en-linux|list]] of who can do what. As many files have the same one, it is normally stored only once in `$Secure` and each row records its number.
+
+
+</Explica>
+
+<Explica concepto="tramos-de-ntfs">
+
+
+Data outside is recorded with **runs**: how many clusters and from which one. It is the same idea as extents, tightly packed. Each run starts with a byte of two hexadecimal digits: the second says how many bytes the **length** takes, and the first, how many the **start** takes.
+
+**Example.** `21 31 00 22`: the length takes 1 byte, `31`, which is 49 clusters; the start takes 2, `00 22`, which reversed is 2200, or 8704. It is a 200,000-byte file: 49 clusters of 4 KiB.
+
+From the second run on, the start is counted **from the previous one's start**, and can be negative. That keeps the numbers small. A 0 says there are no more.
+
+
+</Explica>
+
+## Btrfs
+
+<Explica concepto="todo-es-un-arbol">
+
+
+Btrfs [[nunca-encima|never overwrites]], and keeps everything in identical **trees**: one for files, another for used space, another for checksums… One more tree says where the root of each is.
+
+The leaves hold **items** sorted by a key of three numbers: which object it belongs to, what it is and a position. For file 257:
+
+| Key | What it is |
+|---|---|
+| 257, record, 0 | The inode |
+| 257, name, 256 | Its name in folder 256 |
+| 257, data, 0 | The data from position 0 |
+
+As they are sorted, **everything about a file is together**. If the file is small, the data goes in the leaf too.
+
+A leaf is 16 KiB. Items are recorded from the start, 25 bytes each, and their content is placed from the end. The free room is left in the middle.
+
+**Example.** A leaf has a 101-byte header, 12 items and 729 bytes of content. There are 16,384 − 101 − 12 · 25 − 729 = 15,254 bytes free.
+
+
+</Explica>
+
+<Explica concepto="subvolumenes">
+
+
+A **subvolume** is a file tree of its own within the same disk. It looks like a folder, but can be mounted separately and have a [[instantaneas|snapshot]] made of it alone. All of them share the free room, so there is no need to decide how much to give each.
+
+```bash
+btrfs subvolume create /datos/programas
+btrfs subvolume snapshot -r /datos/programas /datos/programas-viernes
+```
+
+The usual thing is to separate the system from personal files: if an update goes wrong, the system is rolled back without losing the rest.
+
+
+</Explica>
+
+<Explica concepto="raid-dentro-del-sistema">
+
+
+Btrfs spreads and copies across several disks **by itself**, with no [[repartir-y-copiar|RAID]] underneath. As it also has [[sumas-de-comprobacion|checksums]], if one copy is wrong it notices, reads the other and repairs the first. Even with a single disk, it normally keeps its tables **twice**.
+
+`btrfs scrub` reads the whole disk and checks every checksum. It is worth doing now and then: an error in a file nobody opens is not found until there is no good copy left.
+
+It has a known weak spot: its own authors warn that RAID 5 and 6 are not safe yet. For that, the Linux one is used, underneath.
+
+
+</Explica>
+
+## Comparing and choosing
+
+<Explica concepto="comparar-los-cuatro">
+
+
+| | FAT32 | ext4 | NTFS | Btrfs |
+|---|---|---|---|---|
+| File record | In the folder | Inode | MFT row | In the tree |
+| Finding the blocks | Chain | Extents | Runs | Extents |
+| What is free | Zeros in the table | Bitmap | Bitmap | Tree |
+| Largest file | 4 GiB | 16 TiB | Huge | Huge |
+| Permissions | No | Yes | Yes, as a list | Yes |
+| If the power goes | `fsck` | Journal | Journal | Never overwrites |
+| Checksums of data | No | No | No | Yes |
+| Snapshots | No | No | With a Windows service | Yes |
+
+Other systems follow the Btrfs idea: ZFS and APFS, Apple's.
+
+
+</Explica>
+
+<Explica concepto="cual-elegir">
+
+
+- A stick that will go **into any device**: exFAT, or FAT32 if it is very old.
+- A computer with Linux, keeping it simple: **ext4**.
+- A Windows disk: **NTFS**.
+- Many files to keep for years, with snapshots: **Btrfs**.
+- A large database, which changes scattered rows: **ext4**, rather than one that never overwrites.
+
+**Example.** Radio Marejada's 300 GB of recordings go on Btrfs with two disks. The stick used to take interviews to other stations, exFAT: a long recording is over 4 GiB.
+
+
+</Explica>
+
+<Explica concepto="un-solo-open-para-todos">
+
+
+How does the same `open` work for all four? Through the [[camino-de-un-read|VFS]] layer: each system gives its [[tabla-de-operaciones|table of operations]], and Linux calls the right one.
+
+VFS wants inodes, and FAT has none. The driver **makes them up** on opening: an inode is built in memory from the entry, with an owner and permissions chosen when mounting. Anything changed there that does not fit in FAT is lost.
+
+```bash
+mount -o uid=1000,umask=022 /dev/sdb1 /mnt/usb
+```
+
+
+</Explica>
+
+## To practise
+
+Unless stated otherwise, sectors are 512 bytes, clusters and blocks, 4 KiB, and numbers of several bytes go with the small byte first.

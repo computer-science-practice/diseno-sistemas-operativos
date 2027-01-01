@@ -1,0 +1,285 @@
+---
+title: 'Tema 20. Sistemas reales: FAT, ext4, NTFS y Btrfs'
+description: 'Cuatro sistemas de archivos por dentro: FAT y exFAT, los de las memorias USB; ext4, el habitual de Linux; NTFS, el de Windows; y Btrfs, que nunca escribe encima. En qué se parecen, en qué no, y cuál elegir.'
+sidebar:
+  label: '20. Sistemas reales: FAT, ext4, NTFS y Btrfs'
+  order: 20
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+Con lo visto hasta aquí ya se puede abrir un disco de verdad y entenderlo. En este tema se hace con cuatro. Todos contestan a las mismas preguntas: **dónde está la ficha** de un archivo, **cómo se encuentran sus bloques**, **cómo se sabe qué está libre** y **qué pasa si se va la luz**.
+
+## FAT
+
+<Explica concepto="disposicion-de-fat">
+
+
+[[sistemas-operativos/fat|FAT]] es de los años 70 y lo entienden casi todos los aparatos. Un disco con FAT32 tiene tres partes:
+
+| Parte | Qué hay |
+|---|---|
+| Sectores reservados | El primero dice cómo es el disco |
+| Dos copias de la tabla | Una casilla de 4 bytes por bloque |
+| Datos | Archivos y carpetas |
+
+A los bloques los llama **clústeres**, y los numera **desde 2**: las casillas 0 y 1 de la tabla tienen otro uso. Para ir del clúster al sector:
+
+**sector = primero de los datos + (clúster − 2) × sectores por clúster**
+
+**Ejemplo.** Una memoria con 32 sectores reservados, dos tablas de 1009 sectores y clústeres de 1 sector. Los datos empiezan en 32 + 2 · 1009 = 2050, y el clúster 5 está en el sector 2053.
+
+
+No hay mapa de bits: un clúster libre tiene un 0 en su casilla.
+
+
+</Explica>
+
+<Explica concepto="entrada-de-fat">
+
+
+FAT no tiene inodos. Todo lo que se sabe de un archivo está en la **carpeta**, en una entrada de **32 bytes**:
+
+| Bytes | Qué hay |
+|---|---|
+| 0 a 10 | Nombre: 8 letras y 3 de extensión |
+| 11 | Si es carpeta, oculto, de solo lectura… |
+| 20-21 y 26-27 | Primer clúster |
+| 22 a 25 | Fecha del último cambio |
+| 28 a 31 | Tamaño |
+
+**Ejemplo.** Así se ve en el disco `guion.txt`, que mide 5 bytes y empieza en el clúster 3. Los números van con el byte pequeño delante:
+
+```text
+47 55 49 4f 4e 20 20 20  54 58 54 20 00 00 db 09    GUION   TXT
+21 5e 21 5e 00 00 db 09  21 5e 03 00 05 00 00 00
+```
+
+
+De aquí salen varios de sus límites:
+
+- El tamaño ocupa 4 bytes: un archivo no puede pasar de **4 GiB menos un byte**.
+- No hay sitio para el dueño ni los permisos: **no tiene**.
+- Como la ficha es la entrada, un archivo no puede tener **dos nombres**.
+
+
+</Explica>
+
+<Explica concepto="nombres-largos-en-fat">
+
+
+Los nombres largos llegaron después, y había que no romper los programas viejos. Se guardan en **entradas de más**, delante de la normal, con una marca que los programas viejos no entienden y se saltan. En cada una caben **13 letras**.
+
+**Ejemplo.** "cancion de la marea.ogg" son 23 letras: 2 entradas de más y la normal, que lleva el nombre corto `CANCIO~1.OGG`. En total, 96 bytes.
+
+
+
+</Explica>
+
+<Explica concepto="borrar-en-fat">
+
+
+Al borrar, FAT cambia la **primera letra** del nombre por una marca (el byte `E5`) y pone a 0 las casillas de la cadena. Los datos siguen ahí, y el primer clúster y el tamaño, también.
+
+Por eso a veces se recupera un archivo borrado: si estaba seguido, basta con empezar en su primer clúster. Si estaba a trozos, no se sabe por dónde seguía. Y solo si nada se ha escrito encima.
+
+
+</Explica>
+
+<Explica concepto="exfat">
+
+
+**exFAT** es la versión para tarjetas y memorias grandes. Cambia tres cosas:
+
+- El tamaño ocupa 8 bytes: se acabó el límite de 4 GiB.
+- Lo libre se apunta en un **mapa de bits**.
+- Si un archivo está seguido, lo dice una marca, y **no se usa la tabla**: con el primer clúster y el tamaño basta.
+
+Sigue sin permisos y sin diario. Por eso hay que pedir que se expulse la memoria antes de sacarla.
+
+
+</Explica>
+
+## ext4
+
+<Explica concepto="disposicion-de-ext4">
+
+
+Casi todo lo de ext4 se ha visto ya: [[grupos-de-bloques|grupos]], [[arbol-de-extensiones|extensiones]], [[carpetas-enormes|carpetas con árbol]] y [[diario-por-dentro|diario]]. Falta verlo junto:
+
+| Qué | Dónde |
+|---|---|
+| **Superbloque**: cómo es el sistema entero | En el byte 1024, y copias en algunos grupos |
+| Ficha de cada grupo: dónde están sus mapas y sus inodos | Detrás del superbloque |
+| Mapas e inodos | Juntos de 16 en 16 grupos |
+| Raíz | Inodo 2 |
+| Diario | Inodo 8: es un archivo más |
+| `lost+found` | Inodo 11, el primero normal |
+
+Sin superbloque no se sabe ni cuánto mide un bloque. Por eso hay copias, pero no en todos los grupos, que sería gastar: en el 1 y en los que son **potencias de 3, de 5 y de 7**.
+
+**Ejemplo.** En un disco de 8 GiB hay 64 grupos, del 0 al 63. Las copias están en el 1, 3, 5, 7, 9, 25, 27 y 49.
+
+
+
+</Explica>
+
+<Explica concepto="dueno-y-permisos-en-disco">
+
+
+El inodo de ext4 mide 256 bytes y lleva el dueño, el grupo, los permisos y las fechas. Como el nombre está aparte, en la carpeta, un archivo puede tener [[sistemas-operativos/enlace-duro|varios nombres]].
+
+El dueño es un **número**. Si se lleva el disco a otro ordenador, el usuario 1000 de allí es el dueño de lo que guardó el usuario 1000 de aquí, aunque sean personas distintas.
+
+
+</Explica>
+
+## NTFS
+
+<Explica concepto="todo-es-un-archivo">
+
+
+En NTFS, el sistema de Windows, **todo es un archivo**, también sus tablas. La principal es la **MFT**: una fila de **1 KiB** por archivo. Las primeras son del propio sistema:
+
+| Fila | Archivo | Qué hay |
+|---|---|---|
+| 0 | `$MFT` | La propia tabla |
+| 1 | `$MFTMirr` | Copia de las primeras filas |
+| 2 | `$LogFile` | El diario |
+| 5 | `.` | La raíz |
+| 6 | `$Bitmap` | Qué clústeres están libres |
+
+Como la MFT es un archivo, puede **crecer**: a NTFS no se le acaban las fichas mientras quede disco. En ext4, el número de inodos se decide al crear el disco.
+
+
+</Explica>
+
+<Explica concepto="atributos-de-ntfs">
+
+
+Una fila de la MFT es una lista de **atributos**: fechas, nombre, permisos y datos. Cada uno puede estar **dentro** de la fila o fuera, en clústeres.
+
+**Ejemplo.** En una fila caben los datos de un archivo de 600 bytes, pero no los de uno de 700: las demás cosas también ocupan. Con 600 bytes no gasta ningún clúster, y se lee de una vez.
+
+Los permisos son una [[sistemas-operativos/listas-de-acceso-en-linux|lista]] de quién puede hacer qué. Como muchos archivos tienen la misma, normalmente se guarda una sola vez en `$Secure` y cada fila apunta su número.
+
+
+</Explica>
+
+<Explica concepto="tramos-de-ntfs">
+
+
+Los datos de fuera se apuntan con **tramos**: cuántos clústeres y desde cuál. Es la misma idea que las extensiones, muy apretada. Cada tramo empieza con un byte de dos cifras hexadecimales: la segunda dice cuántos bytes ocupa la **longitud**, y la primera, cuántos ocupa el **principio**.
+
+**Ejemplo.** `21 31 00 22`: la longitud ocupa 1 byte, `31`, que son 49 clústeres; el principio ocupa 2, `00 22`, que al revés es 2200, el 8704. Es un archivo de 200 000 bytes: 49 clústeres de 4 KiB.
+
+
+A partir del segundo tramo, el principio se cuenta **desde el del anterior**, y puede ser negativo. Así los números son pequeños. Un 0 dice que no hay más.
+
+
+</Explica>
+
+## Btrfs
+
+<Explica concepto="todo-es-un-arbol">
+
+
+Btrfs [[nunca-encima|nunca escribe encima]], y guarda todo en **árboles** iguales: uno de archivos, otro de espacio ocupado, otro de sumas de comprobación… Un árbol más dice dónde está la raíz de cada uno.
+
+En las hojas hay **elementos** ordenados por una clave de tres números: de qué objeto es, qué es y una posición. Para el archivo 257:
+
+| Clave | Qué es |
+|---|---|
+| 257, ficha, 0 | El inodo |
+| 257, nombre, 256 | Su nombre en la carpeta 256 |
+| 257, datos, 0 | Los datos desde la posición 0 |
+
+Como están ordenados, **todo lo de un archivo está junto**. Si el archivo es pequeño, los datos van también en la hoja.
+
+Una hoja mide 16 KiB. Los elementos se apuntan desde el principio, 25 bytes cada uno, y su contenido se pone desde el final. El sitio libre queda en medio.
+
+**Ejemplo.** Una hoja tiene 101 bytes de cabecera, 12 elementos y 729 bytes de contenido. Quedan libres 16 384 − 101 − 12 · 25 − 729 = 15 254 bytes.
+
+
+
+</Explica>
+
+<Explica concepto="subvolumenes">
+
+
+Un **subvolumen** es un árbol de archivos propio dentro del mismo disco. Se ve como una carpeta, pero se puede montar aparte y hacerle una [[instantaneas|instantánea]] solo a él. Todos comparten el sitio libre, así que no hay que decidir cuánto darle a cada uno.
+
+```bash
+btrfs subvolume create /datos/programas
+btrfs subvolume snapshot -r /datos/programas /datos/programas-viernes
+```
+
+Lo normal es separar el sistema de los archivos personales: si una actualización sale mal, se vuelve atrás el sistema sin perder lo demás.
+
+
+</Explica>
+
+<Explica concepto="raid-dentro-del-sistema">
+
+
+Btrfs reparte y copia entre varios discos **él mismo**, sin un [[repartir-y-copiar|RAID]] debajo. Como además tiene [[sumas-de-comprobacion|sumas]], si una copia está mal lo nota, lee la otra y arregla la primera. Aun con un solo disco, lo normal es que guarde sus tablas **dos veces**.
+
+`btrfs scrub` lee el disco entero y comprueba todas las sumas. Conviene hacerlo de vez en cuando: un error en un archivo que nadie abre no se descubre hasta que ya no hay copia buena.
+
+Tiene un punto flojo conocido: sus propios autores avisan de que el RAID 5 y el 6 no son seguros todavía. Para eso se usa el de Linux, por debajo.
+
+
+</Explica>
+
+## Comparar y elegir
+
+<Explica concepto="comparar-los-cuatro">
+
+
+| | FAT32 | ext4 | NTFS | Btrfs |
+|---|---|---|---|---|
+| Ficha del archivo | En la carpeta | Inodo | Fila de la MFT | En el árbol |
+| Encontrar los bloques | Cadena | Extensiones | Tramos | Extensiones |
+| Qué está libre | Ceros en la tabla | Mapa de bits | Mapa de bits | Árbol |
+| Archivo más grande | 4 GiB | 16 TiB | Enorme | Enorme |
+| Permisos | No | Sí | Sí, en lista | Sí |
+| Si se va la luz | `fsck` | Diario | Diario | Nunca encima |
+| Sumas de los datos | No | No | No | Sí |
+| Instantáneas | No | No | Con un servicio de Windows | Sí |
+
+Otros sistemas siguen la idea de Btrfs: ZFS y APFS, el de Apple.
+
+
+</Explica>
+
+<Explica concepto="cual-elegir">
+
+
+- Una memoria que irá **a cualquier aparato**: exFAT, o FAT32 si es muy viejo.
+- Un ordenador con Linux, sin complicarse: **ext4**.
+- Un disco de Windows: **NTFS**.
+- Muchos archivos que guardar años, con instantáneas: **Btrfs**.
+- Una base de datos grande, que cambia filas sueltas: **ext4**, mejor que uno que nunca escribe encima.
+
+**Ejemplo.** Los 300 GB de grabaciones de Radio Marejada van a Btrfs con dos discos. La memoria con la que se llevan entrevistas a otras emisoras, exFAT: una grabación larga pasa de 4 GiB.
+
+
+</Explica>
+
+<Explica concepto="un-solo-open-para-todos">
+
+
+¿Cómo sirve el mismo `open` para los cuatro? Por la capa [[camino-de-un-read|VFS]]: cada sistema da su [[tabla-de-operaciones|tabla de operaciones]], y Linux llama a la que toca.
+
+VFS quiere inodos, y FAT no tiene. El controlador los **inventa** al abrir: se hace con la entrada un inodo en la memoria, con un dueño y unos permisos que se eligen al montar. Lo que se cambie ahí y no quepa en FAT, se pierde.
+
+```bash
+mount -o uid=1000,umask=022 /dev/sdb1 /mnt/usb
+```
+
+
+</Explica>
+
+## Para practicar
+
+Salvo que se diga otra cosa, los sectores son de 512 bytes, los clústeres y los bloques, de 4 KiB, y los números de varios bytes van con el byte pequeño delante.

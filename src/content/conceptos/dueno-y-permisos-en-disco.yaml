@@ -1,0 +1,6 @@
+nombre: { es: "El dueño es un número", en: "The owner is a number" }
+tipo: regla
+definicion:
+  es: "El inodo de ext4 guarda el número del usuario, no su nombre. En otro ordenador puede ser otra persona."
+  en: "The ext4 inode stores the user's number, not the name. On another computer it may be someone else."
+relacionados: [disposicion-de-ext4]

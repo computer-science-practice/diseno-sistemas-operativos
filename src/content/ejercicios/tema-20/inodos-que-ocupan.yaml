@@ -1,0 +1,26 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- dueno-y-permisos-en-disco
+enunciado:
+  es: 'Un disco ext4 de 8 GiB se crea con 524 288 inodos de 256 bytes. ¿Cuántos MiB ocupan? Si se llena
+    con archivos de 8 KiB, ¿qué se acaba antes: los inodos (1) o el sitio (2)? No cuentes lo que ocupan
+    las tablas.'
+  en: 'An 8 GiB ext4 disk is created with 524,288 inodes of 256 bytes. How many MiB do they take up? If
+    it is filled with 8 KiB files, what runs out first: the inodes (1) or the room (2)? Do not count what
+    the tables take up.'
+casillas:
+- nombre:
+    es: MiB
+    en: MiB
+  respuesta: 128
+- nombre:
+    es: 1 o 2
+    en: 1 or 2
+  respuesta: 1
+pistas:
+- es: 8 GiB entre 8 KiB.
+  en: 8 GiB divided by 8 KiB.
+explicacion:
+  es: Cabrían 1 048 576 archivos, el doble que inodos. Ver [[dueno-y-permisos-en-disco]].
+  en: 1,048,576 files would fit, twice the number of inodes. See [[dueno-y-permisos-en-disco]].

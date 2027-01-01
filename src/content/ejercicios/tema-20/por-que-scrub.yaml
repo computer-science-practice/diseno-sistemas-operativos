@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- raid-dentro-del-sistema
+enunciado:
+  es: Si Btrfs comprueba la suma cada vez que lee, ¿para qué sirve `btrfs scrub`?
+  en: If Btrfs checks the checksum every time it reads, what is `btrfs scrub` for?
+opciones:
+- texto:
+    es: Para lo que nadie lee
+    en: For what nobody reads
+  correcta: true
+  porque:
+    es: Un fallo ahí no se nota hasta que es tarde.
+    en: A fault there goes unnoticed until it is too late.
+- texto:
+    es: Para borrar instantáneas
+    en: To delete snapshots
+  porque:
+    es: Se borran aparte.
+    en: Those are deleted separately.
+- texto:
+    es: Para vaciar el diario
+    en: To empty the journal
+  porque:
+    es: No tiene.
+    en: It has none.
+- texto:
+    es: Para juntar los trozos
+    en: To join the pieces
+  porque:
+    es: Eso es desfragmentar.
+    en: That is defragmenting.
+pistas:
+- es: Piensa en un archivo de hace tres años.
+  en: Think of a file from three years ago.
+explicacion:
+  es: Ver [[raid-dentro-del-sistema]].
+  en: See [[raid-dentro-del-sistema]].

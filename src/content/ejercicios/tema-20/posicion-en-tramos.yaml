@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- tramos-de-ntfs
+enunciado:
+  es: 'Un archivo de NTFS tiene tres tramos: 10 clústeres desde el 500, 6 desde el 900 y 20 desde el 300.
+    Los clústeres son de 4096 bytes. ¿En qué clúster del disco está la posición 50 000? ¿Y la 80 000?'
+  en: 'An NTFS file has three runs: 10 clusters from 500, 6 from 900 and 20 from 300. Clusters are 4096 bytes.
+    In which disk cluster is position 50,000? And 80,000?'
+casillas:
+- nombre:
+    es: 50 000
+    en: 50,000
+  respuesta: 902
+- nombre:
+    es: 80 000
+    en: 80,000
+  respuesta: 303
+pistas:
+- es: Divide entre 4096 y ve restando tramos.
+  en: Divide by 4096 and keep subtracting runs.
+explicacion:
+  es: Clústeres 12 y 19 del archivo. Ver [[tramos-de-ntfs]].
+  en: Clusters 12 and 19 of the file. See [[tramos-de-ntfs]].

@@ -1,0 +1,20 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- entrada-de-fat
+enunciado:
+  es: Un programa viejo guarda el tamaño en 4 bytes. ¿Qué escribe?
+  en: An old program stores the size in 4 bytes. What does it write?
+salida: '4'
+figura:
+  codigo:
+    es: "int main(void) {\n    uint32_t tam = 4294967290u;\n    for (int i = 0; i < 10; i++)\n       \
+      \ tam++;\n    printf(\"%u\\n\", tam);\n    return 0;\n}"
+    en: "int main(void) {\n    uint32_t tam = 4294967290u;\n    for (int i = 0; i < 10; i++)\n       \
+      \ tam++;\n    printf(\"%u\\n\", tam);\n    return 0;\n}"
+pistas:
+- es: El más grande es 4 294 967 295; después viene el 0.
+  en: The largest is 4,294,967,295; then comes 0.
+explicacion:
+  es: Por eso FAT da un error antes de pasar de 4 GiB. Ver [[entrada-de-fat]].
+  en: That is why FAT gives an error before going over 4 GiB. See [[entrada-de-fat]].

@@ -1,0 +1,6 @@
+nombre: { es: "Árboles de Btrfs", en: "Btrfs trees" }
+tipo: regla
+definicion:
+  es: "Todo son elementos ordenados por (objeto, qué es, posición). Hojas de 16 KiB: elementos desde el principio y contenido desde el final."
+  en: "Everything is items sorted by (object, what it is, position). 16 KiB leaves: items from the start and content from the end."
+relacionados: [subvolumenes]

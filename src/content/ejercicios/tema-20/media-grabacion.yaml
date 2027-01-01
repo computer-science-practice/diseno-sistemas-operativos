@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- entrada-de-fat
+enunciado:
+  es: Una grabación sin comprimir ocupa 192 000 bytes por segundo. ¿Cuántas horas enteras caben en un
+    solo archivo de FAT32? ¿Y cuántos archivos hacen falta para 24 horas?
+  en: An uncompressed recording takes 192,000 bytes per second. How many whole hours fit in a single FAT32
+    file? And how many files are needed for 24 hours?
+casillas:
+- nombre:
+    es: Horas enteras
+    en: Whole hours
+  respuesta: 6
+- nombre:
+    es: Archivos
+    en: Files
+  respuesta: 4
+pistas:
+- es: 4 GiB son 4 294 967 296 bytes.
+  en: 4 GiB is 4,294,967,296 bytes.
+explicacion:
+  es: 22 369 s son 6,2 h; 24 / 6,2 = 3,9. Ver [[entrada-de-fat]].
+  en: 22,369 s is 6.2 h; 24 / 6.2 = 3.9. See [[entrada-de-fat]].

@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- entrada-de-fat
+enunciado:
+  es: Un archivo de 100 000 bytes se guarda en clústeres de 32 KiB. ¿Cuántos gasta?
+  en: A 100,000-byte file is stored in 32 KiB clusters. How many does it use?
+casillas:
+- respuesta: 4
+pistas:
+- es: 32 KiB son 32 768 bytes.
+  en: 32 KiB is 32,768 bytes.
+explicacion:
+  es: Ver [[entrada-de-fat]].
+  en: See [[entrada-de-fat]].

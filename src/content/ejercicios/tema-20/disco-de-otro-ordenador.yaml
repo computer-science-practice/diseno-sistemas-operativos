@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- dueno-y-permisos-en-disco
+enunciado:
+  es: Un disco ext4 se lleva a otro ordenador, y los archivos de Ana aparecen como de Luis. ¿Qué ha pasado?
+  en: An ext4 disk is taken to another computer, and Ana's files show up as Luis's. What happened?
+opciones:
+- texto:
+    es: El disco está estropeado
+    en: The disk is damaged
+  porque:
+    es: Está bien.
+    en: It is fine.
+- texto:
+    es: Luis los ha copiado antes
+    en: Luis copied them earlier
+  porque:
+    es: No hace falta.
+    en: No need for that.
+- texto:
+    es: El número de Ana es allí el de Luis
+    en: Ana's number is Luis's there
+  correcta: true
+  porque:
+    es: El inodo no guarda nombres.
+    en: The inode does not store names.
+- texto:
+    es: ext4 cambia el dueño al montar
+    en: ext4 changes the owner on mounting
+  porque:
+    es: No cambia nada.
+    en: It changes nothing.
+pistas:
+- es: ¿Qué se guarda como dueño?
+  en: What is stored as the owner?
+explicacion:
+  es: Ver [[dueno-y-permisos-en-disco]].
+  en: See [[dueno-y-permisos-en-disco]].

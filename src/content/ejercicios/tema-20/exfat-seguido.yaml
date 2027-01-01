@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- exfat
+enunciado:
+  es: En exFAT, un archivo de 1 GB está seguido. ¿Cuántas casillas de la tabla hay que leer para ir a
+    su mitad?
+  en: On exFAT, a 1 GB file is contiguous. How many table entries must be read to go to its middle?
+opciones:
+- texto:
+    es: La mitad de las suyas
+    en: Half of its own
+  porque:
+    es: Eso pasa en FAT32.
+    en: That happens on FAT32.
+- texto:
+    es: Todas las suyas
+    en: All of its own
+  porque:
+    es: Ni en FAT32.
+    en: Not even on FAT32.
+- texto:
+    es: Una
+    en: One
+  porque:
+    es: Ni esa.
+    en: Not even that.
+- texto:
+    es: Ninguna
+    en: None
+  correcta: true
+  porque:
+    es: La marca dice que basta con contar.
+    en: The mark says counting is enough.
+pistas:
+- es: ¿Qué dice la marca de archivo seguido?
+  en: What does the contiguous mark say?
+explicacion:
+  es: Ver [[exfat]].
+  en: See [[exfat]].

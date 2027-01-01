@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- disposicion-de-ext4
+enunciado:
+  es: Un disco ext4 de 5 GiB tiene 40 grupos, del 0 al 39. ¿En cuántos grupos hay una copia del superbloque,
+    sin contar el original? ¿Cuál es el último que la tiene?
+  en: A 5 GiB ext4 disk has 40 groups, from 0 to 39. In how many groups is there a copy of the superblock,
+    not counting the original? Which is the last one that has it?
+casillas:
+- nombre:
+    es: Cuántas
+    en: How many
+  respuesta: 7
+- nombre:
+    es: Último
+    en: Last
+  respuesta: 27
+pistas:
+- es: El 1 y las potencias de 3, de 5 y de 7.
+  en: Group 1 and the powers of 3, 5 and 7.
+explicacion:
+  es: 1, 3, 5, 7, 9, 25, 27. Ver [[disposicion-de-ext4]].
+  en: 1, 3, 5, 7, 9, 25, 27. See [[disposicion-de-ext4]].

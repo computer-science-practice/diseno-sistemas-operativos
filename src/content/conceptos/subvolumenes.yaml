@@ -1,0 +1,6 @@
+nombre: { es: "Subvolumen", en: "Subvolume" }
+tipo: definicion
+definicion:
+  es: "Árbol de archivos propio dentro de un disco Btrfs, con sus instantáneas. Comparte el sitio libre con los demás."
+  en: "File tree of its own within a Btrfs disk, with its snapshots. Shares the free room with the others."
+relacionados: [todo-es-un-arbol, instantaneas]

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cual-elegir
+enunciado:
+  es: Una memoria tiene que llevar vídeos de 10 GB entre Windows, Linux y una televisión. ¿Qué sistema?
+  en: A stick must carry 10 GB videos between Windows, Linux and a television. Which system?
+opciones:
+- texto:
+    es: exFAT
+    en: exFAT
+  correcta: true
+  porque:
+    es: Lo leen todos y admite archivos grandes.
+    en: All can read it and it allows large files.
+- texto:
+    es: FAT32
+    en: FAT32
+  porque:
+    es: No llega a 4 GiB por archivo.
+    en: It does not reach 4 GiB per file.
+- texto:
+    es: ext4
+    en: ext4
+  porque:
+    es: Windows no lo lee sin más.
+    en: Windows does not read it as is.
+- texto:
+    es: Btrfs
+    en: Btrfs
+  porque:
+    es: Solo lo usa Linux.
+    en: Only Linux uses it.
+pistas:
+- es: 'Dos condiciones: tamaño y que lo entiendan.'
+  en: 'Two conditions: size and being understood.'
+explicacion:
+  es: Ver [[cual-elegir]].
+  en: See [[cual-elegir]].

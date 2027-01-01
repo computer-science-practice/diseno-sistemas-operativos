@@ -1,0 +1,24 @@
+tipo: ordenar
+dificultad: media
+conceptos:
+- raid-dentro-del-sistema
+enunciado:
+  es: Ordena cómo arregla Btrfs un bloque con dos copias.
+  en: Order how Btrfs repairs a block with two copies.
+pasos:
+- es: Lee una copia
+  en: It reads one copy
+- es: Calcula su suma y no cuadra
+  en: It computes its checksum and it does not match
+- es: Lee la otra copia
+  en: It reads the other copy
+- es: Comprueba que esa sí cuadra
+  en: It checks that this one matches
+- es: Escribe la buena en el sitio de la mala
+  en: It writes the good one in place of the bad one
+pistas:
+- es: Sin la suma no sabría cuál es la buena.
+  en: Without the checksum it would not know which is good.
+explicacion:
+  es: Ver [[raid-dentro-del-sistema]].
+  en: See [[raid-dentro-del-sistema]].

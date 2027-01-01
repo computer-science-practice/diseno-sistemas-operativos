@@ -1,0 +1,19 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- todo-es-un-arbol
+enunciado:
+  es: 'Cada archivo pequeño gasta en una hoja de Btrfs 3 elementos: ficha de 160 bytes, nombre de 20 y
+    datos de 121. Una hoja son 16 384 bytes, con 101 de cabecera, y cada elemento gasta además 25. ¿Cuántos
+    archivos enteros caben en una hoja?'
+  en: 'Each small file uses 3 items in a Btrfs leaf: a 160-byte record, a 20-byte name and 121 bytes of
+    data. A leaf is 16,384 bytes, with a 101-byte header, and each item uses another 25. How many whole
+    files fit in a leaf?'
+casillas:
+- respuesta: 43
+pistas:
+- es: Cada archivo son 376 bytes.
+  en: Each file is 376 bytes.
+explicacion:
+  es: 16 283 / 376 = 43,3. Ver [[todo-es-un-arbol]].
+  en: 16,283 / 376 = 43.3. See [[todo-es-un-arbol]].

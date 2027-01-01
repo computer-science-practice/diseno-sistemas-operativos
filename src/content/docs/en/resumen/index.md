@@ -41,7 +41,7 @@ A condensed version of each topic, for revision.
 17. [Disks, SSDs and RAID](tema-17/)
 18. [How space is allocated](tema-18/)
 19. [Performance and reliability](tema-19/)
-20. Real systems: FAT, ext4, NTFS and Btrfs
+20. [Real systems: FAT, ext4, NTFS and Btrfs](tema-20/)
 
 ## Concurrency
 

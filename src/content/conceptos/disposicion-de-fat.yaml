@@ -1,0 +1,9 @@
+nombre: { es: "Cómo se reparte un disco FAT", en: "How a FAT disk is laid out" }
+tipo: metodo
+definicion:
+  es: "Reservados, dos tablas y datos. Sector = primero de los datos + (clúster − 2) × sectores por clúster."
+  en: "Reserved, two tables and data. Sector = first data sector + (cluster − 2) × sectors per cluster."
+relacionados: [entrada-de-fat]
+errores:
+  - es: "Contar los clústeres desde 0: el primero es el 2."
+    en: "Counting clusters from 0: the first is 2."

@@ -1,0 +1,6 @@
+nombre: { es: "Atributos de NTFS", en: "NTFS attributes" }
+tipo: regla
+definicion:
+  es: "Fechas, nombre, permisos y datos. Dentro de la fila si caben (hasta 600 o 700 bytes de datos) o en clústeres."
+  en: "Dates, name, permissions and data. Inside the row if they fit (up to 600 or 700 bytes of data) or in clusters."
+relacionados: [tramos-de-ntfs]

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- disposicion-de-ext4
+enunciado:
+  es: ¿Qué hay en el superbloque de ext4?
+  en: What is in the ext4 superblock?
+opciones:
+- texto:
+    es: La lista de carpetas
+    en: The list of folders
+  porque:
+    es: Se empieza por el inodo 2.
+    en: That starts at inode 2.
+- texto:
+    es: Cómo es el sistema entero
+    en: What the whole system is like
+  correcta: true
+  porque:
+    es: Tamaño de bloque, cuántos inodos…
+    en: Block size, how many inodes…
+- texto:
+    es: El diario
+    en: The journal
+  porque:
+    es: Está en el inodo 8.
+    en: It is in inode 8.
+- texto:
+    es: Los archivos más grandes
+    en: The largest files
+  porque:
+    es: Es una ficha, no datos.
+    en: It is a record, not data.
+pistas:
+- es: Es lo primero que se lee al montar.
+  en: It is the first thing read on mounting.
+explicacion:
+  es: Ver [[disposicion-de-ext4]].
+  en: See [[disposicion-de-ext4]].

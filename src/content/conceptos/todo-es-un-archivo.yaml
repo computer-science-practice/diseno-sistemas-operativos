@@ -1,0 +1,7 @@
+nombre: { es: "MFT", en: "MFT" }
+tipo: definicion
+definicion:
+  es: "Tabla de NTFS con una fila de 1 KiB por archivo, también para las tablas del sistema. Puede crecer."
+  en: "NTFS table with a 1 KiB row per file, including for the system's tables. It can grow."
+alias: { es: ["tabla maestra de archivos"], en: ["master file table"] }
+relacionados: [atributos-de-ntfs]

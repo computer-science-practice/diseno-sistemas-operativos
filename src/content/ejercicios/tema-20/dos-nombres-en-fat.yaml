@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- entrada-de-fat
+enunciado:
+  es: ¿Por qué FAT no admite dos nombres para el mismo archivo?
+  en: Why does FAT not allow two names for the same file?
+opciones:
+- texto:
+    es: La ficha y el nombre son la misma entrada
+    en: The record and the name are the same entry
+  correcta: true
+  porque:
+    es: Con dos entradas habría dos fichas.
+    en: With two entries there would be two records.
+- texto:
+    es: Los nombres solo tienen 8 letras
+    en: Names only have 8 letters
+  porque:
+    es: No es eso, y hay nombres largos.
+    en: That is not it, and there are long names.
+- texto:
+    es: La tabla está dos veces
+    en: The table is there twice
+  porque:
+    es: Es por seguridad.
+    en: That is for safety.
+- texto:
+    es: No hay carpetas
+    en: There are no folders
+  porque:
+    es: Sí hay.
+    en: There are.
+pistas:
+- es: ¿Cómo lo consigue ext4?
+  en: How does ext4 manage it?
+explicacion:
+  es: Ver [[entrada-de-fat]].
+  en: See [[entrada-de-fat]].

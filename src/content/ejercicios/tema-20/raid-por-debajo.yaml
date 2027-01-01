@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- raid-dentro-del-sistema
+enunciado:
+  es: Btrfs con un solo disco encima de un RAID 1 de Linux. Una de las dos copias de un bloque de datos
+    está mal. ¿Qué puede pasar al leerlo?
+  en: Btrfs with a single disk on top of a Linux RAID 1. One of the two copies of a data block is wrong.
+    What may happen when reading it?
+opciones:
+- texto:
+    es: Btrfs nota el error, pero no puede pedir la otra copia
+    en: Btrfs notices the error, but cannot ask for the other copy
+  correcta: true
+  porque:
+    es: No sabe que hay dos.
+    en: It does not know there are two.
+- texto:
+    es: Nadie lo nota y se entregan los datos que están mal
+    en: Nobody notices and the wrong data is handed over
+  porque:
+    es: Btrfs compara la suma.
+    en: Btrfs compares the checksum.
+- texto:
+    es: Btrfs lo arregla con la suma, que permite rehacer el bloque
+    en: Btrfs fixes it with the checksum, which can rebuild the block
+  porque:
+    es: Una suma solo comprueba.
+    en: A checksum only checks.
+- texto:
+    es: El RAID de Linux nota el error y entrega la copia buena
+    en: The Linux RAID notices the error and hands over the good copy
+  porque:
+    es: 'No tiene sumas: no lo sabe.'
+    en: 'It has no checksums: it does not know.'
+pistas:
+- es: ¿Quién tiene las sumas y quién las copias?
+  en: Who has the checksums and who has the copies?
+explicacion:
+  es: Por eso interesa que las copias las haga Btrfs. Ver [[raid-dentro-del-sistema]].
+  en: That is why it is better for Btrfs to make the copies. See [[raid-dentro-del-sistema]].

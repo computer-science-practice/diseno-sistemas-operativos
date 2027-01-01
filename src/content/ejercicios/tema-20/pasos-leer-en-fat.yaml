@@ -1,0 +1,25 @@
+tipo: ordenar
+dificultad: baja
+conceptos:
+- disposicion-de-fat
+- entrada-de-fat
+enunciado:
+  es: Ordena lo que hace falta para leer el segundo clúster de un archivo en FAT.
+  en: Order what is needed to read a file's second cluster on FAT.
+pasos:
+- es: Encontrar su entrada en la carpeta
+  en: Find its entry in the folder
+- es: Mirar en ella el primer clúster
+  en: Look in it for the first cluster
+- es: Ver en la tabla cuál es el siguiente
+  en: See in the table which is next
+- es: Calcular en qué sector está
+  en: Work out which sector it is at
+- es: Leerlo
+  en: Read it
+pistas:
+- es: La carpeta solo dice el primero.
+  en: The folder only says the first.
+explicacion:
+  es: Ver [[entrada-de-fat]].
+  en: See [[entrada-de-fat]].

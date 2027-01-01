@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- todo-es-un-archivo
+enunciado:
+  es: Un disco NTFS tiene 524 288 archivos, con una fila de 1 KiB cada uno. ¿Cuántos MiB ocupa la MFT?
+  en: An NTFS disk has 524,288 files, with a 1 KiB row each. How many MiB does the MFT take up?
+casillas:
+- respuesta: 512
+pistas:
+- es: Divide entre 1024.
+  en: Divide by 1024.
+explicacion:
+  es: Ver [[todo-es-un-archivo]].
+  en: See [[todo-es-un-archivo]].

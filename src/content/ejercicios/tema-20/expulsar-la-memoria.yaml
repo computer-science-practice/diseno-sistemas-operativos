@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- exfat
+enunciado:
+  es: ¿Por qué hay que expulsar una memoria exFAT antes de sacarla?
+  en: Why must an exFAT stick be ejected before pulling it out?
+opciones:
+- texto:
+    es: Para que se borren los archivos que ya no se van a usar
+    en: So that files no longer needed are deleted
+  porque:
+    es: No se borra nada.
+    en: Nothing is deleted.
+- texto:
+    es: Puede faltar algo por escribir, y no tiene diario
+    en: Something may still be unwritten, and it has no journal
+  correcta: true
+  porque:
+    es: Quedaría a medias.
+    en: It would be left half done.
+- texto:
+    es: Porque hay que apagar antes el puerto USB del ordenador
+    en: Because the computer's USB port must be switched off first
+  porque:
+    es: No se estropea por eso.
+    en: That does not damage it.
+- texto:
+    es: Porque si no se pierden los permisos de los archivos
+    en: Because otherwise file permissions are lost
+  porque:
+    es: No tiene permisos.
+    en: It has no permissions.
+pistas:
+- es: ¿Qué hay en la memoria del ordenador?
+  en: What is in the computer's memory?
+explicacion:
+  es: Ver [[exfat]].
+  en: See [[exfat]].

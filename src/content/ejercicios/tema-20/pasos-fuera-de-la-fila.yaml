@@ -1,0 +1,25 @@
+tipo: ordenar
+dificultad: alta
+conceptos:
+- atributos-de-ntfs
+- todo-es-un-archivo
+enunciado:
+  es: Un archivo de NTFS crece y sus datos ya no caben en su fila. Ordena lo que se hace para que un corte
+    no lo estropee.
+  en: An NTFS file grows and its data no longer fits in its row. Order what is done so that a power cut
+    does not ruin it.
+pasos:
+- es: Buscar un clúster libre en `$Bitmap`
+  en: Look for a free cluster in `$Bitmap`
+- es: Escribir los datos en él
+  en: Write the data in it
+- es: Apuntar en `$LogFile` cómo quedan la fila y el mapa
+  en: Note in `$LogFile` how the row and the bitmap end up
+- es: Cambiar la fila y el mapa en su sitio
+  en: Change the row and the bitmap in place
+pistas:
+- es: Primero los datos; las tablas, pasando por el diario.
+  en: Data first; the tables, through the journal.
+explicacion:
+  es: Ver [[todo-es-un-archivo]].
+  en: See [[todo-es-un-archivo]].

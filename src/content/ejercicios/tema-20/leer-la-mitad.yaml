@@ -1,0 +1,25 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- disposicion-de-fat
+- exfat
+enunciado:
+  es: Un archivo de 64 MiB está seguido en clústeres de 32 KiB. Se quiere leer la posición 32 MiB. ¿Cuántas
+    casillas de la tabla hay que seguir en FAT32 desde el primer clúster? ¿Y en exFAT?
+  en: A 64 MiB file is contiguous in 32 KiB clusters. Position 32 MiB is to be read. How many table entries
+    must be followed on FAT32 from the first cluster? And on exFAT?
+casillas:
+- nombre:
+    es: FAT32
+    en: FAT32
+  respuesta: 1024
+- nombre:
+    es: exFAT
+    en: exFAT
+  respuesta: 0
+pistas:
+- es: Cada casilla lleva al clúster siguiente.
+  en: Each entry leads to the next cluster.
+explicacion:
+  es: Ver [[exfat]].
+  en: See [[exfat]].

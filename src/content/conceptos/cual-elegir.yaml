@@ -1,0 +1,6 @@
+nombre: { es: "Qué sistema de archivos elegir", en: "Which file system to choose" }
+tipo: metodo
+definicion:
+  es: "exFAT para llevar; ext4 para lo normal en Linux y bases de datos; NTFS en Windows; Btrfs para guardar años."
+  en: "exFAT to carry around; ext4 for the usual in Linux and databases; NTFS in Windows; Btrfs to keep for years."
+relacionados: [comparar-los-cuatro]

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- entrada-de-fat
+enunciado:
+  es: ¿Por qué un archivo de FAT32 no llega a 4 GiB?
+  en: Why can a FAT32 file not reach 4 GiB?
+opciones:
+- texto:
+    es: La tabla solo tiene 4 GiB de casillas
+    en: The table only has 4 GiB of entries
+  porque:
+    es: La tabla cubre el disco entero.
+    en: The table covers the whole disk.
+- texto:
+    es: Su tamaño se guarda en 4 bytes
+    en: Its size is kept in 4 bytes
+  correcta: true
+  porque:
+    es: El número más grande es 2³² − 1.
+    en: The largest number is 2³² − 1.
+- texto:
+    es: Los clústeres son de 4 KiB
+    en: Clusters are 4 KiB
+  porque:
+    es: Pueden ser mayores.
+    en: They can be larger.
+- texto:
+    es: La memoria USB se queda corta
+    en: The USB stick runs out
+  porque:
+    es: Pasa también en discos grandes.
+    en: It also happens on large disks.
+pistas:
+- es: Mira qué hay en la entrada.
+  en: Look at what is in the entry.
+explicacion:
+  es: Ver [[entrada-de-fat]].
+  en: See [[entrada-de-fat]].

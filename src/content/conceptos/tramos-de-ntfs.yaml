@@ -1,0 +1,9 @@
+nombre: { es: "Tramos de NTFS", en: "NTFS runs" }
+tipo: metodo
+definicion:
+  es: "Un byte con los tamaños (principio, longitud), la longitud y el principio, contado desde el del tramo anterior."
+  en: "A byte with the sizes (start, length), the length and the start, counted from the previous run's."
+relacionados: [atributos-de-ntfs]
+errores:
+  - es: "Leer el principio de cada tramo como si fuera desde el clúster 0."
+    en: "Reading each run's start as if it were from cluster 0."

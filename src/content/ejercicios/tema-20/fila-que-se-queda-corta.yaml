@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- atributos-de-ntfs
+enunciado:
+  es: Una nota de 600 bytes en NTFS crece hasta 700. ¿Qué hace el sistema?
+  en: A 600-byte note on NTFS grows to 700. What does the system do?
+opciones:
+- texto:
+    es: Guarda 600 dentro y los otros 100 en un clúster aparte
+    en: It keeps 600 inside and the other 100 in a separate cluster
+  porque:
+    es: Los datos van dentro o fuera, no a medias.
+    en: Data goes inside or outside, not half and half.
+- texto:
+    es: Da un error, porque una nota no puede cambiar de sitio
+    en: It gives an error, as a note cannot move
+  porque:
+    es: Crece sin problema.
+    en: It grows with no trouble.
+- texto:
+    es: Agranda la fila de la MFT hasta que quepan los 700 bytes
+    en: It enlarges the MFT row until the 700 bytes fit
+  porque:
+    es: Son todas iguales.
+    en: They are all the same size.
+- texto:
+    es: Saca los datos a un clúster y deja un tramo en la fila
+    en: It moves the data out to a cluster and leaves a run in the row
+  correcta: true
+  porque:
+    es: La fila mide siempre 1 KiB.
+    en: The row is always 1 KiB.
+pistas:
+- es: ¿Cuánto mide una fila?
+  en: How big is a row?
+explicacion:
+  es: Ver [[atributos-de-ntfs]].
+  en: See [[atributos-de-ntfs]].

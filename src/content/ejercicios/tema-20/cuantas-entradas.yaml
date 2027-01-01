@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- nombres-largos-en-fat
+enunciado:
+  es: En FAT, ¿cuántas entradas de carpeta gasta un archivo con un nombre largo de 30 letras, contando
+    la normal?
+  en: In FAT, how many folder entries does a file with a 30-letter long name use, counting the normal
+    one?
+casillas:
+- respuesta: 4
+pistas:
+- es: Caben 13 letras en cada una de más.
+  en: Each extra one holds 13 letters.
+explicacion:
+  es: Ver [[nombres-largos-en-fat]].
+  en: See [[nombres-largos-en-fat]].

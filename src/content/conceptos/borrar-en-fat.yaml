@@ -1,0 +1,6 @@
+nombre: { es: "Borrar en FAT", en: "Deleting in FAT" }
+tipo: regla
+definicion:
+  es: "Primera letra a `E5` y la cadena a 0. Los datos quedan hasta que se escriba encima."
+  en: "First letter to `E5` and the chain to 0. The data stays until it is overwritten."
+relacionados: [entrada-de-fat]

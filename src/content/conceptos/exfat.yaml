@@ -1,0 +1,6 @@
+nombre: { es: "exFAT", en: "exFAT" }
+tipo: definicion
+definicion:
+  es: "FAT para memorias grandes: tamaños de 8 bytes, mapa de bits y una marca para los archivos seguidos."
+  en: "FAT for large sticks: 8-byte sizes, a bitmap and a mark for contiguous files."
+relacionados: [disposicion-de-fat]

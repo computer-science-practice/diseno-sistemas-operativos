@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- un-solo-open-para-todos
+enunciado:
+  es: En Linux se usa `chmod` en un archivo de una memoria FAT32. ¿Qué pasa con ese cambio al sacar y
+    volver a poner la memoria?
+  en: In Linux `chmod` is used on a file of a FAT32 stick. What happens to that change on removing the
+    stick and putting it back?
+opciones:
+- texto:
+    es: El archivo deja de poder leerse
+    en: The file can no longer be read
+  porque:
+    es: No le pasa nada.
+    en: Nothing happens to it.
+- texto:
+    es: Se guarda, pero Windows no lo ve
+    en: It is kept, but Windows does not see it
+  porque:
+    es: No se guarda.
+    en: It is not kept.
+- texto:
+    es: 'Se pierde: los permisos se ponen al montar'
+    en: 'It is lost: permissions are set when mounting'
+  correcta: true
+  porque:
+    es: No hay sitio en la entrada.
+    en: There is no room in the entry.
+- texto:
+    es: Se guarda en la primera casilla de la tabla
+    en: It is kept in the first entry of the table
+  porque:
+    es: Ahí no van permisos.
+    en: No permissions go there.
+pistas:
+- es: ¿Dónde se apuntaría?
+  en: Where would it be recorded?
+explicacion:
+  es: Solo se guarda la marca de solo lectura. Ver [[un-solo-open-para-todos]].
+  en: Only the read-only mark is kept. See [[un-solo-open-para-todos]].

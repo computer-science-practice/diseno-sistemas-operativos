@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- disposicion-de-fat
+enunciado:
+  es: En una memoria con FAT32 los datos empiezan en el sector 4128 y cada clúster son 8 sectores. El
+    sector 4300 está estropeado. ¿En qué clúster cae?
+  en: On a FAT32 stick the data starts at sector 4128 and each cluster is 8 sectors. Sector 4300 is damaged.
+    Which cluster is it in?
+casillas:
+- respuesta: 23
+pistas:
+- es: Haz la cuenta al revés.
+  en: Do the sum backwards.
+explicacion:
+  es: '172 / 8 = 21,5: el clúster 21 contando desde 0, más 2. Ver [[disposicion-de-fat]].'
+  en: '172 / 8 = 21.5: cluster 21 counting from 0, plus 2. See [[disposicion-de-fat]].'

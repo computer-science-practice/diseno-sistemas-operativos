@@ -1,0 +1,7 @@
+nombre: { es: "Copias dentro de Btrfs", en: "Copies within Btrfs" }
+tipo: regla
+definicion:
+  es: "Copia en varios discos él mismo y, con las sumas, sabe cuál es la buena y arregla la otra. `btrfs scrub` lo revisa todo."
+  en: "It copies to several disks by itself and, with checksums, knows which is good and repairs the other. `btrfs scrub` checks everything."
+alias: { es: ["scrub"], en: ["scrub"] }
+relacionados: [sumas-de-comprobacion]

@@ -1,0 +1,22 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- tramos-de-ntfs
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 1 2 49 2200
+figura:
+  codigo:
+    es: "int main(void) {\n    unsigned char t[] = {0x21, 0x31, 0x00, 0x22};\n    int largo = t[0] & 15,\
+      \ donde = t[0] >> 4;\n    int n = t[1], c = t[2] | t[3] << 8;\n    printf(\"%d %d %d %x\\n\", largo,\
+      \ donde, n, c);\n    return 0;\n}"
+    en: "int main(void) {\n    unsigned char t[] = {0x21, 0x31, 0x00, 0x22};\n    int largo = t[0] & 15,\
+      \ donde = t[0] >> 4;\n    int n = t[1], c = t[2] | t[3] << 8;\n    printf(\"%d %d %d %x\\n\", largo,\
+      \ donde, n, c);\n    return 0;\n}"
+pistas:
+- es: El último se escribe en hexadecimal.
+  en: The last one is written in hexadecimal.
+explicacion:
+  es: Ver [[tramos-de-ntfs]].
+  en: See [[tramos-de-ntfs]].

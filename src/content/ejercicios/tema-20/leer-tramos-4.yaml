@@ -1,0 +1,42 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- tramos-de-ntfs
+enunciado:
+  es: Estos son los tramos de un archivo de NTFS, en hexadecimal. ¿Qué clústeres tiene? En decimal.
+  en: These are the runs of an NTFS file, in hexadecimal. Which clusters does it have? In decimal.
+casillas:
+- nombre:
+    es: 'Tramo 1: clústeres'
+    en: 'Run 1: clusters'
+  respuesta: 10
+- nombre:
+    es: 'Tramo 1: empieza en'
+    en: 'Run 1: starts at'
+  respuesta: 1000
+- nombre:
+    es: 'Tramo 2: clústeres'
+    en: 'Run 2: clusters'
+  respuesta: 5
+- nombre:
+    es: 'Tramo 2: empieza en'
+    en: 'Run 2: starts at'
+  respuesta: 1100
+- nombre:
+    es: 'Tramo 3: clústeres'
+    en: 'Run 3: clusters'
+  respuesta: 7
+- nombre:
+    es: 'Tramo 3: empieza en'
+    en: 'Run 3: starts at'
+  respuesta: 1050
+figura:
+  codigo:
+    es: 21 0a e8 03 11 05 64 11 07 ce 00
+    en: 21 0a e8 03 11 05 64 11 07 ce 00
+pistas:
+- es: Del primer byte, la segunda cifra es el tamaño de la longitud, y la primera, el del principio.
+  en: In the first byte, the second digit is the size of the length, and the first, that of the start.
+explicacion:
+  es: El principio de cada uno se suma al del anterior. Ver [[tramos-de-ntfs]].
+  en: Each start is added to the previous one. See [[tramos-de-ntfs]].

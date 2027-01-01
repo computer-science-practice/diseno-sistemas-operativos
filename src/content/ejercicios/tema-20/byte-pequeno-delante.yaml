@@ -1,0 +1,20 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- entrada-de-fat
+enunciado:
+  es: El tamaño de un archivo en FAT, leído byte a byte. ¿Qué escribe?
+  en: The size of a file in FAT, read byte by byte. What does it write?
+salida: '261'
+figura:
+  codigo:
+    es: "int main(void) {\n    unsigned char t[4] = {0x05, 0x01, 0x00, 0x00};\n    unsigned n = t[0] |\
+      \ t[1] << 8 | t[2] << 16 | (unsigned)t[3] << 24;\n    printf(\"%u\\n\", n);\n    return 0;\n}"
+    en: "int main(void) {\n    unsigned char t[4] = {0x05, 0x01, 0x00, 0x00};\n    unsigned n = t[0] |\
+      \ t[1] << 8 | t[2] << 16 | (unsigned)t[3] << 24;\n    printf(\"%u\\n\", n);\n    return 0;\n}"
+pistas:
+- es: 5 + 1 · 256.
+  en: 5 + 1 · 256.
+explicacion:
+  es: Ver [[entrada-de-fat]].
+  en: See [[entrada-de-fat]].

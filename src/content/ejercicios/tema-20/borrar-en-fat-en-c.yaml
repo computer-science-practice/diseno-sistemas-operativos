@@ -1,0 +1,20 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- borrar-en-fat
+enunciado:
+  es: Un modelo de borrar en FAT, con una x por marca. ¿Qué escribe?
+  en: A model of deleting on FAT, with an x as the mark. What does it write?
+salida: xUION 7 90
+figura:
+  codigo:
+    es: "int main(void) {\n    char nombre[] = \"GUION\";\n    int primero = 7, tam = 90;\n    nombre[0]\
+      \ = 'x';\n    printf(\"%s %d %d\\n\", nombre, primero, tam);\n    return 0;\n}"
+    en: "int main(void) {\n    char nombre[] = \"GUION\";\n    int primero = 7, tam = 90;\n    nombre[0]\
+      \ = 'x';\n    printf(\"%s %d %d\\n\", nombre, primero, tam);\n    return 0;\n}"
+pistas:
+- es: Solo cambia la primera letra.
+  en: Only the first letter changes.
+explicacion:
+  es: Ver [[borrar-en-fat]].
+  en: See [[borrar-en-fat]].

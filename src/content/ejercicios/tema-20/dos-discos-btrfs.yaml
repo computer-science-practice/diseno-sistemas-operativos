@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- raid-dentro-del-sistema
+enunciado:
+  es: Un Btrfs con dos discos de 2000 GB guarda dos copias de todo, una en cada uno. ¿Cuántos GB de archivos
+    caben? ¿Y con tres discos de 2000 GB, también con dos copias de cada cosa en discos distintos?
+  en: A Btrfs with two 2000 GB disks keeps two copies of everything, one on each. How many GB of files
+    fit? And with three 2000 GB disks, also with two copies of each thing on different disks?
+casillas:
+- nombre:
+    es: Dos discos
+    en: Two disks
+  respuesta: 2000
+- nombre:
+    es: Tres discos
+    en: Three disks
+  respuesta: 3000
+pistas:
+- es: Cada GB ocupa dos.
+  en: Each GB takes up two.
+explicacion:
+  es: 'Con tres se aprovechan 6000 / 2: cada trozo elige sus dos discos. Ver [[raid-dentro-del-sistema]].'
+  en: 'With three, 6000 / 2 can be used: each chunk picks its two disks. See [[raid-dentro-del-sistema]].'

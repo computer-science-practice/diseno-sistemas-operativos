@@ -1,0 +1,38 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- comparar-los-cuatro
+enunciado:
+  es: 'Se mira un disco por dentro. Di qué sistema es: `fat`, `ext4`, `ntfs` o `btrfs`.'
+  en: 'A disk is looked at from the inside. Say which system it is: `fat`, `ext4`, `ntfs` or `btrfs`.'
+columnas:
+- es: Lo que se ve
+  en: What is seen
+- es: Sistema
+  en: System
+filas:
+- - es: Una fila de 1 KiB por archivo
+    en: A 1 KiB row per file
+  - ?ntfs
+- - es: El tamaño está en la carpeta
+    en: The size is in the folder
+  - ?fat
+- - es: El inodo 8 es el diario
+    en: Inode 8 is the journal
+  - ?ext4
+- - es: Hojas de 16 KiB con claves de tres números
+    en: 16 KiB leaves with keys of three numbers
+  - ?btrfs
+- - es: Un nombre que empieza por el byte E5
+    en: A name starting with byte E5
+  - ?fat
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: Piensa dónde está la ficha en cada uno.
+  en: Think where the record is in each.
+explicacion:
+  es: Ver [[comparar-los-cuatro]].
+  en: See [[comparar-los-cuatro]].

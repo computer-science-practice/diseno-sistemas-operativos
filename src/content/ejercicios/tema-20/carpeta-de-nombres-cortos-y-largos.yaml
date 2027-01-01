@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- nombres-largos-en-fat
+enunciado:
+  es: Una carpeta de FAT tiene 256 archivos con nombres de 35 letras. ¿Cuántos KiB ocupan sus entradas?
+  en: A FAT folder has 256 files with 35-letter names. How many KiB do its entries take up?
+casillas:
+- respuesta: 32
+pistas:
+- es: Cada archivo gasta 3 de más y la normal.
+  en: Each file uses 3 extra ones and the normal one.
+explicacion:
+  es: 256 · 4 · 32 bytes. Ver [[nombres-largos-en-fat]].
+  en: 256 · 4 · 32 bytes. See [[nombres-largos-en-fat]].

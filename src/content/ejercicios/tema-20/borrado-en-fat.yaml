@@ -1,0 +1,37 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- borrar-en-fat
+enunciado:
+  es: En FAT se borra un archivo de 3 clústeres que ocupaba el 7, el 8 y el 12, y nadie ha escrito después.
+    ¿Qué se sabe todavía mirando el disco?
+  en: On FAT, a 3-cluster file that occupied 7, 8 and 12 is deleted, and nobody has written since. What
+    is still known by looking at the disk?
+columnas:
+- es: Dato
+  en: Fact
+- es: ¿Se sabe? (sí/no)
+  en: Known? (sí = yes, no)
+filas:
+- - es: La primera letra del nombre corto
+    en: The first letter of the short name
+  - ?no
+- - es: El tamaño
+    en: The size
+  - ?sí
+- - es: Que empezaba en el 7
+    en: That it started at 7
+  - ?sí
+- - es: Que seguía en el 12
+    en: That it went on at 12
+  - ?no
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: La cadena se ha puesto a 0.
+  en: The chain has been set to 0.
+explicacion:
+  es: Ver [[borrar-en-fat]].
+  en: See [[borrar-en-fat]].

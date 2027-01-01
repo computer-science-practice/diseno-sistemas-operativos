@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- subvolumenes
+enunciado:
+  es: ¿Qué ventaja tiene separar el sistema y los archivos en dos subvolúmenes y no en dos particiones?
+  en: What is the advantage of separating the system and the files into two subvolumes rather than two
+    partitions?
+opciones:
+- texto:
+    es: Si se rompe el disco, uno se salva
+    en: If the disk breaks, one survives
+  porque:
+    es: Están en el mismo.
+    en: They are on the same one.
+- texto:
+    es: Comparten el sitio libre
+    en: They share the free room
+  correcta: true
+  porque:
+    es: No hay que acertar el tamaño de cada uno.
+    en: There is no need to guess each one's size.
+- texto:
+    es: Cada uno puede ser de un sistema distinto
+    en: Each can be of a different system
+  porque:
+    es: Eso lo permiten las particiones.
+    en: Partitions allow that.
+- texto:
+    es: No hace falta montarlos
+    en: They do not need mounting
+  porque:
+    es: Se montan igual.
+    en: They are mounted just the same.
+pistas:
+- es: ¿Qué pasa cuando uno se llena?
+  en: What happens when one fills up?
+explicacion:
+  es: Ver [[subvolumenes]].
+  en: See [[subvolumenes]].

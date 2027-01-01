@@ -1,0 +1,39 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- comparar-los-cuatro
+- entrada-de-fat
+enunciado:
+  es: Se copia de ext4 a FAT32 y se vuelve a copiar a ext4. ¿Se conserva cada cosa?
+  en: Something is copied from ext4 to FAT32 and back to ext4. Is each thing kept?
+columnas:
+- es: Qué
+  en: What
+- es: ¿Se conserva? (sí/no)
+  en: Kept? (sí = yes, no)
+filas:
+- - es: El contenido
+    en: The content
+  - ?sí
+- - es: El dueño
+    en: The owner
+  - ?no
+- - es: Un nombre de 40 letras
+    en: A 40-letter name
+  - ?sí
+- - es: El permiso de ejecución de un solo archivo
+    en: The execute permission of a single file
+  - ?no
+- - es: Que dos nombres eran el mismo archivo
+    en: That two names were the same file
+  - ?no
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: ¿Hay sitio para ello en los 32 bytes?
+  en: Is there room for it in the 32 bytes?
+explicacion:
+  es: Ver [[entrada-de-fat]].
+  en: See [[entrada-de-fat]].

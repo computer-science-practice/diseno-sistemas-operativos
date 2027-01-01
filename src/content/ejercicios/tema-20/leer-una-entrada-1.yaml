@@ -1,0 +1,32 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- entrada-de-fat
+enunciado:
+  es: Esta es una entrada de una carpeta FAT. Los bytes 26 y 27 son la parte baja del primer clúster;
+    los 20 y 21, la alta; del 28 al 31, el tamaño. ¿Cuáles son su primer clúster y su tamaño, en decimal?
+  en: This is an entry of a FAT folder. Bytes 26 and 27 are the low part of the first cluster; 20 and
+    21, the high part; 28 to 31, the size. What are its first cluster and its size, in decimal?
+casillas:
+- nombre:
+    es: Clúster
+    en: Cluster
+  respuesta: 9
+- nombre:
+    es: Tamaño
+    en: Size
+  respuesta: 40
+figura:
+  codigo:
+    es: '4e 4f 54 41 20 20 20 20  54 58 54 20 00 00 db 09
+
+      21 5e 21 5e 00 00 db 09  21 5e 09 00 28 00 00 00'
+    en: '4e 4f 54 41 20 20 20 20  54 58 54 20 00 00 db 09
+
+      21 5e 21 5e 00 00 db 09  21 5e 09 00 28 00 00 00'
+pistas:
+- es: La segunda línea empieza en el byte 16. El byte pequeño va delante.
+  en: The second line starts at byte 16. The small byte goes first.
+explicacion:
+  es: Ver [[entrada-de-fat]].
+  en: See [[entrada-de-fat]].

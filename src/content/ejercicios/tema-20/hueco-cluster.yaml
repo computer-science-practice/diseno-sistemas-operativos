@@ -1,0 +1,45 @@
+tipo: test
+dificultad: baja
+conceptos:
+- disposicion-de-fat
+enunciado:
+  es: 'Completa para que escriba el sector del clúster 5: 124.'
+  en: 'Complete so that it writes the sector of cluster 5: 124.'
+figura:
+  codigo:
+    es: "int main(void) {\n    int datos = 100, por_cluster = 8, c = 5;\n    printf(\"%d\\n\", ____);\n\
+      \    return 0;\n}"
+    en: "int main(void) {\n    int datos = 100, por_cluster = 8, c = 5;\n    printf(\"%d\\n\", ____);\n\
+      \    return 0;\n}"
+opciones:
+- texto:
+    es: '`datos + (c - 2) * por_cluster`'
+    en: '`datos + (c - 2) * por_cluster`'
+  correcta: true
+  porque:
+    es: El primer clúster es el 2.
+    en: The first cluster is 2.
+- texto:
+    es: '`datos + (c - 1) * por_cluster`'
+    en: '`datos + (c - 1) * por_cluster`'
+  porque:
+    es: 'Da 132: cuenta desde 1.'
+    en: 'It gives 132: it counts from 1.'
+- texto:
+    es: '`(datos + c - 2) * por_cluster`'
+    en: '`(datos + c - 2) * por_cluster`'
+  porque:
+    es: 'Da 824: multiplica de más.'
+    en: 'It gives 824: it multiplies too much.'
+- texto:
+    es: '`datos + c * por_cluster`'
+    en: '`datos + c * por_cluster`'
+  porque:
+    es: 'Da 140: cuenta desde 0.'
+    en: 'It gives 140: it counts from 0.'
+pistas:
+- es: ¿Cuántos clústeres hay antes del 5?
+  en: How many clusters are there before 5?
+explicacion:
+  es: Ver [[disposicion-de-fat]].
+  en: See [[disposicion-de-fat]].

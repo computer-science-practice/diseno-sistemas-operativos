@@ -1,0 +1,26 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- atributos-de-ntfs
+enunciado:
+  es: Hay 10 000 notas de 400 bytes. ¿Cuántos MB (de 1 000 000 bytes) ocupan sus datos en ext4 normal,
+    con un bloque de 4096 bytes para cada una? ¿Y cuántos clústeres gastan en NTFS, que las guarda en
+    su fila?
+  en: There are 10,000 notes of 400 bytes. How many MB (of 1,000,000 bytes) does their data take up on
+    ordinary ext4, with a 4096-byte block for each? And how many clusters do they use on NTFS, which keeps
+    them in their row?
+casillas:
+- nombre:
+    es: MB en ext4
+    en: MB on ext4
+  respuesta: 40.96
+- nombre:
+    es: Clústeres en NTFS
+    en: Clusters on NTFS
+  respuesta: 0
+pistas:
+- es: En NTFS los datos caben en la fila.
+  en: On NTFS the data fits in the row.
+explicacion:
+  es: Ver [[atributos-de-ntfs]].
+  en: See [[atributos-de-ntfs]].

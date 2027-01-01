@@ -1,0 +1,42 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- comparar-los-cuatro
+enunciado:
+  es: ¿Qué tiene cada sistema?
+  en: What does each system have?
+columnas:
+- es: Sistema
+  en: System
+- es: Permisos (sí/no)
+  en: Permissions (sí = yes, no)
+- es: Diario (sí/no)
+  en: Journal (sí = yes, no)
+filas:
+- - es: FAT32
+    en: FAT32
+  - ?no
+  - ?no
+- - es: ext4
+    en: ext4
+  - ?sí
+  - ?sí
+- - es: NTFS
+    en: NTFS
+  - ?sí
+  - ?sí
+- - es: Btrfs
+    en: Btrfs
+  - ?sí
+  - ?no
+casillas:
+- texto
+- texto
+- texto
+titulos: true
+pistas:
+- es: Uno no escribe nunca encima, y no lo necesita.
+  en: One never overwrites, and does not need it.
+explicacion:
+  es: Ver [[comparar-los-cuatro]].
+  en: See [[comparar-los-cuatro]].
