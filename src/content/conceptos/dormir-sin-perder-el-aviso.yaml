@@ -1,0 +1,6 @@
+nombre: { es: "Dormir sin perder el aviso", en: "Sleeping without losing the notice" }
+tipo: regla
+definicion:
+  es: "Primero se apunta en la cola, luego mira la condición y luego duerme. Lo hace `wait_event_interruptible`."
+  en: "First sign up in the queue, then check the condition and then sleep. `wait_event_interruptible` does it."
+relacionados: [cortar-la-espera]

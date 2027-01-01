@@ -1,0 +1,17 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- dispositivo-de-practicas
+enunciado:
+  es: Para probar la calculadora se escribe 0x0f0f1234 en el registro 0x04. ¿Qué se lee después en ese
+    registro? Contesta en hexadecimal.
+  en: To test the calculator, 0x0f0f1234 is written to register 0x04. What is then read from that register?
+    Answer in hexadecimal.
+base: 16
+solucion: f0f0edcb
+pistas:
+- es: 'Cambia todos los bits: cada cifra, 15 menos ella.'
+  en: 'Every bit is flipped: each digit, 15 minus itself.'
+explicacion:
+  es: Ver [[dispositivo-de-practicas]].
+  en: See [[dispositivo-de-practicas]].

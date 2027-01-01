@@ -1,0 +1,6 @@
+nombre: { es: "La calculadora", en: "The calculator" }
+tipo: regla
+definicion:
+  es: "Dispositivo PCI `edu` de QEMU, hecho para aprender: registros, interrupciones y DMA. Calcula factoriales."
+  en: "QEMU's `edu` PCI device, made for learning: registers, interrupts and DMA. It computes factorials."
+relacionados: [leer-un-registro, atender-la-interrupcion]

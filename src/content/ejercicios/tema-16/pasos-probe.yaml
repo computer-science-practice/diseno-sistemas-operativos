@@ -1,0 +1,24 @@
+tipo: ordenar
+dificultad: media
+conceptos:
+- funcion-probe
+enunciado:
+  es: Ordena lo que hace `probe` en el controlador de la calculadora.
+  en: Order what `probe` does in the calculator's driver.
+pasos:
+- es: Enciende el aparato
+  en: It switches the device on
+- es: Reserva los registros y les pone dirección
+  en: It reserves the registers and gives them an address
+- es: Prepara la cola de espera y el cerrojo
+  en: It sets up the wait queue and the lock
+- es: Pide la interrupción
+  en: It requests the interrupt
+- es: Crea el archivo de `/dev`
+  en: It creates the `/dev` file
+pistas:
+- es: Nada puede usarse antes de estar listo.
+  en: Nothing may be used before it is ready.
+explicacion:
+  es: Ver [[funcion-probe]].
+  en: See [[funcion-probe]].

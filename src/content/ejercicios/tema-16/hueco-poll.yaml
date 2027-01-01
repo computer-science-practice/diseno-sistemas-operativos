@@ -1,0 +1,45 @@
+tipo: test
+dificultad: media
+conceptos:
+- sin-esperar-en-un-controlador
+enunciado:
+  es: Completa para que `poll` funcione con la calculadora.
+  en: Complete so that `poll` works with the calculator.
+figura:
+  codigo:
+    es: "static __poll_t calc_poll(struct file *f, poll_table *t)\n{\n    ____;\n    return calc.lista\
+      \ ? EPOLLIN | EPOLLRDNORM : 0;\n}"
+    en: "static __poll_t calc_poll(struct file *f, poll_table *t)\n{\n    ____;\n    return calc.lista\
+      \ ? EPOLLIN | EPOLLRDNORM : 0;\n}"
+opciones:
+- texto:
+    es: '`poll_wait(f, &calc.cola, t)`'
+    en: '`poll_wait(f, &calc.cola, t)`'
+  correcta: true
+  porque:
+    es: Se apunta en la cola, sin dormir.
+    en: It signs up in the queue, without sleeping.
+- texto:
+    es: '`wake_up(&calc.cola)`'
+    en: '`wake_up(&calc.cola)`'
+  porque:
+    es: 'Despierta a otros: no se apunta.'
+    en: 'It wakes others: it does not sign up.'
+- texto:
+    es: '`wait_event(calc.cola, calc.lista)`'
+    en: '`wait_event(calc.cola, calc.lista)`'
+  porque:
+    es: Dormiría aquí, sin mirar los demás archivos.
+    en: It would sleep here, without checking the other files.
+- texto:
+    es: '`mutex_lock(&calc.uno)`'
+    en: '`mutex_lock(&calc.uno)`'
+  porque:
+    es: No hace que le avisen de nada.
+    en: It does not get it any notice.
+pistas:
+- es: '`poll` puede mirar muchos archivos a la vez.'
+  en: '`poll` can check many files at once.'
+explicacion:
+  es: Ver [[sin-esperar-en-un-controlador]].
+  en: See [[sin-esperar-en-un-controlador]].

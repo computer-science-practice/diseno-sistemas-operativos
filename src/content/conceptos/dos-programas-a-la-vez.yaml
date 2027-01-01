@@ -1,0 +1,6 @@
+nombre: { es: "Proteger el aparato", en: "Protecting the device" }
+tipo: regla
+definicion:
+  es: "Mutex entre llamadas; cerrojo de giro con las interrupciones apagadas frente a la interrupción; `-EBUSY` si solo sirve a uno."
+  en: "Mutex between calls; spinlock with interrupts off against the interrupt; `-EBUSY` if it only serves one."
+relacionados: [atender-la-interrupcion]

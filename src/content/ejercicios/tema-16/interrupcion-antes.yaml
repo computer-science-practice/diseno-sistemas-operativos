@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- funcion-probe
+- atender-la-interrupcion
+enunciado:
+  es: Un controlador pide la interrupción antes de preparar la cola que usa al atenderla. Casi siempre
+    va bien. ¿Cuándo falla?
+  en: A driver requests the interrupt before setting up the queue used when serving it. It almost always
+    works. When does it fail?
+opciones:
+- texto:
+    es: Si llega una interrupción entre los dos pasos
+    en: If an interrupt arrives between the two steps
+  correcta: true
+  porque:
+    es: Con la línea compartida es fácil.
+    en: With a shared line that is easy.
+- texto:
+    es: 'Nunca: el orden da igual'
+    en: 'Never: the order does not matter'
+  porque:
+    es: Puede llegar en cuanto se pide.
+    en: It may arrive as soon as it is requested.
+- texto:
+    es: Si dos programas abren el archivo
+    en: If two programs open the file
+  porque:
+    es: Aún no existe.
+    en: It does not exist yet.
+- texto:
+    es: Si el aparato es demasiado lento
+    en: If the device is too slow
+  porque:
+    es: Eso ayuda a que no pase.
+    en: That helps to avoid it.
+pistas:
+- es: ¿Desde cuándo puede llegar?
+  en: From when on may it arrive?
+explicacion:
+  es: Ver [[funcion-probe]].
+  en: See [[funcion-probe]].

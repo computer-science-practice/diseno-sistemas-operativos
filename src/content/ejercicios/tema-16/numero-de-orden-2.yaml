@@ -1,0 +1,17 @@
+tipo: numero
+dificultad: media
+conceptos:
+- ordenes-propias
+enunciado:
+  es: Una orden de `ioctl` es `_IOR('r', 1, …)` con un argumento de 8 bytes. La letra `r` es 0x72. Escribe
+    su número en hexadecimal.
+  en: An `ioctl` command is `_IOR('r', 1, …)` with an argument of 8 bytes. The letter `r` is 0x72. Write
+    its number in hexadecimal.
+base: 16
+solucion: '80087201'
+pistas:
+- es: 'Sentido en los bits 30 y 31: 1 escribir, 2 leer, 3 las dos.'
+  en: 'Direction in bits 30 and 31: 1 write, 2 read, 3 both.'
+explicacion:
+  es: 0x80080000 + 0x7201. Ver [[ordenes-propias]].
+  en: 0x80080000 + 0x7201. See [[ordenes-propias]].

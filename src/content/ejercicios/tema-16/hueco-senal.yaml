@@ -1,0 +1,45 @@
+tipo: test
+dificultad: media
+conceptos:
+- cortar-la-espera
+enunciado:
+  es: Completa para que `Ctrl+C` funcione mientras se espera.
+  en: Complete so that `Ctrl+C` works while waiting.
+figura:
+  codigo:
+    es: "static ssize_t calc_read(struct file *f, char __user *a, size_t n, loff_t *pos)\n{\n    if (wait_event_interruptible(calc.cola,\
+      \ calc.lista))\n        return ____;\n    return entrega(a, n, pos);\n}"
+    en: "static ssize_t calc_read(struct file *f, char __user *a, size_t n, loff_t *pos)\n{\n    if (wait_event_interruptible(calc.cola,\
+      \ calc.lista))\n        return ____;\n    return entrega(a, n, pos);\n}"
+opciones:
+- texto:
+    es: '`-EIO`'
+    en: '`-EIO`'
+  porque:
+    es: El aparato no ha fallado.
+    en: The device has not failed.
+- texto:
+    es: '`-EAGAIN`'
+    en: '`-EAGAIN`'
+  porque:
+    es: Es para quien no quiere esperar.
+    en: It is for those who do not want to wait.
+- texto:
+    es: '`0`'
+    en: '`0`'
+  porque:
+    es: El programa creería que se ha acabado.
+    en: The program would think it is over.
+- texto:
+    es: '`-ERESTARTSYS`'
+    en: '`-ERESTARTSYS`'
+  correcta: true
+  porque:
+    es: El núcleo repite la llamada o da `EINTR`.
+    en: The kernel repeats the call or gives `EINTR`.
+pistas:
+- es: 'No ha fallado nada: ha llegado una señal.'
+  en: 'Nothing has failed: a signal arrived.'
+explicacion:
+  es: Ver [[cortar-la-espera]].
+  en: See [[cortar-la-espera]].

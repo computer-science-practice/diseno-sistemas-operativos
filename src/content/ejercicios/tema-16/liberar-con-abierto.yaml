@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- quitar-el-aparato
+enunciado:
+  es: En `remove`, un controlador suelta con `kfree` la ficha que usan los archivos abiertos. Se desenchufa
+    el aparato y el programa cierra el archivo después. ¿Qué pasa?
+  en: In `remove`, a driver releases with `kfree` the record used by open files. The device is unplugged
+    and the program closes the file afterwards. What happens?
+opciones:
+- texto:
+    es: 'Nada: el archivo se cerró al desenchufar'
+    en: 'Nothing: the file was closed on unplugging'
+  porque:
+    es: Lo cierra el programa.
+    en: The program closes it.
+- texto:
+    es: '`remove` espera a que se cierre el archivo'
+    en: '`remove` waits for the file to be closed'
+  porque:
+    es: Podría no cerrarse nunca.
+    en: It might never be closed.
+- texto:
+    es: '`.owner` impide que se desenchufe'
+    en: '`.owner` prevents unplugging'
+  porque:
+    es: Solo impide quitar el módulo.
+    en: It only prevents removing the module.
+- texto:
+    es: Al cerrar se usa una ficha ya soltada
+    en: On closing, a released record is used
+  correcta: true
+  porque:
+    es: Hay que contar quién la usa.
+    en: Users have to be counted.
+pistas:
+- es: ¿Quién es el último que la usa?
+  en: Who is the last to use it?
+explicacion:
+  es: Ver [[quitar-el-aparato]].
+  en: See [[quitar-el-aparato]].

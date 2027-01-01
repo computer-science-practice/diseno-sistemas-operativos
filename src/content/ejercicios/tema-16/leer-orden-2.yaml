@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- ordenes-propias
+enunciado:
+  es: Un controlador recibe la orden 0x40186b12. Ábrela.
+  en: A driver receives command 0x40186b12. Take it apart.
+columnas:
+- es: Parte
+  en: Part
+- es: Valor
+  en: Value
+filas:
+- - es: Sentido (1, 2 o 3)
+    en: Direction (1, 2 or 3)
+  - ?1
+- - es: Bytes del argumento
+    en: Bytes in the argument
+  - ?24
+- - es: Letra
+    en: Letter
+  - ?k
+- - es: Número
+    en: Number
+  - ?18
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: La `a` es 0x61.
+  en: '`a` is 0x61.'
+explicacion:
+  es: Ver [[ordenes-propias]].
+  en: See [[ordenes-propias]].

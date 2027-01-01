@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- archivo-de-dispositivo
+enunciado:
+  es: ¿Qué hace `misc_register`?
+  en: What does `misc_register` do?
+opciones:
+- texto:
+    es: Pide la interrupción del aparato
+    en: It requests the device's interrupt
+  porque:
+    es: Eso es `request_irq`.
+    en: That is `request_irq`.
+- texto:
+    es: Pone un archivo en `/dev` con sus operaciones
+    en: It puts a file in `/dev` with its operations
+  correcta: true
+  porque:
+    es: Con el mayor 10.
+    en: With major 10.
+- texto:
+    es: Carga el módulo que hace falta
+    en: It loads the module that is needed
+  porque:
+    es: Eso es cosa de `udev`.
+    en: That is up to `udev`.
+- texto:
+    es: Guarda un archivo normal en el disco
+    en: It saves an ordinary file to disk
+  porque:
+    es: '`/dev` no está en el disco.'
+    en: '`/dev` is not on disk.'
+pistas:
+- es: Los programas necesitan un nombre que abrir.
+  en: Programs need a name to open.
+explicacion:
+  es: Ver [[archivo-de-dispositivo]].
+  en: See [[archivo-de-dispositivo]].

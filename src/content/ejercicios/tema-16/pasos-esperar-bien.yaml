@@ -1,0 +1,26 @@
+tipo: ordenar
+dificultad: media
+conceptos:
+- dormir-sin-perder-el-aviso
+enunciado:
+  es: Ordena lo que hace `wait_event_interruptible` cuando la condición aún no se cumple.
+  en: Order what `wait_event_interruptible` does when the condition does not hold yet.
+pasos:
+- es: Apunta la tarea en la cola como dormida
+  en: It signs the task up in the queue as asleep
+- es: Mira la condición
+  en: It checks the condition
+- es: Deja el procesador
+  en: It leaves the processor
+- es: Alguien la despierta
+  en: Someone wakes it
+- es: Vuelve a mirar la condición
+  en: It checks the condition again
+- es: Se borra de la cola y sigue
+  en: It removes itself from the queue and goes on
+pistas:
+- es: Apuntarse va antes de mirar.
+  en: Signing up goes before checking.
+explicacion:
+  es: Ver [[dormir-sin-perder-el-aviso]].
+  en: See [[dormir-sin-perder-el-aviso]].

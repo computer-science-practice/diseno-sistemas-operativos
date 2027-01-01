@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- dispositivo-de-practicas
+enunciado:
+  es: La calculadora da resultados de 32 bits. ¿Cuál es el mayor n cuyo factorial cabe? Se sabe que 10!
+    = 3 628 800.
+  en: The calculator gives 32-bit results. What is the largest n whose factorial fits? It is known that
+    10! = 3,628,800.
+casillas:
+- respuesta: 12
+pistas:
+- es: 2^32 son 4 294 967 296.
+  en: 2^32 is 4,294,967,296.
+explicacion:
+  es: 12! = 479 001 600 cabe; 13! pasa de 6000 millones. Ver [[dispositivo-de-practicas]].
+  en: 12! = 479,001,600 fits; 13! is over 6 billion. See [[dispositivo-de-practicas]].

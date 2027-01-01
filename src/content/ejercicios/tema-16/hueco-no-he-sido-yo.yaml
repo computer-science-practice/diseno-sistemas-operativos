@@ -1,0 +1,47 @@
+tipo: test
+dificultad: baja
+conceptos:
+- atender-la-interrupcion
+enunciado:
+  es: La línea de interrupción es compartida. Completa.
+  en: The interrupt line is shared. Complete.
+figura:
+  codigo:
+    es: "static irqreturn_t avisa(int irq, void *d)\n{\n    struct calc *c = d;\n    u32 motivo = ioread32(c->regs\
+      \ + 0x24);\n\n    if (!motivo)\n        return ____;\n    iowrite32(motivo, c->regs + 0x64);\n \
+      \   wake_up_interruptible(&c->cola);\n    return IRQ_HANDLED;\n}"
+    en: "static irqreturn_t avisa(int irq, void *d)\n{\n    struct calc *c = d;\n    u32 motivo = ioread32(c->regs\
+      \ + 0x24);\n\n    if (!motivo)\n        return ____;\n    iowrite32(motivo, c->regs + 0x64);\n \
+      \   wake_up_interruptible(&c->cola);\n    return IRQ_HANDLED;\n}"
+opciones:
+- texto:
+    es: '`IRQ_NONE`'
+    en: '`IRQ_NONE`'
+  correcta: true
+  porque:
+    es: 'No ha sido este aparato: que pregunten a otro.'
+    en: 'It was not this device: let them ask another.'
+- texto:
+    es: '`-ERESTARTSYS`'
+    en: '`-ERESTARTSYS`'
+  porque:
+    es: Es para una llamada cortada por una señal.
+    en: It is for a call cut short by a signal.
+- texto:
+    es: '`IRQ_HANDLED`'
+    en: '`IRQ_HANDLED`'
+  porque:
+    es: Diría que se ha atendido, y no es verdad.
+    en: It would say it was served, and that is not true.
+- texto:
+    es: '`-EAGAIN`'
+    en: '`-EAGAIN`'
+  porque:
+    es: Ese error es para los programas.
+    en: That error is for programs.
+pistas:
+- es: 'El motivo es 0: el nuestro no ha interrumpido.'
+  en: 'The reason is 0: ours did not interrupt.'
+explicacion:
+  es: Ver [[atender-la-interrupcion]].
+  en: See [[atender-la-interrupcion]].

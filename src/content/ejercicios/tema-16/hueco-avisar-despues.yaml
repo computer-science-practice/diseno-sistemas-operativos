@@ -1,0 +1,52 @@
+tipo: test
+dificultad: alta
+conceptos:
+- dormir-sin-perder-el-aviso
+- atender-la-interrupcion
+enunciado:
+  es: Completa los dos pasos, en el orden correcto, para que quien despierte encuentre el resultado.
+  en: Complete the two steps, in the right order, so that whoever wakes finds the result.
+figura:
+  codigo:
+    es: 'iowrite32(motivo, c->regs + 0x64);
+
+      ____
+
+      return IRQ_HANDLED;'
+    en: 'iowrite32(motivo, c->regs + 0x64);
+
+      ____
+
+      return IRQ_HANDLED;'
+opciones:
+- texto:
+    es: '`guarda(c);`'
+    en: '`guarda(c);`'
+  porque:
+    es: Nadie despierta a quien espera.
+    en: No one wakes whoever is waiting.
+- texto:
+    es: '`wake_up_interruptible(&c->cola);`'
+    en: '`wake_up_interruptible(&c->cola);`'
+  porque:
+    es: 'Nadie apunta el resultado: volverá a dormirse.'
+    en: 'No one stores the result: it will go back to sleep.'
+- texto:
+    es: '`guarda(c); wake_up_interruptible(&c->cola);`'
+    en: '`guarda(c); wake_up_interruptible(&c->cola);`'
+  correcta: true
+  porque:
+    es: Primero la condición, luego el aviso.
+    en: First the condition, then the notice.
+- texto:
+    es: '`wake_up_interruptible(&c->cola); guarda(c);`'
+    en: '`wake_up_interruptible(&c->cola); guarda(c);`'
+  porque:
+    es: Puede despertar, ver que no está y dormirse para siempre.
+    en: It may wake, see it is not there and sleep for ever.
+pistas:
+- es: '`guarda` lee el resultado y pone `lista` a cierto.'
+  en: '`guarda` reads the result and sets `lista` to true.'
+explicacion:
+  es: Ver [[dormir-sin-perder-el-aviso]].
+  en: See [[dormir-sin-perder-el-aviso]].

@@ -1,0 +1,20 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- dispositivo-de-practicas
+enunciado:
+  es: Un modelo de la prueba de la calculadora. ¿Qué escribe?
+  en: A model of the calculator's test. What does it write?
+salida: ff
+figura:
+  codigo:
+    es: "unsigned reg;\n\nvoid escribe(unsigned v) { reg = ~v; }\nunsigned lee(void) { return reg; }\n\
+      \nint main(void) {\n    escribe(0xffffff00);\n    printf(\"%x\\n\", lee());\n    return 0;\n}"
+    en: "unsigned reg;\n\nvoid escribe(unsigned v) { reg = ~v; }\nunsigned lee(void) { return reg; }\n\
+      \nint main(void) {\n    escribe(0xffffff00);\n    printf(\"%x\\n\", lee());\n    return 0;\n}"
+pistas:
+- es: Cambia los ceros por unos y los unos por ceros.
+  en: It swaps zeros and ones.
+explicacion:
+  es: Quedan a 1 solo los 8 de abajo. Ver [[dispositivo-de-practicas]].
+  en: Only the lowest 8 are left at 1. See [[dispositivo-de-practicas]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- read-de-un-controlador
+enunciado:
+  es: '`cat /dev/hola` escribe lo mismo sin parar. ¿Qué le falta al `read` del controlador?'
+  en: '`cat /dev/hola` writes the same thing without end. What is the driver''s `read` missing?'
+opciones:
+- texto:
+    es: Comprobar que el programa es `cat`
+    en: Checking that the program is `cat`
+  porque:
+    es: Le da igual quién lea.
+    en: It does not care who reads.
+- texto:
+    es: Cerrar el archivo
+    en: Closing the file
+  porque:
+    es: Lo cierra el programa.
+    en: The program closes it.
+- texto:
+    es: Devolver siempre un error
+    en: Always returning an error
+  porque:
+    es: Entonces no daría nada.
+    en: Then it would give nothing.
+- texto:
+    es: Devolver 0 cuando ya lo ha dado todo
+    en: Returning 0 once it has given everything
+  correcta: true
+  porque:
+    es: Es la señal de que se ha acabado.
+    en: It is the sign that it is over.
+pistas:
+- es: ¿Cuándo para `cat`?
+  en: When does `cat` stop?
+explicacion:
+  es: Ver [[read-de-un-controlador]].
+  en: See [[read-de-un-controlador]].

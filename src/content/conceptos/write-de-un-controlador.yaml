@@ -1,0 +1,6 @@
+nombre: { es: "El write de un controlador", en: "A driver's write" }
+tipo: regla
+definicion:
+  es: "Comprueba dirección, tamaño y contenido, da la orden al aparato y devuelve cuánto ha usado."
+  en: "Checks address, size and contents, gives the device its command and returns how much it used."
+relacionados: [read-de-un-controlador]

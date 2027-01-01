@@ -1,0 +1,57 @@
+tipo: test
+dificultad: alta
+conceptos:
+- dos-programas-a-la-vez
+enunciado:
+  es: Una llamada y la función que atiende la interrupción usan la misma lista. Completa la llamada.
+  en: A call and the function serving the interrupt use the same list. Complete the call.
+figura:
+  codigo:
+    es: 'unsigned long m;
+
+
+      ____;
+
+      list_add_tail(&peticion->nodo, &pendientes);
+
+      spin_unlock_irqrestore(&cerrojo, m);'
+    en: 'unsigned long m;
+
+
+      ____;
+
+      list_add_tail(&peticion->nodo, &pendientes);
+
+      spin_unlock_irqrestore(&cerrojo, m);'
+opciones:
+- texto:
+    es: '`spin_lock_irqsave(&cerrojo, m)`'
+    en: '`spin_lock_irqsave(&cerrojo, m)`'
+  correcta: true
+  porque:
+    es: Apaga las interrupciones de este procesador mientras lo tiene.
+    en: It turns off this processor's interrupts while holding it.
+- texto:
+    es: '`down(&cerrojo)`'
+    en: '`down(&cerrojo)`'
+  porque:
+    es: También duerme.
+    en: It sleeps too.
+- texto:
+    es: '`spin_lock(&cerrojo)`'
+    en: '`spin_lock(&cerrojo)`'
+  porque:
+    es: La interrupción podría girar esperando a quien ha parado.
+    en: The interrupt could spin waiting for the one it stopped.
+- texto:
+    es: '`mutex_lock(&cerrojo)`'
+    en: '`mutex_lock(&cerrojo)`'
+  porque:
+    es: La interrupción no puede dormir con un mutex.
+    en: The interrupt cannot sleep on a mutex.
+pistas:
+- es: Mira cómo se suelta.
+  en: Look at how it is released.
+explicacion:
+  es: Ver [[dos-programas-a-la-vez]].
+  en: See [[dos-programas-a-la-vez]].

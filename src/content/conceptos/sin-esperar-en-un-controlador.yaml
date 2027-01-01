@@ -1,0 +1,6 @@
+nombre: { es: "O_NONBLOCK y poll en un controlador", en: "O_NONBLOCK and poll in a driver" }
+tipo: regla
+definicion:
+  es: "Con `O_NONBLOCK`, `-EAGAIN` en vez de dormir. La función `poll` se apunta en la cola y dice qué se puede hacer ya."
+  en: "With `O_NONBLOCK`, `-EAGAIN` instead of sleeping. The `poll` function signs up in the queue and says what can be done now."
+relacionados: [dormir-sin-perder-el-aviso]

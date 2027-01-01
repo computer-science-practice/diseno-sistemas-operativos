@@ -1,0 +1,6 @@
+nombre: { es: "Memoria para el DMA", en: "Memory for DMA" }
+tipo: regla
+definicion:
+  es: "`dma_alloc_coherent` da dos direcciones: una para el núcleo y otra para el aparato. La máscara dice hasta dónde llega este."
+  en: "`dma_alloc_coherent` gives two addresses: one for the kernel and one for the device. The mask says how far the latter reaches."
+relacionados: [leer-un-registro]

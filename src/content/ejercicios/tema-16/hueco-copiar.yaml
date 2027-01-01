@@ -1,0 +1,45 @@
+tipo: test
+dificultad: baja
+conceptos:
+- read-de-un-controlador
+enunciado:
+  es: Completa para dar los datos al programa.
+  en: Complete so that the data is given to the program.
+figura:
+  codigo:
+    es: "static ssize_t lee(struct file *f, char __user *a, size_t n, loff_t *pos)\n{\n    if (n > sizeof(dato))\n\
+      \        n = sizeof(dato);\n    if (____)\n        return -EFAULT;\n    return n;\n}"
+    en: "static ssize_t lee(struct file *f, char __user *a, size_t n, loff_t *pos)\n{\n    if (n > sizeof(dato))\n\
+      \        n = sizeof(dato);\n    if (____)\n        return -EFAULT;\n    return n;\n}"
+opciones:
+- texto:
+    es: '`a == NULL`'
+    en: '`a == NULL`'
+  porque:
+    es: Ni copia ni basta con mirar eso.
+    en: It does not copy, and checking that is not enough.
+- texto:
+    es: '`copy_from_user(&dato, a, n)`'
+    en: '`copy_from_user(&dato, a, n)`'
+  porque:
+    es: 'Va al revés: copia del programa al núcleo.'
+    en: 'It is the other way round: it copies from the program to the kernel.'
+- texto:
+    es: '`memcpy(a, &dato, n)`'
+    en: '`memcpy(a, &dato, n)`'
+  porque:
+    es: No comprueba la dirección del programa.
+    en: It does not check the program's address.
+- texto:
+    es: '`copy_to_user(a, &dato, n)`'
+    en: '`copy_to_user(a, &dato, n)`'
+  correcta: true
+  porque:
+    es: Devuelve cuántos bytes no ha podido copiar.
+    en: It returns how many bytes it could not copy.
+pistas:
+- es: Del núcleo al programa.
+  en: From the kernel to the program.
+explicacion:
+  es: Ver [[read-de-un-controlador]].
+  en: See [[read-de-un-controlador]].

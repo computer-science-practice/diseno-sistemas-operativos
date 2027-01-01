@@ -1,0 +1,26 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- soltar-solo
+enunciado:
+  es: Un modelo de los recursos que se sueltan solos. El paso que falla es el tercero. ¿Qué escribe?
+  en: A model of resources released by themselves. The step that fails is the third. What does it write?
+salida: re
+figura:
+  codigo:
+    es: "char pila[8];\nint n;\n\nint pide(char c, int falla) {\n    if (falla)\n        return -1;\n\
+      \    pila[n++] = c;\n    return 0;\n}\n\nint probe(int malo) {\n    for (int i = 0; i < 4; i++)\n\
+      \        if (pide(\"eria\"[i], i == malo))\n            return -1;\n    return 0;\n}\n\nint main(void)\
+      \ {\n    if (probe(2))\n        while (n)\n            putchar(pila[--n]);\n    putchar('\\n');\n\
+      \    return 0;\n}"
+    en: "char pila[8];\nint n;\n\nint pide(char c, int falla) {\n    if (falla)\n        return -1;\n\
+      \    pila[n++] = c;\n    return 0;\n}\n\nint probe(int malo) {\n    for (int i = 0; i < 4; i++)\n\
+      \        if (pide(\"eria\"[i], i == malo))\n            return -1;\n    return 0;\n}\n\nint main(void)\
+      \ {\n    if (probe(2))\n        while (n)\n            putchar(pila[--n]);\n    putchar('\\n');\n\
+      \    return 0;\n}"
+pistas:
+- es: Se suelta lo que se consiguió, al revés.
+  en: What was obtained is released, in reverse.
+explicacion:
+  es: Había pedido la `e` y la `r`. Ver [[soltar-solo]].
+  en: It had requested `e` and `r`. See [[soltar-solo]].

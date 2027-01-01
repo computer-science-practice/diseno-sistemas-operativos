@@ -1,0 +1,45 @@
+tipo: test
+dificultad: alta
+conceptos:
+- dma-en-un-controlador
+enunciado:
+  es: Se va a copiar del núcleo al aparato por DMA. Completa qué dirección se le da.
+  en: Data will be copied from the kernel to the device by DMA. Complete which address it is given.
+figura:
+  codigo:
+    es: "void *v;\ndma_addr_t d;\n\nv = dmam_alloc_coherent(&dev->dev, 4096, &d, GFP_KERNEL);\nif (!v)\n\
+      \    return -ENOMEM;\nmemcpy(v, cancion, 4096);\niowrite32(____, regs + 0x80);"
+    en: "void *v;\ndma_addr_t d;\n\nv = dmam_alloc_coherent(&dev->dev, 4096, &d, GFP_KERNEL);\nif (!v)\n\
+      \    return -ENOMEM;\nmemcpy(v, cancion, 4096);\niowrite32(____, regs + 0x80);"
+opciones:
+- texto:
+    es: '`d`'
+    en: '`d`'
+  correcta: true
+  porque:
+    es: Es la dirección que entiende el aparato.
+    en: It is the address the device understands.
+- texto:
+    es: '`cancion`'
+    en: '`cancion`'
+  porque:
+    es: El aparato leería otra zona, y es una dirección del núcleo.
+    en: The device would read another area, and it is a kernel address.
+- texto:
+    es: '`&d`'
+    en: '`&d`'
+  porque:
+    es: Es dónde está guardada la dirección.
+    en: That is where the address is stored.
+- texto:
+    es: '`v`'
+    en: '`v`'
+  porque:
+    es: Esa solo la entiende el núcleo.
+    en: Only the kernel understands that one.
+pistas:
+- es: La misma memoria tiene dos direcciones.
+  en: The same memory has two addresses.
+explicacion:
+  es: Ver [[dma-en-un-controlador]].
+  en: See [[dma-en-un-controlador]].

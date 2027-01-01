@@ -1,0 +1,21 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- leer-un-registro
+enunciado:
+  es: En el registro de estado, el bit 0 dice si calcula y el bit 7, si avisará. ¿Qué escribe?
+  en: In the status register, bit 0 says whether it is computing and bit 7, whether it will give notice.
+    What does it write?
+salida: 11 80
+figura:
+  codigo:
+    es: "int main(void) {\n    unsigned estado = 0x81;\n    printf(\"%u%u\", estado & 1, estado >> 7 &\
+      \ 1);\n    estado &= ~1u;\n    printf(\" %x\\n\", estado);\n    return 0;\n}"
+    en: "int main(void) {\n    unsigned estado = 0x81;\n    printf(\"%u%u\", estado & 1, estado >> 7 &\
+      \ 1);\n    estado &= ~1u;\n    printf(\" %x\\n\", estado);\n    return 0;\n}"
+pistas:
+- es: 0x81 = 1000 0001.
+  en: 0x81 = 1000 0001.
+explicacion:
+  es: Al final ya no calcula, pero sigue con el aviso puesto. Ver [[dispositivo-de-practicas]].
+  en: At the end it is no longer computing, but the notice is still on. See [[dispositivo-de-practicas]].

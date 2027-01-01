@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- probar-un-controlador
+enunciado:
+  es: ¿Dónde conviene probar por primera vez un controlador?
+  en: Where is it best to test a driver for the first time?
+opciones:
+- texto:
+    es: En un contenedor sin más
+    en: In a plain container
+  porque:
+    es: Comparte el núcleo de fuera.
+    en: It shares the kernel outside.
+- texto:
+    es: En el ordenador de la emisora
+    en: On the station's computer
+  porque:
+    es: Un fallo la corta.
+    en: A bug cuts it off.
+- texto:
+    es: En una máquina virtual
+    en: In a virtual machine
+  correcta: true
+  porque:
+    es: Si cae, se vuelve a arrancar.
+    en: If it crashes, it is booted again.
+- texto:
+    es: Da igual
+    en: It makes no difference
+  porque:
+    es: Un fallo tira todo el equipo.
+    en: A bug brings down the whole machine.
+pistas:
+- es: ¿Qué cae si falla el núcleo?
+  en: What goes down if the kernel fails?
+explicacion:
+  es: Ver [[probar-un-controlador]].
+  en: See [[probar-un-controlador]].

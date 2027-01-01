@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- soltar-solo
+enunciado:
+  es: ¿Qué tiene de especial una función que empieza por `devm_`?
+  en: What is special about a function starting with `devm_`?
+opciones:
+- texto:
+    es: No puede fallar
+    en: It cannot fail
+  porque:
+    es: Hay que mirarlo igual.
+    en: It must be checked all the same.
+- texto:
+    es: Es más rápida
+    en: It is faster
+  porque:
+    es: Apunta algo más.
+    en: It records a bit more.
+- texto:
+    es: Solo vale en pruebas
+    en: It is only for tests
+  porque:
+    es: Se usa en todos lados.
+    en: It is used everywhere.
+- texto:
+    es: Lo que da se suelta solo
+    en: What it gives is released by itself
+  correcta: true
+  porque:
+    es: Al fallar `probe` o irse el aparato.
+    en: When `probe` fails or the device leaves.
+pistas:
+- es: Ahorra muchos `goto`.
+  en: It saves many `goto`s.
+explicacion:
+  es: Ver [[soltar-solo]].
+  en: See [[soltar-solo]].

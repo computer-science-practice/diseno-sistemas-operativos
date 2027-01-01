@@ -1,0 +1,352 @@
+---
+title: 'Tema 16. Escribir un controlador para Linux'
+description: 'Un controlador completo para un dispositivo PCI sencillo: encontrarlo, leer sus registros, dormir hasta que interrumpa y ofrecer un archivo en /dev.'
+sidebar:
+  label: '16. Escribir un controlador para Linux'
+  order: 16
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+Este tema junta casi todo lo anterior: módulos, interrupciones, dormir, copiar del programa y las capas de la entrada y salida. El código se lee y se completa; para escribirlo de verdad está el proyecto de la página de Proyectos.
+
+## El aparato
+
+<Explica concepto="dispositivo-de-practicas">
+
+
+QEMU, el programa de máquinas virtuales, trae un dispositivo PCI hecho para aprender. Se pone con `-device edu`. Sabe calcular factoriales, así que aquí será **la calculadora**. Se maneja con registros de 32 bits:
+
+| Posición | Para qué |
+|---|---|
+| 0x00 | Identificación: vale 0x010000ed |
+| 0x04 | Se escribe un número y se lee con todos los bits cambiados. Sirve para probar |
+| 0x08 | Se escribe $n$; al acabar, se lee $n!$ |
+| 0x20 | Estado. El bit 0 dice si está calculando. Con el bit 7 a 1, avisa al acabar |
+| 0x24 | Por qué ha interrumpido |
+| 0x64 | Se escribe aquí el motivo para que deje de interrumpir |
+
+Su fabricante es el 1234, y el modelo, el 11e8, los dos en hexadecimal.
+
+
+</Explica>
+
+<Explica concepto="tabla-de-dispositivos-admitidos">
+
+
+El controlador declara qué aparatos lleva y qué funciones hay que llamar:
+
+```c
+static const struct pci_device_id ids[] = {
+    { PCI_DEVICE(0x1234, 0x11e8) },
+    { }                                          // fin de la tabla
+};
+MODULE_DEVICE_TABLE(pci, ids);
+
+static struct pci_driver controlador = {
+    .name = "calc",
+    .id_table = ids,
+    .probe = calc_probe,                         // ha aparecido uno
+    .remove = calc_remove,                       // se va
+};
+module_pci_driver(controlador);
+```
+
+La última línea escribe las funciones de entrada y salida del módulo: apuntar el controlador al cargarlo y borrarlo al quitarlo. `MODULE_DEVICE_TABLE` deja los números en el archivo del módulo, para que `udev` sepa [[cargar-el-modulo-que-toca|cuál cargar]].
+
+
+</Explica>
+
+<Explica concepto="funcion-probe">
+
+
+`probe` prepara el aparato. El orden importa:
+
+1. Encenderlo: `pcim_enable_device`.
+2. Reservar sus registros y ponerles dirección: `pcim_iomap_regions`.
+3. Preparar lo propio: la cola de espera, los cerrojos.
+4. Pedir la interrupción: `devm_request_irq`.
+5. Crear el archivo de `/dev`.
+
+El archivo va **lo último**: en cuanto existe, alguien puede abrirlo. Y la interrupción, después de preparar lo que usa quien la atiende: puede llegar en cuanto se pide.
+
+Si algo falla, se devuelve el error y el aparato se queda sin controlador.
+
+
+</Explica>
+
+<Explica concepto="soltar-solo">
+
+
+Con `goto` se puede [[deshacer-con-goto|deshacer lo hecho]] cuando falla un paso. Hay algo más cómodo: las funciones que empiezan por `devm_` o `pcim_` apuntan lo que dan **en el dispositivo**. Si `probe` falla, o cuando el aparato se va, el núcleo lo suelta todo, en orden contrario.
+
+Solo queda deshacer a mano lo que no sea de esa clase, como el archivo de `/dev`.
+
+
+</Explica>
+
+<Explica concepto="leer-un-registro">
+
+
+Los registros se ven como memoria, pero **no lo son**. Leer puede cambiar algo, y escribir dos veces lo mismo puede significar dos órdenes. Por eso no se usan con `*p`, sino con funciones:
+
+```c
+void __iomem *regs = pcim_iomap_table(dev)[0];
+
+pci_info(dev, "calculadora 0x%08x\n", ioread32(regs + 0x00));
+iowrite32(5, regs + 0x08);                       // calcula 5!
+```
+
+Impiden que el compilador quite, junte o cambie de orden los accesos, y en procesadores que guardan los bytes al revés, les dan la vuelta. `__iomem` es una marca: una herramienta avisa si alguien usa ese puntero como uno normal.
+
+Al cargarlo, el núcleo escribe:
+
+```text
+calc 0000:00:01.0: calculadora 0x010000ed
+```
+
+
+</Explica>
+
+## Trabajar con el programa
+
+<Explica concepto="archivo-de-dispositivo">
+
+
+Un controlador pequeño crea su archivo con `misc_register`. Le da el número mayor 10 y un menor libre, y el archivo aparece solo en `/dev`:
+
+```c
+static const struct file_operations ops = {
+    .owner = THIS_MODULE,
+    .read = calc_read,
+    .write = calc_write,
+    .unlocked_ioctl = calc_ioctl,
+};
+static struct miscdevice archivo = {
+    .minor = MISC_DYNAMIC_MINOR, .name = "calc", .fops = &ops, .mode = 0666,
+};
+```
+
+```text
+crw-rw-rw-    1 0        0          10, 260 Jan  1 00:52 /dev/calc
+```
+
+Desde ese momento se puede usar con la terminal: `echo 5 > /dev/calc` y luego `cat /dev/calc`, que escribe 120.
+
+
+</Explica>
+
+<Explica concepto="read-de-un-controlador">
+
+
+`read` recibe dónde poner los datos, cuántos caben y por dónde va el archivo. Tiene que:
+
+- Copiar **como mucho** lo que se pide, con `copy_to_user`.
+- Devolver cuántos bytes ha copiado, y mover la posición.
+- Devolver **0** cuando no hay más. Si no lo hace nunca, `cat` no acaba.
+- Devolver un error en negativo: `-EFAULT` si la dirección está mal.
+
+```c
+static ssize_t calc_read(struct file *f, char __user *a, size_t n, loff_t *pos)
+{
+    char t[16];
+    int l;
+
+    if (wait_event_interruptible(calc.cola, calc.lista))
+        return -ERESTARTSYS;
+    l = scnprintf(t, sizeof(t), "%u\n", calc.resultado);
+    return simple_read_from_buffer(a, n, pos, t, l);
+}
+```
+
+La última función hace las cuatro cosas de la lista.
+
+
+</Explica>
+
+<Explica concepto="write-de-un-controlador">
+
+
+`write` no se puede fiar de nada de lo que llega: ni de la dirección, ni del tamaño, ni del contenido.
+
+```c
+static ssize_t calc_write(struct file *f, const char __user *de, size_t n, loff_t *pos)
+{
+    u32 x;
+    int e = kstrtou32_from_user(de, n, 10, &x);
+
+    if (e)
+        return e;                                // no era un número
+    if (mutex_lock_interruptible(&calc.uno))
+        return -ERESTARTSYS;
+    calc.lista = false;
+    iowrite32(0x80, calc.regs + 0x20);           // que avise al acabar
+    iowrite32(x, calc.regs + 0x08);
+    mutex_unlock(&calc.uno);
+    return n;
+}
+```
+
+Si devuelve menos de `n`, el programa volverá a llamar con lo que falta. `echo hola > /dev/calc` da `Invalid argument`.
+
+Devolver 0 en un `write` es mala idea: muchos programas lo repetirían sin parar.
+
+
+</Explica>
+
+<Explica concepto="ordenes-propias">
+
+
+Lo que no es ni leer ni escribir va por `ioctl`. Cada orden es un número de 32 bits que dice qué es:
+
+| Bits | 31 a 30 | 29 a 16 | 15 a 8 | 7 a 0 |
+|---|---|---|---|---|
+| Qué | Sentido: 1 escribir, 2 leer, 3 las dos cosas | Bytes del argumento | Letra del controlador | Número |
+
+**Ejemplo.** `_IOWR('c', 1, u32)` es 0xc0046301: sentido 3, 4 bytes, letra `c` (0x63) y orden 1.
+
+
+El sentido se mira **desde el programa**. Una orden que el controlador no conoce devuelve `-ENOTTY`, que se lee como "Inappropriate ioctl for device".
+
+
+</Explica>
+
+## La interrupción
+
+<Explica concepto="atender-la-interrupcion">
+
+
+```c
+static irqreturn_t avisa(int irq, void *d)
+{
+    struct calc *c = d;
+    u32 motivo = ioread32(c->regs + 0x24);
+
+    if (!motivo)
+        return IRQ_NONE;                         // no ha sido este aparato
+    iowrite32(motivo, c->regs + 0x64);           // que se calle
+    c->resultado = ioread32(c->regs + 0x08);
+    c->lista = true;
+    wake_up_interruptible(&c->cola);
+    return IRQ_HANDLED;
+}
+```
+
+- Varios aparatos pueden **compartir** la línea. Hay que preguntarle al nuestro si ha sido él.
+- Si no se le dice que ya está, sigue interrumpiendo, y el ordenador no hace otra cosa.
+- Aquí no se puede dormir ni copiar al programa: el que esté en marcha puede ser otro.
+
+
+</Explica>
+
+<Explica concepto="dormir-sin-perder-el-aviso">
+
+
+Comprobar y dormir son dos pasos. Si el aviso llega **entre los dos**, no hay nadie dormido a quien despertar, y luego se duerme para siempre.
+
+```c
+if (!lista)
+    schedule();                                  // mal: el aviso pudo llegar justo antes
+```
+
+`wait_event_interruptible(cola, lista)` lo hace bien: primero se apunta en la cola como dormida, **después** mira la condición y solo entonces deja el procesador. Si el aviso llega en medio, la tarea ya está apuntada y se la despierta.
+
+Al despertar se vuelve a mirar la condición: pudo adelantarse otro.
+
+
+</Explica>
+
+<Explica concepto="cortar-la-espera">
+
+
+`wait_event_interruptible` devuelve algo distinto de 0 si a la tarea le llega una señal. El controlador devuelve `-ERESTARTSYS` y el núcleo decide: repite la llamada o le da `EINTR` al programa.
+
+Con `wait_event`, a secas, `Ctrl+C` no hace nada. Si el aparato se estropea, el programa queda en estado `D`, y ni `kill -9` lo quita.
+
+Con un aparato que puede no contestar, mejor con plazo: `wait_event_interruptible_timeout`.
+
+
+</Explica>
+
+<Explica concepto="sin-esperar-en-un-controlador">
+
+
+Si el archivo se abrió con `O_NONBLOCK`, no se puede dormir. Hay que mirarlo en `f->f_flags` y devolver `-EAGAIN`.
+
+Para que funcionen `poll` y `epoll`, otra función: se apunta en la cola y dice qué se puede hacer **ahora**, sin dormir.
+
+```c
+static __poll_t calc_poll(struct file *f, poll_table *t)
+{
+    poll_wait(f, &calc.cola, t);                 // no duerme: solo se apunta
+    return calc.lista ? EPOLLIN | EPOLLRDNORM : 0;
+}
+```
+
+
+</Explica>
+
+<Explica concepto="dos-programas-a-la-vez">
+
+
+Dos programas pueden abrir `/dev/calc`. Sin protección, uno escribe un 5, el otro un 7, y los dos leen el resultado del 7.
+
+- Entre llamadas al sistema, un **mutex**: se puede dormir con él.
+- Entre una llamada y la interrupción, un **cerrojo de giro** que además apaga las interrupciones de ese procesador: `spin_lock_irqsave`. Si no las apagara, la interrupción podría girar esperando a quien ella misma ha parado.
+- Si el aparato solo sirve a uno, se dice en `open`: el segundo recibe `-EBUSY`.
+
+
+</Explica>
+
+<Explica concepto="dma-en-un-controlador">
+
+
+Para mover datos sin el procesador, el controlador pide memoria que vean los dos:
+
+```c
+void *v;                                         // para el núcleo
+dma_addr_t d;                                    // para el aparato
+
+if (dma_set_mask_and_coherent(&dev->dev, DMA_BIT_MASK(28)))
+    return -EIO;
+v = dmam_alloc_coherent(&dev->dev, 4096, &d, GFP_KERNEL);
+```
+
+Son **dos direcciones** de la misma memoria. Al aparato se le da siempre la segunda.
+
+La máscara dice hasta qué dirección llega. La calculadora solo usa 28 bits: 256 MiB. El núcleo le busca memoria que esté por debajo.
+
+
+
+</Explica>
+
+<Explica concepto="quitar-el-aparato">
+
+
+El aparato puede irse, o quitarse el módulo, con el archivo abierto.
+
+- **Quitar el módulo.** Con `.owner = THIS_MODULE`, mientras haya un archivo abierto, `rmmod` da "Resource temporarily unavailable".
+- **Desenchufar.** No se puede impedir. `remove` tiene que borrar el archivo de `/dev`, avisar a los que duermen y dejar que quien lo tenga abierto reciba `-ENODEV`.
+
+La memoria que usa el archivo abierto no se puede soltar hasta que lo cierre el último: hay que **contar** quién la usa.
+
+
+</Explica>
+
+<Explica concepto="probar-un-controlador">
+
+
+Un fallo aquí tira el ordenador entero, así que se prueba dentro de una **máquina virtual**. La de este tema arranca en menos de dos segundos.
+
+- `dmesg` enseña lo que escribe el controlador. `pci_info` y `pci_err` ponen delante de qué aparato se trata.
+- Lo que más se olvida son los caminos de error: probar números malos, `Ctrl+C` en mitad de un `read`, dos programas a la vez y quitar el módulo con el archivo abierto.
+- Los núcleos de pruebas se compilan con KASAN y con `lockdep`, que avisa de cerrojos mal usados.
+
+Antes de escribir uno, conviene mirar si Linux ya lo tiene. Y si se puede hacer desde un programa normal, mejor: para muchos aparatos USB se puede.
+
+
+</Explica>
+
+## Para practicar
+
+Los ejercicios usan la calculadora y otros aparatos inventados, con su tabla de registros en el enunciado. El código del núcleo solo hay que leerlo o completarlo.

@@ -1,0 +1,24 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- atender-la-interrupcion
+enunciado:
+  es: 'Un modelo de la línea de interrupción: mientras `motivo` no sea 0, se vuelve a atender. ¿Qué escribe?'
+  en: 'A model of the interrupt line: while `motivo` is not 0, it is served again. What does it write?'
+salida: 10 1
+figura:
+  codigo:
+    es: "unsigned motivo;\nint veces;\n\nvoid atiende(unsigned calla) {\n    veces++;\n    motivo &= ~calla;\n\
+      }\n\nint main(void) {\n    motivo = 5;\n    while (motivo && veces < 10)\n        atiende(1);\n\
+      \    printf(\"%d \", veces);\n    veces = 0;\n    motivo = 5;\n    while (motivo && veces < 10)\n\
+      \        atiende(motivo);\n    printf(\"%d\\n\", veces);\n    return 0;\n}"
+    en: "unsigned motivo;\nint veces;\n\nvoid atiende(unsigned calla) {\n    veces++;\n    motivo &= ~calla;\n\
+      }\n\nint main(void) {\n    motivo = 5;\n    while (motivo && veces < 10)\n        atiende(1);\n\
+      \    printf(\"%d \", veces);\n    veces = 0;\n    motivo = 5;\n    while (motivo && veces < 10)\n\
+      \        atiende(motivo);\n    printf(\"%d\\n\", veces);\n    return 0;\n}"
+pistas:
+- es: En el primer caso solo se calla uno de los dos motivos.
+  en: In the first case only one of the two reasons is cleared.
+explicacion:
+  es: Sin el tope de 10, el primero no acabaría. Ver [[atender-la-interrupcion]].
+  en: Without the limit of 10, the first would not end. See [[atender-la-interrupcion]].

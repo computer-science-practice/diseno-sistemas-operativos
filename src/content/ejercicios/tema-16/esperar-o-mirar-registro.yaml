@@ -1,0 +1,27 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- atender-la-interrupcion
+- leer-un-registro
+enunciado:
+  es: Leer un registro cuesta 1 µs. Dormir y que despierte una interrupción cuesta 8 µs de procesador.
+    Un aparato tarda 5 µs en contestar; otro, 2000 µs. ¿Cuántos µs de procesador gasta la mejor forma
+    en cada caso, entre mirar el registro sin parar y dormir?
+  en: Reading a register costs 1 µs. Sleeping and being woken by an interrupt costs 8 µs of processor.
+    One device takes 5 µs to answer; another, 2000 µs. How many µs of processor does the best way use
+    in each case, between checking the register without stopping and sleeping?
+casillas:
+- nombre:
+    es: El de 5 µs
+    en: The 5 µs one
+  respuesta: 5
+- nombre:
+    es: El de 2000 µs
+    en: The 2000 µs one
+  respuesta: 8
+pistas:
+- es: Mirar gasta todo lo que dure la espera.
+  en: Checking uses up as long as the wait lasts.
+explicacion:
+  es: Ver [[atender-la-interrupcion]].
+  en: See [[atender-la-interrupcion]].

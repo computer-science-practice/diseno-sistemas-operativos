@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- atender-la-interrupcion
+enunciado:
+  es: ¿Por qué no puede la función de la interrupción dejar el resultado directamente en la memoria del
+    programa?
+  en: Why can the interrupt function not leave the result directly in the program's memory?
+opciones:
+- texto:
+    es: Porque las interrupciones se atienden sin permisos del núcleo
+    en: Because interrupts are served without kernel permissions
+  porque:
+    es: Los tienen todos.
+    en: They have all of them.
+- texto:
+    es: Porque el resultado aún no está en el registro del aparato
+    en: Because the result is not yet in the device's register
+  porque:
+    es: Por eso interrumpe.
+    en: That is why it interrupts.
+- texto:
+    es: Porque `copy_to_user` solo sirve para textos y el resultado es un número
+    en: Because `copy_to_user` only works for text and the result is a number
+  porque:
+    es: Copia bytes.
+    en: It copies bytes.
+- texto:
+    es: La tarea en marcha puede ser otra, y la copia podría dormir
+    en: The running task may be another, and the copy could sleep
+  correcta: true
+  porque:
+    es: La tabla de páginas es la de quien esté en marcha.
+    en: The page table is that of whoever is running.
+pistas:
+- es: ¿Quién estaba en marcha cuando llegó?
+  en: Who was running when it arrived?
+explicacion:
+  es: Ver [[atender-la-interrupcion]].
+  en: See [[atender-la-interrupcion]].

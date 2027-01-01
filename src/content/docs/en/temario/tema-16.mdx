@@ -1,0 +1,350 @@
+---
+title: 'Topic 16. Writing a driver for Linux'
+description: 'A complete driver for a simple PCI device: finding it, reading its registers, sleeping until it interrupts and offering a file in /dev.'
+sidebar:
+  label: '16. Writing a driver for Linux'
+  order: 16
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+This topic brings together almost everything so far: modules, interrupts, sleeping, copying from the program and the input and output layers. The code is to be read and completed; to really write it there is the project on the Projects page.
+
+## The device
+
+<Explica concepto="dispositivo-de-practicas">
+
+
+QEMU, the virtual machine program, comes with a PCI device made for learning. It is added with `-device edu`. It can compute factorials, so here it will be **the calculator**. It is driven with 32-bit registers:
+
+| Position | What for |
+|---|---|
+| 0x00 | Identification: it is 0x010000ed |
+| 0x04 | A number is written and read back with every bit flipped. Used for testing |
+| 0x08 | $n$ is written; on finishing, $n!$ is read |
+| 0x20 | Status. Bit 0 says whether it is computing. With bit 7 set to 1, it gives notice on finishing |
+| 0x24 | Why it has interrupted |
+| 0x64 | The reason is written here so that it stops interrupting |
+
+Its vendor is 1234, and its model, 11e8, both in hexadecimal.
+
+
+</Explica>
+
+<Explica concepto="tabla-de-dispositivos-admitidos">
+
+
+The driver declares which devices it handles and which functions to call:
+
+```c
+static const struct pci_device_id ids[] = {
+    { PCI_DEVICE(0x1234, 0x11e8) },
+    { }                                          // end of the table
+};
+MODULE_DEVICE_TABLE(pci, ids);
+
+static struct pci_driver controlador = {
+    .name = "calc",
+    .id_table = ids,
+    .probe = calc_probe,                         // one has appeared
+    .remove = calc_remove,                       // it is leaving
+};
+module_pci_driver(controlador);
+```
+
+The last line writes the module's entry and exit functions: registering the driver on loading it and deleting it on removal. `MODULE_DEVICE_TABLE` leaves the numbers in the module's file, so that `udev` knows [[cargar-el-modulo-que-toca|which one to load]].
+
+
+</Explica>
+
+<Explica concepto="funcion-probe">
+
+
+`probe` sets up the device. The order matters:
+
+1. Switch it on: `pcim_enable_device`.
+2. Reserve its registers and give them an address: `pcim_iomap_regions`.
+3. Set up its own things: the wait queue, the locks.
+4. Ask for the interrupt: `devm_request_irq`.
+5. Create the `/dev` file.
+
+The file goes **last**: as soon as it exists, someone may open it. And the interrupt, after setting up what its handler uses: it may arrive as soon as it is requested.
+
+If something fails, the error is returned and the device is left without a driver.
+
+
+</Explica>
+
+<Explica concepto="soltar-solo">
+
+
+With `goto` you can [[deshacer-con-goto|undo what was done]] when a step fails. There is something handier: functions starting with `devm_` or `pcim_` record what they give **on the device**. If `probe` fails, or when the device leaves, the kernel releases it all, in reverse order.
+
+Only what is not of that kind has to be undone by hand, such as the `/dev` file.
+
+
+</Explica>
+
+<Explica concepto="leer-un-registro">
+
+
+Registers look like memory, but **they are not**. Reading may change something, and writing the same thing twice may mean two commands. That is why they are not used with `*p`, but with functions:
+
+```c
+void __iomem *regs = pcim_iomap_table(dev)[0];
+
+pci_info(dev, "calculadora 0x%08x\n", ioread32(regs + 0x00));
+iowrite32(5, regs + 0x08);                       // compute 5!
+```
+
+They keep the compiler from removing, joining or reordering the accesses, and on processors that store bytes the other way round, they swap them. `__iomem` is a mark: a tool warns if anyone uses that pointer as an ordinary one.
+
+On loading it, the kernel writes:
+
+```text
+calc 0000:00:01.0: calculadora 0x010000ed
+```
+
+
+</Explica>
+
+## Working with the program
+
+<Explica concepto="archivo-de-dispositivo">
+
+
+A small driver creates its file with `misc_register`. It gives it major number 10 and a free minor, and the file appears by itself in `/dev`:
+
+```c
+static const struct file_operations ops = {
+    .owner = THIS_MODULE,
+    .read = calc_read,
+    .write = calc_write,
+    .unlocked_ioctl = calc_ioctl,
+};
+static struct miscdevice archivo = {
+    .minor = MISC_DYNAMIC_MINOR, .name = "calc", .fops = &ops, .mode = 0666,
+};
+```
+
+```text
+crw-rw-rw-    1 0        0          10, 260 Jan  1 00:52 /dev/calc
+```
+
+From then on it can be used from the terminal: `echo 5 > /dev/calc` and then `cat /dev/calc`, which writes 120.
+
+
+</Explica>
+
+<Explica concepto="read-de-un-controlador">
+
+
+`read` receives where to put the data, how much fits and where the file is up to. It has to:
+
+- Copy **at most** what is asked, with `copy_to_user`.
+- Return how many bytes it copied, and move the position.
+- Return **0** when there is no more. If it never does, `cat` does not end.
+- Return an error as a negative number: `-EFAULT` if the address is wrong.
+
+```c
+static ssize_t calc_read(struct file *f, char __user *a, size_t n, loff_t *pos)
+{
+    char t[16];
+    int l;
+
+    if (wait_event_interruptible(calc.cola, calc.lista))
+        return -ERESTARTSYS;
+    l = scnprintf(t, sizeof(t), "%u\n", calc.resultado);
+    return simple_read_from_buffer(a, n, pos, t, l);
+}
+```
+
+The last function does all four things on the list.
+
+
+</Explica>
+
+<Explica concepto="write-de-un-controlador">
+
+
+`write` cannot trust anything that arrives: neither the address, nor the size, nor the contents.
+
+```c
+static ssize_t calc_write(struct file *f, const char __user *de, size_t n, loff_t *pos)
+{
+    u32 x;
+    int e = kstrtou32_from_user(de, n, 10, &x);
+
+    if (e)
+        return e;                                // it was not a number
+    if (mutex_lock_interruptible(&calc.uno))
+        return -ERESTARTSYS;
+    calc.lista = false;
+    iowrite32(0x80, calc.regs + 0x20);           // give notice on finishing
+    iowrite32(x, calc.regs + 0x08);
+    mutex_unlock(&calc.uno);
+    return n;
+}
+```
+
+If it returns less than `n`, the program will call again with what is left. `echo hola > /dev/calc` gives `Invalid argument`.
+
+Returning 0 from a `write` is a bad idea: many programs would repeat it without end.
+
+
+</Explica>
+
+<Explica concepto="ordenes-propias">
+
+
+What is neither reading nor writing goes through `ioctl`. Each command is a 32-bit number that says what it is:
+
+| Bits | 31 to 30 | 29 to 16 | 15 to 8 | 7 to 0 |
+|---|---|---|---|---|
+| What | Direction: 1 write, 2 read, 3 both | Bytes in the argument | Driver's letter | Number |
+
+**Example.** `_IOWR('c', 1, u32)` is 0xc0046301: direction 3, 4 bytes, letter `c` (0x63) and command 1.
+
+The direction is seen **from the program**. A command the driver does not know returns `-ENOTTY`, which reads as "Inappropriate ioctl for device".
+
+
+</Explica>
+
+## The interrupt
+
+<Explica concepto="atender-la-interrupcion">
+
+
+```c
+static irqreturn_t avisa(int irq, void *d)
+{
+    struct calc *c = d;
+    u32 motivo = ioread32(c->regs + 0x24);
+
+    if (!motivo)
+        return IRQ_NONE;                         // it was not this device
+    iowrite32(motivo, c->regs + 0x64);           // quiet it
+    c->resultado = ioread32(c->regs + 0x08);
+    c->lista = true;
+    wake_up_interruptible(&c->cola);
+    return IRQ_HANDLED;
+}
+```
+
+- Several devices may **share** the line. Ours has to be asked whether it was the one.
+- If it is not told that it has been dealt with, it keeps interrupting, and the computer does nothing else.
+- Here one cannot sleep or copy to the program: the one running may be another.
+
+
+</Explica>
+
+<Explica concepto="dormir-sin-perder-el-aviso">
+
+
+Checking and sleeping are two steps. If notice arrives **between the two**, there is no one asleep to wake up, and then it sleeps for ever.
+
+```c
+if (!lista)
+    schedule();                                  // wrong: notice may have come just before
+```
+
+`wait_event_interruptible(cola, lista)` does it right: first it signs up in the queue as asleep, **then** it checks the condition and only then leaves the processor. If notice arrives in between, the task is already signed up and is woken.
+
+On waking, the condition is checked again: someone else may have got there first.
+
+
+</Explica>
+
+<Explica concepto="cortar-la-espera">
+
+
+`wait_event_interruptible` returns something other than 0 if the task gets a signal. The driver returns `-ERESTARTSYS` and the kernel decides: it repeats the call or gives the program `EINTR`.
+
+With plain `wait_event`, `Ctrl+C` does nothing. If the device breaks, the program is left in state `D`, and not even `kill -9` removes it.
+
+With a device that may not answer, a time limit is better: `wait_event_interruptible_timeout`.
+
+
+</Explica>
+
+<Explica concepto="sin-esperar-en-un-controlador">
+
+
+If the file was opened with `O_NONBLOCK`, sleeping is not allowed. It has to be checked in `f->f_flags`, returning `-EAGAIN`.
+
+For `poll` and `epoll` to work, another function: it signs up in the queue and says what can be done **now**, without sleeping.
+
+```c
+static __poll_t calc_poll(struct file *f, poll_table *t)
+{
+    poll_wait(f, &calc.cola, t);                 // does not sleep: it only signs up
+    return calc.lista ? EPOLLIN | EPOLLRDNORM : 0;
+}
+```
+
+
+</Explica>
+
+<Explica concepto="dos-programas-a-la-vez">
+
+
+Two programs can open `/dev/calc`. With no protection, one writes a 5, the other a 7, and both read the result for 7.
+
+- Between system calls, a **mutex**: one can sleep with it.
+- Between a call and the interrupt, a **spinlock** that also turns off that processor's interrupts: `spin_lock_irqsave`. If it did not, the interrupt could spin waiting for the very one it has stopped.
+- If the device only serves one, that is said in `open`: the second gets `-EBUSY`.
+
+
+</Explica>
+
+<Explica concepto="dma-en-un-controlador">
+
+
+To move data without the processor, the driver asks for memory both can see:
+
+```c
+void *v;                                         // for the kernel
+dma_addr_t d;                                    // for the device
+
+if (dma_set_mask_and_coherent(&dev->dev, DMA_BIT_MASK(28)))
+    return -EIO;
+v = dmam_alloc_coherent(&dev->dev, 4096, &d, GFP_KERNEL);
+```
+
+They are **two addresses** for the same memory. The device is always given the second.
+
+The mask says up to which address it reaches. The calculator only uses 28 bits: 256 MiB. The kernel finds it memory below that.
+
+
+</Explica>
+
+<Explica concepto="quitar-el-aparato">
+
+
+The device may leave, or the module be removed, with the file open.
+
+- **Removing the module.** With `.owner = THIS_MODULE`, while there is an open file, `rmmod` gives "Resource temporarily unavailable".
+- **Unplugging.** It cannot be prevented. `remove` has to delete the `/dev` file, tell those asleep and let whoever has it open get `-ENODEV`.
+
+The memory used by the open file cannot be released until the last one closes it: users have to be **counted**.
+
+
+</Explica>
+
+<Explica concepto="probar-un-controlador">
+
+
+A bug here brings down the whole computer, so it is tested inside a **virtual machine**. The one in this topic boots in under two seconds.
+
+- `dmesg` shows what the driver writes. `pci_info` and `pci_err` put in front which device it is about.
+- What is most often forgotten are the error paths: trying bad numbers, `Ctrl+C` in the middle of a `read`, two programs at once and removing the module with the file open.
+- Test kernels are compiled with KASAN and with `lockdep`, which warns about misused locks.
+
+Before writing one, it is worth checking whether Linux already has it. And if it can be done from an ordinary program, better still: for many USB devices it can.
+
+
+</Explica>
+
+## To practise
+
+The exercises use the calculator and other invented devices, with their register table in the question. Kernel code only has to be read or completed.

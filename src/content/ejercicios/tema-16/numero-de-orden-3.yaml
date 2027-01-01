@@ -1,0 +1,17 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- ordenes-propias
+enunciado:
+  es: Una orden de `ioctl` es `_IOWR('m', 10, …)` con un argumento de 16 bytes. La letra `m` es 0x6d.
+    Escribe su número en hexadecimal.
+  en: An `ioctl` command is `_IOWR('m', 10, …)` with an argument of 16 bytes. The letter `m` is 0x6d.
+    Write its number in hexadecimal.
+base: 16
+solucion: c0106d0a
+pistas:
+- es: 'Sentido en los bits 30 y 31: 1 escribir, 2 leer, 3 las dos.'
+  en: 'Direction in bits 30 and 31: 1 write, 2 read, 3 both.'
+explicacion:
+  es: 0xc0100000 + 0x6d0a. Ver [[ordenes-propias]].
+  en: 0xc0100000 + 0x6d0a. See [[ordenes-propias]].

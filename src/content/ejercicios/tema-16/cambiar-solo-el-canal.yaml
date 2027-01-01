@@ -1,0 +1,18 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- leer-un-registro
+- dos-programas-a-la-vez
+enunciado:
+  es: El registro de un mando guarda en los bits 0 a 7 el volumen y en los 8 a 11 el canal. Vale 0x80000a40.
+    ¿Qué hay que escribir para poner el canal 3 sin cambiar nada más? Contesta en hexadecimal.
+  en: A remote's register keeps the volume in bits 0 to 7 and the channel in 8 to 11. It is 0x80000a40.
+    What must be written to set channel 3 without changing anything else? Answer in hexadecimal.
+base: 16
+solucion: '80000340'
+pistas:
+- es: Se lee, se cambian esos 4 bits y se escribe.
+  en: Read, change those 4 bits and write.
+explicacion:
+  es: 'Son dos accesos: si dos programas lo hacen a la vez, hace falta un cerrojo. Ver [[leer-un-registro]].'
+  en: 'That is two accesses: if two programs do it at once, a lock is needed. See [[leer-un-registro]].'

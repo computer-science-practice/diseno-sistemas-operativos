@@ -1,0 +1,45 @@
+tipo: test
+dificultad: media
+conceptos:
+- sin-esperar-en-un-controlador
+enunciado:
+  es: Completa para quien abrió el archivo con `O_NONBLOCK`.
+  en: Complete for whoever opened the file with `O_NONBLOCK`.
+figura:
+  codigo:
+    es: "if (!calc.lista && ____)\n    return -EAGAIN;\nif (wait_event_interruptible(calc.cola, calc.lista))\n\
+      \    return -ERESTARTSYS;"
+    en: "if (!calc.lista && ____)\n    return -EAGAIN;\nif (wait_event_interruptible(calc.cola, calc.lista))\n\
+      \    return -ERESTARTSYS;"
+opciones:
+- texto:
+    es: '`in_interrupt()`'
+    en: '`in_interrupt()`'
+  porque:
+    es: Un `read` nunca viene de una interrupción.
+    en: A `read` never comes from an interrupt.
+- texto:
+    es: '`(f->f_mode & FMODE_READ)`'
+    en: '`(f->f_mode & FMODE_READ)`'
+  porque:
+    es: Dice si se abrió para leer.
+    en: It says whether it was opened for reading.
+- texto:
+    es: '`(n == 0)`'
+    en: '`(n == 0)`'
+  porque:
+    es: Es cuánto pide.
+    en: That is how much it asks for.
+- texto:
+    es: '`(f->f_flags & O_NONBLOCK)`'
+    en: '`(f->f_flags & O_NONBLOCK)`'
+  correcta: true
+  porque:
+    es: Está en las marcas del archivo abierto.
+    en: It is in the open file's flags.
+pistas:
+- es: La marca se pone al abrir.
+  en: The flag is set on opening.
+explicacion:
+  es: Ver [[sin-esperar-en-un-controlador]].
+  en: See [[sin-esperar-en-un-controlador]].

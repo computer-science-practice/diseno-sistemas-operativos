@@ -1,0 +1,29 @@
+tipo: ordenar
+dificultad: alta
+conceptos:
+- atender-la-interrupcion
+- dormir-sin-perder-el-aviso
+enunciado:
+  es: Un programa pide un factorial a la calculadora y lee el resultado antes de que esté. Ordena lo que
+    pasa.
+  en: A program asks the calculator for a factorial and reads the result before it is ready. Order what
+    happens.
+pasos:
+- es: '`write` pone el número en el registro'
+  en: '`write` puts the number in the register'
+- es: '`read` ve que no está listo y duerme'
+  en: '`read` sees it is not ready and sleeps'
+- es: La calculadora acaba e interrumpe
+  en: The calculator finishes and interrupts
+- es: El controlador escribe el motivo para callarla
+  en: The driver writes the reason to quiet it
+- es: Guarda el resultado y despierta a la tarea
+  en: It stores the result and wakes the task
+- es: '`read` copia el texto al programa'
+  en: '`read` copies the text to the program'
+pistas:
+- es: La copia al programa no la hace la interrupción.
+  en: The copy to the program is not done by the interrupt.
+explicacion:
+  es: Ver [[atender-la-interrupcion]].
+  en: See [[atender-la-interrupcion]].

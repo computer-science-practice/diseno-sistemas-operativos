@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- dos-programas-a-la-vez
+enunciado:
+  es: Una llamada coge un cerrojo de giro sin apagar las interrupciones, y llega la del aparato en el
+    mismo procesador. Su función quiere ese cerrojo. ¿Qué pasa?
+  en: A call takes a spinlock without turning off interrupts, and the device's arrives on the same processor.
+    Its function wants that lock. What happens?
+opciones:
+- texto:
+    es: 'Gira para siempre: quien lo tiene no puede seguir'
+    en: 'It spins for ever: whoever holds it cannot go on'
+  correcta: true
+  porque:
+    es: Está parado debajo de la interrupción.
+    en: It is stopped underneath the interrupt.
+- texto:
+    es: 'Nada: el cerrojo deja pasar a las interrupciones'
+    en: 'Nothing: the lock lets interrupts through'
+  porque:
+    es: No distingue.
+    en: It makes no difference.
+- texto:
+    es: Espera un poco y lo coge cuando la llamada acaba
+    en: It waits a little and takes it when the call ends
+  porque:
+    es: La llamada no puede acabar.
+    en: The call cannot end.
+- texto:
+    es: La interrupción se duerme hasta que esté libre
+    en: The interrupt goes to sleep until it is free
+  porque:
+    es: Una interrupción no duerme.
+    en: An interrupt does not sleep.
+pistas:
+- es: ¿Quién tendría que soltarlo?
+  en: Who would have to release it?
+explicacion:
+  es: Para eso está `spin_lock_irqsave`. Ver [[dos-programas-a-la-vez]].
+  en: That is what `spin_lock_irqsave` is for. See [[dos-programas-a-la-vez]].

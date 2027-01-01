@@ -1,0 +1,6 @@
+nombre: { es: "Cortar la espera", en: "Cutting the wait short" }
+tipo: regla
+definicion:
+  es: "Si llega una señal, se devuelve `-ERESTARTSYS`. Con `wait_event` a secas no se puede ni matar al programa."
+  en: "If a signal arrives, `-ERESTARTSYS` is returned. With plain `wait_event` the program cannot even be killed."
+relacionados: [dormir-sin-perder-el-aviso]

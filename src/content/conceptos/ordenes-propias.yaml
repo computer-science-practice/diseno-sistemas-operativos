@@ -1,0 +1,7 @@
+nombre: { es: "Números de ioctl", en: "ioctl numbers" }
+tipo: regla
+definicion:
+  es: "Sentido (bits 30 y 31), tamaño (16 a 29), letra (8 a 15) y número (0 a 7). Si no se conoce, `-ENOTTY`."
+  en: "Direction (bits 30 and 31), size (16 to 29), letter (8 to 15) and number (0 to 7). If unknown, `-ENOTTY`."
+alias: { es: ["ioctl"], en: ["ioctl"] }
+relacionados: [archivo-de-dispositivo]

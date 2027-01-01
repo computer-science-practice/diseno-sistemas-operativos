@@ -1,0 +1,9 @@
+nombre: { es: "Qué hace probe", en: "What probe does" }
+tipo: metodo
+definicion:
+  es: "Encender, reservar registros, preparar lo propio, pedir la interrupción y, lo último, crear el archivo."
+  en: "Switch on, reserve registers, set up its own things, request the interrupt and, last, create the file."
+relacionados: [soltar-solo]
+errores:
+  - es: "Crear el archivo de `/dev` antes de tenerlo todo listo."
+    en: "Creating the `/dev` file before everything is ready."

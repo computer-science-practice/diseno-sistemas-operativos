@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- write-de-un-controlador
+enunciado:
+  es: Alguien escribe `hola` en `/dev/calc`. ¿Qué debe hacer el controlador?
+  en: Someone writes `hola` to `/dev/calc`. What should the driver do?
+opciones:
+- texto:
+    es: Calcular el factorial de 0
+    en: Compute the factorial of 0
+  porque:
+    es: Nadie lo ha pedido.
+    en: No one asked for it.
+- texto:
+    es: Devolver 4 y no hacer nada
+    en: Return 4 and do nothing
+  porque:
+    es: El programa creería que ha ido bien.
+    en: The program would think it went well.
+- texto:
+    es: Devolver `-EINVAL`
+    en: Return `-EINVAL`
+  correcta: true
+  porque:
+    es: No es un número.
+    en: It is not a number.
+- texto:
+    es: Parar el núcleo
+    en: Stop the kernel
+  porque:
+    es: Un dato malo no es para tanto.
+    en: Bad data is not that serious.
+pistas:
+- es: No hay que fiarse de lo que llega.
+  en: What arrives must not be trusted.
+explicacion:
+  es: Ver [[write-de-un-controlador]].
+  en: See [[write-de-un-controlador]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- quitar-el-aparato
+enunciado:
+  es: '`rmmod calc` contesta "Resource temporarily unavailable". ¿Por qué?'
+  en: '`rmmod calc` answers "Resource temporarily unavailable". Why?'
+opciones:
+- texto:
+    es: El módulo tiene un fallo
+    en: The module has a bug
+  porque:
+    es: Es lo que debe pasar.
+    en: It is what should happen.
+- texto:
+    es: Está abierto `/dev/calc`
+    en: '`/dev/calc` is open'
+  correcta: true
+  porque:
+    es: '`.owner` cuenta los que hay.'
+    en: '`.owner` counts them.'
+- texto:
+    es: No se es `root`
+    en: You are not `root`
+  porque:
+    es: Sería otro error.
+    en: It would be another error.
+- texto:
+    es: El aparato está enchufado
+    en: The device is plugged in
+  porque:
+    es: Eso no lo impide.
+    en: That does not prevent it.
+pistas:
+- es: ¿Qué pasaría con quien lo usa?
+  en: What would happen to whoever is using it?
+explicacion:
+  es: Ver [[quitar-el-aparato]].
+  en: See [[quitar-el-aparato]].

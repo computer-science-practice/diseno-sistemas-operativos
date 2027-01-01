@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- dma-en-un-controlador
+enunciado:
+  es: Un aparato solo puede usar direcciones de 24 bits. ¿Hasta cuántos MiB de memoria alcanza? ¿Y uno
+    de 32 bits, en GiB?
+  en: A device can only use 24-bit addresses. How many MiB of memory does it reach? And a 32-bit one,
+    in GiB?
+casillas:
+- nombre:
+    es: 24 bits (MiB)
+    en: 24 bits (MiB)
+  respuesta: 16
+- nombre:
+    es: 32 bits (GiB)
+    en: 32 bits (GiB)
+  respuesta: 4
+pistas:
+- es: 2^20 bytes son 1 MiB.
+  en: 2^20 bytes is 1 MiB.
+explicacion:
+  es: Ver [[dma-en-un-controlador]].
+  en: See [[dma-en-un-controlador]].

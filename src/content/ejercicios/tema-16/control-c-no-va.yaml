@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cortar-la-espera
+enunciado:
+  es: Un controlador espera con `wait_event`, y el aparato se ha estropeado. ¿Qué hace `Ctrl+C`?
+  en: A driver waits with `wait_event`, and the device has broken. What does `Ctrl+C` do?
+opciones:
+- texto:
+    es: Quita el módulo
+    en: It removes the module
+  porque:
+    es: No tiene que ver.
+    en: It is unrelated.
+- texto:
+    es: Acaba el programa
+    en: It ends the program
+  porque:
+    es: Con `_interruptible`, sí.
+    en: With `_interruptible`, yes.
+- texto:
+    es: 'Nada: el programa sigue dormido'
+    en: 'Nothing: the program stays asleep'
+  correcta: true
+  porque:
+    es: Esa espera no atiende señales.
+    en: That wait ignores signals.
+- texto:
+    es: Reinicia el aparato
+    en: It resets the device
+  porque:
+    es: No lo toca.
+    en: It does not touch it.
+pistas:
+- es: Queda en estado `D`.
+  en: It is left in state `D`.
+explicacion:
+  es: Ver [[cortar-la-espera]].
+  en: See [[cortar-la-espera]].

@@ -57,7 +57,7 @@ Cada tema se apoya en los anteriores, así que lo mejor es seguir el orden.
 
 14. [Las capas de la entrada y salida](temario/tema-14/) · [resumen](resumen/tema-14/) · [ejercicios](ejercicios/tema-14/) · [examen](ejercicios/tema-14/examen/)
 15. [Memorias intermedias, y operaciones síncronas y asíncronas](temario/tema-15/) · [resumen](resumen/tema-15/) · [ejercicios](ejercicios/tema-15/) · [examen](ejercicios/tema-15/examen/)
-16. Escribir un controlador para Linux
+16. [Escribir un controlador para Linux](temario/tema-16/) · [resumen](resumen/tema-16/) · [ejercicios](ejercicios/tema-16/) · [examen](ejercicios/tema-16/examen/)
 
 ### Archivos
 

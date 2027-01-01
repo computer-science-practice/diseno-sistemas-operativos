@@ -1,0 +1,6 @@
+nombre: { es: "Declarar un controlador", en: "Declaring a driver" }
+tipo: regla
+definicion:
+  es: "Una tabla con fabricante y modelo, y las funciones `probe` y `remove`. La tabla acaba con una fila vacía."
+  en: "A table with vendor and model, and the `probe` and `remove` functions. The table ends with an empty row."
+relacionados: [funcion-probe]

@@ -1,0 +1,9 @@
+nombre: { es: "Atender una interrupción", en: "Serving an interrupt" }
+tipo: metodo
+definicion:
+  es: "Preguntar al aparato si ha sido él, decirle que calle, guardar el resultado y despertar a quien espera."
+  en: "Ask the device whether it was the one, tell it to be quiet, store the result and wake whoever is waiting."
+relacionados: [dormir-sin-perder-el-aviso]
+errores:
+  - es: "No avisar al aparato: interrumpe sin parar."
+    en: "Not telling the device: it interrupts without end."

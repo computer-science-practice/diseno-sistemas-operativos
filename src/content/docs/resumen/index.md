@@ -34,7 +34,7 @@ Versión condensada de cada tema, pensada para repasar.
 
 14. [Las capas de la entrada y salida](tema-14/)
 15. [Memorias intermedias, y operaciones síncronas y asíncronas](tema-15/)
-16. Escribir un controlador para Linux
+16. [Escribir un controlador para Linux](tema-16/)
 
 ## Archivos
 

@@ -1,0 +1,27 @@
+tipo: ordenar
+dificultad: alta
+conceptos:
+- soltar-solo
+- funcion-probe
+enunciado:
+  es: En `probe`, todo se pide con funciones `pcim_` y `devm_`, y falla `misc_register`. Ordena lo que
+    pasa.
+  en: In `probe`, everything is requested with `pcim_` and `devm_` functions, and `misc_register` fails.
+    Order what happens.
+pasos:
+- es: '`probe` devuelve el error'
+  en: '`probe` returns the error'
+- es: El núcleo suelta la interrupción
+  en: The kernel releases the interrupt
+- es: El núcleo suelta los registros
+  en: The kernel releases the registers
+- es: El núcleo apaga el aparato
+  en: The kernel switches the device off
+- es: El aparato queda sin controlador
+  en: The device is left without a driver
+pistas:
+- es: Se deshace al revés de como se hizo.
+  en: It is undone in the reverse of how it was done.
+explicacion:
+  es: Ver [[soltar-solo]].
+  en: See [[soltar-solo]].

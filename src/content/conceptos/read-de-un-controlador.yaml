@@ -1,0 +1,9 @@
+nombre: { es: "El read de un controlador", en: "A driver's read" }
+tipo: regla
+definicion:
+  es: "Copia como mucho lo pedido, mueve la posición, devuelve cuánto, 0 al acabar, o un error en negativo."
+  en: "Copies at most what is asked, moves the position, returns how much, 0 at the end, or a negative error."
+relacionados: [write-de-un-controlador]
+errores:
+  - es: "No devolver nunca 0: `cat` no acaba."
+    en: "Never returning 0: `cat` does not end."

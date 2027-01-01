@@ -1,0 +1,20 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- ordenes-propias
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 2 8 S 2
+figura:
+  codigo:
+    es: "int main(void) {\n    unsigned orden = 0x80085302;\n    printf(\"%u %u %c %u\\n\", orden >> 30,\
+      \ orden >> 16 & 0x3fff, orden >> 8 & 0xff, orden & 0xff);\n    return 0;\n}"
+    en: "int main(void) {\n    unsigned orden = 0x80085302;\n    printf(\"%u %u %c %u\\n\", orden >> 30,\
+      \ orden >> 16 & 0x3fff, orden >> 8 & 0xff, orden & 0xff);\n    return 0;\n}"
+pistas:
+- es: 0x53 es la letra S.
+  en: 0x53 is the letter S.
+explicacion:
+  es: Leer, 8 bytes, letra S, orden 2. Ver [[ordenes-propias]].
+  en: Read, 8 bytes, letter S, command 2. See [[ordenes-propias]].

@@ -1,0 +1,27 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- leer-un-registro
+- dma-en-un-controlador
+enunciado:
+  es: Escribir un registro de 4 bytes cuesta 200 ns. ¿Cuántos µs cuesta pasar 4096 bytes al aparato registro
+    a registro? Con DMA hacen falta 4 escrituras para preparar la copia, que tarda 6 µs. ¿Cuántos µs son
+    en total?
+  en: Writing a 4-byte register costs 200 ns. How many µs does it cost to pass 4096 bytes to the device
+    register by register? With DMA, 4 writes are needed to set up the copy, which takes 6 µs. How many
+    µs is that in total?
+casillas:
+- nombre:
+    es: Registro a registro
+    en: Register by register
+  respuesta: 204.8
+- nombre:
+    es: Con DMA
+    en: With DMA
+  respuesta: 6.8
+pistas:
+- es: 4096 / 4 escrituras.
+  en: 4096 / 4 writes.
+explicacion:
+  es: 1024 · 0,2 = 204,8 µs y 4 · 0,2 + 6 = 6,8 µs. Ver [[dma-en-un-controlador]].
+  en: 1024 · 0.2 = 204.8 µs and 4 · 0.2 + 6 = 6.8 µs. See [[dma-en-un-controlador]].

@@ -1,0 +1,32 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- ordenes-propias
+enunciado:
+  es: Con `_IOR('c', 3, u32)`, ¿qué lleva cada parte del número?
+  en: With `_IOR('c', 3, u32)`, what does each part of the number hold?
+columnas:
+- es: Parte
+  en: Part
+- es: Valor
+  en: Value
+filas:
+- - es: Sentido
+    en: Direction
+  - ?2
+- - es: Bytes del argumento
+    en: Bytes in the argument
+  - ?4
+- - es: Número
+    en: Number
+  - ?3
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: 'Sentido: 1 escribir, 2 leer, 3 las dos.'
+  en: 'Direction: 1 write, 2 read, 3 both.'
+explicacion:
+  es: La R es de leer, visto desde el programa. Ver [[ordenes-propias]].
+  en: The R is for read, seen from the program. See [[ordenes-propias]].

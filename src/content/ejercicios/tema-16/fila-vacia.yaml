@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tabla-de-dispositivos-admitidos
+enunciado:
+  es: ¿Para qué es la última fila, `{ }`, de la tabla de aparatos?
+  en: What is the last row, `{ }`, of the device table for?
+opciones:
+- texto:
+    es: Admite cualquier aparato
+    en: It accepts any device
+  porque:
+    es: Sería peligroso.
+    en: That would be dangerous.
+- texto:
+    es: Marca el final
+    en: It marks the end
+  correcta: true
+  porque:
+    es: La tabla no dice cuántas hay.
+    en: The table does not say how many there are.
+- texto:
+    es: Es un adorno
+    en: It is decoration
+  porque:
+    es: Sin ella se leería de más.
+    en: Without it, reading would go on too far.
+- texto:
+    es: Deja sitio para otro
+    en: It leaves room for another
+  porque:
+    es: No se cambia en marcha.
+    en: It is not changed while running.
+pistas:
+- es: ¿Cómo sabe el núcleo dónde parar?
+  en: How does the kernel know where to stop?
+explicacion:
+  es: Ver [[tabla-de-dispositivos-admitidos]].
+  en: See [[tabla-de-dispositivos-admitidos]].

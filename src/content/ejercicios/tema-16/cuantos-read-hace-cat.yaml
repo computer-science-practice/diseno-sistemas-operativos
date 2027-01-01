@@ -1,0 +1,26 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- read-de-un-controlador
+enunciado:
+  es: Un controlador tiene preparado un texto de 10 000 bytes, y su `read` nunca da más de 4096 de una
+    vez. Un programa lee con un búfer de 128 KiB hasta que se acaba. ¿Cuántas veces llama a `read`, y
+    cuánto devuelve la penúltima?
+  en: A driver has a text of 10,000 bytes ready, and its `read` never gives more than 4096 at once. A
+    program reads with a 128 KiB buffer until the end. How many times does it call `read`, and what does
+    the last but one return?
+casillas:
+- nombre:
+    es: Llamadas
+    en: Calls
+  respuesta: 4
+- nombre:
+    es: Penúltima
+    en: Last but one
+  respuesta: 1808
+pistas:
+- es: La última devuelve 0.
+  en: The last one returns 0.
+explicacion:
+  es: 4096, 4096, 1808 y 0. Ver [[read-de-un-controlador]].
+  en: 4096, 4096, 1808 and 0. See [[read-de-un-controlador]].

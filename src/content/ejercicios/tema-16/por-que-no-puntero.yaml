@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- leer-un-registro
+enunciado:
+  es: ¿Por qué se usa `ioread32(p)` y no `*p` con un registro?
+  en: Why is `ioread32(p)` used and not `*p` with a register?
+opciones:
+- texto:
+    es: Porque `*p` lee 64 bits
+    en: Because `*p` reads 64 bits
+  porque:
+    es: Depende del tipo.
+    en: It depends on the type.
+- texto:
+    es: Porque C no tiene punteros a registros
+    en: Because C has no pointers to registers
+  porque:
+    es: La dirección es normal.
+    en: The address is an ordinary one.
+- texto:
+    es: El compilador podría quitar o mover el acceso
+    en: The compiler could remove or move the access
+  correcta: true
+  porque:
+    es: Cree que es memoria normal.
+    en: It thinks it is ordinary memory.
+- texto:
+    es: Porque `*p` es mucho más lento
+    en: Because `*p` is much slower
+  porque:
+    es: Cuesta lo mismo.
+    en: It costs the same.
+pistas:
+- es: Leer un registro puede tener efectos.
+  en: Reading a register may have effects.
+explicacion:
+  es: Ver [[leer-un-registro]].
+  en: See [[leer-un-registro]].

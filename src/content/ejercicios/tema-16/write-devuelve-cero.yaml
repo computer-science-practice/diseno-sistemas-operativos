@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- write-de-un-controlador
+enunciado:
+  es: El `write` de un controlador devuelve siempre 0. ¿Qué pasa con `echo 5 > /dev/calc`?
+  en: A driver's `write` always returns 0. What happens with `echo 5 > /dev/calc`?
+opciones:
+- texto:
+    es: 'Acaba bien: 0 significa que no hay error'
+    en: 'It ends well: 0 means there is no error'
+  porque:
+    es: En `write` es "0 bytes".
+    en: In `write` it is "0 bytes".
+- texto:
+    es: El núcleo lo cambia por el tamaño pedido
+    en: The kernel changes it to the size asked
+  porque:
+    es: Lo devuelve tal cual.
+    en: It returns it as is.
+- texto:
+    es: 'Puede repetirlo sin parar: no avanza'
+    en: 'It may repeat it without end: no progress'
+  correcta: true
+  porque:
+    es: Hay que devolver lo que se ha usado.
+    en: What was used must be returned.
+- texto:
+    es: Da `EIO`, porque 0 es un error del aparato
+    en: It gives `EIO`, as 0 is a device error
+  porque:
+    es: Los errores son negativos.
+    en: Errors are negative.
+pistas:
+- es: ¿Qué devuelve `write` a un programa?
+  en: What does `write` return to a program?
+explicacion:
+  es: Ver [[write-de-un-controlador]].
+  en: See [[write-de-un-controlador]].

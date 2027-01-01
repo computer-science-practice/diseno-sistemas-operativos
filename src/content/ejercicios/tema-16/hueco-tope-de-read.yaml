@@ -1,0 +1,47 @@
+tipo: test
+dificultad: media
+conceptos:
+- read-de-un-controlador
+enunciado:
+  es: Completa el modelo para que nunca dé más de lo que queda. Debe escribir 3, 2 y 0.
+  en: Complete the model so that it never gives more than what is left. It must write 3, 2 and 0.
+figura:
+  codigo:
+    es: "int lee(int n, int *pos) {\n    int quedan = 5 - *pos;\n    n = ____;\n    *pos += n;\n    return\
+      \ n;\n}\n\nint main(void) {\n    int pos = 0;\n    printf(\"%d \", lee(3, &pos));\n    printf(\"\
+      %d \", lee(3, &pos));\n    printf(\"%d\\n\", lee(3, &pos));\n    return 0;\n}"
+    en: "int lee(int n, int *pos) {\n    int quedan = 5 - *pos;\n    n = ____;\n    *pos += n;\n    return\
+      \ n;\n}\n\nint main(void) {\n    int pos = 0;\n    printf(\"%d \", lee(3, &pos));\n    printf(\"\
+      %d \", lee(3, &pos));\n    printf(\"%d\\n\", lee(3, &pos));\n    return 0;\n}"
+opciones:
+- texto:
+    es: '`n < quedan ? n : quedan`'
+    en: '`n < quedan ? n : quedan`'
+  correcta: true
+  porque:
+    es: El menor de los dos.
+    en: The smaller of the two.
+- texto:
+    es: '`5 - n`'
+    en: '`5 - n`'
+  porque:
+    es: No mira por dónde va.
+    en: It ignores where it is up to.
+- texto:
+    es: '`quedan`'
+    en: '`quedan`'
+  porque:
+    es: Puede pasar de lo que se pide.
+    en: It may go above what is asked.
+- texto:
+    es: '`n > quedan ? n : quedan`'
+    en: '`n > quedan ? n : quedan`'
+  porque:
+    es: 'El mayor: daría más de lo que hay.'
+    en: 'The larger: it would give more than there is.'
+pistas:
+- es: 'Hay dos límites: lo pedido y lo que queda.'
+  en: 'There are two limits: what is asked and what is left.'
+explicacion:
+  es: Ver [[read-de-un-controlador]].
+  en: See [[read-de-un-controlador]].

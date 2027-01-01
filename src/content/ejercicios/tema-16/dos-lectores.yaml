@@ -1,0 +1,27 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- dos-programas-a-la-vez
+enunciado:
+  es: Un modelo de dos programas que usan la calculadora sin cerrojos. Cada letra es un paso. ¿Qué escribe?
+  en: A model of two programs using the calculator with no locks. Each letter is a step. What does it
+    write?
+salida: 120 120
+figura:
+  codigo:
+    es: "int reg, x[2] = {3, 5}, y[2];\n\nint fact(int n) {\n    return n < 2 ? 1 : n * fact(n - 1);\n\
+      }\n\nint main(void) {\n    for (char *p = \"ABab\"; *p; p++)\n        switch (*p) {\n        case\
+      \ 'A': reg = fact(x[0]); break;\n        case 'B': reg = fact(x[1]); break;\n        case 'a': y[0]\
+      \ = reg; break;\n        case 'b': y[1] = reg; break;\n        }\n    printf(\"%d %d\\n\", y[0],\
+      \ y[1]);\n    return 0;\n}"
+    en: "int reg, x[2] = {3, 5}, y[2];\n\nint fact(int n) {\n    return n < 2 ? 1 : n * fact(n - 1);\n\
+      }\n\nint main(void) {\n    for (char *p = \"ABab\"; *p; p++)\n        switch (*p) {\n        case\
+      \ 'A': reg = fact(x[0]); break;\n        case 'B': reg = fact(x[1]); break;\n        case 'a': y[0]\
+      \ = reg; break;\n        case 'b': y[1] = reg; break;\n        }\n    printf(\"%d %d\\n\", y[0],\
+      \ y[1]);\n    return 0;\n}"
+pistas:
+- es: Los dos escriben antes de que lea ninguno.
+  en: Both write before either reads.
+explicacion:
+  es: El resultado del primero, 6, se ha perdido. Ver [[dos-programas-a-la-vez]].
+  en: The first one's result, 6, has been lost. See [[dos-programas-a-la-vez]].

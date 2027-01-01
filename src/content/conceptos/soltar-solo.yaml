@@ -1,0 +1,6 @@
+nombre: { es: "Recursos que se sueltan solos", en: "Resources released by themselves" }
+tipo: regla
+definicion:
+  es: "Lo pedido con `devm_` o `pcim_` se suelta al fallar `probe` o al irse el aparato, en orden contrario."
+  en: "What is requested with `devm_` or `pcim_` is released when `probe` fails or the device leaves, in reverse order."
+relacionados: [funcion-probe]

@@ -1,0 +1,26 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- read-de-un-controlador
+enunciado:
+  es: Un modelo del `read` de la calculadora. ¿Qué escribe?
+  en: A model of the calculator's `read`. What does it write?
+salida: 3 1 0
+figura:
+  codigo:
+    es: "int lee(char *a, int n, int *pos) {\n    char *t = \"120\\n\";\n    int quedan = 4 - *pos;\n\
+      \    if (n > quedan)\n        n = quedan;\n    memcpy(a, t + *pos, n);\n    *pos += n;\n    return\
+      \ n;\n}\n\nint main(void) {\n    char b[8];\n    int pos = 0;\n    printf(\"%d \", lee(b, 3, &pos));\n\
+      \    printf(\"%d \", lee(b, 3, &pos));\n    printf(\"%d\\n\", lee(b, 3, &pos));\n    return 0;\n\
+      }"
+    en: "int lee(char *a, int n, int *pos) {\n    char *t = \"120\\n\";\n    int quedan = 4 - *pos;\n\
+      \    if (n > quedan)\n        n = quedan;\n    memcpy(a, t + *pos, n);\n    *pos += n;\n    return\
+      \ n;\n}\n\nint main(void) {\n    char b[8];\n    int pos = 0;\n    printf(\"%d \", lee(b, 3, &pos));\n\
+      \    printf(\"%d \", lee(b, 3, &pos));\n    printf(\"%d\\n\", lee(b, 3, &pos));\n    return 0;\n\
+      }"
+pistas:
+- es: El texto tiene 4 bytes, con el salto de línea.
+  en: The text is 4 bytes, with the newline.
+explicacion:
+  es: El 0 dice que se ha acabado. Ver [[read-de-un-controlador]].
+  en: The 0 says it is over. See [[read-de-un-controlador]].

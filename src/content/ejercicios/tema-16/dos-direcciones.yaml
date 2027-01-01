@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- dma-en-un-controlador
+enunciado:
+  es: Un controlador le da al aparato la dirección de una variable del núcleo para que copie allí por
+    DMA. ¿Qué pasa?
+  en: A driver gives the device the address of a kernel variable so that it copies there by DMA. What
+    happens?
+opciones:
+- texto:
+    es: El aparato escribe en otro sitio o da un error
+    en: The device writes somewhere else or gives an error
+  correcta: true
+  porque:
+    es: Él no usa las tablas de páginas del procesador.
+    en: It does not use the processor's page tables.
+- texto:
+    es: El compilador traduce la dirección solo
+    en: The compiler translates the address by itself
+  porque:
+    es: Hay que pedirla.
+    en: It must be requested.
+- texto:
+    es: El procesador lanza una excepción de página
+    en: The processor raises a page fault
+  porque:
+    es: No es él quien accede.
+    en: It is not the one accessing.
+- texto:
+    es: Funciona, porque el núcleo ve toda la memoria física
+    en: It works, as the kernel sees all physical memory
+  porque:
+    es: Las direcciones son distintas.
+    en: The addresses are different.
+pistas:
+- es: ¿Quién traduce las direcciones del núcleo?
+  en: Who translates the kernel's addresses?
+explicacion:
+  es: Ver [[dma-en-un-controlador]].
+  en: See [[dma-en-un-controlador]].

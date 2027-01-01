@@ -34,7 +34,7 @@ A condensed version of each topic, for revision.
 
 14. [The layers of input and output](tema-14/)
 15. [Buffers, and synchronous and asynchronous operations](tema-15/)
-16. Writing a driver for Linux
+16. [Writing a driver for Linux](tema-16/)
 
 ## Files
 

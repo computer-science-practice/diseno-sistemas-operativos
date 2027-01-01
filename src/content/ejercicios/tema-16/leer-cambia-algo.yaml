@@ -1,0 +1,22 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- leer-un-registro
+enunciado:
+  es: Un modelo de un registro que se pone a 0 al leerlo. ¿Qué escribe?
+  en: A model of a register that goes to 0 when read. What does it write?
+salida: 0 6
+figura:
+  codigo:
+    es: "unsigned reg = 5;\n\nunsigned lee(void) {\n    unsigned v = reg;\n    reg = 0;\n    return v;\n\
+      }\n\nint main(void) {\n    if (lee() & 4)\n        printf(\"%u \", lee());\n    reg = 6;\n    unsigned\
+      \ v = lee();\n    if (v & 4)\n        printf(\"%u\\n\", v);\n    return 0;\n}"
+    en: "unsigned reg = 5;\n\nunsigned lee(void) {\n    unsigned v = reg;\n    reg = 0;\n    return v;\n\
+      }\n\nint main(void) {\n    if (lee() & 4)\n        printf(\"%u \", lee());\n    reg = 6;\n    unsigned\
+      \ v = lee();\n    if (v & 4)\n        printf(\"%u\\n\", v);\n    return 0;\n}"
+pistas:
+- es: La primera vez se lee dos veces.
+  en: The first time it is read twice.
+explicacion:
+  es: Hay que leer una vez y guardar el valor. Ver [[leer-un-registro]].
+  en: It must be read once and the value kept. See [[leer-un-registro]].

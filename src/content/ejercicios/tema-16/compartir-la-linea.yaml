@@ -1,0 +1,28 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- atender-la-interrupcion
+enunciado:
+  es: Un modelo de dos aparatos con la misma línea de interrupción. ¿Qué escribe?
+  en: A model of two devices on the same interrupt line. What does it write?
+salida: 120 12
+figura:
+  codigo:
+    es: "int motivo[2], atendidas[2];\n\nint avisa(int k) {\n    if (!motivo[k])\n        return 0;\n\
+      \    motivo[k] = 0;\n    atendidas[k]++;\n    return 1;\n}\n\nint linea(void) {\n    int alguien\
+      \ = 0;\n    for (int k = 0; k < 2; k++)\n        alguien += avisa(k);\n    return alguien;\n}\n\n\
+      int main(void) {\n    motivo[1] = 1;\n    printf(\"%d\", linea());\n    motivo[0] = motivo[1] =\
+      \ 1;\n    printf(\"%d\", linea());\n    printf(\"%d\", linea());\n    printf(\" %d%d\\n\", atendidas[0],\
+      \ atendidas[1]);\n    return 0;\n}"
+    en: "int motivo[2], atendidas[2];\n\nint avisa(int k) {\n    if (!motivo[k])\n        return 0;\n\
+      \    motivo[k] = 0;\n    atendidas[k]++;\n    return 1;\n}\n\nint linea(void) {\n    int alguien\
+      \ = 0;\n    for (int k = 0; k < 2; k++)\n        alguien += avisa(k);\n    return alguien;\n}\n\n\
+      int main(void) {\n    motivo[1] = 1;\n    printf(\"%d\", linea());\n    motivo[0] = motivo[1] =\
+      \ 1;\n    printf(\"%d\", linea());\n    printf(\"%d\", linea());\n    printf(\" %d%d\\n\", atendidas[0],\
+      \ atendidas[1]);\n    return 0;\n}"
+pistas:
+- es: Se pregunta siempre a los dos.
+  en: Both are always asked.
+explicacion:
+  es: Si contestan los dos que no, la interrupción no era de nadie. Ver [[atender-la-interrupcion]].
+  en: If both say no, the interrupt was nobody's. See [[atender-la-interrupcion]].

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- quitar-el-aparato
+enunciado:
+  es: Se desenchufa un aparato USB mientras un programa lo tiene abierto. ¿Qué debe recibir en su siguiente
+    `read`?
+  en: A USB device is unplugged while a program has it open. What should it get on its next `read`?
+opciones:
+- texto:
+    es: El último dato, otra vez
+    en: The last data, again
+  porque:
+    es: Sería mentira.
+    en: It would be false.
+- texto:
+    es: El error `-ENODEV`
+    en: The error `-ENODEV`
+  correcta: true
+  porque:
+    es: Ya no hay aparato.
+    en: There is no device any more.
+- texto:
+    es: 0, como si se hubiera acabado
+    en: 0, as if it were over
+  porque:
+    es: Parecería que todo ha ido bien.
+    en: It would seem all went well.
+- texto:
+    es: 'Nada: se queda esperando'
+    en: 'Nothing: it stays waiting'
+  porque:
+    es: Hay que despertar a los que duermen.
+    en: Those asleep must be woken.
+pistas:
+- es: El programa tiene que poder saberlo.
+  en: The program must be able to know.
+explicacion:
+  es: Ver [[quitar-el-aparato]].
+  en: See [[quitar-el-aparato]].

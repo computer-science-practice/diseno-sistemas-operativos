@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- dma-en-un-controlador
+enunciado:
+  es: La memoria que vale para el DMA de la calculadora son 256 MiB. ¿Cuántas páginas de 4 KiB son?
+  en: The memory valid for the calculator's DMA is 256 MiB. How many 4 KiB pages is that?
+casillas:
+- respuesta: 65536
+pistas:
+- es: 256 MiB son 262 144 KiB.
+  en: 256 MiB is 262,144 KiB.
+explicacion:
+  es: 2^28 / 2^12 = 2^16. Ver [[dma-en-un-controlador]].
+  en: 2^28 / 2^12 = 2^16. See [[dma-en-un-controlador]].

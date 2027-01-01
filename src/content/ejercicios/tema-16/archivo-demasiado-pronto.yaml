@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- funcion-probe
+enunciado:
+  es: Un controlador llama a `misc_register` antes de preparar la cola de espera. ¿Qué puede pasar?
+  en: A driver calls `misc_register` before setting up the wait queue. What can happen?
+opciones:
+- texto:
+    es: Que el archivo salga con otro número menor
+    en: That the file gets another minor number
+  porque:
+    es: No tiene que ver.
+    en: It is unrelated.
+- texto:
+    es: Que un programa lo abra y use la cola sin preparar
+    en: That a program opens it and uses the unprepared queue
+  correcta: true
+  porque:
+    es: El archivo ya existe para todos.
+    en: The file already exists for everyone.
+- texto:
+    es: Que `probe` devuelva un error siempre
+    en: That `probe` always returns an error
+  porque:
+    es: Casi siempre funcionará.
+    en: It will almost always work.
+- texto:
+    es: 'Nada: nadie lo ve hasta que `probe` acaba'
+    en: 'Nothing: no one sees it until `probe` ends'
+  porque:
+    es: Aparece al momento.
+    en: It appears at once.
+pistas:
+- es: ¿Desde cuándo se puede abrir?
+  en: From when on can it be opened?
+explicacion:
+  es: Ver [[funcion-probe]].
+  en: See [[funcion-probe]].

@@ -1,0 +1,27 @@
+tipo: ordenar
+dificultad: alta
+conceptos:
+- ordenes-propias
+- dos-programas-a-la-vez
+enunciado:
+  es: Un programa prueba la calculadora con la orden que invierte un número. Ordena lo que hace el controlador.
+  en: A program tests the calculator with the command that inverts a number. Order what the driver does.
+pasos:
+- es: Comprueba que conoce la orden
+  en: It checks that it knows the command
+- es: Copia el número desde el programa
+  en: It copies the number from the program
+- es: Coge el mutex
+  en: It takes the mutex
+- es: Escribe el registro y lo vuelve a leer
+  en: It writes the register and reads it back
+- es: Suelta el mutex
+  en: It releases the mutex
+- es: Copia el resultado al programa
+  en: It copies the result to the program
+pistas:
+- es: 'Las copias pueden tardar: mejor fuera del mutex.'
+  en: 'Copies may take long: better outside the mutex.'
+explicacion:
+  es: Ver [[ordenes-propias]].
+  en: See [[ordenes-propias]].

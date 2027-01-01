@@ -1,0 +1,47 @@
+tipo: test
+dificultad: baja
+conceptos:
+- ordenes-propias
+enunciado:
+  es: Completa lo que se devuelve ante una orden que el controlador no conoce.
+  en: Complete what is returned for a command the driver does not know.
+figura:
+  codigo:
+    es: "static long calc_ioctl(struct file *f, unsigned int orden, unsigned long arg)\n{\n    switch\
+      \ (orden) {\n    case CALC_INVIERTE:\n        return invierte((u32 __user *)arg);\n    default:\n\
+      \        return ____;\n    }\n}"
+    en: "static long calc_ioctl(struct file *f, unsigned int orden, unsigned long arg)\n{\n    switch\
+      \ (orden) {\n    case CALC_INVIERTE:\n        return invierte((u32 __user *)arg);\n    default:\n\
+      \        return ____;\n    }\n}"
+opciones:
+- texto:
+    es: '`-ENOTTY`'
+    en: '`-ENOTTY`'
+  correcta: true
+  porque:
+    es: Es el error acordado para esto.
+    en: It is the agreed error for this.
+- texto:
+    es: '`-ENOMEM`'
+    en: '`-ENOMEM`'
+  porque:
+    es: Es falta de memoria.
+    en: That is lack of memory.
+- texto:
+    es: '`0`'
+    en: '`0`'
+  porque:
+    es: El programa creería que ha funcionado.
+    en: The program would think it worked.
+- texto:
+    es: '`-EFAULT`'
+    en: '`-EFAULT`'
+  porque:
+    es: Es una dirección mala.
+    en: That is a bad address.
+pistas:
+- es: El programa lo lee como "Inappropriate ioctl for device".
+  en: The program reads it as "Inappropriate ioctl for device".
+explicacion:
+  es: Ver [[ordenes-propias]].
+  en: See [[ordenes-propias]].

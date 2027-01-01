@@ -35,3 +35,4 @@ número, las casillas de una tabla o lo que muestra un programa. Se corrigen al 
 
 14. [Las capas de la entrada y salida](tema-14/) · [examen](tema-14/examen/)
 15. [Memorias intermedias, y operaciones síncronas y asíncronas](tema-15/) · [examen](tema-15/examen/)
+16. [Escribir un controlador para Linux](tema-16/) · [examen](tema-16/examen/)

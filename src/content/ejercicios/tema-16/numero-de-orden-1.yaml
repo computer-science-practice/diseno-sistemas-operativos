@@ -1,0 +1,17 @@
+tipo: numero
+dificultad: media
+conceptos:
+- ordenes-propias
+enunciado:
+  es: Una orden de `ioctl` es `_IOW('v', 2, …)` con un argumento de 4 bytes. La letra `v` es 0x76. Escribe
+    su número en hexadecimal.
+  en: An `ioctl` command is `_IOW('v', 2, …)` with an argument of 4 bytes. The letter `v` is 0x76. Write
+    its number in hexadecimal.
+base: 16
+solucion: '40047602'
+pistas:
+- es: 'Sentido en los bits 30 y 31: 1 escribir, 2 leer, 3 las dos.'
+  en: 'Direction in bits 30 and 31: 1 write, 2 read, 3 both.'
+explicacion:
+  es: 0x40040000 + 0x7602. Ver [[ordenes-propias]].
+  en: 0x40040000 + 0x7602. See [[ordenes-propias]].

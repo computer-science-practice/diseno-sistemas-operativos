@@ -1,0 +1,6 @@
+nombre: { es: "Usar los registros", en: "Using the registers" }
+tipo: regla
+definicion:
+  es: "Con `ioread32` e `iowrite32` sobre un puntero `__iomem`. El compilador no quita ni cambia de orden los accesos."
+  en: "With `ioread32` and `iowrite32` on an `__iomem` pointer. The compiler does not remove or reorder the accesses."
+relacionados: [dispositivo-de-practicas]

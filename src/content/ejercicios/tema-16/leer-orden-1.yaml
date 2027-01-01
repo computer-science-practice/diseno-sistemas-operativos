@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- ordenes-propias
+enunciado:
+  es: Un controlador recibe la orden 0x80046307. Ábrela.
+  en: A driver receives command 0x80046307. Take it apart.
+columnas:
+- es: Parte
+  en: Part
+- es: Valor
+  en: Value
+filas:
+- - es: Sentido (1, 2 o 3)
+    en: Direction (1, 2 or 3)
+  - ?2
+- - es: Bytes del argumento
+    en: Bytes in the argument
+  - ?4
+- - es: Letra
+    en: Letter
+  - ?c
+- - es: Número
+    en: Number
+  - ?7
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: La `a` es 0x61.
+  en: '`a` is 0x61.'
+explicacion:
+  es: Ver [[ordenes-propias]].
+  en: See [[ordenes-propias]].

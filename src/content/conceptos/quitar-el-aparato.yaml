@@ -1,0 +1,6 @@
+nombre: { es: "Quitar el aparato en marcha", en: "Removing the device while running" }
+tipo: regla
+definicion:
+  es: "`.owner` impide quitar el módulo con el archivo abierto. Desenchufar no se puede impedir: hay que avisar y dar `-ENODEV`."
+  en: "`.owner` prevents removing the module with the file open. Unplugging cannot be prevented: tell those waiting and give `-ENODEV`."
+relacionados: [soltar-solo]

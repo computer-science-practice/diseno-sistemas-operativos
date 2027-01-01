@@ -1,0 +1,6 @@
+nombre: { es: "Crear el archivo de /dev", en: "Creating the /dev file" }
+tipo: regla
+definicion:
+  es: "`misc_register` con una tabla de operaciones. Número mayor 10 y un menor libre."
+  en: "`misc_register` with an operations table. Major number 10 and a free minor."
+relacionados: [read-de-un-controlador, write-de-un-controlador]

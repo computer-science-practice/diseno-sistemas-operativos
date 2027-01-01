@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- funcion-probe
+enunciado:
+  es: ¿Quién llama a la función `probe` de un controlador?
+  en: Who calls a driver's `probe` function?
+opciones:
+- texto:
+    es: El usuario, con `ioctl`
+    en: The user, with `ioctl`
+  porque:
+    es: No hay a quién pedirlo.
+    en: There is no one to ask.
+- texto:
+    es: El núcleo, al ver un aparato de los suyos
+    en: The kernel, on seeing one of its devices
+  correcta: true
+  porque:
+    es: Los números coinciden.
+    en: The numbers match.
+- texto:
+    es: El programa, al abrir el archivo
+    en: The program, on opening the file
+  porque:
+    es: Ese aún no existe.
+    en: That does not exist yet.
+- texto:
+    es: El aparato, con una interrupción
+    en: The device, with an interrupt
+  porque:
+    es: Aún no está pedida.
+    en: It is not requested yet.
+pistas:
+- es: Es la primera función que trabaja.
+  en: It is the first function to work.
+explicacion:
+  es: Ver [[funcion-probe]].
+  en: See [[funcion-probe]].

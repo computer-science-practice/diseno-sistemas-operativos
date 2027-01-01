@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- dos-programas-a-la-vez
+enunciado:
+  es: Un aparato solo sirve a un programa cada vez. ¿Dónde se comprueba mejor?
+  en: A device only serves one program at a time. Where is it best checked?
+opciones:
+- texto:
+    es: 'En `open`: el segundo recibe `-EBUSY`'
+    en: 'In `open`: the second gets `-EBUSY`'
+  correcta: true
+  porque:
+    es: Se entera antes de empezar.
+    en: It finds out before starting.
+- texto:
+    es: 'En la interrupción: se descarta la del segundo'
+    en: 'In the interrupt: the second''s is discarded'
+  porque:
+    es: Ya se habría mezclado.
+    en: It would already be mixed up.
+- texto:
+    es: 'En `udev`: se cambian los permisos'
+    en: 'In `udev`: permissions are changed'
+  porque:
+    es: Un permiso no cuenta cuántos hay.
+    en: A permission does not count how many there are.
+- texto:
+    es: 'En `probe`: el segundo no lo ve'
+    en: 'In `probe`: the second does not see it'
+  porque:
+    es: '`probe` no sabe de programas.'
+    en: '`probe` knows nothing about programs.'
+pistas:
+- es: ¿Cuál es la primera llamada de cada programa?
+  en: Which is each program's first call?
+explicacion:
+  es: Ver [[dos-programas-a-la-vez]].
+  en: See [[dos-programas-a-la-vez]].

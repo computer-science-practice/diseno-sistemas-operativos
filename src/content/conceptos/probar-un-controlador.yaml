@@ -1,0 +1,6 @@
+nombre: { es: "Probar un controlador", en: "Testing a driver" }
+tipo: regla
+definicion:
+  es: "En una máquina virtual, con `dmesg`, y sin olvidar los caminos de error."
+  en: "In a virtual machine, with `dmesg`, and without forgetting the error paths."
+relacionados: [dispositivo-de-practicas]
