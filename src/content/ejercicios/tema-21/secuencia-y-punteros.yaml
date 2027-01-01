@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- numero-de-secuencia
+enunciado:
+  es: ¿Por qué no se usa un número de secuencia para recorrer una lista?
+  en: Why is a sequence number not used to walk a list?
+opciones:
+- texto:
+    es: Se podría seguir un puntero a algo ya borrado
+    en: A pointer to something already deleted might be followed
+  correcta: true
+  porque:
+    es: Antes de ver que hay que repetir.
+    en: Before noticing it must be repeated.
+- texto:
+    es: Las listas no caben en un solo número
+    en: Lists do not fit in a single number
+  porque:
+    es: El número solo cuenta cambios.
+    en: The number only counts changes.
+- texto:
+    es: El que escribe esperaría a los que leen
+    en: The writer would wait for the readers
+  porque:
+    es: Nunca espera.
+    en: It never waits.
+- texto:
+    es: El que lee tendría que cortar las interrupciones
+    en: The reader would have to turn interrupts off
+  porque:
+    es: No tiene que hacerlo.
+    en: It does not have to.
+pistas:
+- es: ¿Qué pasa si la memoria ya es de otro?
+  en: What if the memory already belongs to something else?
+explicacion:
+  es: Ver [[numero-de-secuencia]].
+  en: See [[numero-de-secuencia]].

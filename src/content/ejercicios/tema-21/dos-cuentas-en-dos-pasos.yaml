@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cuentas-sin-cerrojo
+enunciado:
+  es: Dos tareas sueltan el mismo objeto con `atomic_dec(&n); if (atomic_read(&n) == 0) kfree(o);`. Cada
+    paso es atómico. ¿Está bien?
+  en: Two tasks release the same object with `atomic_dec(&n); if (atomic_read(&n) == 0) kfree(o);`. Each
+    step is atomic. Is it right?
+opciones:
+- texto:
+    es: Sí, si las dos tareas están en el mismo procesador
+    en: Yes, if both tasks are on the same processor
+  porque:
+    es: Le pueden quitar el procesador entre los dos pasos.
+    en: The processor can be taken away between the two steps.
+- texto:
+    es: 'Sí: las operaciones atómicas no se mezclan entre ellas'
+    en: 'Yes: atomic operations do not mix with each other'
+  porque:
+    es: Cada una no, pero entre las dos sí cabe la otra tarea.
+    en: Each does not, but the other task fits between the two.
+- texto:
+    es: 'No: las dos pueden ver el 0 y borrarlo dos veces'
+    en: 'No: both can see the 0 and delete it twice'
+  correcta: true
+  porque:
+    es: Restar y mirar tiene que ser un solo paso.
+    en: Subtracting and looking must be a single step.
+- texto:
+    es: 'No: la cuenta puede quedarse en 1 y no borrarse nunca'
+    en: 'No: the count may stay at 1 and never be deleted'
+  porque:
+    es: Las restas no se pierden.
+    en: Subtractions are not lost.
+pistas:
+- es: Busca qué cabe entre los dos pasos.
+  en: Look for what fits between the two steps.
+explicacion:
+  es: Ver [[cuentas-sin-cerrojo]].
+  en: See [[cuentas-sin-cerrojo]].

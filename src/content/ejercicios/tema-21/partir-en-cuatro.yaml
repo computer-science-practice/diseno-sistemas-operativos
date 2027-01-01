@@ -1,0 +1,26 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- grano-del-cerrojo
+enunciado:
+  es: Una tabla con un cerrojo único lo tiene cogido 2 µs en cada uso. Se parte en 16 trozos, cada uno
+    con su cerrojo, y ahora cada uso cuesta 2,5 µs con el suyo cogido. ¿Cuántos usos por segundo caben
+    antes? ¿Y después, si los trozos se usan por igual?
+  en: A table with a single lock holds it 2 µs for each use. It is split into 16 pieces, each with its
+    lock, and now each use costs 2.5 µs holding its own. How many uses per second fit before? And after,
+    if the pieces are used equally?
+casillas:
+- nombre:
+    es: Antes
+    en: Before
+  respuesta: 500000
+- nombre:
+    es: Después
+    en: After
+  respuesta: 6400000
+pistas:
+- es: Cada trozo tiene su propio tope.
+  en: Each piece has its own limit.
+explicacion:
+  es: 16 · 1 000 000 / 2,5. Ver [[grano-del-cerrojo]].
+  en: 16 · 1,000,000 / 2.5. See [[grano-del-cerrojo]].

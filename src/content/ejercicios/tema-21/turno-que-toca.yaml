@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- cerrojo-con-turno
+enunciado:
+  es: En un cerrojo con turno, `siguiente` vale 27 y `atiende` vale 23, y el 23 lo tiene cogido. Llega
+    uno más. ¿Qué número coge? ¿Cuántos tienen que soltarlo antes de que le toque?
+  en: In a ticket lock, `siguiente` is 27 and `atiende` is 23, and 23 holds it. One more arrives. Which
+    number does it take? How many must release it before its turn?
+casillas:
+- nombre:
+    es: Número
+    en: Number
+  respuesta: 27
+- nombre:
+    es: Antes
+    en: Before
+  respuesta: 4
+pistas:
+- es: Del 23 al 26.
+  en: From 23 to 26.
+explicacion:
+  es: Ver [[cerrojo-con-turno]].
+  en: See [[cerrojo-con-turno]].

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- cortar-las-interrupciones
+enunciado:
+  es: En un ordenador de 4 procesadores, una función solo usa `local_irq_save` para cambiar una cola que
+    también cambia una interrupción. ¿Qué falla?
+  en: On a 4-processor computer, a function only uses `local_irq_save` to change a queue that an interrupt
+    also changes. What goes wrong?
+opciones:
+- texto:
+    es: 'Nada: es la forma correcta'
+    en: 'Nothing: it is the right way'
+  porque:
+    es: Lo sería con un solo procesador.
+    en: It would be with a single processor.
+- texto:
+    es: Las interrupciones se pierden para siempre
+    en: The interrupts are lost for good
+  porque:
+    es: Se atienden al volver a darlas.
+    en: They are attended to once turned on again.
+- texto:
+    es: La interrupción puede llegar a otro procesador
+    en: The interrupt can arrive at another processor
+  correcta: true
+  porque:
+    es: Hace falta también un cerrojo.
+    en: A lock is needed too.
+- texto:
+    es: Otra tarea puede entrar en este procesador
+    en: Another task can get in on this processor
+  porque:
+    es: Sin reloj no le quitan el procesador.
+    en: With no clock its processor is not taken away.
+pistas:
+- es: La palabra clave es local.
+  en: The key word is local.
+explicacion:
+  es: Ver [[cortar-las-interrupciones]].
+  en: See [[cortar-las-interrupciones]].

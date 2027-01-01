@@ -1,0 +1,9 @@
+nombre: { es: "Qué `spin_lock` usar", en: "Which `spin_lock` to use" }
+tipo: metodo
+definicion:
+  es: "Con tareas, `spin_lock`; con la segunda mitad, `_bh`; con la interrupción, `_irqsave`."
+  en: "With tasks, `spin_lock`; with the second half, `_bh`; with the interrupt, `_irqsave`."
+relacionados: [quien-mas-puede-entrar, no-dormir-con-un-cerrojo]
+errores:
+  - es: "Usar `spin_lock` en una llamada cuando la interrupción pide el mismo cerrojo: el procesador se queda girando para siempre."
+    en: "Using `spin_lock` in a call when the interrupt asks for the same lock: the processor spins forever."

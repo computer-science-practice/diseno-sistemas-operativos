@@ -1,0 +1,7 @@
+nombre: { es: "RCU", en: "RCU" }
+tipo: definicion
+definicion:
+  es: "Se copia, se cambia la copia, se pone el puntero de una vez, se espera a los que leían y se borra la vieja. Leer no espera nunca."
+  en: "Copy, change the copy, set the pointer in one go, wait for the readers and delete the old one. Reading never waits."
+alias: { es: ["leer, copiar, cambiar"], en: ["read-copy-update"] }
+relacionados: [periodo-de-gracia, publicar-un-puntero]

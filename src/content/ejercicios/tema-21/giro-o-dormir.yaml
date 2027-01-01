@@ -1,0 +1,36 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- mutex-del-nucleo
+- no-dormir-con-un-cerrojo
+enunciado:
+  es: Elige `spinlock` o `mutex` para cada caso.
+  en: Choose `spinlock` or `mutex` for each case.
+columnas:
+- es: Mientras se tiene
+  en: While held
+- es: Cerrojo
+  en: Lock
+filas:
+- - es: Se suman tres números, también desde una interrupción
+    en: Three numbers are added, also from an interrupt
+  - ?spinlock
+- - es: Se copian datos al usuario
+    en: Data is copied to the user
+  - ?mutex
+- - es: Se espera a que el disco conteste
+    en: The disk's answer is awaited
+  - ?mutex
+- - es: Se engancha una pieza en una lista que usa una interrupción
+    en: A piece is hooked into a list an interrupt uses
+  - ?spinlock
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: ¿Se puede dormir ahí?
+  en: Can you sleep there?
+explicacion:
+  es: Ver [[mutex-del-nucleo]].
+  en: See [[mutex-del-nucleo]].

@@ -1,0 +1,303 @@
+---
+title: 'Tema 21. Sincronizar dentro del núcleo'
+description: 'En el núcleo pueden entrar a la vez otros procesadores, otras tareas y las interrupciones. Qué cerrojo usar contra cada uno, cómo se reparten, y cómo leer sin ningún cerrojo.'
+sidebar:
+  label: '21. Sincronizar dentro del núcleo'
+  order: 21
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+En [[sistemas-operativos/condicion-de-carrera|Sistemas Operativos]] se vio que dos hilos que cambian lo mismo a la vez lo estropean. El núcleo es el caso más difícil: todos los programas entran en él, comparten **la misma memoria**, y encima llegan interrupciones. Un fallo aquí no para un programa: para el ordenador.
+
+## Contra quién hay que protegerse
+
+<Explica concepto="quien-mas-puede-entrar">
+
+
+Antes de elegir un cerrojo hay que preguntarse **quién más** puede tocar ese dato mientras se cambia:
+
+| Quién | Cuándo puede entrar |
+|---|---|
+| Otro procesador | En cualquier momento |
+| Otra tarea en este procesador | Si el núcleo la pone en marcha a mitad |
+| La segunda mitad de una interrupción | Al acabar una interrupción |
+| La interrupción | Casi siempre |
+
+**Ejemplo.** La cola de canciones por sonar la cambian solo llamadas al sistema: hay que protegerse de otras tareas y procesadores. La cola de bloques de la tarjeta de sonido la cambia también su interrupción: hay que protegerse de los cuatro.
+
+
+</Explica>
+
+<Explica concepto="no-perder-el-procesador">
+
+
+Un núcleo moderno puede [[cuando-decide-el-nucleo|quitar el procesador]] a una tarea aunque esté dentro de una llamada. Si eso estorba un momento, se pide que no lo haga:
+
+```c
+preempt_disable();
+mis_cuentas[smp_processor_id()]++;    // nadie me cambia de procesador
+preempt_enable();
+```
+
+Solo sirve contra **otras tareas de este procesador**. Es lo que hace falta con los datos que [[cada-procesador-lo-suyo|cada procesador tiene para él]].
+
+
+</Explica>
+
+<Explica concepto="cortar-las-interrupciones">
+
+
+Contra una interrupción en este mismo procesador, lo único que vale es **cortarlas** mientras se cambia el dato. Tiene que ser un momento: mientras tanto no se atiende ni el reloj ni la red.
+
+`local_irq_save` guarda cómo estaban y las corta; `local_irq_restore` las deja **como estaban**. No vale encenderlas sin más: quizá quien llamó a la función ya las tenía cortadas.
+
+Con varios procesadores no basta. Cortarlas aquí no impide que la interrupción llegue a otro.
+
+
+</Explica>
+
+## Cerrojos que giran
+
+<Explica concepto="que-cerrojo-de-giro">
+
+
+`spin_lock` es el [[sistemas-operativos/cerrojo-de-giro|cerrojo de giro]] de Linux: el que espera da vueltas. Al cogerlo, ya no le quitan el procesador a la tarea. Según quién más toque el dato, hay que añadir algo:
+
+| Quién más toca el dato | Desde una llamada se usa |
+|---|---|
+| Solo tareas | `spin_lock` |
+| También la segunda mitad | `spin_lock_bh` |
+| También la interrupción | `spin_lock_irqsave` |
+
+**Ejemplo.** Por qué no basta `spin_lock` si también entra la interrupción. Una tarea coge el cerrojo. Llega la interrupción **al mismo procesador** y pide el cerrojo: gira esperando a que la tarea lo suelte. Pero la tarea no sigue hasta que acabe la interrupción. El procesador se queda así para siempre.
+
+Dentro de la propia interrupción basta con `spin_lock`: la tarea de este procesador ya no puede tenerlo, porque las habría cortado.
+
+
+</Explica>
+
+<Explica concepto="no-dormir-con-un-cerrojo">
+
+
+Con un cerrojo de giro cogido, **prohibido dormir**: ni `kmalloc` con `GFP_KERNEL`, ni copiar del usuario, ni pedir un `mutex`. Los demás estarían girando hasta que la tarea despertara, y quizá la que tiene que despertarla es una de ellas.
+
+Con las comprobaciones puestas, Linux avisa:
+
+```text
+BUG: sleeping function called from invalid context at mm/slab_common.c
+```
+
+Lo normal es sacar fuera lo que puede dormir: pedir la memoria **antes**, y coger el cerrojo solo para enganchar el resultado.
+
+
+</Explica>
+
+<Explica concepto="cerrojo-con-turno">
+
+
+El cerrojo de giro más sencillo no reparte: cuando se suelta, lo coge cualquiera, y uno puede pasar mucha [[sistemas-operativos/hambre|hambre]]. La solución es la de la carnicería: **números**.
+
+```c
+int siguiente = 0, atiende = 0;
+int yo = siguiente++, otro = siguiente++;      // cada uno coge número
+printf("%d %d %d\n", yo == atiende, otro == atiende, atiende);
+atiende++;                                     // el primero suelta
+printf("%d %d\n", yo == atiende, otro == atiende);
+```
+
+```text
+1 0 0
+0 1
+```
+
+Coger número tiene que ser una [[sistemas-operativos/operacion-atomica|operación atómica]]. Después basta con esperar a que `atiende` llegue al propio.
+
+
+</Explica>
+
+<Explica concepto="cola-de-esperas-de-giro">
+
+
+El turno tiene un defecto: todos miran **el mismo dato**. Cada vez que cambia, la línea de caché se invalida en los demás procesadores y todos la vuelven a pedir.
+
+**Ejemplo.** Con 8 esperando, cada vez que alguien suelta hay 8 lecturas de la línea, aunque solo le sirva a uno. Para atender a los 8 son 8 + 7 + … + 1 = 36.
+
+
+La solución es una **cola**: cada uno gira mirando un dato **suyo**, y el que suelta avisa solo al siguiente. Con 8 esperando son 8 lecturas. Así es el cerrojo de giro de Linux, que además ocupa solo 4 bytes.
+
+
+</Explica>
+
+## Cerrojos que duermen
+
+<Explica concepto="mutex-del-nucleo">
+
+
+`mutex_lock` duerme si está ocupado, como el [[sistemas-operativos/mutex|mutex]] de los programas. Mientras se tiene, se puede dormir. Solo lo suelta quien lo cogió, y nunca se usa en una interrupción.
+
+Dormir y despertar cuesta dos cambios de tarea. Si el que lo tiene está **en marcha en otro procesador**, seguramente acabe enseguida, así que Linux primero **gira un poco**, y solo duerme si el otro deja de estar en marcha.
+
+| | `spin_lock` | `mutex_lock` |
+|---|---|---|
+| Espera | Girando | Girando un poco y durmiendo |
+| ¿En una interrupción? | Sí | No |
+| ¿Se puede dormir dentro? | No | Sí |
+| Para | Pocas líneas | Trabajo más largo |
+
+
+</Explica>
+
+<Explica concepto="esperar-a-que-acabe">
+
+
+A veces no se protege un dato, sino que se espera a que **otro acabe algo**. Para eso hay un aviso de una sola vez:
+
+```c
+DECLARE_COMPLETION(listo);
+
+wait_for_completion(&listo);    // una tarea duerme
+complete(&listo);               // otra, o una interrupción, avisa
+```
+
+El aviso **no se pierde** si llega antes que la espera: queda apuntado. Es lo mismo que un [[sistemas-operativos/semaforo|semáforo]] que empieza en 0.
+
+
+</Explica>
+
+<Explica concepto="grano-del-cerrojo">
+
+
+Un solo cerrojo para todo es fácil y seguro, pero solo trabaja uno a la vez. Linux empezó así, con un **cerrojo único del núcleo**, y tardó unos quince años en quitarlo del todo.
+
+Con muchos cerrojos pequeños, uno por cola o por archivo, trabajan varios a la vez. A cambio cuesta más cogerlos, y hay que cuidar [[sistemas-operativos/siempre-el-mismo-orden|el orden]].
+
+**Ejemplo.** Una llamada tarda 10 µs, y 2 de ellos son con el cerrojo único. Con ese cerrojo caben 1 000 000 / 2 = 500 000 llamadas por segundo, haya los procesadores que haya. Un procesador hace 100 000: a partir de 5, los demás sobran.
+
+
+
+</Explica>
+
+## Sin cerrojos
+
+<Explica concepto="cuentas-sin-cerrojo">
+
+
+Para un solo número no hace falta cerrojo: `atomic_inc`, `atomic_add_return` y otras lo hacen en una operación. Para contar **cuántos usan** algo hay un tipo propio, `refcount_t`:
+
+- `refcount_inc` suma uno al empezar a usarlo.
+- `refcount_dec_and_test` resta uno y dice si **ha llegado a 0**: el que recibe un sí es quien lo borra.
+
+**Ejemplo.** Restar y mirar después en dos pasos está mal. Si quedan dos y los dos restan, luego los dos ven un 0 y los dos lo borran.
+
+Si la cuenta se pasa del máximo, `refcount_t` se queda **clavada** arriba en vez de volver a 0. Ese objeto no se borrará nunca: es una fuga, pero no un agujero de seguridad.
+
+
+</Explica>
+
+<Explica concepto="contadores-repartidos">
+
+
+Aun sin cerrojo, si todos suman en el mismo número, su línea de caché va y viene entre procesadores. Mejor **un contador por procesador**: cada uno suma en el suyo y, para saber el total, se suman todos.
+
+El total sale algo atrasado. En Linux, cada procesador pasa lo suyo al total cuando junta un lote, normalmente de 32.
+
+**Ejemplo.** Con 8 procesadores y lotes de 32, cada uno puede tener hasta 31 sin pasar: el total puede ir 8 · 31 = 248 por detrás.
+
+
+
+</Explica>
+
+<Explica concepto="numero-de-secuencia">
+
+
+Para un dato que se lee mucho y casi no se cambia, como la hora, hay un truco: un número que se suma **antes y después** de cada cambio. Mientras se está cambiando, es **impar**.
+
+El que lee no avisa a nadie:
+
+1. Mira el número. Si es impar, espera.
+2. Copia los datos.
+3. Mira otra vez el número. Si ha cambiado, **repite**.
+
+El que escribe nunca espera a los que leen. Pero no vale si los datos son **punteros**: el que lee podría seguir uno que ya no lleva a nada.
+
+
+</Explica>
+
+<Explica concepto="publicar-un-puntero">
+
+
+El compilador y el procesador pueden [[sistemas-operativos/reordenar|cambiar el orden]] de las escrituras. Si se prepara un objeto y luego se pone su puntero donde otros lo ven, podría verse el puntero **antes** que el contenido.
+
+```c
+smp_store_release(&actual, nuevo);        // todo lo de antes ya se ve
+p = smp_load_acquire(&actual);            // y esto se lee antes que lo de después
+```
+
+Van **por parejas**: una sola no sirve. Un cerrojo ya lo hace por su cuenta: lo que se escribe antes de soltarlo lo ve el siguiente que lo coge.
+
+
+</Explica>
+
+<Explica concepto="leer-sin-esperar">
+
+
+**RCU** sirve para leer sin cerrojos datos con punteros: la lista de tareas, la [[cache-de-nombres|caché de nombres]]… La idea es **leer, copiar y cambiar**:
+
+1. Se hace una **copia** de la pieza y se cambia la copia.
+2. Se pone el puntero a la copia, de una vez.
+3. Se espera a que acaben los que pudieran estar leyendo la vieja.
+4. Se borra la vieja.
+
+```c
+rcu_read_lock();
+p = rcu_dereference(actual);              // leer no espera nunca
+n = p->oyentes;
+rcu_read_unlock();
+```
+
+```c
+viejo = actual;                           // el que cambia, con su cerrojo
+rcu_assign_pointer(actual, nuevo);
+synchronize_rcu();
+kfree(viejo);
+```
+
+El que empieza a leer después del paso 2 ve la nueva. El que había empezado antes sigue con la vieja, entera.
+
+
+</Explica>
+
+<Explica concepto="periodo-de-gracia">
+
+
+¿Cómo sabe RCU que nadie lee ya la vieja, si los que leen no avisan? Porque **mientras se lee no se puede dormir ni cambiar de tarea**. Cuando **todos** los procesadores han cambiado de tarea al menos una vez, los que leían ya han acabado. A ese rato se le llama **periodo de gracia**, y son milisegundos.
+
+**Ejemplo.** El puntero se cambia en el instante 10. Los procesadores cambian de tarea por primera vez después en los instantes 12, 19 y 14. La pieza vieja se puede borrar a partir del 19.
+
+Solo se espera a los que leían **antes** del cambio. Los que empiecen después dan igual: ya no pueden llegar a la vieja.
+
+(En los núcleos en los que se puede quitar el procesador a quien lee, se apunta quién estaba leyendo y se espera a esos.)
+
+
+</Explica>
+
+## Encontrar los fallos
+
+<Explica concepto="vigilar-los-cerrojos">
+
+
+Un interbloqueo puede pasar una vez al año. Linux tiene un vigilante, **lockdep**, que no espera a que pase: apunta **en qué orden** se cogen los cerrojos y avisa en cuanto ve dos órdenes contrarios, aunque nadie se haya parado.
+
+```text
+WARNING: possible circular locking dependency detected
+```
+
+También avisa si un cerrojo que se coge en una interrupción se ha cogido alguna vez sin cortarlas. Como gasta mucho, solo se pone en los núcleos de prueba.
+
+
+</Explica>
+
+## Para practicar
+
+Salvo que se diga otra cosa, los núcleos de los ejercicios pueden quitar el procesador a una tarea a mitad de una llamada, y `spin_lock` lo impide mientras se tiene.

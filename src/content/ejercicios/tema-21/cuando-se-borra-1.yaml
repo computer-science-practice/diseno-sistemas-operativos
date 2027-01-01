@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- periodo-de-gracia
+enunciado:
+  es: El puntero se cambia en el instante 100 ms. Los 3 procesadores cambian de tarea por primera vez
+    después en los instantes 104, 112, 109. ¿Cuántos ms dura el periodo de gracia?
+  en: The pointer is changed at time 100 ms. The 3 processors first switch tasks after that at times 104,
+    112, 109. How many ms does the grace period last?
+casillas:
+- respuesta: 12
+pistas:
+- es: Hay que esperar al último.
+  en: Wait for the last one.
+explicacion:
+  es: Ver [[periodo-de-gracia]].
+  en: See [[periodo-de-gracia]].

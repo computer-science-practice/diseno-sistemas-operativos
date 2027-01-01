@@ -1,0 +1,28 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- numero-de-secuencia
+enunciado:
+  es: Leer un dato con número de secuencia cuesta 40 ns. Se cambia 1 000 000 de veces por segundo, a ritmo
+    fijo, y cada cambio dura 200 ns. Una lectura solo vale si cabe entera entre dos cambios. ¿Cuántos
+    ns hay libres entre el final de un cambio y el principio del siguiente? ¿Qué tanto por ciento de las
+    lecturas, empezando en un momento cualquiera, valen a la primera?
+  en: Reading data with a sequence number costs 40 ns. It is changed 1,000,000 times per second, at a
+    fixed pace, and each change lasts 200 ns. A read is only valid if it fits whole between two changes.
+    How many ns are free between the end of one change and the start of the next? What percentage of reads,
+    starting at any moment, are valid the first time?
+casillas:
+- nombre:
+    es: Libres
+    en: Free
+  respuesta: 800
+- nombre:
+    es: '%'
+    en: '%'
+  respuesta: 76
+pistas:
+- es: Tiene que empezar al menos 40 ns antes del cambio siguiente.
+  en: It must start at least 40 ns before the next change.
+explicacion:
+  es: (800 − 40) de cada 1000 ns. Ver [[numero-de-secuencia]].
+  en: (800 − 40) out of every 1000 ns. See [[numero-de-secuencia]].

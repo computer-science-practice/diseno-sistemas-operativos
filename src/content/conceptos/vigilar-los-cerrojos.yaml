@@ -1,0 +1,6 @@
+nombre: { es: "lockdep", en: "lockdep" }
+tipo: definicion
+definicion:
+  es: "Apunta el orden en que se cogen los cerrojos y avisa de los contrarios aunque nadie se haya parado."
+  en: "Notes the order in which locks are taken and warns of opposite ones even if nobody has got stuck."
+relacionados: [grano-del-cerrojo]

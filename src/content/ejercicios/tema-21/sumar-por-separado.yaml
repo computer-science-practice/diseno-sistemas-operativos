@@ -1,0 +1,20 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- contadores-repartidos
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '19'
+figura:
+  codigo:
+    es: "int main(void) {\n    int suyo[4] = {7, 2, 9, 1}, total = 0;\n    for (int p = 0; p < 4; p++)\n\
+      \        total += suyo[p];\n    printf(\"%d\\n\", total);\n    return 0;\n}"
+    en: "int main(void) {\n    int suyo[4] = {7, 2, 9, 1}, total = 0;\n    for (int p = 0; p < 4; p++)\n\
+      \        total += suyo[p];\n    printf(\"%d\\n\", total);\n    return 0;\n}"
+pistas:
+- es: El total es la suma de todos.
+  en: The total is the sum of all.
+explicacion:
+  es: Ver [[contadores-repartidos]].
+  en: See [[contadores-repartidos]].

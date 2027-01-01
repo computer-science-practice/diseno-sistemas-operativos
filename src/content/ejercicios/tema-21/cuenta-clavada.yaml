@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- cuentas-sin-cerrojo
+enunciado:
+  es: ¿Por qué `refcount_t` se queda clavada arriba en vez de volver a 0?
+  en: Why does `refcount_t` stay stuck at the top instead of going back to 0?
+opciones:
+- texto:
+    es: Para que quepa en 4 bytes
+    en: So that it fits in 4 bytes
+  porque:
+    es: Cabe igual.
+    en: It fits either way.
+- texto:
+    es: Para que la cuenta sea más rápida
+    en: So that counting is faster
+  porque:
+    es: Es una comprobación más.
+    en: It is one more check.
+- texto:
+    es: Para saber cuántos la han usado
+    en: To know how many have used it
+  porque:
+    es: Justo eso se pierde.
+    en: That is exactly what is lost.
+- texto:
+    es: Un 0 falso borraría algo que se está usando
+    en: A false 0 would delete something in use
+  correcta: true
+  porque:
+    es: Es peor que perder un poco de memoria.
+    en: That is worse than losing a little memory.
+pistas:
+- es: ¿Qué se hace cuando llega a 0?
+  en: What is done when it reaches 0?
+explicacion:
+  es: Ver [[cuentas-sin-cerrojo]].
+  en: See [[cuentas-sin-cerrojo]].

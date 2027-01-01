@@ -1,0 +1,24 @@
+tipo: ordenar
+dificultad: media
+conceptos:
+- numero-de-secuencia
+enunciado:
+  es: Ordena lo que hace el que **escribe** con número de secuencia.
+  en: Order what the **writer** does with a sequence number.
+pasos:
+- es: Coger el cerrojo de los que escriben
+  en: Take the writers' lock
+- es: 'Sumar 1: queda impar'
+  en: 'Add 1: it becomes odd'
+- es: Cambiar los datos
+  en: Change the data
+- es: 'Sumar 1: queda par'
+  en: 'Add 1: it becomes even'
+- es: Soltar el cerrojo
+  en: Release the lock
+pistas:
+- es: Impar quiere decir que está a medias.
+  en: Odd means it is halfway.
+explicacion:
+  es: Ver [[numero-de-secuencia]].
+  en: See [[numero-de-secuencia]].

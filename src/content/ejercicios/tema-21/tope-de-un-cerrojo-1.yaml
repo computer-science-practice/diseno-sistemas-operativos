@@ -1,0 +1,26 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- grano-del-cerrojo
+enunciado:
+  es: Una llamada tarda 20 µs en total, y 4 de ellos con un cerrojo único. ¿Cuántas llamadas por segundo
+    caben como mucho, haya los procesadores que haya? ¿Con cuántos procesadores se llega a ese tope, si
+    nadie tuviera que esperar?
+  en: A call takes 20 µs in all, 4 of them holding a single lock. How many calls per second fit at most,
+    however many processors there are? With how many processors is that limit reached, if nobody had to
+    wait?
+casillas:
+- nombre:
+    es: Por segundo
+    en: Per second
+  respuesta: 250000
+- nombre:
+    es: Procesadores
+    en: Processors
+  respuesta: 5
+pistas:
+- es: Solo uno a la vez puede tener el cerrojo.
+  en: Only one at a time can hold the lock.
+explicacion:
+  es: Ver [[grano-del-cerrojo]].
+  en: See [[grano-del-cerrojo]].

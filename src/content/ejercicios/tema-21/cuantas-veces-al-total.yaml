@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- contadores-repartidos
+enunciado:
+  es: Un procesador cuenta 1000 paquetes de uno en uno, empezando de 0 y pasando al total lotes de 32.
+    ¿Cuántas veces toca el total? ¿Cuántos le quedan sin pasar?
+  en: A processor counts 1000 packets one by one, starting from 0 and passing batches of 32 to the total.
+    How many times does it touch the total? How many are left not passed on?
+casillas:
+- nombre:
+    es: Veces
+    en: Times
+  respuesta: 31
+- nombre:
+    es: Quedan
+    en: Left
+  respuesta: 8
+pistas:
+- es: Divide entre 32.
+  en: Divide by 32.
+explicacion:
+  es: Ver [[contadores-repartidos]].
+  en: See [[contadores-repartidos]].

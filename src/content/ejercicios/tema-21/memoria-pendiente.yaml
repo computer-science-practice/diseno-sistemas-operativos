@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- periodo-de-gracia
+enunciado:
+  es: Cada segundo se cambian 5000 piezas de 256 bytes con RCU, y el periodo de gracia dura 20 ms. ¿Cuántas
+    piezas viejas hay, más o menos, esperando a borrarse? ¿Cuántos KiB son?
+  en: Each second 5000 pieces of 256 bytes are changed with RCU, and the grace period lasts 20 ms. About
+    how many old pieces are waiting to be deleted? How many KiB is that?
+casillas:
+- nombre:
+    es: Piezas
+    en: Pieces
+  respuesta: 100
+- nombre:
+    es: KiB
+    en: KiB
+  respuesta: 25
+pistas:
+- es: Las que se cambian en 20 ms.
+  en: Those changed in 20 ms.
+explicacion:
+  es: Ver [[periodo-de-gracia]].
+  en: See [[periodo-de-gracia]].

@@ -1,0 +1,48 @@
+tipo: test
+dificultad: alta
+conceptos:
+- leer-sin-esperar
+- periodo-de-gracia
+enunciado:
+  es: Completa el cambio con RCU. Los que leen no usan cerrojo.
+  en: Complete the change with RCU. Readers use no lock.
+figura:
+  codigo:
+    es: "static void cambia(struct programa *nuevo)\n{\n    struct programa *viejo;\n\n    mutex_lock(&cambios);\n\
+      \    viejo = rcu_dereference_protected(actual, lockdep_is_held(&cambios));\n    rcu_assign_pointer(actual,\
+      \ nuevo);\n    mutex_unlock(&cambios);\n    ____\n    kfree(viejo);\n}"
+    en: "static void cambia(struct programa *nuevo)\n{\n    struct programa *viejo;\n\n    mutex_lock(&cambios);\n\
+      \    viejo = rcu_dereference_protected(actual, lockdep_is_held(&cambios));\n    rcu_assign_pointer(actual,\
+      \ nuevo);\n    mutex_unlock(&cambios);\n    ____\n    kfree(viejo);\n}"
+opciones:
+- texto:
+    es: '`synchronize_rcu();`'
+    en: '`synchronize_rcu();`'
+  correcta: true
+  porque:
+    es: Espera a que acaben los que pudieran tener el viejo.
+    en: It waits for those who might have the old one to finish.
+- texto:
+    es: '`preempt_disable();`'
+    en: '`preempt_disable();`'
+  porque:
+    es: Solo afecta a este procesador.
+    en: It only affects this processor.
+- texto:
+    es: '`actual = NULL;`'
+    en: '`actual = NULL;`'
+  porque:
+    es: Los que leen encontrarían un puntero vacío.
+    en: Readers would find an empty pointer.
+- texto:
+    es: '`rcu_read_lock();`'
+    en: '`rcu_read_lock();`'
+  porque:
+    es: 'Eso es para leer: no espera a nadie.'
+    en: 'That is for reading: it waits for nobody.'
+pistas:
+- es: Alguien puede estar leyendo el viejo todavía.
+  en: Someone may still be reading the old one.
+explicacion:
+  es: Ver [[leer-sin-esperar]].
+  en: See [[leer-sin-esperar]].

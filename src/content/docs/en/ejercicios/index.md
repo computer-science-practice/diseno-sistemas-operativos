@@ -43,3 +43,7 @@ number, the cells of a table or what a program shows. They are checked instantly
 18. [How space is allocated](tema-18/) · [exam](tema-18/examen/)
 19. [Performance and reliability](tema-19/) · [exam](tema-19/examen/)
 20. [Real systems: FAT, ext4, NTFS and Btrfs](tema-20/) · [exam](tema-20/examen/)
+
+## Concurrency
+
+21. [Synchronising inside the kernel](tema-21/) · [exam](tema-21/examen/)

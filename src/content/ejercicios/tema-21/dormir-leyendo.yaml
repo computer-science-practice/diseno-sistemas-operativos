@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- periodo-de-gracia
+enunciado:
+  es: En un núcleo que no quita el procesador, una función duerme entre `rcu_read_lock` y `rcu_read_unlock`.
+    ¿Qué puede pasar?
+  en: In a kernel that does not take the processor away, a function sleeps between `rcu_read_lock` and
+    `rcu_read_unlock`. What can happen?
+opciones:
+- texto:
+    es: Al despertar, lo que leía puede estar ya borrado
+    en: On waking, what it was reading may already be deleted
+  correcta: true
+  porque:
+    es: Su procesador cambió de tarea, y RCU creyó que había acabado.
+    en: Its processor switched tasks, and RCU believed it had finished.
+- texto:
+    es: Nada, porque el puntero ya estaba leído de antes
+    en: Nothing, as the pointer had already been read
+  porque:
+    es: El puntero sí, pero no lo que hay en él.
+    en: The pointer yes, but not what it points to.
+- texto:
+    es: El que cambia se queda esperando para siempre
+    en: The one changing it waits forever
+  porque:
+    es: 'Al contrario: no espera lo suficiente.'
+    en: 'On the contrary: it does not wait long enough.'
+- texto:
+    es: Otra tarea entra a leer y ve la mitad de cada versión
+    en: Another task starts reading and sees half of each version
+  porque:
+    es: Cada uno ve una entera.
+    en: Each sees a whole one.
+pistas:
+- es: ¿En qué se fija RCU para saber que has acabado?
+  en: What does RCU look at to know you have finished?
+explicacion:
+  es: Ver [[periodo-de-gracia]].
+  en: See [[periodo-de-gracia]].

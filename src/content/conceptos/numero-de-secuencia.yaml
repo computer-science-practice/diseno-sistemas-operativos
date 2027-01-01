@@ -1,0 +1,7 @@
+nombre: { es: "Número de secuencia", en: "Sequence number" }
+tipo: regla
+definicion:
+  es: "Impar mientras se cambia. El que lee repite si era impar o ha cambiado. No vale con punteros."
+  en: "Odd while changing. The reader repeats if it was odd or has changed. Not for pointers."
+alias: { es: ["seqlock"], en: ["seqlock"] }
+relacionados: [leer-sin-esperar]

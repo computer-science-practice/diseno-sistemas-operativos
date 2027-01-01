@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- vigilar-los-cerrojos
+enunciado:
+  es: ¿Cuándo avisa lockdep?
+  en: When does lockdep warn?
+opciones:
+- texto:
+    es: Cuando un cerrojo se usa mucho
+    en: When a lock is used a lot
+  porque:
+    es: Eso lo miden otras cosas.
+    en: Other tools measure that.
+- texto:
+    es: Cada vez que se coge un cerrojo
+    en: Every time a lock is taken
+  porque:
+    es: Solo lo apunta.
+    en: It only notes it.
+- texto:
+    es: Al ver dos órdenes contrarios
+    en: On seeing two opposite orders
+  correcta: true
+  porque:
+    es: Aunque no se haya parado nada.
+    en: Even if nothing has got stuck.
+- texto:
+    es: Solo cuando ya hay un interbloqueo
+    en: Only when there is already a deadlock
+  porque:
+    es: Avisa antes.
+    en: It warns before.
+pistas:
+- es: Apunta en qué orden se cogen.
+  en: It notes the order in which they are taken.
+explicacion:
+  es: Ver [[vigilar-los-cerrojos]].
+  en: See [[vigilar-los-cerrojos]].

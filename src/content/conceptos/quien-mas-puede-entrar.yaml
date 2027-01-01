@@ -1,0 +1,6 @@
+nombre: { es: "Quién más puede tocar el dato", en: "Who else can touch the data" }
+tipo: metodo
+definicion:
+  es: "Otro procesador, otra tarea, la segunda mitad de una interrupción o la interrupción. De eso depende el cerrojo."
+  en: "Another processor, another task, the second half of an interrupt or the interrupt. The lock depends on that."
+relacionados: [que-cerrojo-de-giro]

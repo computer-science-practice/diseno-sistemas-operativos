@@ -1,0 +1,6 @@
+nombre: { es: "`completion`", en: "`completion`" }
+tipo: regla
+definicion:
+  es: "Aviso de una vez: `wait_for_completion` y `complete`. No se pierde si llega antes."
+  en: "One-off signal: `wait_for_completion` and `complete`. It is not lost if it arrives first."
+relacionados: [dormir-sin-perder-el-aviso]

@@ -1,0 +1,6 @@
+nombre: { es: "Periodo de gracia", en: "Grace period" }
+tipo: definicion
+definicion:
+  es: "Rato hasta que todos los procesadores han cambiado de tarea: ya no queda nadie leyendo la versión vieja."
+  en: "Time until all processors have switched tasks: nobody is reading the old version any more."
+relacionados: [leer-sin-esperar]

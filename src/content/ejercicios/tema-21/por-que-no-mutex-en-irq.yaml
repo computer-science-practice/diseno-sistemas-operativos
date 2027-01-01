@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- mutex-del-nucleo
+enunciado:
+  es: ¿Por qué una interrupción no puede usar `mutex_lock`?
+  en: Why can an interrupt not use `mutex_lock`?
+opciones:
+- texto:
+    es: Porque corta las interrupciones
+    en: Because it turns interrupts off
+  porque:
+    es: No las corta.
+    en: It does not.
+- texto:
+    es: Porque solo hay uno en todo el núcleo
+    en: Because there is only one in the whole kernel
+  porque:
+    es: Hay miles.
+    en: There are thousands.
+- texto:
+    es: Porque es más lento que un cerrojo de giro
+    en: Because it is slower than a spinlock
+  porque:
+    es: No es el motivo.
+    en: That is not the reason.
+- texto:
+    es: Porque puede dormir
+    en: Because it may sleep
+  correcta: true
+  porque:
+    es: Una interrupción no es una tarea que se pueda parar.
+    en: An interrupt is not a task that can be stopped.
+pistas:
+- es: ¿Qué hace si está ocupado?
+  en: What does it do if it is taken?
+explicacion:
+  es: Ver [[mutex-del-nucleo]].
+  en: See [[mutex-del-nucleo]].

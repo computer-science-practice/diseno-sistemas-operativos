@@ -1,0 +1,22 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- contadores-repartidos
+enunciado:
+  es: Dos procesadores con lotes de 4. ¿Qué escribe?
+  en: Two processors with batches of 4. What does it write?
+salida: 8 10
+figura:
+  codigo:
+    es: "int total, suyo[2];\n\nvoid suma(int p) {\n    if (++suyo[p] == 4) {\n        total += 4;\n \
+      \       suyo[p] = 0;\n    }\n}\n\nint main(void) {\n    for (int i = 0; i < 10; i++)\n        suma(i\
+      \ % 2);\n    printf(\"%d %d\\n\", total, total + suyo[0] + suyo[1]);\n    return 0;\n}"
+    en: "int total, suyo[2];\n\nvoid suma(int p) {\n    if (++suyo[p] == 4) {\n        total += 4;\n \
+      \       suyo[p] = 0;\n    }\n}\n\nint main(void) {\n    for (int i = 0; i < 10; i++)\n        suma(i\
+      \ % 2);\n    printf(\"%d %d\\n\", total, total + suyo[0] + suyo[1]);\n    return 0;\n}"
+pistas:
+- es: 'Cada uno suma 5: pasa un lote y se queda 1.'
+  en: 'Each adds 5: it passes one batch and keeps 1.'
+explicacion:
+  es: Ver [[contadores-repartidos]].
+  en: See [[contadores-repartidos]].

@@ -1,0 +1,36 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- que-cerrojo-de-giro
+enunciado:
+  es: Una llamada coge un cerrojo con `spin_lock`, sin cortar las interrupciones, y la interrupción pide
+    el mismo cerrojo. ¿Qué pasa según dónde llegue la interrupción? Escribe `espera` si acaba cogiéndolo
+    o `parado` si se queda para siempre.
+  en: A call takes a lock with `spin_lock`, without turning interrupts off, and the interrupt asks for
+    the same lock. What happens depending on where the interrupt arrives? Write `espera` if it ends up
+    taking it or `parado` if it stays forever.
+columnas:
+- es: Llega a
+  en: It arrives at
+- es: ¿Qué pasa?
+  en: What happens?
+filas:
+- - es: El mismo procesador que la llamada
+    en: The same processor as the call
+  - ?parado
+- - es: Otro procesador
+    en: Another processor
+  - ?espera
+- - es: El mismo, cuando la llamada ya lo ha soltado
+    en: The same one, once the call has released it
+  - ?espera
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: ¿Puede seguir quien tiene el cerrojo?
+  en: Can the holder of the lock go on?
+explicacion:
+  es: Ver [[que-cerrojo-de-giro]].
+  en: See [[que-cerrojo-de-giro]].

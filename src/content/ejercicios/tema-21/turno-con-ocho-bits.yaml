@@ -1,0 +1,28 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- cerrojo-con-turno
+enunciado:
+  es: 'Los dos números de un cerrojo con turno son de 8 bits y dan la vuelta: después del 255 va el 0.
+    `siguiente` vale 3 y `atiende` vale 250, y el 250 lo tiene. ¿Cuántos están esperando, sin contar al
+    que lo tiene? ¿Cuántos procesadores como mucho puede haber, entre el que lo tiene y los que esperan,
+    para que dos nunca lleven el mismo número?'
+  en: 'The two numbers of a ticket lock are 8 bits and wrap around: after 255 comes 0. `siguiente` is
+    3 and `atiende` is 250, and 250 holds it. How many are waiting, not counting the holder? How many
+    processors at most can there be, between the holder and those waiting, so that two never have the
+    same number?'
+casillas:
+- nombre:
+    es: Esperan
+    en: Waiting
+  respuesta: 8
+- nombre:
+    es: Como mucho
+    en: At most
+  respuesta: 256
+pistas:
+- es: Resta y suma 256 si sale negativo.
+  en: Subtract and add 256 if it is negative.
+explicacion:
+  es: 3 − 250 + 256 = 9, y uno ya lo tiene. Ver [[cerrojo-con-turno]].
+  en: 3 − 250 + 256 = 9, and one already holds it. See [[cerrojo-con-turno]].

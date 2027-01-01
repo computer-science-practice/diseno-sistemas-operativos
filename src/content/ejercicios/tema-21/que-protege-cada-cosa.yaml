@@ -1,0 +1,41 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- quien-mas-puede-entrar
+- no-perder-el-procesador
+- cortar-las-interrupciones
+enunciado:
+  es: ¿De quién protege cada cosa, sin ningún cerrojo además?
+  en: What does each thing protect from, with no lock as well?
+columnas:
+- es: Se usa
+  en: Used
+- es: Otra tarea de aquí (sí/no)
+  en: Another task here (sí = yes, no)
+- es: Interrupción de aquí (sí/no)
+  en: Interrupt here (sí = yes, no)
+- es: Otro procesador (sí/no)
+  en: Another processor (sí = yes, no)
+filas:
+- - es: preempt_disable
+    en: preempt_disable
+  - ?sí
+  - ?no
+  - ?no
+- - es: local_irq_save
+    en: local_irq_save
+  - ?sí
+  - ?sí
+  - ?no
+casillas:
+- texto
+- texto
+- texto
+- texto
+titulos: true
+pistas:
+- es: Sin interrupciones no llega ni el reloj, que es quien quita el procesador.
+  en: With no interrupts not even the clock arrives, and that is what takes the processor away.
+explicacion:
+  es: Ver [[cortar-las-interrupciones]].
+  en: See [[cortar-las-interrupciones]].

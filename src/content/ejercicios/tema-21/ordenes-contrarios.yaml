@@ -1,0 +1,22 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- vigilar-los-cerrojos
+enunciado:
+  es: 'Un lockdep de juguete: cada pareja dice qué cerrojo se tenía y cuál se cogió después. ¿Qué escribe?'
+  en: 'A toy lockdep: each pair says which lock was held and which was taken next. What does it write?'
+salida: cb
+figura:
+  codigo:
+    es: "int main(void) {\n    char *parejas = \"abbcacdbcb\";\n    int visto[4][4] = {{0}};\n    for\
+      \ (char *p = parejas; *p; p += 2) {\n        int x = p[0] - 'a', y = p[1] - 'a';\n        if (visto[y][x])\n\
+      \            printf(\"%c%c\\n\", p[0], p[1]);\n        visto[x][y] = 1;\n    }\n    return 0;\n}"
+    en: "int main(void) {\n    char *parejas = \"abbcacdbcb\";\n    int visto[4][4] = {{0}};\n    for\
+      \ (char *p = parejas; *p; p += 2) {\n        int x = p[0] - 'a', y = p[1] - 'a';\n        if (visto[y][x])\n\
+      \            printf(\"%c%c\\n\", p[0], p[1]);\n        visto[x][y] = 1;\n    }\n    return 0;\n}"
+pistas:
+- es: Busca una pareja que ya salió al revés.
+  en: Look for a pair that already came up reversed.
+explicacion:
+  es: El de verdad ve también las vueltas de tres o más cerrojos. Ver [[vigilar-los-cerrojos]].
+  en: The real one also sees loops of three or more locks. See [[vigilar-los-cerrojos]].

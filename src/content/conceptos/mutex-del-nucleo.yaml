@@ -1,0 +1,6 @@
+nombre: { es: "`mutex` del núcleo", en: "Kernel `mutex`" }
+tipo: regla
+definicion:
+  es: "Gira un poco si el dueño está en marcha, y si no, duerme. Deja dormir dentro; no vale en interrupciones."
+  en: "Spins a little if the owner is running, otherwise sleeps. Allows sleeping inside; not for interrupts."
+relacionados: [no-dormir-con-un-cerrojo]

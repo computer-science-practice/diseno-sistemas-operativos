@@ -1,0 +1,32 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- cortar-las-interrupciones
+enunciado:
+  es: La función A corta las interrupciones, llama a B y las vuelve a dar. B también las corta y al acabar
+    las da. Di si están dadas (`sí` o `no`) justo después de volver de B, según qué use B al acabar.
+  en: Function A turns interrupts off, calls B and turns them on again. B also turns them off and on at
+    the end. Say whether they are on (`sí`, yes, or `no`) right after returning from B, depending on what
+    B uses at the end.
+columnas:
+- es: B acaba con
+  en: B ends with
+- es: ¿Dadas?
+  en: On?
+filas:
+- - es: local_irq_enable
+    en: local_irq_enable
+  - ?sí
+- - es: local_irq_restore
+    en: local_irq_restore
+  - ?no
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: Una las enciende siempre; la otra las deja como estaban.
+  en: One always turns them on; the other leaves them as they were.
+explicacion:
+  es: Con la primera, A sigue creyendo que están cortadas. Ver [[cortar-las-interrupciones]].
+  en: With the first, A goes on believing they are off. See [[cortar-las-interrupciones]].

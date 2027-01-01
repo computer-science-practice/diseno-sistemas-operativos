@@ -1,0 +1,6 @@
+nombre: { es: "No dormir con un cerrojo de giro", en: "No sleeping with a spinlock" }
+tipo: regla
+definicion:
+  es: "Ni `GFP_KERNEL`, ni copiar del usuario, ni un `mutex`. Lo que duerme se hace antes o después."
+  en: "No `GFP_KERNEL`, no copying from the user, no `mutex`. Whatever sleeps is done before or after."
+relacionados: [puede-dormir-al-pedir, mutex-del-nucleo]

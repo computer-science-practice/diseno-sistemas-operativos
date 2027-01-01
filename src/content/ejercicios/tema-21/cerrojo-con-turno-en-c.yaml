@@ -1,0 +1,24 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- cerrojo-con-turno
+enunciado:
+  es: Un cerrojo con turno. ¿Qué escribe?
+  en: A ticket lock. What does it write?
+salida: '010
+
+  2'
+figura:
+  codigo:
+    es: "int main(void) {\n    int siguiente = 0, atiende = 0;\n    int ana = siguiente++, leo = siguiente++;\n\
+      \    atiende++;\n    int eva = siguiente++;\n    printf(\"%d%d%d\\n\", ana == atiende, leo == atiende,\
+      \ eva == atiende);\n    printf(\"%d\\n\", siguiente - atiende);\n    return 0;\n}"
+    en: "int main(void) {\n    int siguiente = 0, atiende = 0;\n    int ana = siguiente++, leo = siguiente++;\n\
+      \    atiende++;\n    int eva = siguiente++;\n    printf(\"%d%d%d\\n\", ana == atiende, leo == atiende,\
+      \ eva == atiende);\n    printf(\"%d\\n\", siguiente - atiende);\n    return 0;\n}"
+pistas:
+- es: El primero ya lo ha soltado.
+  en: The first has already released it.
+explicacion:
+  es: La resta es cuántos hay, entre el que lo tiene y los que esperan. Ver [[cerrojo-con-turno]].
+  en: The subtraction is how many there are, counting the holder and those waiting. See [[cerrojo-con-turno]].

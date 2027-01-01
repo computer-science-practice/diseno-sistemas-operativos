@@ -1,0 +1,26 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- numero-de-secuencia
+enunciado:
+  es: 'Un modelo: el que escribe se cuela a mitad de la primera lectura. ¿Qué escribe?'
+  en: 'A model: the writer slips in halfway through the first read. What does it write?'
+salida: 13:00 2
+figura:
+  codigo:
+    es: "int sec = 4, hora = 12, minuto = 59;\n\nvoid cambia(void) {\n    sec++;\n    hora = 13;\n   \
+      \ minuto = 0;\n    sec++;\n}\n\nint main(void) {\n    int antes, h, m, vueltas = 0;\n    do {\n\
+      \        antes = sec;\n        h = hora;\n        if (vueltas++ == 0)\n            cambia();\n \
+      \       m = minuto;\n    } while (antes % 2 || antes != sec);\n    printf(\"%d:%02d %d\\n\", h,\
+      \ m, vueltas);\n    return 0;\n}"
+    en: "int sec = 4, hora = 12, minuto = 59;\n\nvoid cambia(void) {\n    sec++;\n    hora = 13;\n   \
+      \ minuto = 0;\n    sec++;\n}\n\nint main(void) {\n    int antes, h, m, vueltas = 0;\n    do {\n\
+      \        antes = sec;\n        h = hora;\n        if (vueltas++ == 0)\n            cambia();\n \
+      \       m = minuto;\n    } while (antes % 2 || antes != sec);\n    printf(\"%d:%02d %d\\n\", h,\
+      \ m, vueltas);\n    return 0;\n}"
+pistas:
+- es: 'La primera vez ve 12 y 00: el número ha cambiado y repite.'
+  en: 'The first time it sees 12 and 00: the number has changed and it repeats.'
+explicacion:
+  es: Ver [[numero-de-secuencia]].
+  en: See [[numero-de-secuencia]].

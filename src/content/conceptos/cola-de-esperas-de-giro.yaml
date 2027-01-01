@@ -1,0 +1,7 @@
+nombre: { es: "Cerrojo con cola", en: "Queued lock" }
+tipo: definicion
+definicion:
+  es: "Cada uno gira mirando un dato suyo y el que suelta avisa al siguiente. Es el de Linux."
+  en: "Each spins on data of its own and the one releasing tells the next. It is Linux's."
+alias: { es: ["MCS"], en: ["MCS"] }
+relacionados: [cerrojo-con-turno]

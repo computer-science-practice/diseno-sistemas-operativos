@@ -1,0 +1,38 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- numero-de-secuencia
+enunciado:
+  es: Un lector mira el número de secuencia antes y después de copiar. ¿Vale lo que ha copiado?
+  en: A reader looks at the sequence number before and after copying. Is what it copied valid?
+columnas:
+- es: Antes
+  en: Before
+- es: Después
+  en: After
+- es: ¿Vale? (sí/no)
+  en: Valid? (sí = yes, no)
+filas:
+- - '8'
+  - '8'
+  - ?sí
+- - '8'
+  - '9'
+  - ?no
+- - '8'
+  - '10'
+  - ?no
+- - '7'
+  - '7'
+  - ?no
+casillas:
+- texto
+- texto
+- texto
+titulos: true
+pistas:
+- es: 'Impar: lo están cambiando.'
+  en: 'Odd: it is being changed.'
+explicacion:
+  es: Con 8 y 10 lo han cambiado entero entre medias. Ver [[numero-de-secuencia]].
+  en: With 8 and 10 it was changed completely in between. See [[numero-de-secuencia]].

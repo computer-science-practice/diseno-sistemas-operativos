@@ -1,0 +1,6 @@
+nombre: { es: "`local_irq_save`", en: "`local_irq_save`" }
+tipo: regla
+definicion:
+  es: "Corta las interrupciones de este procesador y guarda cómo estaban, para dejarlas igual."
+  en: "Turns off this processor's interrupts and saves how they were, to leave them the same."
+relacionados: [que-cerrojo-de-giro]

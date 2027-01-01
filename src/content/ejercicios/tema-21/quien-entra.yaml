@@ -1,0 +1,40 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- quien-mas-puede-entrar
+enunciado:
+  es: Una lista la cambian solo las llamadas al sistema. Después se hace que la cambie también la interrupción
+    de la tarjeta. ¿De quién hay que protegerse en cada caso?
+  en: A list is only changed by system calls. Later the card's interrupt is made to change it too. Who
+    must be protected against in each case?
+columnas:
+- es: Quién
+  en: Who
+- es: Antes (sí/no)
+  en: Before (sí = yes, no)
+- es: Después (sí/no)
+  en: After (sí = yes, no)
+filas:
+- - es: Otro procesador
+    en: Another processor
+  - ?sí
+  - ?sí
+- - es: Otra tarea
+    en: Another task
+  - ?sí
+  - ?sí
+- - es: La interrupción
+    en: The interrupt
+  - ?no
+  - ?sí
+casillas:
+- texto
+- texto
+- texto
+titulos: true
+pistas:
+- es: Otra tarea puede hacer la misma llamada.
+  en: Another task can make the same call.
+explicacion:
+  es: Ver [[quien-mas-puede-entrar]].
+  en: See [[quien-mas-puede-entrar]].

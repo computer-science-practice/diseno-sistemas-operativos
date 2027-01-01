@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- cuentas-sin-cerrojo
+enunciado:
+  es: Un objeto se crea con la cuenta a 1. Lo cogen 4 más, y lo sueltan 3. ¿Cuánto vale la cuenta? ¿Cuántos
+    tienen que soltarlo aún para que se borre?
+  en: An object is created with its count at 1. 4 more take it, and 3 release it. What is the count? How
+    many must still release it for it to be deleted?
+casillas:
+- nombre:
+    es: Cuenta
+    en: Count
+  respuesta: 2
+- nombre:
+    es: Faltan
+    en: Left
+  respuesta: 2
+pistas:
+- es: Coger suma y soltar resta.
+  en: Taking adds and releasing subtracts.
+explicacion:
+  es: Ver [[cuentas-sin-cerrojo]].
+  en: See [[cuentas-sin-cerrojo]].

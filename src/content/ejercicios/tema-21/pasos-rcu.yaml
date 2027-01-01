@@ -1,0 +1,24 @@
+tipo: ordenar
+dificultad: baja
+conceptos:
+- leer-sin-esperar
+enunciado:
+  es: Ordena cómo se cambia una pieza con RCU.
+  en: Order how a piece is changed with RCU.
+pasos:
+- es: Copiar la pieza vieja
+  en: Copy the old piece
+- es: Cambiar la copia
+  en: Change the copy
+- es: Poner el puntero a la copia
+  en: Set the pointer to the copy
+- es: Esperar el periodo de gracia
+  en: Wait for the grace period
+- es: Borrar la vieja
+  en: Delete the old one
+pistas:
+- es: Nadie debe ver una pieza a medias.
+  en: Nobody must see a half-done piece.
+explicacion:
+  es: Ver [[leer-sin-esperar]].
+  en: See [[leer-sin-esperar]].

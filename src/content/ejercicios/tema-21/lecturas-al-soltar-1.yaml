@@ -1,0 +1,26 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- cola-de-esperas-de-giro
+enunciado:
+  es: Hay 5 procesadores girando por un cerrojo que se va soltando hasta atenderlos a todos. Cada vez
+    que se suelta, relee la línea todo el que mira el dato que cambia. ¿Cuántas lecturas hay en total
+    con turnos, mirando todos lo mismo? ¿Y con cola, mirando cada uno lo suyo?
+  en: There are 5 processors spinning on a lock that is released until all are served. Each time it is
+    released, everyone looking at the changed data re-reads the line. How many reads are there in all
+    with tickets, all looking at the same data? And with a queue, each looking at its own?
+casillas:
+- nombre:
+    es: Con turnos
+    en: With tickets
+  respuesta: 15
+- nombre:
+    es: Con cola
+    en: With a queue
+  respuesta: 5
+pistas:
+- es: Con turnos, primero releen todos, luego todos menos uno…
+  en: With tickets, first all re-read, then all but one…
+explicacion:
+  es: Ver [[cola-de-esperas-de-giro]].
+  en: See [[cola-de-esperas-de-giro]].

@@ -1,0 +1,6 @@
+nombre: { es: "Un contador por procesador", en: "One counter per processor" }
+tipo: regla
+definicion:
+  es: "Cada uno suma en el suyo y pasa lotes al total, que va como mucho (lote − 1) × procesadores por detrás."
+  en: "Each adds to its own and passes batches to the total, which is at most (batch − 1) × processors behind."
+relacionados: [cuentas-sin-cerrojo, cada-procesador-lo-suyo]

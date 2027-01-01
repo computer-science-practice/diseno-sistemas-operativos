@@ -1,0 +1,9 @@
+nombre: { es: "`atomic_t` y `refcount_t`", en: "`atomic_t` and `refcount_t`" }
+tipo: regla
+definicion:
+  es: "Cambian un número en una operación. El que al restar recibe que ha llegado a 0 es quien borra."
+  en: "They change a number in one operation. Whoever is told on subtracting that it reached 0 deletes it."
+relacionados: [contadores-repartidos]
+errores:
+  - es: "Restar y mirar en dos pasos: dos pueden ver el 0."
+    en: "Subtracting and looking in two steps: two may see the 0."

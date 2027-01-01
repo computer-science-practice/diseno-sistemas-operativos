@@ -1,0 +1,6 @@
+nombre: { es: "Un cerrojo o muchos", en: "One lock or many" }
+tipo: regla
+definicion:
+  es: "Uno: fácil y lento. Muchos: rápido, pero hay que cuidar el orden. Tope: 1 / tiempo con el cerrojo."
+  en: "One: easy and slow. Many: fast, but the order must be looked after. Limit: 1 / time holding the lock."
+relacionados: [vigilar-los-cerrojos]

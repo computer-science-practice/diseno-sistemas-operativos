@@ -1,0 +1,27 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- grano-del-cerrojo
+- cola-de-esperas-de-giro
+enunciado:
+  es: Con el cerrojo cogido se trabaja 400 ns, y pasarlo a otro procesador cuesta 100 ns con cola. Con
+    turnos cuesta 100 ns por cada uno que espera. Siempre hay 7 esperando. ¿Cuántas veces por segundo
+    se coge con cola? ¿Y con turnos? Redondea hacia abajo.
+  en: Holding the lock, the work takes 400 ns, and passing it to another processor costs 100 ns with a
+    queue. With tickets it costs 100 ns for each one waiting. There are always 7 waiting. How many times
+    per second is it taken with a queue? And with tickets? Round down.
+casillas:
+- nombre:
+    es: Con cola
+    en: With a queue
+  respuesta: 2000000
+- nombre:
+    es: Con turnos
+    en: With tickets
+  respuesta: 909090
+pistas:
+- es: Suma el trabajo y el traspaso.
+  en: Add the work and the handover.
+explicacion:
+  es: 10⁹ / 500 y 10⁹ / 1100. Ver [[cola-de-esperas-de-giro]].
+  en: 10⁹ / 500 and 10⁹ / 1100. See [[cola-de-esperas-de-giro]].

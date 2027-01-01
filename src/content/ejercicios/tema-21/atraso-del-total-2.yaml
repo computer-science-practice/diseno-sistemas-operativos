@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- contadores-repartidos
+enunciado:
+  es: Hay 64 procesadores, y cada uno pasa su cuenta al total en cuanto junta 128. Solo se suma, nunca
+    se resta. ¿Cuánto puede ir por detrás el total, como mucho?
+  en: There are 64 processors, and each passes its count to the total as soon as it gathers 128. It only
+    adds, never subtracts. How far behind can the total be, at most?
+casillas:
+- respuesta: 8128
+pistas:
+- es: Cada uno puede tener uno menos que el lote.
+  en: Each can have one less than the batch.
+explicacion:
+  es: Ver [[contadores-repartidos]].
+  en: See [[contadores-repartidos]].

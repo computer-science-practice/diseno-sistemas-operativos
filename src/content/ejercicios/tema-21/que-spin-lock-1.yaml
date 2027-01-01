@@ -1,0 +1,34 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- que-cerrojo-de-giro
+enunciado:
+  es: Un dato se protege con un cerrojo de giro. ¿Qué función se usa al cogerlo **desde una llamada al
+    sistema**? Escribe `spin_lock`, `spin_lock_bh` o `spin_lock_irqsave`.
+  en: Some data is protected with a spinlock. Which function is used to take it **from a system call**?
+    Write `spin_lock`, `spin_lock_bh` or `spin_lock_irqsave`.
+columnas:
+- es: Quién más lo toca
+  en: Who else touches it
+- es: Función
+  en: Function
+filas:
+- - es: Solo otras llamadas
+    en: Only other calls
+  - ?spin_lock
+- - es: La interrupción de la tarjeta de red
+    en: The network card's interrupt
+  - ?spin_lock_irqsave
+- - es: La segunda mitad de la red
+    en: The network's second half
+  - ?spin_lock_bh
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: Hay que impedir que entre en este mismo procesador.
+  en: It must be stopped from getting in on this same processor.
+explicacion:
+  es: Ver [[que-cerrojo-de-giro]].
+  en: See [[que-cerrojo-de-giro]].

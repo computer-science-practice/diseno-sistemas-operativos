@@ -1,0 +1,24 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- cortar-las-interrupciones
+enunciado:
+  es: Un modelo de cortar las interrupciones guardando cómo estaban. ¿Qué escribe?
+  en: A model of turning interrupts off, saving how they were. What does it write?
+salida: '001'
+figura:
+  codigo:
+    es: "int dadas = 1;\n\nint corta(void) {\n    int antes = dadas;\n    dadas = 0;\n    return antes;\n\
+      }\n\nvoid otra(void) {\n    int a = corta();\n    printf(\"%d\", dadas);\n    dadas = a;\n}\n\n\
+      int main(void) {\n    int a = corta();\n    otra();\n    printf(\"%d\", dadas);\n    dadas = a;\n\
+      \    printf(\"%d\\n\", dadas);\n    return 0;\n}"
+    en: "int dadas = 1;\n\nint corta(void) {\n    int antes = dadas;\n    dadas = 0;\n    return antes;\n\
+      }\n\nvoid otra(void) {\n    int a = corta();\n    printf(\"%d\", dadas);\n    dadas = a;\n}\n\n\
+      int main(void) {\n    int a = corta();\n    otra();\n    printf(\"%d\", dadas);\n    dadas = a;\n\
+      \    printf(\"%d\\n\", dadas);\n    return 0;\n}"
+pistas:
+- es: 'otra las deja como las encontró: cortadas.'
+  en: 'otra leaves them as it found them: off.'
+explicacion:
+  es: Ver [[cortar-las-interrupciones]].
+  en: See [[cortar-las-interrupciones]].

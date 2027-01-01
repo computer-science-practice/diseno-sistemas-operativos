@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- esperar-a-que-acabe
+enunciado:
+  es: '`complete` se llama antes de que la tarea llegue a `wait_for_completion`. ¿Qué pasa?'
+  en: '`complete` is called before the task reaches `wait_for_completion`. What happens?'
+opciones:
+- texto:
+    es: La tarea duerme para siempre
+    en: The task sleeps forever
+  porque:
+    es: El aviso no se pierde.
+    en: The signal is not lost.
+- texto:
+    es: Hay que avisar otra vez
+    en: It must be signalled again
+  porque:
+    es: Basta con una.
+    en: Once is enough.
+- texto:
+    es: La tarea no llega a dormir
+    en: The task does not sleep at all
+  correcta: true
+  porque:
+    es: El aviso quedó apuntado.
+    en: The signal was recorded.
+- texto:
+    es: Da un error
+    en: It gives an error
+  porque:
+    es: Es lo normal.
+    en: It is normal.
+pistas:
+- es: Es como un semáforo.
+  en: It is like a semaphore.
+explicacion:
+  es: Ver [[esperar-a-que-acabe]].
+  en: See [[esperar-a-que-acabe]].

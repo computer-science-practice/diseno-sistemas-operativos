@@ -1,0 +1,6 @@
+nombre: { es: "Cerrojo con turno", en: "Ticket lock" }
+tipo: definicion
+definicion:
+  es: "Cada uno coge un número y espera a que le toque. Nadie pasa hambre."
+  en: "Each takes a number and waits for its turn. Nobody goes hungry."
+relacionados: [cola-de-esperas-de-giro]

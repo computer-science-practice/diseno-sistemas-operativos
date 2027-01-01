@@ -1,0 +1,6 @@
+nombre: { es: "`preempt_disable`", en: "`preempt_disable`" }
+tipo: regla
+definicion:
+  es: "Impide que pongan otra tarea en este procesador. No protege de otros procesadores ni de interrupciones."
+  en: "Prevents another task from being put on this processor. It does not protect from other processors or interrupts."
+relacionados: [cada-procesador-lo-suyo]

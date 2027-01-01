@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- numero-de-secuencia
+enunciado:
+  es: Un número de secuencia empieza en 0 y ahora vale 47. ¿Cuántos cambios han acabado?
+  en: A sequence number starts at 0 and is now 47. How many changes have finished?
+casillas:
+- respuesta: 23
+pistas:
+- es: Cada cambio suma 2, y ahora hay uno a medias.
+  en: Each change adds 2, and now one is halfway.
+explicacion:
+  es: Ver [[numero-de-secuencia]].
+  en: See [[numero-de-secuencia]].

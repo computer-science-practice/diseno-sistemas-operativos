@@ -43,3 +43,7 @@ número, las casillas de una tabla o lo que muestra un programa. Se corrigen al 
 18. [Cómo se reparte el espacio](tema-18/) · [examen](tema-18/examen/)
 19. [Rendimiento y fiabilidad](tema-19/) · [examen](tema-19/examen/)
 20. [Sistemas reales: FAT, ext4, NTFS y Btrfs](tema-20/) · [examen](tema-20/examen/)
+
+## Concurrencia
+
+21. [Sincronizar dentro del núcleo](tema-21/) · [examen](tema-21/examen/)

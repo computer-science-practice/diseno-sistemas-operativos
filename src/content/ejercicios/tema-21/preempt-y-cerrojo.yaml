@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- no-perder-el-procesador
+- que-cerrojo-de-giro
+enunciado:
+  es: Si `spin_lock` no impidiera quitar el procesador, ¿qué podría pasar en un solo procesador?
+  en: If `spin_lock` did not prevent the processor from being taken away, what could happen on a single
+    processor?
+opciones:
+- texto:
+    es: El cerrojo se soltaría solo al cambiar de tarea
+    en: The lock would release itself on switching tasks
+  porque:
+    es: Nadie lo suelta por ella.
+    en: Nobody releases it on its behalf.
+- texto:
+    es: Las interrupciones dejarían de atenderse
+    en: Interrupts would stop being attended to
+  porque:
+    es: No tiene que ver.
+    en: It is unrelated.
+- texto:
+    es: Las dos tareas tendrían el cerrojo a la vez
+    en: Both tasks would hold the lock at once
+  porque:
+    es: El cerrojo sigue cogido.
+    en: The lock is still held.
+- texto:
+    es: Otra tarea pediría el cerrojo y giraría todo su turno
+    en: Another task would ask for the lock and spin for its whole turn
+  correcta: true
+  porque:
+    es: El que lo tiene no puede correr mientras tanto.
+    en: The holder cannot run meanwhile.
+pistas:
+- es: ¿Qué hace quien encuentra el cerrojo cogido?
+  en: What does someone do on finding the lock taken?
+explicacion:
+  es: Con prioridades fijas podría no acabar nunca. Ver [[que-cerrojo-de-giro]].
+  en: With fixed priorities it might never end. See [[que-cerrojo-de-giro]].

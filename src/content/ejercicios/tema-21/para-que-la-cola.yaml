@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cola-de-esperas-de-giro
+enunciado:
+  es: En un cerrojo con cola, ¿qué mira cada uno mientras espera?
+  en: In a queued lock, what does each one look at while waiting?
+opciones:
+- texto:
+    es: El número que se atiende
+    en: The number being served
+  porque:
+    es: Eso es con turnos.
+    en: That is with tickets.
+- texto:
+    es: Un dato suyo
+    en: Data of its own
+  correcta: true
+  porque:
+    es: Nadie más lo toca hasta que le avisan.
+    en: Nobody else touches it until it is told.
+- texto:
+    es: El reloj
+    en: The clock
+  porque:
+    es: No se mide el tiempo.
+    en: Time is not measured.
+- texto:
+    es: La tarea que lo tiene
+    en: The task holding it
+  porque:
+    es: Eso lo hace el `mutex`.
+    en: The `mutex` does that.
+pistas:
+- es: ¿Por qué no hay tantas lecturas?
+  en: Why are there fewer reads?
+explicacion:
+  es: Ver [[cola-de-esperas-de-giro]].
+  en: See [[cola-de-esperas-de-giro]].

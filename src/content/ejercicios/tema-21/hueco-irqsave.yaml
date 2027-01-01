@@ -1,0 +1,46 @@
+tipo: test
+dificultad: baja
+conceptos:
+- que-cerrojo-de-giro
+enunciado:
+  es: Esta función la usa una llamada al sistema, y la interrupción de la tarjeta toca la misma cola.
+    Completa.
+  en: This function is used by a system call, and the card's interrupt touches the same queue. Complete.
+figura:
+  codigo:
+    es: "static void encola(struct bloque *b)\n{\n    unsigned long como;\n\n    ____;\n    list_add_tail(&b->sitio,\
+      \ &cola);\n    spin_unlock_irqrestore(&cerrojo, como);\n}"
+    en: "static void encola(struct bloque *b)\n{\n    unsigned long como;\n\n    ____;\n    list_add_tail(&b->sitio,\
+      \ &cola);\n    spin_unlock_irqrestore(&cerrojo, como);\n}"
+opciones:
+- texto:
+    es: '`spin_lock_irqsave(&cerrojo, como)`'
+    en: '`spin_lock_irqsave(&cerrojo, como)`'
+  correcta: true
+  porque:
+    es: Corta las interrupciones y guarda cómo estaban.
+    en: It turns interrupts off and saves how they were.
+- texto:
+    es: '`local_irq_save(como)`'
+    en: '`local_irq_save(como)`'
+  porque:
+    es: No protege de otros procesadores.
+    en: It does not protect from other processors.
+- texto:
+    es: '`spin_lock(&cerrojo)`'
+    en: '`spin_lock(&cerrojo)`'
+  porque:
+    es: La interrupción podría llegar aquí mismo y girar para siempre.
+    en: The interrupt could arrive right here and spin forever.
+- texto:
+    es: '`mutex_lock(&cerrojo)`'
+    en: '`mutex_lock(&cerrojo)`'
+  porque:
+    es: Una interrupción no puede dormir en él.
+    en: An interrupt cannot sleep on it.
+pistas:
+- es: Mira cómo se suelta.
+  en: Look at how it is released.
+explicacion:
+  es: Ver [[que-cerrojo-de-giro]].
+  en: See [[que-cerrojo-de-giro]].

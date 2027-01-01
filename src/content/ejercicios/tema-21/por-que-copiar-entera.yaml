@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- leer-sin-esperar
+enunciado:
+  es: 'Para cambiar la hora y la duración de un programa, alguien propone no copiar: cambiar los dos campos
+    en su sitio, mientras otros leen con RCU. ¿Qué falla?'
+  en: 'To change a programme''s time and length, someone suggests not copying: changing both fields in
+    place while others read with RCU. What goes wrong?'
+opciones:
+- texto:
+    es: Habría que esperar dos periodos de gracia, uno por campo
+    en: Two grace periods would be needed, one per field
+  porque:
+    es: 'No se borra nada: no hace falta ninguno.'
+    en: 'Nothing is deleted: none is needed.'
+- texto:
+    es: El programa podría borrarse mientras alguien lo cambia
+    en: The programme might be deleted while someone changes it
+  porque:
+    es: De eso protege el cerrojo de los que cambian.
+    en: The changers' lock protects from that.
+- texto:
+    es: Un lector puede ver la hora nueva con la duración vieja
+    en: A reader may see the new time with the old length
+  correcta: true
+  porque:
+    es: Solo el cambio del puntero es de una vez.
+    en: Only the change of pointer is in one go.
+- texto:
+    es: El lector se quedaría esperando a que acabe el cambio
+    en: The reader would be left waiting for the change to finish
+  porque:
+    es: Con RCU nunca espera.
+    en: With RCU it never waits.
+pistas:
+- es: ¿Cuántas escrituras son?
+  en: How many writes is that?
+explicacion:
+  es: Ver [[leer-sin-esperar]].
+  en: See [[leer-sin-esperar]].

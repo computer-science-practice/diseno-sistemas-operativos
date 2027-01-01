@@ -1,0 +1,300 @@
+---
+title: 'Topic 21. Synchronising inside the kernel'
+description: 'Other processors, other tasks and interrupts can get into the kernel at once. Which lock to use against each, how they take turns, and how to read with no lock at all.'
+sidebar:
+  label: '21. Synchronising inside the kernel'
+  order: 21
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+[[sistemas-operativos/condicion-de-carrera|Operating Systems]] showed that two threads changing the same thing at once ruin it. The kernel is the hardest case: every program goes into it, they share **the same memory**, and on top of that interrupts arrive. A mistake here does not stop a program: it stops the computer.
+
+## Who to protect against
+
+<Explica concepto="quien-mas-puede-entrar">
+
+
+Before choosing a lock you have to ask **who else** can touch that data while it is being changed:
+
+| Who | When it can get in |
+|---|---|
+| Another processor | At any time |
+| Another task on this processor | If the kernel sets it running halfway |
+| The second half of an interrupt | When an interrupt ends |
+| The interrupt | Almost always |
+
+**Example.** The queue of songs to play is only changed by system calls: protection is needed against other tasks and processors. The sound card's queue of blocks is also changed by its interrupt: protection is needed against all four.
+
+
+</Explica>
+
+<Explica concepto="no-perder-el-procesador">
+
+
+A modern kernel can [[cuando-decide-el-nucleo|take the processor]] from a task even inside a call. If that is a nuisance for a moment, it is asked not to:
+
+```c
+preempt_disable();
+mis_cuentas[smp_processor_id()]++;    // nobody moves me to another processor
+preempt_enable();
+```
+
+It only works against **other tasks on this processor**. It is what is needed with the data [[cada-procesador-lo-suyo|each processor keeps to itself]].
+
+
+</Explica>
+
+<Explica concepto="cortar-las-interrupciones">
+
+
+Against an interrupt on this same processor, the only thing that works is **turning them off** while the data is changed. It must be for a moment: meanwhile neither the clock nor the network is attended to.
+
+`local_irq_save` saves how they were and turns them off; `local_irq_restore` leaves them **as they were**. Simply turning them on will not do: whoever called the function may already have had them off.
+
+With several processors it is not enough. Turning them off here does not stop the interrupt from reaching another one.
+
+
+</Explica>
+
+## Locks that spin
+
+<Explica concepto="que-cerrojo-de-giro">
+
+
+`spin_lock` is Linux's [[sistemas-operativos/cerrojo-de-giro|spinlock]]: whoever waits goes round and round. Once taken, the task no longer has the processor taken away. Depending on who else touches the data, something must be added:
+
+| Who else touches the data | From a call, use |
+|---|---|
+| Only tasks | `spin_lock` |
+| The second half too | `spin_lock_bh` |
+| The interrupt too | `spin_lock_irqsave` |
+
+**Example.** Why `spin_lock` is not enough if the interrupt gets in too. A task takes the lock. The interrupt arrives **on the same processor** and asks for the lock: it spins waiting for the task to release it. But the task does not go on until the interrupt ends. The processor stays like that forever.
+
+Inside the interrupt itself `spin_lock` is enough: this processor's task can no longer hold it, as it would have turned them off.
+
+
+</Explica>
+
+<Explica concepto="no-dormir-con-un-cerrojo">
+
+
+While holding a spinlock, **sleeping is forbidden**: no `kmalloc` with `GFP_KERNEL`, no copying from the user, no asking for a `mutex`. The others would be spinning until the task woke up, and perhaps the one that has to wake it is one of them.
+
+With the checks turned on, Linux warns:
+
+```text
+BUG: sleeping function called from invalid context at mm/slab_common.c
+```
+
+The usual thing is to move out whatever may sleep: ask for the memory **before**, and take the lock only to hook up the result.
+
+
+</Explica>
+
+<Explica concepto="cerrojo-con-turno">
+
+
+The simplest spinlock does not share out: when it is released, anyone takes it, and someone can go very [[sistemas-operativos/hambre|hungry]]. The solution is the butcher's: **numbers**.
+
+```c
+int siguiente = 0, atiende = 0;
+int yo = siguiente++, otro = siguiente++;      // each one takes a number
+printf("%d %d %d\n", yo == atiende, otro == atiende, atiende);
+atiende++;                                     // the first releases
+printf("%d %d\n", yo == atiende, otro == atiende);
+```
+
+```text
+1 0 0
+0 1
+```
+
+Taking a number has to be an [[sistemas-operativos/operacion-atomica|atomic operation]]. After that it is enough to wait for `atiende` to reach one's own.
+
+
+</Explica>
+
+<Explica concepto="cola-de-esperas-de-giro">
+
+
+Taking turns has a flaw: everyone looks at **the same data**. Each time it changes, the cache line is invalidated in the other processors and all of them ask for it again.
+
+**Example.** With 8 waiting, each time someone releases there are 8 reads of the line, though it is only useful to one. Serving all 8 takes 8 + 7 + … + 1 = 36.
+
+The solution is a **queue**: each one spins looking at data **of its own**, and whoever releases tells only the next. With 8 waiting that is 8 reads. This is what Linux's spinlock is like, and it also takes up just 4 bytes.
+
+
+</Explica>
+
+## Locks that sleep
+
+<Explica concepto="mutex-del-nucleo">
+
+
+`mutex_lock` sleeps if it is taken, like the [[sistemas-operativos/mutex|mutex]] of programs. While holding it, sleeping is allowed. Only whoever took it releases it, and it is never used in an interrupt.
+
+Sleeping and waking costs two task switches. If the holder is **running on another processor**, it will surely finish soon, so Linux first **spins a little**, and only sleeps if the other one stops running.
+
+| | `spin_lock` | `mutex_lock` |
+|---|---|---|
+| Waits | Spinning | Spinning a little and sleeping |
+| In an interrupt? | Yes | No |
+| Can you sleep inside? | No | Yes |
+| For | A few lines | Longer work |
+
+
+</Explica>
+
+<Explica concepto="esperar-a-que-acabe">
+
+
+Sometimes it is not about protecting data, but waiting for **someone else to finish something**. There is a one-off signal for that:
+
+```c
+DECLARE_COMPLETION(listo);
+
+wait_for_completion(&listo);    // a task sleeps
+complete(&listo);               // another, or an interrupt, signals
+```
+
+The signal **is not lost** if it arrives before the wait: it is recorded. It is the same as a [[sistemas-operativos/semaforo|semaphore]] starting at 0.
+
+
+</Explica>
+
+<Explica concepto="grano-del-cerrojo">
+
+
+A single lock for everything is easy and safe, but only one works at a time. Linux started like that, with a **big kernel lock**, and took some fifteen years to remove it altogether.
+
+With many small locks, one per queue or per file, several work at once. In exchange it costs more to take them, and [[sistemas-operativos/siempre-el-mismo-orden|the order]] must be looked after.
+
+**Example.** A call takes 10 µs, 2 of them holding the single lock. With that lock 1,000,000 / 2 = 500,000 calls per second fit, however many processors there are. One processor does 100,000: beyond 5, the rest are useless.
+
+
+</Explica>
+
+## With no locks
+
+<Explica concepto="cuentas-sin-cerrojo">
+
+
+A single number needs no lock: `atomic_inc`, `atomic_add_return` and others do it in one operation. To count **how many are using** something there is a type of its own, `refcount_t`:
+
+- `refcount_inc` adds one on starting to use it.
+- `refcount_dec_and_test` subtracts one and says whether **it has reached 0**: whoever gets a yes is the one to delete it.
+
+**Example.** Subtracting and looking afterwards in two steps is wrong. If two are left and both subtract, then both see a 0 and both delete it.
+
+If the count goes past the maximum, `refcount_t` stays **stuck** at the top instead of going back to 0. That object will never be deleted: it is a leak, but not a security hole.
+
+
+</Explica>
+
+<Explica concepto="contadores-repartidos">
+
+
+Even with no lock, if everyone adds to the same number, its cache line goes back and forth between processors. Better **one counter per processor**: each adds to its own and, to know the total, they are all added up.
+
+The total comes out a bit behind. In Linux, each processor passes its share to the total when it gathers a batch, normally of 32.
+
+**Example.** With 8 processors and batches of 32, each can have up to 31 not passed on: the total may be 8 · 31 = 248 behind.
+
+
+</Explica>
+
+<Explica concepto="numero-de-secuencia">
+
+
+For data that is read a lot and hardly ever changed, such as the time, there is a trick: a number that is incremented **before and after** each change. While the change is going on, it is **odd**.
+
+The reader tells nobody:
+
+1. Look at the number. If it is odd, wait.
+2. Copy the data.
+3. Look at the number again. If it has changed, **repeat**.
+
+The writer never waits for the readers. But it will not do if the data is **pointers**: the reader might follow one that no longer leads anywhere.
+
+
+</Explica>
+
+<Explica concepto="publicar-un-puntero">
+
+
+The compiler and the processor can [[sistemas-operativos/reordenar|change the order]] of writes. If an object is prepared and then its pointer is put where others can see it, the pointer might be seen **before** the content.
+
+```c
+smp_store_release(&actual, nuevo);        // everything before is already visible
+p = smp_load_acquire(&actual);            // and this is read before what follows
+```
+
+They go **in pairs**: one alone is useless. A lock already does this by itself: what is written before releasing it is seen by the next one to take it.
+
+
+</Explica>
+
+<Explica concepto="leer-sin-esperar">
+
+
+**RCU** is for reading data with pointers without locks: the list of tasks, the [[cache-de-nombres|name cache]]… The idea is **read, copy and update**:
+
+1. A **copy** of the piece is made and the copy is changed.
+2. The pointer is set to the copy, in one go.
+3. Wait for anyone who might be reading the old one to finish.
+4. The old one is deleted.
+
+```c
+rcu_read_lock();
+p = rcu_dereference(actual);              // reading never waits
+n = p->oyentes;
+rcu_read_unlock();
+```
+
+```c
+viejo = actual;                           // the one changing it, with its lock
+rcu_assign_pointer(actual, nuevo);
+synchronize_rcu();
+kfree(viejo);
+```
+
+Whoever starts reading after step 2 sees the new one. Whoever had started before goes on with the old one, whole.
+
+
+</Explica>
+
+<Explica concepto="periodo-de-gracia">
+
+
+How does RCU know that nobody is reading the old one any more, if readers tell nobody? Because **while reading you cannot sleep or switch tasks**. When **all** the processors have switched tasks at least once, those who were reading have finished. That time is called the **grace period**, and it is milliseconds.
+
+**Example.** The pointer is changed at time 10. The processors first switch tasks after that at times 12, 19 and 14. The old piece can be deleted from 19 on.
+
+Only those who were reading **before** the change are waited for. Those who start later do not matter: they can no longer reach the old one.
+
+(In kernels where a reader can have the processor taken away, a note is kept of who was reading and those are waited for.)
+
+
+</Explica>
+
+## Finding the mistakes
+
+<Explica concepto="vigilar-los-cerrojos">
+
+
+A deadlock may happen once a year. Linux has a watchman, **lockdep**, which does not wait for it: it notes **in which order** locks are taken and warns as soon as it sees two opposite orders, even if nobody has got stuck.
+
+```text
+WARNING: possible circular locking dependency detected
+```
+
+It also warns if a lock taken in an interrupt has ever been taken without turning them off. As it costs a lot, it is only used in test kernels.
+
+
+</Explica>
+
+## To practise
+
+Unless stated otherwise, the kernels in the exercises can take the processor from a task halfway through a call, and `spin_lock` prevents it while held.

@@ -1,0 +1,22 @@
+tipo: ordenar
+dificultad: baja
+conceptos:
+- cerrojo-con-turno
+enunciado:
+  es: Ordena lo que hace quien usa un cerrojo con turno.
+  en: Order what someone using a ticket lock does.
+pasos:
+- es: Coger número
+  en: Take a number
+- es: Girar hasta que le toque
+  en: Spin until its turn
+- es: Cambiar el dato
+  en: Change the data
+- es: Sumar 1 a `atiende`
+  en: Add 1 to `atiende`
+pistas:
+- es: Como en la carnicería.
+  en: As at the butcher's.
+explicacion:
+  es: Ver [[cerrojo-con-turno]].
+  en: See [[cerrojo-con-turno]].

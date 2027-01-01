@@ -1,0 +1,26 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- leer-sin-esperar
+enunciado:
+  es: Un modelo de RCU con un lector a mitad. ¿Qué escribe?
+  en: A model of RCU with a reader halfway. What does it write?
+salida: '20 60
+
+  21 90'
+figura:
+  codigo:
+    es: "struct programa { int hora, dura; };\n\nint main(void) {\n    struct programa a = {20, 60}, c;\n\
+      \    struct programa *actual = &a;\n    struct programa *leo = actual;\n    c = *actual;\n    c.hora\
+      \ = 21;\n    c.dura = 90;\n    actual = &c;\n    printf(\"%d %d\\n\", leo->hora, leo->dura);\n \
+      \   printf(\"%d %d\\n\", actual->hora, actual->dura);\n    return 0;\n}"
+    en: "struct programa { int hora, dura; };\n\nint main(void) {\n    struct programa a = {20, 60}, c;\n\
+      \    struct programa *actual = &a;\n    struct programa *leo = actual;\n    c = *actual;\n    c.hora\
+      \ = 21;\n    c.dura = 90;\n    actual = &c;\n    printf(\"%d %d\\n\", leo->hora, leo->dura);\n \
+      \   printf(\"%d %d\\n\", actual->hora, actual->dura);\n    return 0;\n}"
+pistas:
+- es: El que ya leía tiene el puntero viejo.
+  en: Whoever was already reading has the old pointer.
+explicacion:
+  es: Ninguno ve la mitad de una y la mitad de la otra. Ver [[leer-sin-esperar]].
+  en: Neither sees half of one and half of the other. See [[leer-sin-esperar]].

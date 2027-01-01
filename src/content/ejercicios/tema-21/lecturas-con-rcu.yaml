@@ -1,0 +1,26 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- leer-sin-esperar
+enunciado:
+  es: Una tabla se lee 1 000 000 de veces por segundo y se cambia 10. Con un cerrojo, cada lectura gasta
+    50 ns de más; con RCU, 0, pero cada cambio gasta 20 µs de más. ¿Cuántos ms de procesador por segundo
+    gasta de más cada forma?
+  en: A table is read 1,000,000 times per second and changed 10. With a lock, each read costs 50 ns extra;
+    with RCU, 0, but each change costs 20 µs extra. How many ms of processor per second does each way
+    cost extra?
+casillas:
+- nombre:
+    es: Cerrojo
+    en: Lock
+  respuesta: 50
+- nombre:
+    es: RCU
+    en: RCU
+  respuesta: 0.2
+pistas:
+- es: 1 ms son 1 000 000 ns.
+  en: 1 ms is 1,000,000 ns.
+explicacion:
+  es: Ver [[leer-sin-esperar]].
+  en: See [[leer-sin-esperar]].

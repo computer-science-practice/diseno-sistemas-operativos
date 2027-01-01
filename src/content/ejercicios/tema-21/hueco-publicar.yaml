@@ -1,0 +1,49 @@
+tipo: test
+dificultad: alta
+conceptos:
+- publicar-un-puntero
+enunciado:
+  es: Un hilo prepara un mensaje y otro lo lee cuando `listo` vale 1. Completa para que el que lee vea
+    siempre el mensaje entero.
+  en: One thread prepares a message and another reads it when `listo` is 1. Complete so that the reader
+    always sees the whole message.
+figura:
+  codigo:
+    es: "int mensaje;\natomic_int listo;\n\nvoid prepara(void) {\n    mensaje = 42;\n    ____;\n}\n\n\
+      int lee(void) {\n    while (!atomic_load_explicit(&listo, memory_order_acquire))\n        ;\n  \
+      \  return mensaje;\n}"
+    en: "int mensaje;\natomic_int listo;\n\nvoid prepara(void) {\n    mensaje = 42;\n    ____;\n}\n\n\
+      int lee(void) {\n    while (!atomic_load_explicit(&listo, memory_order_acquire))\n        ;\n  \
+      \  return mensaje;\n}"
+opciones:
+- texto:
+    es: '`mensaje = 1`'
+    en: '`mensaje = 1`'
+  porque:
+    es: Estropea el mensaje y no avisa.
+    en: It ruins the message and signals nothing.
+- texto:
+    es: '`atomic_store_explicit(&listo, 1, memory_order_release)`'
+    en: '`atomic_store_explicit(&listo, 1, memory_order_release)`'
+  correcta: true
+  porque:
+    es: Lo escrito antes se ve antes.
+    en: What was written before is seen before.
+- texto:
+    es: '`atomic_load_explicit(&listo, memory_order_acquire)`'
+    en: '`atomic_load_explicit(&listo, memory_order_acquire)`'
+  porque:
+    es: 'Solo lee: nadie pone el 1.'
+    en: 'It only reads: nobody sets the 1.'
+- texto:
+    es: '`atomic_store_explicit(&listo, 1, memory_order_relaxed)`'
+    en: '`atomic_store_explicit(&listo, 1, memory_order_relaxed)`'
+  porque:
+    es: No asegura ningún orden con el mensaje.
+    en: It guarantees no order with the message.
+pistas:
+- es: Van por parejas.
+  en: They go in pairs.
+explicacion:
+  es: Ver [[publicar-un-puntero]].
+  en: See [[publicar-un-puntero]].

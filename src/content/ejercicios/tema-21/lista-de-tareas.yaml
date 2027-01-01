@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- leer-sin-esperar
+enunciado:
+  es: ¿Para qué datos se usa RCU?
+  en: For what data is RCU used?
+opciones:
+- texto:
+    es: Los que se leen mucho y se cambian poco
+    en: Those read a lot and changed little
+  correcta: true
+  porque:
+    es: Leer sale casi gratis.
+    en: Reading is almost free.
+- texto:
+    es: Los que se cambian a todas horas
+    en: Those changed all the time
+  porque:
+    es: Habría muchas copias esperando.
+    en: There would be many copies waiting.
+- texto:
+    es: Los que están en el disco
+    en: Those on disk
+  porque:
+    es: Es para la memoria.
+    en: It is for memory.
+- texto:
+    es: Los que usa una sola tarea
+    en: Those used by a single task
+  porque:
+    es: No necesitan nada.
+    en: They need nothing.
+pistas:
+- es: ¿Quién gana y quién pierde?
+  en: Who wins and who loses?
+explicacion:
+  es: Ver [[leer-sin-esperar]].
+  en: See [[leer-sin-esperar]].

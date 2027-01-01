@@ -1,0 +1,22 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- cuentas-sin-cerrojo
+enunciado:
+  es: Con `atomic_fetch_sub`, que resta y devuelve lo que había **antes**. ¿Qué escribe?
+  en: With `atomic_fetch_sub`, which subtracts and returns what was there **before**. What does it write?
+salida: c
+figura:
+  codigo:
+    es: "atomic_int usos = 3;\n\nvoid suelta(char quien) {\n    if (atomic_fetch_sub(&usos, 1) == 1)\n\
+      \        printf(\"%c\\n\", quien);\n}\n\nint main(void) {\n    suelta('a');\n    suelta('b');\n\
+      \    suelta('c');\n    return 0;\n}"
+    en: "atomic_int usos = 3;\n\nvoid suelta(char quien) {\n    if (atomic_fetch_sub(&usos, 1) == 1)\n\
+      \        printf(\"%c\\n\", quien);\n}\n\nint main(void) {\n    suelta('a');\n    suelta('b');\n\
+      \    suelta('c');\n    return 0;\n}"
+pistas:
+- es: Solo lo borra el que encuentra un 1.
+  en: Only the one finding a 1 deletes it.
+explicacion:
+  es: Ver [[cuentas-sin-cerrojo]].
+  en: See [[cuentas-sin-cerrojo]].

@@ -1,0 +1,22 @@
+tipo: ordenar
+dificultad: alta
+conceptos:
+- que-cerrojo-de-giro
+enunciado:
+  es: Ordena cómo se queda parado un procesador por usar `spin_lock` donde hacía falta `spin_lock_irqsave`.
+  en: Order how a processor gets stuck from using `spin_lock` where `spin_lock_irqsave` was needed.
+pasos:
+- es: Una llamada coge el cerrojo
+  en: A call takes the lock
+- es: Llega la interrupción al mismo procesador
+  en: The interrupt arrives at the same processor
+- es: El núcleo deja la llamada a mitad
+  en: The kernel leaves the call halfway
+- es: La interrupción pide el cerrojo y gira
+  en: The interrupt asks for the lock and spins
+pistas:
+- es: El que gira no deja seguir al que lo tiene.
+  en: The one spinning does not let the holder go on.
+explicacion:
+  es: Ver [[que-cerrojo-de-giro]].
+  en: See [[que-cerrojo-de-giro]].

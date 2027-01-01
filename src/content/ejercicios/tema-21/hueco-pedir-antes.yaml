@@ -1,0 +1,47 @@
+tipo: test
+dificultad: media
+conceptos:
+- no-dormir-con-un-cerrojo
+enunciado:
+  es: 'Completa: la memoria se pide donde se puede dormir.'
+  en: 'Complete: the memory is asked for where sleeping is allowed.'
+figura:
+  codigo:
+    es: "static int anade(int n)\n{\n    struct oyente *o;\n\n    ____\n    if (!o)\n        return -ENOMEM;\n\
+      \    o->n = n;\n    spin_lock(&cerrojo);\n    list_add(&o->sitio, &oyentes);\n    spin_unlock(&cerrojo);\n\
+      \    return 0;\n}"
+    en: "static int anade(int n)\n{\n    struct oyente *o;\n\n    ____\n    if (!o)\n        return -ENOMEM;\n\
+      \    o->n = n;\n    spin_lock(&cerrojo);\n    list_add(&o->sitio, &oyentes);\n    spin_unlock(&cerrojo);\n\
+      \    return 0;\n}"
+opciones:
+- texto:
+    es: '`o = kmalloc(sizeof *o, GFP_KERNEL);`'
+    en: '`o = kmalloc(sizeof *o, GFP_KERNEL);`'
+  correcta: true
+  porque:
+    es: Antes de coger el cerrojo se puede dormir.
+    en: Before taking the lock sleeping is allowed.
+- texto:
+    es: '`o = list_first_entry(&oyentes, struct oyente, sitio);`'
+    en: '`o = list_first_entry(&oyentes, struct oyente, sitio);`'
+  porque:
+    es: Ese ya está en la lista.
+    en: That one is already in the list.
+- texto:
+    es: '`spin_lock(&cerrojo); o = kmalloc(sizeof *o, GFP_KERNEL);`'
+    en: '`spin_lock(&cerrojo); o = kmalloc(sizeof *o, GFP_KERNEL);`'
+  porque:
+    es: Duerme con el cerrojo cogido, y además lo coge dos veces.
+    en: It sleeps holding the lock, and also takes it twice.
+- texto:
+    es: '`struct oyente nuevo; o = &nuevo;`'
+    en: '`struct oyente nuevo; o = &nuevo;`'
+  porque:
+    es: 'Está en la pila: desaparece al volver.'
+    en: 'It is on the stack: it disappears on returning.'
+pistas:
+- es: GFP_KERNEL puede dormir.
+  en: GFP_KERNEL may sleep.
+explicacion:
+  es: Ver [[no-dormir-con-un-cerrojo]].
+  en: See [[no-dormir-con-un-cerrojo]].

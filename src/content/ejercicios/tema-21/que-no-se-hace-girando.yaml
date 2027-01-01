@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- no-dormir-con-un-cerrojo
+enunciado:
+  es: ¿Qué se puede hacer con un cerrojo de giro cogido?
+  en: What can be done while holding a spinlock?
+opciones:
+- texto:
+    es: '`kmalloc` con `GFP_KERNEL`'
+    en: '`kmalloc` with `GFP_KERNEL`'
+  porque:
+    es: Puede dormir.
+    en: It may sleep.
+- texto:
+    es: Sumar en un contador
+    en: Add to a counter
+  correcta: true
+  porque:
+    es: Es corto y no duerme.
+    en: It is short and does not sleep.
+- texto:
+    es: '`mutex_lock`'
+    en: '`mutex_lock`'
+  porque:
+    es: Puede dormir.
+    en: It may sleep.
+- texto:
+    es: '`copy_to_user`'
+    en: '`copy_to_user`'
+  porque:
+    es: Puede dormir si falta la página.
+    en: It may sleep if the page is missing.
+pistas:
+- es: Tres de ellas pueden dormir.
+  en: Three of them may sleep.
+explicacion:
+  es: Ver [[no-dormir-con-un-cerrojo]].
+  en: See [[no-dormir-con-un-cerrojo]].

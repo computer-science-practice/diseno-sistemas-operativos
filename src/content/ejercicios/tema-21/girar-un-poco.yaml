@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- mutex-del-nucleo
+enunciado:
+  es: ¿Cuándo gira un poco `mutex_lock` antes de dormir?
+  en: When does `mutex_lock` spin a little before sleeping?
+opciones:
+- texto:
+    es: Siempre, durante 1 ms
+    en: Always, for 1 ms
+  porque:
+    es: Depende del dueño.
+    en: It depends on the holder.
+- texto:
+    es: Si se llama desde una interrupción
+    en: If called from an interrupt
+  porque:
+    es: Ahí no se puede usar.
+    en: It cannot be used there.
+- texto:
+    es: Si hay un solo procesador
+    en: If there is a single processor
+  porque:
+    es: Entonces el dueño no está en marcha.
+    en: Then the holder is not running.
+- texto:
+    es: Si el que lo tiene está en marcha
+    en: If the holder is running
+  correcta: true
+  porque:
+    es: Lo soltará pronto.
+    en: It will release it soon.
+pistas:
+- es: ¿Merece la pena esperar a alguien dormido?
+  en: Is it worth waiting for someone asleep?
+explicacion:
+  es: Ver [[mutex-del-nucleo]].
+  en: See [[mutex-del-nucleo]].

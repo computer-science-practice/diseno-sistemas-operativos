@@ -1,0 +1,6 @@
+nombre: { es: "`smp_store_release` y `smp_load_acquire`", en: "`smp_store_release` and `smp_load_acquire`" }
+tipo: regla
+definicion:
+  es: "Quien ve el puntero nuevo ve también lo escrito antes. Van por parejas."
+  en: "Whoever sees the new pointer also sees what was written before. They go in pairs."
+relacionados: [leer-sin-esperar]

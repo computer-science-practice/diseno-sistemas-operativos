@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- que-cerrojo-de-giro
+enunciado:
+  es: Una cola la tocan una llamada y una sola interrupción, que no se interrumpe a sí misma. La llamada
+    usa `spin_lock_irqsave`. ¿Qué basta dentro de la interrupción?
+  en: A queue is touched by a call and a single interrupt, which does not interrupt itself. The call uses
+    `spin_lock_irqsave`. What is enough inside the interrupt?
+opciones:
+- texto:
+    es: '`preempt_disable`: así no entra ninguna otra tarea'
+    en: '`preempt_disable`: that way no other task gets in'
+  porque:
+    es: No para a otros procesadores.
+    en: It does not stop other processors.
+- texto:
+    es: '`spin_lock`: solo puede tenerlo otro procesador'
+    en: '`spin_lock`: only another processor can hold it'
+  correcta: true
+  porque:
+    es: Ese sí lo soltará.
+    en: That one will release it.
+- texto:
+    es: 'Nada: la llamada ya ha cortado las interrupciones'
+    en: 'Nothing: the call has already turned interrupts off'
+  porque:
+    es: Solo en su procesador.
+    en: Only on its processor.
+- texto:
+    es: '`mutex_lock`: espera a que la llamada acabe'
+    en: '`mutex_lock`: it waits for the call to finish'
+  porque:
+    es: Una interrupción no duerme.
+    en: An interrupt does not sleep.
+pistas:
+- es: ¿Puede la llamada estar a mitad en este mismo procesador?
+  en: Can the call be halfway on this same processor?
+explicacion:
+  es: Ver [[que-cerrojo-de-giro]].
+  en: See [[que-cerrojo-de-giro]].

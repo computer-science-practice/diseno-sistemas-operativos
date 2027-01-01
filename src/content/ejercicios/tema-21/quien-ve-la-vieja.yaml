@@ -1,0 +1,46 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- leer-sin-esperar
+- periodo-de-gracia
+enunciado:
+  es: Con RCU, el puntero se cambia en el instante 10. Hay varios lectores, cada uno en su procesador,
+    que leen el puntero al empezar. ¿Qué versión ven, y hay que esperarlos para borrar la vieja?
+  en: With RCU, the pointer is changed at time 10. There are several readers, each on its processor, that
+    read the pointer on starting. Which version do they see, and must they be waited for to delete the
+    old one?
+columnas:
+- es: Lee de…a
+  en: Reads from…to
+- es: Versión (vieja/nueva)
+  en: Version (vieja = old, nueva = new)
+- es: ¿Se espera? (sí/no)
+  en: Waited for? (sí = yes, no)
+filas:
+- - es: 2…8
+    en: 2…8
+  - ?vieja
+  - ?no
+- - es: 7…15
+    en: 7…15
+  - ?vieja
+  - ?sí
+- - es: 9…40
+    en: 9…40
+  - ?vieja
+  - ?sí
+- - es: 12…60
+    en: 12…60
+  - ?nueva
+  - ?no
+casillas:
+- texto
+- texto
+- texto
+titulos: true
+pistas:
+- es: Solo cuentan los que seguían leyendo en el 10.
+  en: Only those still reading at 10 count.
+explicacion:
+  es: Se puede borrar desde el 40. Ver [[periodo-de-gracia]].
+  en: It can be deleted from 40 on. See [[periodo-de-gracia]].

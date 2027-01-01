@@ -1,0 +1,26 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- mutex-del-nucleo
+enunciado:
+  es: Dormir y despertar cuesta 6 µs de procesador en total. El que tiene el cerrojo lo soltará dentro
+    de un rato. ¿Cuántos µs de procesador ahorra girar en vez de dormir si falta 1 µs? ¿Y cuántos ahorra
+    dormir si faltan 50?
+  en: Sleeping and waking cost 6 µs of processor in all. The holder of the lock will release it after
+    a while. How many µs of processor does spinning save over sleeping if 1 µs is left? And how many does
+    sleeping save if 50 are left?
+casillas:
+- nombre:
+    es: Falta 1
+    en: 1 left
+  respuesta: 5
+- nombre:
+    es: Faltan 50
+    en: 50 left
+  respuesta: 44
+pistas:
+- es: Girar cuesta lo que se espera.
+  en: Spinning costs the time waited.
+explicacion:
+  es: Ver [[mutex-del-nucleo]].
+  en: See [[mutex-del-nucleo]].

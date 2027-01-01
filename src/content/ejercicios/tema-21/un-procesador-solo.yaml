@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- que-cerrojo-de-giro
+- no-perder-el-procesador
+enunciado:
+  es: En un ordenador de un solo procesador, ¿para qué sirve `spin_lock` entre dos llamadas?
+  en: On a computer with a single processor, what is `spin_lock` between two calls for?
+opciones:
+- texto:
+    es: Para que no le quiten el procesador mientras lo tiene
+    en: So that its processor is not taken away while holding it
+  correcta: true
+  porque:
+    es: No hay nadie más que gire.
+    en: There is nobody else to spin.
+- texto:
+    es: Para girar hasta que la otra llamada acabe
+    en: To spin until the other call finishes
+  porque:
+    es: La otra no podría seguir nunca.
+    en: The other could never go on.
+- texto:
+    es: 'Para nada: sobra siempre'
+    en: 'For nothing: it is always useless'
+  porque:
+    es: Otra tarea podría entrar a mitad.
+    en: Another task could get in halfway.
+- texto:
+    es: Para cortar las interrupciones
+    en: To turn interrupts off
+  porque:
+    es: Eso es `_irqsave`.
+    en: That is `_irqsave`.
+pistas:
+- es: '`spin_lock` hace dos cosas.'
+  en: '`spin_lock` does two things.'
+explicacion:
+  es: Ver [[que-cerrojo-de-giro]].
+  en: See [[que-cerrojo-de-giro]].

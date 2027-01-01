@@ -68,7 +68,7 @@ Cada tema se apoya en los anteriores, así que lo mejor es seguir el orden.
 
 ### Concurrencia
 
-21. Sincronizar dentro del núcleo
+21. [Sincronizar dentro del núcleo](temario/tema-21/) · [resumen](resumen/tema-21/) · [ejercicios](ejercicios/tema-21/) · [examen](ejercicios/tema-21/examen/)
 22. Regiones críticas y monitores
 23. Interbloqueos a fondo
 
