@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- dejar-sitio-libre
+enunciado:
+  es: Un disco de ext4 tiene 2 000 000 de bloques de 4 KiB, y están ocupados 1 850 000. La reserva es
+    del 5 %. ¿Cuántos bloques quedan libres de verdad, y cuántos puede usar un usuario normal?
+  en: An ext4 disk has 2,000,000 blocks of 4 KiB, of which 1,850,000 are taken. The reserve is 5%. How
+    many blocks are really free, and how many can an ordinary user use?
+casillas:
+- nombre:
+    es: Libres
+    en: Free
+  respuesta: 150000
+- nombre:
+    es: Para un usuario
+    en: For a user
+  respuesta: 50000
+pistas:
+- es: La reserva son 100 000.
+  en: The reserve is 100,000.
+explicacion:
+  es: Ver [[dejar-sitio-libre]].
+  en: See [[dejar-sitio-libre]].

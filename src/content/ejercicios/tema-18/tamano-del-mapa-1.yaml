@@ -1,0 +1,23 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- buscar-en-el-mapa-de-bits
+enunciado:
+  es: Un disco de 1 GiB tiene bloques de 4 KiB. ¿Cuántos bloques ocupa su mapa de bits, y cuántos KiB
+    son?
+  en: A 1 GiB disk has 4 KiB blocks. How many blocks does its bitmap take up, and how many KiB is that?
+casillas:
+- nombre:
+    es: Bloques
+    en: Blocks
+  respuesta: 8
+- nombre:
+    es: KiB
+    en: KiB
+  respuesta: 32
+pistas:
+- es: Un bloque de mapa cubre 128 MiB.
+  en: One bitmap block covers 128 MiB.
+explicacion:
+  es: Ver [[buscar-en-el-mapa-de-bits]].
+  en: See [[buscar-en-el-mapa-de-bits]].

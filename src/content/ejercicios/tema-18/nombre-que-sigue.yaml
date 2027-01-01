@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- entradas-de-una-carpeta
+enunciado:
+  es: Se borra un archivo de nombre secreto. ¿Sigue el nombre en el disco?
+  en: A file with a secret name is deleted. Is the name still on disk?
+opciones:
+- texto:
+    es: 'No: la carpeta se escribe entera otra vez'
+    en: 'No: the whole folder is written again'
+  porque:
+    es: Solo cambia una entrada.
+    en: Only one entry changes.
+- texto:
+    es: Sí, y `ls` lo sigue enseñando
+    en: Yes, and `ls` still shows it
+  porque:
+    es: Nadie pasa ya por él.
+    en: No one goes through it any more.
+- texto:
+    es: Sí, hasta que otra entrada lo pise
+    en: Yes, until another entry overwrites it
+  correcta: true
+  porque:
+    es: La anterior solo se ha alargado.
+    en: The previous one has only been made longer.
+- texto:
+    es: 'No: se escriben ceros encima'
+    en: 'No: zeros are written over it'
+  porque:
+    es: No hace falta para borrarlo.
+    en: That is not needed to delete it.
+pistas:
+- es: ¿Qué se cambia al borrar?
+  en: What is changed on deleting?
+explicacion:
+  es: Ver [[entradas-de-una-carpeta]].
+  en: See [[entradas-de-una-carpeta]].

@@ -1,0 +1,24 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- archivos-con-huecos
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 5001 00
+figura:
+  codigo:
+    es: "int main(void) {\n    int f = open(\"/tmp/h\", O_RDWR | O_CREAT | O_TRUNC, 0600);\n    char b[3]\
+      \ = \"xy\";\n    write(f, \"a\", 1);\n    lseek(f, 5000, SEEK_SET);\n    write(f, \"z\", 1);\n \
+      \   pread(f, b, 2, 4000);\n    printf(\"%ld %d%d\\n\", (long)lseek(f, 0, SEEK_END), b[0], b[1]);\n\
+      \    unlink(\"/tmp/h\");\n    return 0;\n}"
+    en: "int main(void) {\n    int f = open(\"/tmp/h\", O_RDWR | O_CREAT | O_TRUNC, 0600);\n    char b[3]\
+      \ = \"xy\";\n    write(f, \"a\", 1);\n    lseek(f, 5000, SEEK_SET);\n    write(f, \"z\", 1);\n \
+      \   pread(f, b, 2, 4000);\n    printf(\"%ld %d%d\\n\", (long)lseek(f, 0, SEEK_END), b[0], b[1]);\n\
+      \    unlink(\"/tmp/h\");\n    return 0;\n}"
+pistas:
+- es: Nadie ha escrito en la posición 4000.
+  en: No one has written at position 4000.
+explicacion:
+  es: Mide 5001 bytes, y el hueco se lee como ceros. Ver [[archivos-con-huecos]].
+  en: It is 5001 bytes long, and the hole reads as zeros. See [[archivos-con-huecos]].

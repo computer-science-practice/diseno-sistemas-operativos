@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- pedir-de-mas
+enunciado:
+  es: La grabadora sabe que ocupará 600 MB. ¿Qué gana pidiéndolos antes de empezar?
+  en: The recorder knows it will take up 600 MB. What does it gain by asking for them before starting?
+opciones:
+- texto:
+    es: Leer lo que había antes ahí
+    en: Reading what was there before
+  porque:
+    es: Se leen ceros.
+    en: Zeros are read.
+- texto:
+    es: Que el archivo ocupe menos
+    en: That the file takes up less
+  porque:
+    es: Ocupa lo mismo.
+    en: It takes up the same.
+- texto:
+    es: Van seguidos y no faltará sitio
+    en: In a row, and no lack of space
+  correcta: true
+  porque:
+    es: Los bloques ya son suyos.
+    en: The blocks are already its own.
+- texto:
+    es: Grabar sin usar el disco
+    en: Recording without using the disk
+  porque:
+    es: Hay que escribirlos igual.
+    en: They must be written all the same.
+pistas:
+- es: ¿Y si otro programa llena el disco?
+  en: What if another program fills the disk?
+explicacion:
+  es: Ver [[pedir-de-mas]].
+  en: See [[pedir-de-mas]].

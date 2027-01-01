@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- arbol-de-extensiones
+enunciado:
+  es: ¿Qué guarda una extensión?
+  en: What does an extent hold?
+opciones:
+- texto:
+    es: El número de cada bloque
+    en: The number of each block
+  porque:
+    es: Eso son los punteros.
+    en: Those are the pointers.
+- texto:
+    es: Dónde empieza un trozo y cuánto mide
+    en: Where a piece starts and how long it is
+  correcta: true
+  porque:
+    es: Un trozo largo gasta lo mismo que uno corto.
+    en: A long piece costs the same as a short one.
+- texto:
+    es: Una copia de los datos
+    en: A copy of the data
+  porque:
+    es: Solo dice dónde están.
+    en: It only says where it is.
+- texto:
+    es: El nombre del archivo
+    en: The file's name
+  porque:
+    es: Está en la carpeta.
+    en: It is in the folder.
+pistas:
+- es: Ahorra mucho en archivos seguidos.
+  en: It saves a lot in contiguous files.
+explicacion:
+  es: Ver [[arbol-de-extensiones]].
+  en: See [[arbol-de-extensiones]].

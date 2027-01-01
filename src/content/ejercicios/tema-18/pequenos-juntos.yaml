@@ -1,0 +1,25 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- repartir-entre-procesadores
+enunciado:
+  es: Se crean 200 archivos de 4 KiB. El disco tarda 8 ms en colocarse y escribe a 100 MB/s, o sea, 0,04
+    ms por cada 4 KiB. ¿Cuántos ms tarda en escribir sus datos si están sueltos? ¿Y todos seguidos?
+  en: 200 files of 4 KiB are created. The disk takes 8 ms to get into position and writes at 100 MB/s,
+    that is, 0.04 ms per 4 KiB. How many ms does it take to write their data if scattered? And all in
+    a row?
+casillas:
+- nombre:
+    es: Sueltos
+    en: Scattered
+  respuesta: 1608
+- nombre:
+    es: Seguidos
+    en: In a row
+  respuesta: 16
+pistas:
+- es: Seguidos, se coloca una vez.
+  en: In a row, it gets into position once.
+explicacion:
+  es: 200 · 8,04 y 8 + 200 · 0,04. Ver [[repartir-entre-procesadores]].
+  en: 200 · 8.04 and 8 + 200 · 0.04. See [[repartir-entre-procesadores]].

@@ -1,0 +1,6 @@
+nombre: { es: "Buscar en un mapa de bits", en: "Searching a bitmap" }
+tipo: metodo
+definicion:
+  es: "De 64 en 64 bits, saltando los grupos llenos. Un bloque de 4 KiB cubre 32 768 bloques, 128 MiB."
+  en: "64 bits at a time, skipping full groups. One 4 KiB block covers 32,768 blocks, 128 MiB."
+relacionados: [grupos-de-bloques, arboles-de-huecos]

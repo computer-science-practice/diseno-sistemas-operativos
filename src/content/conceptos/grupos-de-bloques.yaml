@@ -1,0 +1,6 @@
+nombre: { es: "Grupos de bloques", en: "Block groups" }
+tipo: regla
+definicion:
+  es: "Trozos de 32 768 bloques con sus propios mapas e inodos. Grupo del bloque b: b / 32 768; del inodo i: (i − 1) / inodos por grupo."
+  en: "Pieces of 32,768 blocks with their own bitmaps and inodes. Group of block b: b / 32,768; of inode i: (i − 1) / inodes per group."
+relacionados: [donde-va-cada-cosa]

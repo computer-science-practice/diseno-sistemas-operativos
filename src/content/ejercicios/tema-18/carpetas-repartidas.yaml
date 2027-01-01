@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- donde-va-cada-cosa
+enunciado:
+  es: Si ext4 pusiera todas las carpetas en el primer grupo, ¿qué pasaría con el tiempo?
+  en: If ext4 put all folders in the first group, what would happen in time?
+opciones:
+- texto:
+    es: No se podrían crear más carpetas
+    en: No more folders could be created
+  porque:
+    es: Irían a otro grupo.
+    en: They would go to another group.
+- texto:
+    es: Los demás grupos se borrarían
+    en: The other groups would be deleted
+  porque:
+    es: Se usarían para datos.
+    en: They would be used for data.
+- texto:
+    es: 'Nada: todo estaría más cerca'
+    en: 'Nothing: everything would be closer'
+  porque:
+    es: En 128 MiB no cabe todo.
+    en: Not everything fits in 128 MiB.
+- texto:
+    es: Los archivos acabarían lejos de su carpeta
+    en: Files would end up far from their folder
+  correcta: true
+  porque:
+    es: Repartirlas deja sitio para crecer.
+    en: Spreading them leaves room to grow.
+pistas:
+- es: ¿Cuánto cabe en un grupo?
+  en: How much fits in a group?
+explicacion:
+  es: Ver [[donde-va-cada-cosa]].
+  en: See [[donde-va-cada-cosa]].

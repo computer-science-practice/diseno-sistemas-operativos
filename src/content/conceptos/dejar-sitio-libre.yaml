@@ -1,0 +1,6 @@
+nombre: { es: "Dejar sitio libre", en: "Leaving free space" }
+tipo: regla
+definicion:
+  es: "Con el disco casi lleno, todo sale partido. ext4 reserva un 5 % para `root`."
+  en: "With the disk almost full, everything comes out in pieces. ext4 reserves 5% for `root`."
+relacionados: [archivos-partidos]

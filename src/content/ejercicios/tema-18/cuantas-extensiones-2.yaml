@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- arbol-de-extensiones
+enunciado:
+  es: Un archivo de 1000 MiB está guardado seguido en ext4. ¿Cuántas extensiones necesita, como poco?
+  en: A 1000 MiB file is stored in a row in ext4. How many extents does it need, at least?
+casillas:
+- respuesta: 8
+pistas:
+- es: Cada una cubre 128 MiB como mucho.
+  en: Each covers 128 MiB at most.
+explicacion:
+  es: Ver [[arbol-de-extensiones]].
+  en: See [[arbol-de-extensiones]].

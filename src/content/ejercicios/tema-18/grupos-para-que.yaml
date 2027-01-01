@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- repartir-entre-procesadores
+- grupos-de-bloques
+enunciado:
+  es: ¿Qué gana un ordenador con muchos procesadores con que el disco esté partido en grupos?
+  en: What does a computer with many processors gain from the disk being split into groups?
+opciones:
+- texto:
+    es: Cada uno pide bloques en un grupo sin esperar a los demás
+    en: Each asks for blocks in one group without waiting for the others
+  correcta: true
+  porque:
+    es: Cada grupo tiene su cerrojo.
+    en: Each group has its lock.
+- texto:
+    es: El disco pasa a tener tantos brazos como grupos
+    en: The disk gets as many arms as groups
+  porque:
+    es: El disco es el mismo.
+    en: The disk is the same.
+- texto:
+    es: Cada procesador tiene una copia de todos los datos
+    en: Each processor has a copy of all the data
+  porque:
+    es: No hay copias.
+    en: There are no copies.
+- texto:
+    es: Los archivos se pueden leer sin pasar por la caché
+    en: Files can be read without going through the cache
+  porque:
+    es: No tiene que ver.
+    en: It is unrelated.
+pistas:
+- es: ¿Qué pasa con un solo mapa para todos?
+  en: What happens with a single bitmap for all?
+explicacion:
+  es: Ver [[repartir-entre-procesadores]].
+  en: See [[repartir-entre-procesadores]].

@@ -1,0 +1,29 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- encontrar-un-bloque
+enunciado:
+  es: 'Un archivo tiene estas extensiones, primero los bloques del archivo y luego los del disco: (0-49):
+    700-749, (50-149): 3000-3099. ¿Dónde está cada bloque del archivo?'
+  en: 'A file has these extents, first the file''s blocks and then the disk''s: (0-49): 700-749, (50-149):
+    3000-3099. Where is each block of the file?'
+columnas:
+- es: Bloque del archivo
+  en: File block
+- es: Bloque del disco
+  en: Disk block
+filas:
+- - '10'
+  - ?710
+- - '50'
+  - ?3000
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Busca primero en qué extensión está.
+  en: First find which extent it is in.
+explicacion:
+  es: Ver [[encontrar-un-bloque]].
+  en: See [[encontrar-un-bloque]].

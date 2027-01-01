@@ -40,3 +40,4 @@ number, the cells of a table or what a program shows. They are checked instantly
 ## Files
 
 17. [Disks, SSDs and RAID](tema-17/) · [exam](tema-17/examen/)
+18. [How space is allocated](tema-18/) · [exam](tema-18/examen/)

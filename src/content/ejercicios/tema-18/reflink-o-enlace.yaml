@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- copiar-sin-copiar
+enunciado:
+  es: Se copia A en B con `--reflink` y se cambia B. ¿Qué le pasa a A?
+  en: A is copied to B with `--reflink` and B is changed. What happens to A?
+opciones:
+- texto:
+    es: Pasa a ser de solo lectura
+    en: It becomes read-only
+  porque:
+    es: Se puede escribir.
+    en: It can be written.
+- texto:
+    es: Se borra
+    en: It is deleted
+  porque:
+    es: No.
+    en: No.
+- texto:
+    es: Nada
+    en: Nothing
+  correcta: true
+  porque:
+    es: Lo cambiado va a bloques nuevos.
+    en: What changes goes to new blocks.
+- texto:
+    es: Cambia también
+    en: It changes too
+  porque:
+    es: Eso es un enlace duro.
+    en: That is a hard link.
+pistas:
+- es: Son dos inodos.
+  en: They are two inodes.
+explicacion:
+  es: Ver [[copiar-sin-copiar]].
+  en: See [[copiar-sin-copiar]].

@@ -1,0 +1,6 @@
+nombre: { es: "De una posición a un bloque", en: "From a position to a block" }
+tipo: metodo
+definicion:
+  es: "Bloque del archivo = posición / tamaño. Bloque del disco = principio de la extensión + lo que falta desde su primer bloque."
+  en: "File block = position / size. Disk block = start of the extent + distance from its first block."
+relacionados: [arbol-de-extensiones]

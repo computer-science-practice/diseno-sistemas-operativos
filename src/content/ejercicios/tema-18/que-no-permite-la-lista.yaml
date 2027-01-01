@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- lista-de-bloques-libres
+enunciado:
+  es: ¿Qué no permite una lista de bloques libres?
+  en: What does a free block list not allow?
+opciones:
+- texto:
+    es: Devolver un bloque
+    en: Giving a block back
+  porque:
+    es: Se añade al principio.
+    en: It is added at the front.
+- texto:
+    es: Pedir muchos bloques seguidos
+    en: Asking for many blocks in a row
+  correcta: true
+  porque:
+    es: Los números salen desordenados.
+    en: The numbers come out in no order.
+- texto:
+    es: Usar discos grandes
+    en: Using large disks
+  porque:
+    es: Solo sería más larga.
+    en: It would just be longer.
+- texto:
+    es: Coger un bloque deprisa
+    en: Taking a block quickly
+  porque:
+    es: Eso lo hace muy bien.
+    en: It does that very well.
+pistas:
+- es: ¿Están juntos los que van juntos en la lista?
+  en: Are those together on the list next to each other?
+explicacion:
+  es: Ver [[lista-de-bloques-libres]].
+  en: See [[lista-de-bloques-libres]].

@@ -1,0 +1,26 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- copiar-sin-copiar
+enunciado:
+  es: Un modelo de dos archivos que comparten bloques. ¿Qué escribe?
+  en: A model of two files sharing blocks. What does it write?
+salida: 4 1 3 5
+figura:
+  codigo:
+    es: "int usos[10] = {2, 2, 2}, libre = 3;\nint a[3] = {0, 1, 2}, c[3] = {0, 1, 2};\n\nvoid cambia(int\
+      \ *f, int k) {\n    if (usos[f[k]] > 1) {\n        usos[f[k]]--;\n        f[k] = libre;\n      \
+      \  usos[libre++]++;\n    }\n}\n\nint main(void) {\n    cambia(c, 1);\n    cambia(c, 1);\n    cambia(a,\
+      \ 1);\n    cambia(a, 0);\n    printf(\"%d %d %d %d\\n\", a[0], a[1], c[1], libre);\n    return 0;\n\
+      }"
+    en: "int usos[10] = {2, 2, 2}, libre = 3;\nint a[3] = {0, 1, 2}, c[3] = {0, 1, 2};\n\nvoid cambia(int\
+      \ *f, int k) {\n    if (usos[f[k]] > 1) {\n        usos[f[k]]--;\n        f[k] = libre;\n      \
+      \  usos[libre++]++;\n    }\n}\n\nint main(void) {\n    cambia(c, 1);\n    cambia(c, 1);\n    cambia(a,\
+      \ 1);\n    cambia(a, 0);\n    printf(\"%d %d %d %d\\n\", a[0], a[1], c[1], libre);\n    return 0;\n\
+      }"
+pistas:
+- es: Solo se copia si lo usa alguien más.
+  en: It is only copied if someone else uses it.
+explicacion:
+  es: 'El segundo cambio de c[1] y el de a[1] no copian: ya no están compartidos. Ver [[copiar-sin-copiar]].'
+  en: 'The second change of c[1] and that of a[1] do not copy: they are no longer shared. See [[copiar-sin-copiar]].'

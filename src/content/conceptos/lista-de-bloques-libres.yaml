@@ -1,0 +1,6 @@
+nombre: { es: "Lista de bloques libres", en: "Free block list" }
+tipo: regla
+definicion:
+  es: "Los propios bloques libres guardan los números de otros. Rápida, pero no permite pedir bloques seguidos."
+  en: "The free blocks themselves store the numbers of others. Fast, but does not allow asking for blocks in a row."
+relacionados: [buscar-en-el-mapa-de-bits]

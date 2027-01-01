@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- carpetas-enormes
+enunciado:
+  es: Un programa lista una carpeta grande de ext4 con `readdir` y los nombres salen sin orden aparente.
+    ¿Por qué?
+  en: A program lists a large ext4 folder with `readdir` and the names come out in no apparent order.
+    Why?
+opciones:
+- texto:
+    es: La carpeta está estropeada
+    en: The folder is damaged
+  porque:
+    es: Es lo normal.
+    en: It is normal.
+- texto:
+    es: Salen por fecha de creación
+    en: They come out by creation date
+  porque:
+    es: Tampoco.
+    en: Not that either.
+- texto:
+    es: '`readdir` los baraja por seguridad'
+    en: '`readdir` shuffles them for security'
+  porque:
+    es: No baraja nada.
+    en: It shuffles nothing.
+- texto:
+    es: Salen por el resumen del nombre
+    en: They come out by the hash of the name
+  correcta: true
+  porque:
+    es: Es el orden del árbol.
+    en: It is the order of the tree.
+pistas:
+- es: '`ls` los ordena después.'
+  en: '`ls` sorts them afterwards.'
+explicacion:
+  es: Ver [[carpetas-enormes]].
+  en: See [[carpetas-enormes]].

@@ -1,0 +1,6 @@
+nombre: { es: "Un grupo por procesador", en: "One group per processor" }
+tipo: regla
+definicion:
+  es: "Cada procesador pide en un grupo, y los archivos pequeños van juntos en un trozo suyo."
+  en: "Each processor asks in one group, and small files go together in a piece of its own."
+relacionados: [grupos-de-bloques]

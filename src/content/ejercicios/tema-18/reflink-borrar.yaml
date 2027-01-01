@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- copiar-sin-copiar
+enunciado:
+  es: A y B comparten 500 bloques, porque B es una copia con `--reflink`. Se cambian 60 bloques de B y
+    luego se borra A. ¿Cuántos bloques quedan ocupados, y cuántos se han soltado al borrar A?
+  en: A and B share 500 blocks, as B is a copy with `--reflink`. 60 blocks of B are changed and then A
+    is deleted. How many blocks are left in use, and how many were released on deleting A?
+casillas:
+- nombre:
+    es: Ocupados
+    en: In use
+  respuesta: 500
+- nombre:
+    es: Soltados
+    en: Released
+  respuesta: 60
+pistas:
+- es: Los 440 compartidos los sigue usando B.
+  en: The 440 shared ones are still used by B.
+explicacion:
+  es: Ver [[copiar-sin-copiar]].
+  en: See [[copiar-sin-copiar]].

@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- elegir-el-bloque
+enunciado:
+  es: Una carpeta tiene 1000 archivos de 600 bytes y uno de 10 MiB. ¿Cuántos KiB ocupa todo con bloques
+    de 1 KiB? ¿Y con bloques de 64 KiB?
+  en: A folder has 1000 files of 600 bytes and one of 10 MiB. How many KiB does it all take up with 1 KiB
+    blocks? And with 64 KiB blocks?
+casillas:
+- nombre:
+    es: De 1 KiB
+    en: 1 KiB
+  respuesta: 11240
+- nombre:
+    es: De 64 KiB
+    en: 64 KiB
+  respuesta: 74240
+pistas:
+- es: Cada archivo pequeño gasta un bloque.
+  en: Each small file uses one block.
+explicacion:
+  es: Ver [[elegir-el-bloque]].
+  en: See [[elegir-el-bloque]].

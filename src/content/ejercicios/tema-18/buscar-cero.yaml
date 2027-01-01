@@ -1,0 +1,20 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- buscar-en-el-mapa-de-bits
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '12'
+figura:
+  codigo:
+    es: "int main(void) {\n    unsigned char mapa[3] = {0xff, 0x0f, 0x00};\n    int b = 0;\n    while\
+      \ (mapa[b / 8] >> b % 8 & 1)\n        b++;\n    printf(\"%d\\n\", b);\n    return 0;\n}"
+    en: "int main(void) {\n    unsigned char mapa[3] = {0xff, 0x0f, 0x00};\n    int b = 0;\n    while\
+      \ (mapa[b / 8] >> b % 8 & 1)\n        b++;\n    printf(\"%d\\n\", b);\n    return 0;\n}"
+pistas:
+- es: En cada byte se empieza por el bit de la derecha.
+  en: In each byte, it starts from the rightmost bit.
+explicacion:
+  es: Los 8 del primero y 4 del segundo están ocupados. Ver [[buscar-en-el-mapa-de-bits]].
+  en: The 8 of the first and 4 of the second are taken. See [[buscar-en-el-mapa-de-bits]].

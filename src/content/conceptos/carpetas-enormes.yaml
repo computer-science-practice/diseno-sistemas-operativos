@@ -1,0 +1,6 @@
+nombre: { es: "Carpetas enormes", en: "Huge folders" }
+tipo: regla
+definicion:
+  es: "Un árbol ordenado por el resumen del nombre lleva directo al bloque que lo tiene."
+  en: "A tree sorted by the hash of the name leads straight to the block holding it."
+relacionados: [entradas-de-una-carpeta]

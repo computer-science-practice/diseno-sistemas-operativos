@@ -1,0 +1,6 @@
+nombre: { es: "Datos dentro del inodo", en: "Data inside the inode" }
+tipo: regla
+definicion:
+  es: "Lo muy pequeño se guarda en el inodo: ni gasta bloque ni otra lectura."
+  en: "Very small data is stored in the inode: no block used and no extra read."
+relacionados: [elegir-el-bloque]

@@ -40,3 +40,4 @@ número, las casillas de una tabla o lo que muestra un programa. Se corrigen al 
 ## Archivos
 
 17. [Discos, SSD y RAID](tema-17/) · [examen](tema-17/examen/)
+18. [Cómo se reparte el espacio](tema-18/) · [examen](tema-18/examen/)

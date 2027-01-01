@@ -1,0 +1,6 @@
+nombre: { es: "Elegir el tamaño de bloque", en: "Choosing the block size" }
+tipo: metodo
+definicion:
+  es: "Cada archivo pierde, de media, medio bloque. Grandes para archivos grandes; lo normal, 4 KiB."
+  en: "On average each file loses half a block. Large ones for large files; the usual, 4 KiB."
+relacionados: [datos-dentro-del-inodo]

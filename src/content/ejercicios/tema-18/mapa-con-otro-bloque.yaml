@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- buscar-en-el-mapa-de-bits
+- grupos-de-bloques
+enunciado:
+  es: Si los bloques fueran de 1 KiB, ¿cuántos bloques cubriría un bloque de mapa de bits, y cuántos MiB
+    de disco?
+  en: If blocks were 1 KiB, how many blocks would one bitmap block cover, and how many MiB of disk?
+casillas:
+- nombre:
+    es: Bloques
+    en: Blocks
+  respuesta: 8192
+- nombre:
+    es: MiB
+    en: MiB
+  respuesta: 8
+pistas:
+- es: El bloque de mapa también es más pequeño.
+  en: The bitmap block is smaller too.
+explicacion:
+  es: Con bloques 4 veces menores, cubre 16 veces menos. Ver [[buscar-en-el-mapa-de-bits]].
+  en: With blocks 4 times smaller, it covers 16 times less. See [[buscar-en-el-mapa-de-bits]].

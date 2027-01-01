@@ -1,0 +1,7 @@
+nombre: { es: "Archivos con huecos", en: "Files with holes" }
+tipo: regla
+definicion:
+  es: "Lo que se salta con `lseek` no ocupa bloques y se lee como ceros. El tamaño y lo que ocupa son distintos."
+  en: "What is skipped with `lseek` takes up no blocks and reads as zeros. Size and space used are different."
+alias: { es: ["archivo disperso"], en: ["sparse file"] }
+relacionados: [copiar-sin-copiar]

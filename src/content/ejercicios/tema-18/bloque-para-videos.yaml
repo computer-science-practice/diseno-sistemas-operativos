@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- elegir-el-bloque
+enunciado:
+  es: Un disco solo tendrá vídeos de varios GB. ¿Qué tamaño de bloque le va bien?
+  en: A disk will only hold videos of several GB. What block size suits it?
+opciones:
+- texto:
+    es: Da igual
+    en: It does not matter
+  porque:
+    es: Cambia cuánto hay que apuntar.
+    en: It changes how much must be recorded.
+- texto:
+    es: El más pequeño posible
+    en: The smallest possible
+  porque:
+    es: Serían millones de bloques.
+    en: That would be millions of blocks.
+- texto:
+    es: Uno distinto para cada vídeo
+    en: A different one for each video
+  porque:
+    es: Es el mismo en todo el disco.
+    en: It is the same for the whole disk.
+- texto:
+    es: Uno grande
+    en: A large one
+  correcta: true
+  porque:
+    es: Hay menos que apuntar y casi no se pierde nada.
+    en: There is less to record and almost nothing is lost.
+pistas:
+- es: ¿Cuánto es medio bloque frente a 4 GB?
+  en: How much is half a block against 4 GB?
+explicacion:
+  es: Ver [[elegir-el-bloque]].
+  en: See [[elegir-el-bloque]].

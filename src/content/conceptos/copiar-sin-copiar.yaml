@@ -1,0 +1,7 @@
+nombre: { es: "Copiar sin copiar", en: "Copying without copying" }
+tipo: regla
+definicion:
+  es: "Dos archivos señalan los mismos bloques hasta que uno cambia. Se cuenta cuántos usan cada trozo."
+  en: "Two files point to the same blocks until one changes. Users of each piece are counted."
+alias: { es: ["reflink"], en: ["reflink"] }
+relacionados: [archivos-con-huecos]

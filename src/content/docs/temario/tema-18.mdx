@@ -1,0 +1,298 @@
+---
+title: 'Tema 18. Cómo se reparte el espacio'
+description: 'Cómo encuentra un sistema de archivos bloques libres, dónde pone cada cosa para que esté cerca, y cómo guarda archivos con huecos, copias sin copiar y carpetas enormes.'
+sidebar:
+  label: '18. Cómo se reparte el espacio'
+  order: 18
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+En [[sistemas-operativos/extensiones|Sistemas Operativos]] se vio cómo un archivo apunta qué bloques tiene. Aquí la pregunta es la anterior: cuando un archivo crece, **¿qué bloques se le dan?** De eso depende que dentro de un año se siga leyendo deprisa.
+
+## Saber qué está libre
+
+<Explica concepto="lista-de-bloques-libres">
+
+
+La forma más antigua es una **lista**: un bloque libre guarda los números de otros bloques libres y dónde sigue la lista. No gasta sitio, porque usa bloques que no tienen nada.
+
+**Ejemplo.** Con bloques de 4 KiB y números de 4 bytes caben 1024. Uno es para el siguiente de la lista: un bloque leído da 1023 libres.
+
+
+Coger uno es muy rápido. Lo malo es que los números salen desordenados: no hay manera de pedir 50 seguidos.
+
+
+</Explica>
+
+<Explica concepto="buscar-en-el-mapa-de-bits">
+
+
+Con un [[sistemas-operativos/mapa-de-bits|mapa de bits]] se ven los vecinos: un hueco de 50 bloques son 50 bits seguidos a 0. Se mira de 64 en 64, saltando los grupos llenos.
+
+```c
+unsigned long mapa[3] = {~0UL, ~0UL, 0x0000ff7f};    // 1, ocupado
+int i = 0;
+while (mapa[i] == ~0UL)
+    i++;
+printf("%d\n", i * 64 + __builtin_ctzl(~mapa[i]));   // el primer 0
+```
+
+```text
+135
+```
+
+**Ejemplo.** Un bloque de 4 KiB de mapa son 32 768 bits: cubre 128 MiB de disco. Para 1 TiB hacen falta 8192 bloques de mapa, 32 MiB.
+
+
+
+</Explica>
+
+<Explica concepto="arboles-de-huecos">
+
+
+Con discos enormes, también cansa mirar mapas. Otra idea es apuntar cada **hueco** entero: dónde empieza y cuánto mide. XFS los guarda en dos árboles ordenados a la vez:
+
+- Por **dónde empiezan**: para encontrar uno cerca de un sitio.
+- Por **cuánto miden**: para encontrar uno de al menos tal tamaño.
+
+Un disco recién hecho son muy pocos huecos enormes. Si se llena de huecos pequeños, el árbol crece y un mapa de bits saldría mejor.
+
+
+</Explica>
+
+## Poner cada cosa cerca
+
+<Explica concepto="grupos-de-bloques">
+
+
+ext4 parte el disco en **grupos**, como si fueran muchos discos pequeños. Cada uno tiene su mapa de bloques, su mapa de inodos, sus inodos y sus datos.
+
+El tamaño sale solo: lo que cubre **un** bloque de mapa. Con bloques de 4 KiB, 32 768 bloques, 128 MiB.
+
+```text
+Group 1: (Blocks 32768-65535)
+  32639 free blocks, 8192 free inodes, 0 directories
+  Free blocks: 32897-65535
+```
+
+**Ejemplo.** El bloque 100 000 está en el grupo 100 000 / 32 768 = 3, y es el 1696 de ese grupo. El inodo 20 000, con 8192 por grupo, en el (20 000 − 1) / 8192 = 2. Los inodos se cuentan desde 1.
+
+
+
+</Explica>
+
+<Explica concepto="donde-va-cada-cosa">
+
+
+ext4 sigue unas reglas sencillas:
+
+1. Una carpeta nueva de la raíz, a un grupo **poco lleno**. Así las carpetas quedan repartidas.
+2. El inodo de un archivo, al grupo de **su carpeta**.
+3. Los datos, al grupo de **su inodo**, y detrás de los que ya tenga.
+
+La idea es que lo que está en la misma carpeta se usará junto. Un `ls -l canciones` lee los inodos de toda la carpeta: si están seguidos, son pocas lecturas.
+
+
+</Explica>
+
+<Explica concepto="pedir-de-mas">
+
+
+Cuando dos archivos crecen a la vez, si cada uno pide de bloque en bloque salen mezclados: 1A, 1B, 1A, 1B… Para evitarlo, el sistema de archivos **reserva** unos cuantos bloques seguidos cada vez. Lo que sobre se suelta al cerrar.
+
+Un programa que sabe cuánto ocupará puede pedirlo de una vez con `fallocate`. Los bloques quedan reservados y marcados como **sin escribir**: si alguien los lee, salen ceros, no lo que hubiera antes ahí.
+
+**Ejemplo.** La grabadora de la emisora pide 600 MB al empezar un programa de una hora. Quedan seguidos, y además no se quedará sin sitio a mitad.
+
+
+</Explica>
+
+<Explica concepto="elegir-tarde">
+
+
+`write` solo copia a la caché. El sistema de archivos aprovecha para **no elegir bloques todavía**: solo apunta cuántos harán falta. Los elige al guardar, cuando ya sabe cuántos son. Se llama **reparto retrasado**.
+
+- Pide una vez 250 bloques, en vez de 250 veces uno.
+- Un archivo que se borra pronto nunca llega a tener bloques.
+
+Lo malo: tras un corte, un archivo recién escrito puede aparecer **vacío**. Quien quiera estar seguro, `fsync`.
+
+
+</Explica>
+
+<Explica concepto="repartir-entre-procesadores">
+
+
+Si muchos procesadores piden bloques a la vez, el mapa de un grupo sería el atasco. Con muchos grupos, cada uno puede trabajar en el suyo, con su propio cerrojo.
+
+ext4 reserva además trozos para cada procesador, donde van los archivos **pequeños**, uno detrás de otro. Así 100 archivos de 4 KiB son una sola escritura seguida, y no 100 sueltas.
+
+
+</Explica>
+
+## Apuntar lo que tiene un archivo
+
+<Explica concepto="arbol-de-extensiones">
+
+
+Una extensión dice: desde el bloque $a$ del archivo, $n$ bloques seguidos, a partir del bloque $d$ del disco.
+
+```text
+EXTENTS:
+(0-7324):4312-11636
+```
+
+Son los 7325 bloques de un archivo de 30 MB, con una sola. En ext4, cada una cubre como mucho 32 768 bloques, 128 MiB.
+
+
+En el inodo caben **4**. Si hacen falta más, el inodo señala hasta 4 bloques, y en cada uno caben 340 extensiones: 1360 en total. Si no bastan, otro nivel más.
+
+
+
+</Explica>
+
+<Explica concepto="encontrar-un-bloque">
+
+
+Para leer una posición del archivo:
+
+1. Bloque del archivo: posición / tamaño del bloque.
+2. Buscar la extensión que lo contiene.
+3. Bloque del disco = $d$ + (bloque del archivo − $a$).
+
+**Ejemplo.** Un archivo tiene las extensiones (0-99): 5000-5099 y (100-299): 8000-8199. El byte 500 000 está en el bloque 122 del archivo, que es el 8000 + 22 = 8022 del disco.
+
+
+
+</Explica>
+
+<Explica concepto="archivos-partidos">
+
+
+Un archivo está **fragmentado** si tiene más trozos de los necesarios. En un disco que gira, cada trozo es una búsqueda:
+
+$$\text{tiempo} = \text{trozos} \cdot T_{\text{búsqueda y giro}} + \frac{\text{tamaño}}{\text{velocidad}}$$
+
+**Ejemplo.** Un archivo de 200 MB, a 200 MB/s y con 10 ms por búsqueda. En 1 trozo, 1,01 s. En 500, 6 s.
+
+
+La orden `filefrag` dice cuántos trozos tiene un archivo. En un SSD importa mucho menos.
+
+
+</Explica>
+
+<Explica concepto="dejar-sitio-libre">
+
+
+Un disco casi lleno solo tiene huecos pequeños, y todo lo nuevo sale partido. ext4 guarda un **5 %** que solo puede usar `root`. Sirve para eso, y para que el sistema pueda seguir funcionando cuando los usuarios lo llenan.
+
+**Ejemplo.** En un disco de 262 144 bloques, la reserva son 13 107. Por eso `df` puede decir que está lleno cuando aún quedan 51 MiB.
+
+
+**Desfragmentar** es juntar los trozos de un archivo copiándolo a un hueco grande. Si el disco no está lleno, en Linux rara vez hace falta.
+
+
+</Explica>
+
+<Explica concepto="archivos-con-huecos">
+
+
+Si un programa salta con `lseek` y escribe más allá, lo de en medio **no ocupa nada**. No hay extensión para esa parte, y al leerla salen ceros.
+
+```text
+4 -rw-r--r-- 1 root root 104857601 Jan  1 01:02 h
+```
+
+Este archivo mide 100 MiB y un byte, pero ocupa 4 KiB: el primer número de `ls -s`. Es lo normal en los discos de las máquinas virtuales.
+
+Cuidado al copiarlo: un programa que lo lea y lo escriba sin más gastará los 100 MiB.
+
+
+</Explica>
+
+<Explica concepto="copiar-sin-copiar">
+
+
+Como una extensión solo dice dónde están los datos, **dos archivos pueden señalar los mismos bloques**. Copiar un vídeo de 10 GB es entonces cosa de un momento: se copian las extensiones. En Linux, `cp --reflink`, si el sistema de archivos sabe hacerlo: Btrfs y XFS, sí; ext4, no.
+
+Al cambiar uno, los bloques cambiados van a un sitio nuevo. Hay que llevar la **cuenta** de cuántos usan cada trozo, para no soltarlo antes de tiempo.
+
+No es un enlace duro: aquí hay dos inodos, y cada archivo sigue su camino.
+
+
+</Explica>
+
+## Carpetas y archivos pequeños
+
+<Explica concepto="entradas-de-una-carpeta">
+
+
+Una carpeta es un archivo con una lista de entradas. En ext4 cada una lleva el número de inodo (4 bytes), cuánto mide la entrada (2), cuánto mide el nombre (1), el tipo (1) y el nombre. Se redondea a un múltiplo de 4.
+
+**Ejemplo.** `cancion.ogg` son 11 letras: 8 + 11 = 19, que se redondean a 20. En un bloque de 4 KiB caben unas 200.
+
+
+Al borrar una, se alarga la anterior para que la tape. El nombre sigue ahí hasta que otro lo pise, pero ya nadie lo ve. Por eso una carpeta que tuvo un millón de archivos sigue siendo grande aunque esté vacía.
+
+
+</Explica>
+
+<Explica concepto="carpetas-enormes">
+
+
+Buscar un nombre en una lista es mirarla entera. Con 100 000 archivos, abrir cada uno sería leer, de media, la mitad.
+
+ext4 usa un árbol ordenado por el **resumen** (*hash*) del nombre. Con el resumen se va directo al bloque que toca, y solo se mira ese.
+
+**Ejemplo.** 100 000 nombres, 200 por bloque: 500 bloques. En lista se leen unos 250. Con el árbol, 2: la raíz y el bloque.
+
+
+Un efecto curioso: `readdir` da los nombres en el orden de los resúmenes, que parece no tener sentido.
+
+
+</Explica>
+
+<Explica concepto="datos-dentro-del-inodo">
+
+
+Un archivo de 40 bytes gasta un bloque entero de 4096. Algunos sistemas guardan los datos pequeños **en el propio inodo**: ni se gasta el bloque ni hay que leerlo aparte.
+
+ext4 lo hace siempre con los enlaces simbólicos de menos de 60 letras, y con los archivos si se activa. NTFS y Btrfs lo hacen con los archivos pequeños sin pedirlo.
+
+
+</Explica>
+
+<Explica concepto="elegir-el-bloque">
+
+
+El tamaño de bloque se elige al crear el sistema de archivos:
+
+| Bloque | A favor | En contra |
+|---|---|---|
+| Pequeño, 1 KiB | Se desperdicia poco | Más bloques que apuntar y buscar |
+| Grande, 64 KiB | Archivos grandes con pocas cuentas | Cada archivo pequeño gasta 64 KiB |
+
+De media, cada archivo desperdicia **medio bloque**.
+
+**Ejemplo.** 200 000 archivos con bloques de 4 KiB: se pierden unos 400 MB. Con 64 KiB, 6,5 GB.
+
+
+Casi todos usan 4 KiB, que es también lo que mide una página de memoria.
+
+
+</Explica>
+
+<Explica concepto="escribir-siempre-al-final">
+
+
+Otra forma de repartir es **no elegir**: escribir siempre a continuación, también lo que cambia, en trozos grandes llamados segmentos. Lo viejo queda inservible detrás. Así las escrituras a saltos se vuelven seguidas.
+
+El precio es el mismo que dentro de un SSD: hay que [[limpiar-bloques|limpiar]] segmentos copiando lo que aún vale. Linux tiene F2FS, pensado para la memoria flash de los móviles.
+
+
+</Explica>
+
+## Para practicar
+
+Salvo que se diga otra cosa, los bloques son de 4 KiB, y los grupos, de 32 768 bloques. Los bloques se cuentan desde 0 y los inodos, desde 1.

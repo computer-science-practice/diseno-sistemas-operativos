@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- escribir-siempre-al-final
+enunciado:
+  es: Un sistema escribe siempre al final. Una base de datos cambia filas a saltos y luego lee la tabla
+    entera seguida. ¿Qué se nota?
+  en: A system always writes at the end. A database changes rows here and there and then reads the whole
+    table in order. What is noticed?
+opciones:
+- texto:
+    es: Escribe deprisa, pero la lectura seguida sale a saltos
+    en: It writes fast, but the sequential read jumps around
+  correcta: true
+  porque:
+    es: La tabla ha quedado repartida.
+    en: The table has ended up scattered.
+- texto:
+    es: Las dos cosas van igual de deprisa que antes
+    en: Both go as fast as before
+  porque:
+    es: Los datos han cambiado de sitio.
+    en: The data has moved.
+- texto:
+    es: Escribe despacio y lee deprisa
+    en: It writes slowly and reads fast
+  porque:
+    es: Al contrario.
+    en: The other way round.
+- texto:
+    es: La tabla pierde los cambios viejos
+    en: The table loses the old changes
+  porque:
+    es: Vale siempre lo último.
+    en: The latest always counts.
+pistas:
+- es: ¿Dónde queda cada fila cambiada?
+  en: Where does each changed row end up?
+explicacion:
+  es: Ver [[escribir-siempre-al-final]].
+  en: See [[escribir-siempre-al-final]].

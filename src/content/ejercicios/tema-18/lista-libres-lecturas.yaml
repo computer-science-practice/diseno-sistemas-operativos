@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- lista-de-bloques-libres
+enunciado:
+  es: Una lista de bloques libres usa bloques de 4 KiB con números de 8 bytes; uno es para el siguiente
+    de la lista. ¿Cuántos libres da cada bloque leído? ¿Cuántos hay que leer para apuntar 5110 libres?
+  en: A free list uses 4 KiB blocks with 8-byte numbers; one is for the next on the list. How many free
+    ones does each block read give? How many must be read to record 5110 free ones?
+casillas:
+- nombre:
+    es: Por bloque
+    en: Per block
+  respuesta: 511
+- nombre:
+    es: Bloques leídos
+    en: Blocks read
+  respuesta: 10
+pistas:
+- es: 4096 / 8 = 512.
+  en: 4096 / 8 = 512.
+explicacion:
+  es: Ver [[lista-de-bloques-libres]].
+  en: See [[lista-de-bloques-libres]].

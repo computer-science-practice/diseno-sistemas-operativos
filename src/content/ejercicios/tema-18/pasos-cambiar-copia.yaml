@@ -1,0 +1,26 @@
+tipo: ordenar
+dificultad: alta
+conceptos:
+- copiar-sin-copiar
+enunciado:
+  es: B es una copia de A hecha con `--reflink`. Un programa cambia un bloque de B. Ordena lo que hace
+    el sistema de archivos.
+  en: B is a copy of A made with `--reflink`. A program changes a block of B. Order what the file system
+    does.
+pasos:
+- es: Ve que ese bloque lo usan dos archivos
+  en: It sees that two files use that block
+- es: Busca un bloque libre
+  en: It looks for a free block
+- es: Escribe ahí los datos nuevos
+  en: It writes the new data there
+- es: Cambia la extensión de B
+  en: It changes B's extent
+- es: Resta 1 a la cuenta del bloque viejo
+  en: It subtracts 1 from the old block's count
+pistas:
+- es: Hasta que lo nuevo está escrito, B sigue señalando lo viejo.
+  en: Until the new data is written, B still points to the old one.
+explicacion:
+  es: Ver [[copiar-sin-copiar]].
+  en: See [[copiar-sin-copiar]].

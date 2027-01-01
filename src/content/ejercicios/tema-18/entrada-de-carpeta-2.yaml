@@ -1,0 +1,34 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- entradas-de-una-carpeta
+enunciado:
+  es: En ext4, una entrada de carpeta son 8 bytes más el nombre, redondeado a un múltiplo de 4. ¿Cuántos
+    bytes ocupa cada una?
+  en: In ext4, a folder entry is 8 bytes plus the name, rounded up to a multiple of 4. How many bytes
+    does each take up?
+columnas:
+- es: Nombre
+  en: Name
+- es: Bytes
+  en: Bytes
+filas:
+- - es: '`sintonia.wav`'
+    en: '`sintonia.wav`'
+  - ?20
+- - es: '`guion`'
+    en: '`guion`'
+  - ?16
+- - es: '`programa-nocturno.ogg`'
+    en: '`programa-nocturno.ogg`'
+  - ?32
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Cuenta también el punto.
+  en: Count the dot too.
+explicacion:
+  es: Ver [[entradas-de-una-carpeta]].
+  en: See [[entradas-de-una-carpeta]].

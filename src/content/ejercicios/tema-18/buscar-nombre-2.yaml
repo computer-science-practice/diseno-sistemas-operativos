@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- carpetas-enormes
+enunciado:
+  es: Una carpeta tiene 600 000 archivos, 150 por bloque. ¿Cuántos bloques se leen de media para encontrar
+    un nombre que existe mirando la lista? ¿Y para saber que uno no existe?
+  en: A folder has 600,000 files, 150 per block. How many blocks are read on average to find an existing
+    name by going through the list? And to know that one does not exist?
+casillas:
+- nombre:
+    es: Existe
+    en: Exists
+  respuesta: 2000
+- nombre:
+    es: No existe
+    en: Does not exist
+  respuesta: 4000
+pistas:
+- es: Si no está, hay que mirarlos todos.
+  en: If it is not there, all must be checked.
+explicacion:
+  es: Con el árbol, unas 2 o 3 en los dos casos. Ver [[carpetas-enormes]].
+  en: With the tree, about 2 or 3 in both cases. See [[carpetas-enormes]].

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- escribir-siempre-al-final
+enunciado:
+  es: Un sistema que escribe siempre al final va bien hasta que el disco está al 90 %. ¿Por qué se vuelve
+    lento?
+  en: A system that always writes at the end works well until the disk is 90% full. Why does it become
+    slow?
+opciones:
+- texto:
+    es: Cada segmento que limpia está casi entero en uso
+    en: Each segment it cleans is almost entirely in use
+  correcta: true
+  porque:
+    es: Copia mucho para ganar poco sitio.
+    en: It copies a lot to gain little room.
+- texto:
+    es: Cada lectura tiene que recorrer todos los segmentos
+    en: Each read has to go through all the segments
+  porque:
+    es: Sabe dónde está cada cosa.
+    en: It knows where each thing is.
+- texto:
+    es: Los archivos viejos hay que comprimirlos
+    en: Old files have to be compressed
+  porque:
+    es: No comprime.
+    en: It does not compress.
+- texto:
+    es: Ya no puede escribir seguido, y usa el mapa de bits
+    en: It can no longer write in a row, and uses the bitmap
+  porque:
+    es: Sigue escribiendo seguido.
+    en: It still writes in a row.
+pistas:
+- es: Es lo mismo que le pasa a un SSD.
+  en: It is the same thing that happens to an SSD.
+explicacion:
+  es: Ver [[escribir-siempre-al-final]].
+  en: See [[escribir-siempre-al-final]].

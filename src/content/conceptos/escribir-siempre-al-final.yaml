@@ -1,0 +1,6 @@
+nombre: { es: "Escribir siempre al final", en: "Always writing at the end" }
+tipo: regla
+definicion:
+  es: "Todo lo nuevo va a continuación, por segmentos, y los viejos se limpian copiando lo que vale."
+  en: "Everything new goes next, in segments, and old ones are cleaned by copying what is still good."
+relacionados: [elegir-tarde]

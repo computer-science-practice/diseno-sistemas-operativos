@@ -1,0 +1,6 @@
+nombre: { es: "Árbol de extensiones", en: "Extent tree" }
+tipo: regla
+definicion:
+  es: "4 extensiones en el inodo; con un nivel más, 4 bloques de 340. Cada una cubre hasta 128 MiB."
+  en: "4 extents in the inode; with one more level, 4 blocks of 340. Each covers up to 128 MiB."
+relacionados: [encontrar-un-bloque]

@@ -1,0 +1,28 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- entradas-de-una-carpeta
+enunciado:
+  es: 'Un modelo de una carpeta: cada entrada dice cuánto hay hasta la siguiente. Se borra alargando la
+    anterior. ¿Qué escribe?'
+  en: 'A model of a folder: each entry says how far the next one is. Deleting makes the previous one longer.
+    What does it write?'
+salida: 'a1 b3 d2 '
+figura:
+  codigo:
+    es: "struct { int largo; char letra; } c[6] = {{1, 'a'}, {2, 'b'}, {0, 0}, {1, 'c'}, {2, 'd'}, {0,\
+      \ 0}};\n\nvoid borra(char x) {\n    for (int i = 0, antes = 0; i < 6; antes = i, i += c[i].largo)\n\
+      \        if (c[i].letra == x) {\n            c[antes].largo += c[i].largo;\n            return;\n\
+      \        }\n}\n\nint main(void) {\n    borra('c');\n    for (int i = 0; i < 6; i += c[i].largo)\n\
+      \        printf(\"%c%d \", c[i].letra, c[i].largo);\n    printf(\"\\n\");\n    return 0;\n}"
+    en: "struct { int largo; char letra; } c[6] = {{1, 'a'}, {2, 'b'}, {0, 0}, {1, 'c'}, {2, 'd'}, {0,\
+      \ 0}};\n\nvoid borra(char x) {\n    for (int i = 0, antes = 0; i < 6; antes = i, i += c[i].largo)\n\
+      \        if (c[i].letra == x) {\n            c[antes].largo += c[i].largo;\n            return;\n\
+      \        }\n}\n\nint main(void) {\n    borra('c');\n    for (int i = 0; i < 6; i += c[i].largo)\n\
+      \        printf(\"%c%d \", c[i].letra, c[i].largo);\n    printf(\"\\n\");\n    return 0;\n}"
+pistas:
+- es: La c se queda donde estaba, pero nadie pasa por ella.
+  en: c stays where it was, but no one goes through it.
+explicacion:
+  es: La b pasa de 2 a 3. Ver [[entradas-de-una-carpeta]].
+  en: b goes from 2 to 3. See [[entradas-de-una-carpeta]].

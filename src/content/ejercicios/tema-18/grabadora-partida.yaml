@@ -1,0 +1,25 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- archivos-partidos
+- pedir-de-mas
+enunciado:
+  es: Dos grabadoras escriben a la vez un archivo de 64 MiB cada una. Si se apartan 64 KiB seguidos cada
+    vez y se alternan, ¿en cuántos trozos queda cada archivo? ¿Y si se apartan 8 MiB?
+  en: Two recorders write a 64 MiB file each at the same time. If 64 KiB in a row are set aside each time
+    and they alternate, in how many pieces does each file end up? And if 8 MiB are set aside?
+casillas:
+- nombre:
+    es: Con 64 KiB
+    en: With 64 KiB
+  respuesta: 1024
+- nombre:
+    es: Con 8 MiB
+    en: With 8 MiB
+  respuesta: 8
+pistas:
+- es: Cada grupo apartado es un trozo.
+  en: Each group set aside is a piece.
+explicacion:
+  es: Ver [[pedir-de-mas]].
+  en: See [[pedir-de-mas]].

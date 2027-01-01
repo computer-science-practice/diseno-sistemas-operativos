@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- archivos-partidos
+enunciado:
+  es: Un archivo de 300 MB está en 250 trozos. Cada trozo cuesta 8 ms de búsqueda y giro, y se lee a 150 MB/s.
+    ¿Cuántos segundos tarda en leerse entero?
+  en: A 300 MB file is in 250 pieces. Each piece costs 8 ms of seek and rotation, and it is read at 150 MB/s.
+    How many seconds does it take to read it all?
+casillas:
+- respuesta: 4
+pistas:
+- es: Suma las búsquedas y la lectura.
+  en: Add the seeks and the reading.
+explicacion:
+  es: Ver [[archivos-partidos]].
+  en: See [[archivos-partidos]].

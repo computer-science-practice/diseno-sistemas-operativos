@@ -1,0 +1,47 @@
+tipo: test
+dificultad: baja
+conceptos:
+- encontrar-un-bloque
+enunciado:
+  es: La extensión va del bloque `a` del archivo y empieza en el bloque `d` del disco. Completa para que
+    escriba 805.
+  en: The extent goes from block `a` of the file and starts at block `d` of the disk. Complete so that
+    it writes 805.
+figura:
+  codigo:
+    es: "int main(void) {\n    int a = 100, d = 800, k = 105;\n    printf(\"%d\\n\", ____);\n    return\
+      \ 0;\n}"
+    en: "int main(void) {\n    int a = 100, d = 800, k = 105;\n    printf(\"%d\\n\", ____);\n    return\
+      \ 0;\n}"
+opciones:
+- texto:
+    es: '`d + a`'
+    en: '`d + a`'
+  porque:
+    es: No mira qué bloque se busca.
+    en: It ignores which block is wanted.
+- texto:
+    es: '`k - a`'
+    en: '`k - a`'
+  porque:
+    es: Falta dónde está en el disco.
+    en: Where it is on disk is missing.
+- texto:
+    es: '`d + (k - a)`'
+    en: '`d + (k - a)`'
+  correcta: true
+  porque:
+    es: Lo que falta desde el principio del trozo.
+    en: The distance from the start of the piece.
+- texto:
+    es: '`d + k`'
+    en: '`d + k`'
+  porque:
+    es: 'Da 905: cuenta desde el principio del archivo.'
+    en: 'It gives 905: it counts from the start of the file.'
+pistas:
+- es: El bloque 100 está en el 800.
+  en: Block 100 is at 800.
+explicacion:
+  es: Ver [[encontrar-un-bloque]].
+  en: See [[encontrar-un-bloque]].

@@ -1,0 +1,24 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- encontrar-un-bloque
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 93 30 -1
+figura:
+  codigo:
+    es: "struct ext { int a, n, d; } e[2] = {{0, 4, 90}, {4, 10, 30}};\n\nint bloque(int k) {\n    for\
+      \ (int i = 0; i < 2; i++)\n        if (k >= e[i].a && k < e[i].a + e[i].n)\n            return e[i].d\
+      \ + k - e[i].a;\n    return -1;\n}\n\nint main(void) {\n    printf(\"%d %d %d\\n\", bloque(3), bloque(4),\
+      \ bloque(14));\n    return 0;\n}"
+    en: "struct ext { int a, n, d; } e[2] = {{0, 4, 90}, {4, 10, 30}};\n\nint bloque(int k) {\n    for\
+      \ (int i = 0; i < 2; i++)\n        if (k >= e[i].a && k < e[i].a + e[i].n)\n            return e[i].d\
+      \ + k - e[i].a;\n    return -1;\n}\n\nint main(void) {\n    printf(\"%d %d %d\\n\", bloque(3), bloque(4),\
+      \ bloque(14));\n    return 0;\n}"
+pistas:
+- es: El último bloque del archivo es el 13.
+  en: The last block of the file is 13.
+explicacion:
+  es: Ver [[encontrar-un-bloque]].
+  en: See [[encontrar-un-bloque]].

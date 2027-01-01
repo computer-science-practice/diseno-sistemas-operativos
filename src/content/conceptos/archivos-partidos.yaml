@@ -1,0 +1,6 @@
+nombre: { es: "Archivo fragmentado", en: "Fragmented file" }
+tipo: metodo
+definicion:
+  es: "Tiempo = trozos × (búsqueda y giro) + tamaño / velocidad."
+  en: "Time = pieces × (seek and rotation) + size / speed."
+relacionados: [dejar-sitio-libre]

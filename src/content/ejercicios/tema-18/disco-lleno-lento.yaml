@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- dejar-sitio-libre
+enunciado:
+  es: Un disco que gira está al 98 % y los archivos nuevos se leen muy despacio. ¿Por qué?
+  en: A spinning disk is 98% full and new files are read very slowly. Why?
+opciones:
+- texto:
+    es: El disco gira más despacio cuando está lleno
+    en: The disk spins more slowly when full
+  porque:
+    es: Gira igual.
+    en: It spins the same.
+- texto:
+    es: Solo quedan huecos pequeños y salen muy partidos
+    en: Only small gaps are left and they end up in many pieces
+  correcta: true
+  porque:
+    es: Cada trozo es una búsqueda.
+    en: Each piece is a seek.
+- texto:
+    es: El mapa de bits es más largo que antes
+    en: The bitmap is longer than before
+  porque:
+    es: Siempre mide lo mismo.
+    en: It is always the same length.
+- texto:
+    es: Los inodos nuevos son más grandes
+    en: New inodes are larger
+  porque:
+    es: Todos son iguales.
+    en: They are all the same.
+pistas:
+- es: ¿Cómo son los huecos que quedan?
+  en: What are the gaps left like?
+explicacion:
+  es: Ver [[dejar-sitio-libre]].
+  en: See [[dejar-sitio-libre]].

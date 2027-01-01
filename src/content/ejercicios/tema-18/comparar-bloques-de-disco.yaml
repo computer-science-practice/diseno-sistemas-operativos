@@ -1,0 +1,31 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- elegir-el-bloque
+enunciado:
+  es: Una carpeta tiene tres archivos de 500, 5000 y 70 000 bytes. ¿Cuántos KiB ocupan en total con cada
+    tamaño de bloque?
+  en: A folder has three files of 500, 5000 and 70,000 bytes. How many KiB do they take up in total with
+    each block size?
+columnas:
+- es: Bloque
+  en: Block
+- es: KiB en total
+  en: KiB in total
+filas:
+- - 1 KiB
+  - ?75
+- - 4 KiB
+  - ?84
+- - 64 KiB
+  - ?256
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Redondea cada archivo hacia arriba.
+  en: Round each file up.
+explicacion:
+  es: Los datos son unos 74 KiB. Ver [[elegir-el-bloque]].
+  en: The data is about 74 KiB. See [[elegir-el-bloque]].

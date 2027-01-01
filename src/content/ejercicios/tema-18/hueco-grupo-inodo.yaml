@@ -1,0 +1,46 @@
+tipo: test
+dificultad: media
+conceptos:
+- grupos-de-bloques
+enunciado:
+  es: 'Completa para que dé el grupo de cada inodo, con 100 por grupo y contando desde 1: 0, 0 y 1.'
+  en: 'Complete so that it gives each inode''s group, with 100 per group and counting from 1: 0, 0 and
+    1.'
+figura:
+  codigo:
+    es: "int grupo(int inodo) {\n    return ____;\n}\n\nint main(void) {\n    printf(\"%d %d %d\\n\",\
+      \ grupo(1), grupo(100), grupo(101));\n    return 0;\n}"
+    en: "int grupo(int inodo) {\n    return ____;\n}\n\nint main(void) {\n    printf(\"%d %d %d\\n\",\
+      \ grupo(1), grupo(100), grupo(101));\n    return 0;\n}"
+opciones:
+- texto:
+    es: '`(inodo - 1) / 100`'
+    en: '`(inodo - 1) / 100`'
+  correcta: true
+  porque:
+    es: El primero es el 1.
+    en: The first one is 1.
+- texto:
+    es: '`inodo % 100`'
+    en: '`inodo % 100`'
+  porque:
+    es: Ese es el puesto, no el grupo.
+    en: That is the position, not the group.
+- texto:
+    es: '`inodo / 100`'
+    en: '`inodo / 100`'
+  porque:
+    es: El 100 daría el grupo 1.
+    en: 100 would give group 1.
+- texto:
+    es: '`(inodo + 1) / 100`'
+    en: '`(inodo + 1) / 100`'
+  porque:
+    es: El 100 daría el grupo 1.
+    en: 100 would give group 1.
+pistas:
+- es: Prueba con el 100.
+  en: Try with 100.
+explicacion:
+  es: Ver [[grupos-de-bloques]].
+  en: See [[grupos-de-bloques]].

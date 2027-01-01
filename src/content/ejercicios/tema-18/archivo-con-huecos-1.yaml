@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- archivos-con-huecos
+enunciado:
+  es: Un programa crea un archivo y escribe 1 byte en la posición 0 y 1 byte en la posición 40960. Con
+    bloques de 4096 bytes, ¿cuánto mide el archivo y cuántos bloques de datos ocupa?
+  en: A program creates a file and writes 1 byte at position 0 and 1 byte at position 40960. With 4096-byte
+    blocks, what is the file's size and how many data blocks does it take up?
+casillas:
+- nombre:
+    es: Bytes
+    en: Bytes
+  respuesta: 40961
+- nombre:
+    es: Bloques
+    en: Blocks
+  respuesta: 2
+pistas:
+- es: Lo que se salta no ocupa.
+  en: What is skipped takes up nothing.
+explicacion:
+  es: 'Bloques del archivo: 0, 10. Ver [[archivos-con-huecos]].'
+  en: 'File blocks: 0, 10. See [[archivos-con-huecos]].'

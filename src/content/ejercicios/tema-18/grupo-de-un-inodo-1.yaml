@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- grupos-de-bloques
+enunciado:
+  es: Hay 8192 inodos por grupo y se cuentan desde 1. ¿En qué grupo está el inodo 8193? Con inodos de
+    256 bytes y bloques de 4 KiB, ¿en qué bloque de la tabla de ese grupo, contando desde 0?
+  en: There are 8192 inodes per group, counted from 1. In which group is inode 8,193? With 256-byte inodes
+    and 4 KiB blocks, in which block of that group's table, counting from 0?
+casillas:
+- nombre:
+    es: Grupo
+    en: Group
+  respuesta: 1
+- nombre:
+    es: Bloque de la tabla
+    en: Block of the table
+  respuesta: 0
+pistas:
+- es: Resta 1 antes de dividir. En un bloque caben 16 inodos.
+  en: Subtract 1 before dividing. A block holds 16 inodes.
+explicacion:
+  es: Ver [[grupos-de-bloques]].
+  en: See [[grupos-de-bloques]].

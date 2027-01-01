@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- lista-de-bloques-libres
+enunciado:
+  es: Una lista de bloques libres usa bloques de 1 KiB con números de 4 bytes, y uno es para el siguiente
+    de la lista. ¿Cuántos libres da cada bloque?
+  en: A free list uses 1 KiB blocks with 4-byte numbers, and one is for the next on the list. How many
+    free ones does each block give?
+casillas:
+- respuesta: 255
+pistas:
+- es: 1024 / 4 = 256.
+  en: 1024 / 4 = 256.
+explicacion:
+  es: Ver [[lista-de-bloques-libres]].
+  en: See [[lista-de-bloques-libres]].

@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- dejar-sitio-libre
+enunciado:
+  es: ext4 reserva el 5 % para `root`. En un disco de 400 GB, ¿cuántos GB son?
+  en: ext4 reserves 5% for `root`. On a 400 GB disk, how many GB is that?
+casillas:
+- respuesta: 20
+pistas:
+- es: La vigésima parte.
+  en: One twentieth.
+explicacion:
+  es: Ver [[dejar-sitio-libre]].
+  en: See [[dejar-sitio-libre]].

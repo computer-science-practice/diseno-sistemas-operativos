@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- datos-dentro-del-inodo
+enunciado:
+  es: Un enlace simbólico de 30 letras y otro de 200. ¿En qué se diferencian en ext4?
+  en: A symbolic link of 30 letters and another of 200. How do they differ in ext4?
+opciones:
+- texto:
+    es: El corto es un enlace duro
+    en: The short one is a hard link
+  porque:
+    es: Los dos son simbólicos.
+    en: Both are symbolic.
+- texto:
+    es: El largo necesita un bloque; el corto va en el inodo
+    en: The long one needs a block; the short one goes in the inode
+  correcta: true
+  porque:
+    es: Leer el corto cuesta una lectura menos.
+    en: Reading the short one takes one read less.
+- texto:
+    es: El largo no se puede crear
+    en: The long one cannot be created
+  porque:
+    es: Sí se puede.
+    en: It can.
+- texto:
+    es: En nada
+    en: Not at all
+  porque:
+    es: Cambia dónde está el texto.
+    en: Where the text is changes.
+pistas:
+- es: ¿Caben 200 letras en el sitio de las extensiones?
+  en: Do 200 letters fit in the space for the extents?
+explicacion:
+  es: Ver [[datos-dentro-del-inodo]].
+  en: See [[datos-dentro-del-inodo]].

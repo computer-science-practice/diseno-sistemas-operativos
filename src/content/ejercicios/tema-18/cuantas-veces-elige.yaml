@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- elegir-tarde
+enunciado:
+  es: Un programa escribe 8 MiB en trozos de 4 KiB y luego se guarda todo. ¿Cuántas veces elige bloques
+    el sistema si lo hace en cada `write`? ¿Y con reparto retrasado, si hay un hueco grande?
+  en: A program writes 8 MiB in pieces of 4 KiB and then it is all saved. How many times does the system
+    choose blocks if it does so on each `write`? And with delayed allocation, if there is a large gap?
+casillas:
+- nombre:
+    es: En cada write
+    en: On each write
+  respuesta: 2048
+- nombre:
+    es: Retrasado
+    en: Delayed
+  respuesta: 1
+pistas:
+- es: Al guardar ya se sabe el total.
+  en: On saving the total is known.
+explicacion:
+  es: Ver [[elegir-tarde]].
+  en: See [[elegir-tarde]].

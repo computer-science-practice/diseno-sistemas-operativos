@@ -62,7 +62,7 @@ Cada tema se apoya en los anteriores, así que lo mejor es seguir el orden.
 ### Archivos
 
 17. [Discos, SSD y RAID](temario/tema-17/) · [resumen](resumen/tema-17/) · [ejercicios](ejercicios/tema-17/) · [examen](ejercicios/tema-17/examen/)
-18. Cómo se reparte el espacio
+18. [Cómo se reparte el espacio](temario/tema-18/) · [resumen](resumen/tema-18/) · [ejercicios](ejercicios/tema-18/) · [examen](ejercicios/tema-18/examen/)
 19. Rendimiento y fiabilidad
 20. Sistemas reales: FAT, ext4, NTFS y Btrfs
 

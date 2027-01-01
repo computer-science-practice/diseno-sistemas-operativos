@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- donde-va-cada-cosa
+enunciado:
+  es: ¿Por qué pone ext4 los datos de un archivo cerca de su inodo?
+  en: Why does ext4 put a file's data near its inode?
+opciones:
+- texto:
+    es: Para que ocupen menos
+    en: So that they take up less
+  porque:
+    es: Ocupan lo mismo.
+    en: They take up the same.
+- texto:
+    es: Se leen uno detrás de otro
+    en: They are read one after the other
+  correcta: true
+  porque:
+    es: Así el brazo se mueve poco.
+    en: That way the arm moves little.
+- texto:
+    es: Porque comparten bloque
+    en: Because they share a block
+  porque:
+    es: Están en bloques distintos.
+    en: They are in different blocks.
+- texto:
+    es: Por si se borra el inodo
+    en: In case the inode is deleted
+  porque:
+    es: No sirve para eso.
+    en: It is not for that.
+pistas:
+- es: ¿Qué se lee justo después del inodo?
+  en: What is read right after the inode?
+explicacion:
+  es: Ver [[donde-va-cada-cosa]].
+  en: See [[donde-va-cada-cosa]].

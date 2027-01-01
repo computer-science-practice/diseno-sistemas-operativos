@@ -1,0 +1,6 @@
+nombre: { es: "Árboles de huecos", en: "Trees of gaps" }
+tipo: regla
+definicion:
+  es: "Cada hueco, con su principio y su tamaño, en dos árboles: uno por posición y otro por tamaño."
+  en: "Each gap, with its start and size, in two trees: one by position and one by size."
+relacionados: [buscar-en-el-mapa-de-bits]

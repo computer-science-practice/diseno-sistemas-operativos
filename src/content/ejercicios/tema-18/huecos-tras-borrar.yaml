@@ -1,0 +1,40 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- buscar-en-el-mapa-de-bits
+- archivos-partidos
+enunciado:
+  es: 'Un disco de 20 bloques está vacío. Se guardan A (5 bloques), B (4), C (6) y D (3), cada uno en
+    el primer hueco donde cabe entero. Se borran B y D. Se guarda E (7): si no cabe entero, coge los libres
+    desde el principio. Completa.'
+  en: 'A 20-block disk is empty. A (5 blocks), B (4), C (6) and D (3) are stored, each in the first gap
+    where it fits whole. B and D are deleted. E (7) is stored: if it does not fit whole, it takes free
+    ones from the start. Complete.'
+columnas:
+- es: Pregunta
+  en: Question
+- es: Valor
+  en: Value
+filas:
+- - es: Primer bloque de C
+    en: First block of C
+  - ?9
+- - es: Trozos de E
+    en: Pieces of E
+  - ?2
+- - es: Último bloque de E
+    en: Last block of E
+  - ?17
+- - es: Bloques libres al final
+    en: Free blocks at the end
+  - ?2
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: 'Tras borrar hay dos huecos: de 4 y de 5.'
+  en: 'After deleting there are two gaps: of 4 and of 5.'
+explicacion:
+  es: E coge 5 a 8 y 15 a 17. Ver [[archivos-partidos]].
+  en: E takes 5 to 8 and 15 to 17. See [[archivos-partidos]].

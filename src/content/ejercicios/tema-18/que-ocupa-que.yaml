@@ -1,0 +1,37 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- archivos-con-huecos
+- pedir-de-mas
+enunciado:
+  es: Tres archivos miden 1 MiB. Uno se ha escrito entero, otro se creó saltando con `lseek` y escribiendo
+    solo el último byte, y el tercero se pidió con `fallocate` y no se ha escrito. Con bloques de 4 KiB,
+    completa.
+  en: Three files are 1 MiB long. One was written whole, another was created by jumping with `lseek` and
+    writing only the last byte, and the third was asked for with `fallocate` and not written. With 4 KiB
+    blocks, complete.
+columnas:
+- es: Archivo
+  en: File
+- es: Bloques ocupados
+  en: Blocks used
+filas:
+- - es: Escrito
+    en: Written
+  - ?256
+- - es: Con `lseek`
+    en: With `lseek`
+  - ?1
+- - es: Con `fallocate`
+    en: With `fallocate`
+  - ?256
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Uno de ellos tiene un hueco; otro, bloques sin escribir.
+  en: One of them has a hole; another, unwritten blocks.
+explicacion:
+  es: Los dos últimos se leen como ceros, pero solo el de `fallocate` tiene sitio apartado. Ver [[archivos-con-huecos]].
+  en: The last two read as zeros, but only the `fallocate` one has room set aside. See [[archivos-con-huecos]].

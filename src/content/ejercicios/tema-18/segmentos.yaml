@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- escribir-siempre-al-final
+enunciado:
+  es: Un sistema que escribe siempre al final tiene segmentos de 512 bloques. Limpia 3, con 100, 60 y
+    352 bloques que aún valen. ¿Cuántos bloques copia, y cuántos segmentos libres gana en total?
+  en: A system that always writes at the end has segments of 512 blocks. It cleans 3, with 100, 60 and
+    352 blocks still good. How many blocks does it copy, and how many free segments does it gain in all?
+casillas:
+- nombre:
+    es: Copiados
+    en: Copied
+  respuesta: 512
+- nombre:
+    es: Segmentos
+    en: Segments
+  respuesta: 2
+pistas:
+- es: Lo copiado también ocupa.
+  en: What is copied takes up room too.
+explicacion:
+  es: Lo que vale llena justo un segmento. Ver [[escribir-siempre-al-final]].
+  en: What is still good fills exactly one segment. See [[escribir-siempre-al-final]].

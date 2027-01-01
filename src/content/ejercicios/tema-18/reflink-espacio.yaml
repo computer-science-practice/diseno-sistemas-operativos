@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- copiar-sin-copiar
+enunciado:
+  es: Un vídeo de 1000 bloques se copia 3 veces con `--reflink`, y en una de las copias se cambian 40
+    bloques. ¿Cuántos bloques de datos hay en total? ¿Y con copias normales?
+  en: A 1000-block video is copied 3 times with `--reflink`, and in one copy 40 blocks are changed. How
+    many data blocks are there in total? And with ordinary copies?
+casillas:
+- nombre:
+    es: Con reflink
+    en: With reflink
+  respuesta: 1040
+- nombre:
+    es: Normales
+    en: Ordinary
+  respuesta: 4000
+pistas:
+- es: Solo ocupa lo que cambia.
+  en: Only what changes takes up space.
+explicacion:
+  es: Ver [[copiar-sin-copiar]].
+  en: See [[copiar-sin-copiar]].

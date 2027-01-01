@@ -1,0 +1,37 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- copiar-sin-copiar
+enunciado:
+  es: Un archivo A de 100 bloques se copia en B con `--reflink`, y en C con un enlace duro. Se cambian
+    10 bloques de B. Completa.
+  en: A 100-block file A is copied to B with `--reflink`, and to C with a hard link. 10 blocks of B are
+    changed. Complete.
+columnas:
+- es: Pregunta
+  en: Question
+- es: Valor
+  en: Value
+filas:
+- - es: Inodos en total
+    en: Inodes in total
+  - ?2
+- - es: Bloques de datos en total
+    en: Data blocks in total
+  - ?110
+- - es: Bloques que comparten A y B
+    en: Blocks A and B share
+  - ?90
+- - es: Bloques que comparten A y C
+    en: Blocks A and C share
+  - ?100
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Un enlace duro es otro nombre del mismo inodo.
+  en: A hard link is another name for the same inode.
+explicacion:
+  es: Ver [[copiar-sin-copiar]].
+  en: See [[copiar-sin-copiar]].

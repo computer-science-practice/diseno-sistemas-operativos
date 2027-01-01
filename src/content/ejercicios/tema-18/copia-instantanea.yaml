@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- copiar-sin-copiar
+enunciado:
+  es: Un archivo ocupa 800 bloques de datos. Se hacen 4 copias con `--reflink` y no se cambia ninguna.
+    ¿Cuántos bloques de datos ocupan los 5 archivos?
+  en: A file takes up 800 data blocks. 4 copies are made with `--reflink` and none is changed. How many
+    data blocks do the 5 files take up?
+casillas:
+- respuesta: 800
+pistas:
+- es: Todos señalan los mismos.
+  en: They all point to the same ones.
+explicacion:
+  es: Ver [[copiar-sin-copiar]].
+  en: See [[copiar-sin-copiar]].

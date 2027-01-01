@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- archivos-partidos
+enunciado:
+  es: ¿Por qué importa menos que un archivo esté partido en un SSD?
+  en: Why does it matter less for a file to be fragmented on an SSD?
+opciones:
+- texto:
+    es: Saltar de sitio no cuesta casi nada
+    en: Jumping around costs almost nothing
+  correcta: true
+  porque:
+    es: No hay brazo ni giro.
+    en: There is no arm or rotation.
+- texto:
+    es: Ocupan menos
+    en: They take up less
+  porque:
+    es: Ocupan lo mismo.
+    en: They take up the same.
+- texto:
+    es: En un SSD nunca se parten
+    en: On an SSD they never split
+  porque:
+    es: Se parten igual.
+    en: They split all the same.
+- texto:
+    es: El SSD los junta solo
+    en: The SSD joins them by itself
+  porque:
+    es: No sabe de archivos.
+    en: It knows nothing about files.
+pistas:
+- es: ¿Qué se paga por cada trozo en un disco que gira?
+  en: What is paid for each piece on a spinning disk?
+explicacion:
+  es: Ver [[archivos-partidos]].
+  en: See [[archivos-partidos]].

@@ -1,0 +1,24 @@
+tipo: ordenar
+dificultad: baja
+conceptos:
+- encontrar-un-bloque
+enunciado:
+  es: Ordena cómo se encuentra en el disco un byte de un archivo.
+  en: Order how a byte of a file is found on disk.
+pasos:
+- es: Dividir la posición entre el tamaño del bloque
+  en: Divide the position by the block size
+- es: Buscar la extensión que tiene ese bloque
+  en: Find the extent holding that block
+- es: Sumar lo que falta desde su principio
+  en: Add the distance from its start
+- es: Leer ese bloque del disco
+  en: Read that block of the disk
+- es: Coger el byte que dice el resto
+  en: Take the byte given by the remainder
+pistas:
+- es: Primero, de bytes a bloques.
+  en: First, from bytes to blocks.
+explicacion:
+  es: Ver [[encontrar-un-bloque]].
+  en: See [[encontrar-un-bloque]].

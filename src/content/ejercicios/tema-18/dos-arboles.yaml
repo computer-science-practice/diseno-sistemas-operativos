@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- arboles-de-huecos
+enunciado:
+  es: ¿Para qué se ordenan los huecos también por tamaño?
+  en: Why are gaps sorted by size as well?
+opciones:
+- texto:
+    es: Para borrar los pequeños
+    en: To delete the small ones
+  porque:
+    es: No se borran.
+    en: They are not deleted.
+- texto:
+    es: Para que ocupen menos
+    en: So that they take up less
+  porque:
+    es: Gasta más.
+    en: It uses more.
+- texto:
+    es: Para saber quién los usó
+    en: To know who used them
+  porque:
+    es: Están libres.
+    en: They are free.
+- texto:
+    es: Para hallar uno donde quepa todo
+    en: To find one where everything fits
+  correcta: true
+  porque:
+    es: Sin mirarlos uno a uno.
+    en: Without checking them one by one.
+pistas:
+- es: Se quieren 300 bloques seguidos.
+  en: 300 blocks in a row are wanted.
+explicacion:
+  es: Ver [[arboles-de-huecos]].
+  en: See [[arboles-de-huecos]].

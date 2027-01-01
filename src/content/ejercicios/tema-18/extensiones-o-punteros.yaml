@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- arbol-de-extensiones
+enunciado:
+  es: Un archivo de 512 MiB está guardado seguido. Con un número de 4 bytes por bloque, ¿cuántos KiB ocupan
+    esos números? Con extensiones de 12 bytes, ¿cuántos bytes ocupan las que hacen falta?
+  en: A 512 MiB file is stored in a row. With a 4-byte number per block, how many KiB do those numbers
+    take up? With 12-byte extents, how many bytes do the needed ones take?
+casillas:
+- nombre:
+    es: Números (KiB)
+    en: Numbers (KiB)
+  respuesta: 512
+- nombre:
+    es: Extensiones (bytes)
+    en: Extents (bytes)
+  respuesta: 48
+pistas:
+- es: Son 131 072 bloques.
+  en: That is 131,072 blocks.
+explicacion:
+  es: Ver [[arbol-de-extensiones]].
+  en: See [[arbol-de-extensiones]].

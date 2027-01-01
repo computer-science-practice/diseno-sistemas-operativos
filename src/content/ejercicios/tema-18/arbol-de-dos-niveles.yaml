@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- arbol-de-extensiones
+enunciado:
+  es: En ext4, el inodo puede señalar 4 bloques con 340 extensiones cada uno, y cada extensión cubre hasta
+    128 MiB. ¿Cuántas extensiones caben así, y cuántos GiB cubren como mucho?
+  en: In ext4, the inode can point to 4 blocks with 340 extents each, and each extent covers up to 128 MiB.
+    How many extents fit this way, and how many GiB do they cover at most?
+casillas:
+- nombre:
+    es: Extensiones
+    en: Extents
+  respuesta: 1360
+- nombre:
+    es: GiB
+    en: GiB
+  respuesta: 170
+pistas:
+- es: 8 extensiones llenas son 1 GiB.
+  en: 8 full extents are 1 GiB.
+explicacion:
+  es: Ver [[arbol-de-extensiones]].
+  en: See [[arbol-de-extensiones]].

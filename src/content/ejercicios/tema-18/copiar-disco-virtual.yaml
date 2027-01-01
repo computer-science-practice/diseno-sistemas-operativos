@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- archivos-con-huecos
+enunciado:
+  es: El disco de una máquina virtual mide 50 GiB y ocupa 6. Un programa propio lo lee entero y lo escribe
+    en otro archivo, que ocupa 50. ¿Qué tendría que hacer?
+  en: A virtual machine's disk is 50 GiB long and takes up 6. A home-made program reads it all and writes
+    it to another file, which takes up 50. What should it do?
+opciones:
+- texto:
+    es: Escribir en trozos más grandes para que se compriman
+    en: Write in larger pieces so that they are compressed
+  porque:
+    es: No comprime.
+    en: It does not compress.
+- texto:
+    es: Saltar los huecos con `lseek` en vez de escribir ceros
+    en: Skip the holes with `lseek` instead of writing zeros
+  correcta: true
+  porque:
+    es: Los ceros escritos sí ocupan.
+    en: Zeros that are written do take up space.
+- texto:
+    es: Abrir el original con `O_DIRECT`
+    en: Open the original with `O_DIRECT`
+  porque:
+    es: Leería ceros igual.
+    en: It would read zeros all the same.
+- texto:
+    es: Llamar a `fsync` al final para que se suelten los ceros
+    en: Call `fsync` at the end so that the zeros are released
+  porque:
+    es: Solo los guarda.
+    en: It only saves them.
+pistas:
+- es: ¿Distingue el disco un cero escrito de un hueco?
+  en: Does the disk tell a written zero from a hole?
+explicacion:
+  es: '`cp` lo hace solo. Ver [[archivos-con-huecos]].'
+  en: '`cp` does it by itself. See [[archivos-con-huecos]].'

@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- entradas-de-una-carpeta
+enunciado:
+  es: Los archivos de una carpeta tienen nombres de 24 letras. ¿Cuántos bytes ocupa cada entrada de ext4,
+    y cuántas caben en un bloque de 4096?
+  en: The files in a folder have 24-letter names. How many bytes does each ext4 entry take, and how many
+    fit in a block of 4096?
+casillas:
+- nombre:
+    es: Bytes
+    en: Bytes
+  respuesta: 32
+- nombre:
+    es: Caben
+    en: Fit
+  respuesta: 128
+pistas:
+- es: 8 bytes más el nombre.
+  en: 8 bytes plus the name.
+explicacion:
+  es: Ver [[entradas-de-una-carpeta]].
+  en: See [[entradas-de-una-carpeta]].

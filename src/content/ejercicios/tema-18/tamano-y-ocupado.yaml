@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- archivos-con-huecos
+enunciado:
+  es: '`ls -ls` dice que un archivo ocupa 4 KiB y mide 100 MiB. ¿Cómo puede ser?'
+  en: '`ls -ls` says a file takes up 4 KiB and is 100 MiB long. How can that be?'
+opciones:
+- texto:
+    es: Está comprimido
+    en: It is compressed
+  porque:
+    es: ext4 no comprime.
+    en: ext4 does not compress.
+- texto:
+    es: Casi todo es un hueco
+    en: Almost all of it is a hole
+  correcta: true
+  porque:
+    es: Se saltó con `lseek`.
+    en: It was skipped with `lseek`.
+- texto:
+    es: Está en otro disco
+    en: It is on another disk
+  porque:
+    es: Está en este.
+    en: It is on this one.
+- texto:
+    es: Está roto
+    en: It is broken
+  porque:
+    es: Se lee bien.
+    en: It reads fine.
+pistas:
+- es: ¿Qué se lee en lo que no se ha escrito?
+  en: What is read from what was not written?
+explicacion:
+  es: Ver [[archivos-con-huecos]].
+  en: See [[archivos-con-huecos]].

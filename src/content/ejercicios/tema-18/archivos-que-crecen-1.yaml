@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- pedir-de-mas
+enunciado:
+  es: 'Dos archivos piden bloques en este orden: A B A B. El disco está vacío y el sistema aparta 1 bloque
+    cada vez que a un archivo se le acaban. ¿En cuántos trozos queda cada uno?'
+  en: 'Two files ask for blocks in this order: A B A B. The disk is empty and the system sets aside 1
+    block each time a file runs out. In how many pieces does each end up?'
+casillas:
+- nombre:
+    es: A
+    en: A
+  respuesta: 2
+- nombre:
+    es: B
+    en: B
+  respuesta: 2
+pistas:
+- es: Dos grupos apartados uno detrás de otro para el mismo archivo son un solo trozo.
+  en: Two groups set aside one after another for the same file are a single piece.
+explicacion:
+  es: Ver [[pedir-de-mas]].
+  en: See [[pedir-de-mas]].

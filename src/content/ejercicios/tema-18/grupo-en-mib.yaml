@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- grupos-de-bloques
+enunciado:
+  es: Un disco de 2 GiB se parte en grupos de 128 MiB. ¿Cuántos grupos tiene? Con 8192 inodos en cada
+    uno, ¿cuántos archivos caben?
+  en: A 2 GiB disk is split into groups of 128 MiB. How many groups does it have? With 8192 inodes in
+    each, how many files fit?
+casillas:
+- nombre:
+    es: Grupos
+    en: Groups
+  respuesta: 16
+- nombre:
+    es: Archivos
+    en: Files
+  respuesta: 131072
+pistas:
+- es: 2 GiB son 2048 MiB.
+  en: 2 GiB is 2048 MiB.
+explicacion:
+  es: Ver [[grupos-de-bloques]].
+  en: See [[grupos-de-bloques]].

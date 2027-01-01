@@ -1,0 +1,24 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- buscar-en-el-mapa-de-bits
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 6 4
+figura:
+  codigo:
+    es: "int main(void) {\n    char *m = \"1100010000110\";\n    int mejor = 0, desde = 0, k = 0;\n  \
+      \  for (int i = 0; m[i]; i++) {\n        k = m[i] == '0' ? k + 1 : 0;\n        if (k > mejor) {\n\
+      \            mejor = k;\n            desde = i - k + 1;\n        }\n    }\n    printf(\"%d %d\\\
+      n\", desde, mejor);\n    return 0;\n}"
+    en: "int main(void) {\n    char *m = \"1100010000110\";\n    int mejor = 0, desde = 0, k = 0;\n  \
+      \  for (int i = 0; m[i]; i++) {\n        k = m[i] == '0' ? k + 1 : 0;\n        if (k > mejor) {\n\
+      \            mejor = k;\n            desde = i - k + 1;\n        }\n    }\n    printf(\"%d %d\\\
+      n\", desde, mejor);\n    return 0;\n}"
+pistas:
+- es: Busca el hueco más largo.
+  en: It looks for the longest gap.
+explicacion:
+  es: Ver [[buscar-en-el-mapa-de-bits]].
+  en: See [[buscar-en-el-mapa-de-bits]].

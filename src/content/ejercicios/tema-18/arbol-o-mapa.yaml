@@ -1,0 +1,25 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- arboles-de-huecos
+- buscar-en-el-mapa-de-bits
+enunciado:
+  es: Un disco tiene 1 TiB y 20 000 huecos. Cada hueco gasta 16 bytes en cada uno de los dos árboles.
+    ¿Cuántos KiB ocupan los árboles, y cuántos ocuparía el mapa de bits, con bloques de 4 KiB?
+  en: A disk has 1 TiB and 20,000 gaps. Each gap uses 16 bytes in each of the two trees. How many KiB
+    do the trees take up, and how many would the bitmap take, with 4 KiB blocks?
+casillas:
+- nombre:
+    es: Árboles
+    en: Trees
+  respuesta: 625
+- nombre:
+    es: Mapa
+    en: Bitmap
+  respuesta: 32768
+pistas:
+- es: El mapa no depende de cuántos huecos haya.
+  en: The bitmap does not depend on how many gaps there are.
+explicacion:
+  es: 20 000 · 32 / 1024 = 625. Ver [[arboles-de-huecos]].
+  en: 20,000 · 32 / 1024 = 625. See [[arboles-de-huecos]].

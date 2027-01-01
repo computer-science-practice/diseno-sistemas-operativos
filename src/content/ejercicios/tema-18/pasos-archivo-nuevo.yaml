@@ -1,0 +1,25 @@
+tipo: ordenar
+dificultad: media
+conceptos:
+- donde-va-cada-cosa
+- elegir-tarde
+enunciado:
+  es: Un programa crea un archivo en una carpeta de ext4, escribe 1 MiB y acaba. Ordena lo que pasa.
+  en: A program creates a file in an ext4 folder, writes 1 MiB and ends. Order what happens.
+pasos:
+- es: Se elige un inodo libre en el grupo de la carpeta
+  en: A free inode is chosen in the folder's group
+- es: Se apunta el nombre en la carpeta
+  en: The name is recorded in the folder
+- es: Los datos se copian a la caché
+  en: The data is copied to the cache
+- es: Segundos después, se buscan 256 bloques seguidos
+  en: Seconds later, 256 blocks in a row are looked for
+- es: Los datos van al disco
+  en: The data goes to disk
+pistas:
+- es: Los bloques se eligen tarde.
+  en: Blocks are chosen late.
+explicacion:
+  es: Ver [[elegir-tarde]].
+  en: See [[elegir-tarde]].

@@ -1,0 +1,25 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- grupos-de-bloques
+- buscar-en-el-mapa-de-bits
+enunciado:
+  es: Un grupo tiene 8192 inodos de 256 bytes. ¿Cuántos bytes de su mapa de inodos se usan, y cuántos
+    bloques de 4 KiB ocupa la tabla de inodos?
+  en: A group has 8192 inodes of 256 bytes. How many bytes of its inode bitmap are used, and how many
+    4 KiB blocks does the inode table take up?
+casillas:
+- nombre:
+    es: Bytes del mapa
+    en: Bytes of the bitmap
+  respuesta: 1024
+- nombre:
+    es: Bloques
+    en: Blocks
+  respuesta: 512
+pistas:
+- es: Un bit por inodo.
+  en: One bit per inode.
+explicacion:
+  es: Ver [[grupos-de-bloques]].
+  en: See [[grupos-de-bloques]].

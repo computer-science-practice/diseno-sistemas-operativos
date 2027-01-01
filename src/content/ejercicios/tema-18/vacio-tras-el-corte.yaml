@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- elegir-tarde
+enunciado:
+  es: Un programa guarda un archivo sin `fsync`, se va la luz a los 3 s y el archivo aparece con 0 bytes.
+    ¿Por qué?
+  en: A program saves a file without `fsync`, the power goes after 3 s and the file shows up with 0 bytes.
+    Why?
+opciones:
+- texto:
+    es: El corte borra los archivos abiertos
+    en: The cut deletes open files
+  porque:
+    es: No borra nada.
+    en: It deletes nothing.
+- texto:
+    es: El disco pierde siempre el último archivo
+    en: The disk always loses the last file
+  porque:
+    es: Depende de lo guardado.
+    en: It depends on what was saved.
+- texto:
+    es: Aún no tenía bloques ni datos en el disco
+    en: It had no blocks or data on disk yet
+  correcta: true
+  porque:
+    es: Solo se había creado.
+    en: It had only been created.
+- texto:
+    es: '`write` dio un error que nadie miró'
+    en: '`write` gave an error no one checked'
+  porque:
+    es: No dio error.
+    en: It gave no error.
+pistas:
+- es: ¿Cuándo se eligen los bloques?
+  en: When are the blocks chosen?
+explicacion:
+  es: Ver [[elegir-tarde]].
+  en: See [[elegir-tarde]].

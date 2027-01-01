@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- entradas-de-una-carpeta
+enunciado:
+  es: Una carpeta tuvo 2 millones de archivos y ahora tiene 3, pero `ls -ld` dice que mide 60 MB y listarla
+    es lento. ¿Qué pasa?
+  en: A folder had 2 million files and now has 3, but `ls -ld` says it is 60 MB long and listing it is
+    slow. What is going on?
+opciones:
+- texto:
+    es: Sus bloques siguen ahí, con las entradas viejas tapadas
+    en: Its blocks are still there, with the old entries covered
+  correcta: true
+  porque:
+    es: Hay que crear otra y mover los 3.
+    en: Another must be created and the 3 moved.
+- texto:
+    es: Los 3 que quedan ocupan 20 MB cada uno
+    en: The 3 left take up 20 MB each
+  porque:
+    es: Eso no cuenta en la carpeta.
+    en: That does not count in the folder.
+- texto:
+    es: Los archivos no se han borrado de verdad todavía
+    en: The files have not really been deleted yet
+  porque:
+    es: Sus bloques están libres.
+    en: Their blocks are free.
+- texto:
+    es: El árbol de nombres se ha roto
+    en: The tree of names is broken
+  porque:
+    es: Es así siempre.
+    en: It is always like this.
+pistas:
+- es: ¿Qué se hace al borrar una entrada?
+  en: What is done on deleting an entry?
+explicacion:
+  es: Ver [[entradas-de-una-carpeta]].
+  en: See [[entradas-de-una-carpeta]].

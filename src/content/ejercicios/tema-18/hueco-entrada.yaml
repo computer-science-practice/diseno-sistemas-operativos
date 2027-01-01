@@ -1,0 +1,47 @@
+tipo: test
+dificultad: alta
+conceptos:
+- entradas-de-una-carpeta
+enunciado:
+  es: 'Completa para que dé lo que ocupa una entrada de carpeta: 12, 12 y 16.'
+  en: 'Complete so that it gives what a folder entry takes up: 12, 12 and 16.'
+figura:
+  codigo:
+    es: "int ocupa(const char *nombre) {\n    int n = 8 + strlen(nombre);\n    return ____;\n}\n\nint\
+      \ main(void) {\n    printf(\"%d %d %d\\n\", ocupa(\"a\"), ocupa(\"hola\"), ocupa(\"radio\"));\n\
+      \    return 0;\n}"
+    en: "int ocupa(const char *nombre) {\n    int n = 8 + strlen(nombre);\n    return ____;\n}\n\nint\
+      \ main(void) {\n    printf(\"%d %d %d\\n\", ocupa(\"a\"), ocupa(\"hola\"), ocupa(\"radio\"));\n\
+      \    return 0;\n}"
+opciones:
+- texto:
+    es: '`n / 4 * 4`'
+    en: '`n / 4 * 4`'
+  porque:
+    es: 'Redondea hacia abajo: no cabría.'
+    en: 'It rounds down: it would not fit.'
+- texto:
+    es: '`n * 4`'
+    en: '`n * 4`'
+  porque:
+    es: Da 36 para la primera.
+    en: It gives 36 for the first.
+- texto:
+    es: '`n + 4 - n % 4`'
+    en: '`n + 4 - n % 4`'
+  porque:
+    es: Con 12 daría 16.
+    en: With 12 it would give 16.
+- texto:
+    es: '`(n + 3) / 4 * 4`'
+    en: '`(n + 3) / 4 * 4`'
+  correcta: true
+  porque:
+    es: Redondea hacia arriba a un múltiplo de 4.
+    en: It rounds up to a multiple of 4.
+pistas:
+- es: Con 12 tiene que dar 12.
+  en: With 12 it must give 12.
+explicacion:
+  es: Ver [[entradas-de-una-carpeta]].
+  en: See [[entradas-de-una-carpeta]].

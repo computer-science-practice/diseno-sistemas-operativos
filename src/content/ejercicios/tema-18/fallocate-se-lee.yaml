@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- pedir-de-mas
+enunciado:
+  es: Un programa pide 1 MB con `fallocate` y lo lee sin haber escrito nada. ¿Qué ve?
+  en: A program asks for 1 MB with `fallocate` and reads it without having written anything. What does
+    it see?
+opciones:
+- texto:
+    es: Un error de lectura
+    en: A read error
+  porque:
+    es: Se puede leer.
+    en: It can be read.
+- texto:
+    es: Lo que hubiera antes en esos bloques
+    en: Whatever was in those blocks before
+  porque:
+    es: Podría ser de otro usuario.
+    en: It could be another user's.
+- texto:
+    es: 'Nada: el archivo mide 0'
+    en: 'Nothing: the file is 0 long'
+  porque:
+    es: Mide 1 MB.
+    en: It is 1 MB long.
+- texto:
+    es: Ceros
+    en: Zeros
+  correcta: true
+  porque:
+    es: Están marcados como sin escribir.
+    en: They are marked as unwritten.
+pistas:
+- es: Piensa en la seguridad.
+  en: Think about security.
+explicacion:
+  es: Ver [[pedir-de-mas]].
+  en: See [[pedir-de-mas]].

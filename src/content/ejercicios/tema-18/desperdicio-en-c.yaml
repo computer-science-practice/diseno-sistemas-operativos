@@ -1,0 +1,22 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- elegir-el-bloque
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 4 7188
+figura:
+  codigo:
+    es: "int main(void) {\n    int t[4] = {100, 4096, 5000, 0}, bloques = 0, perdido = 0;\n    for (int\
+      \ i = 0; i < 4; i++) {\n        int n = (t[i] + 4095) / 4096;\n        bloques += n;\n        perdido\
+      \ += n * 4096 - t[i];\n    }\n    printf(\"%d %d\\n\", bloques, perdido);\n    return 0;\n}"
+    en: "int main(void) {\n    int t[4] = {100, 4096, 5000, 0}, bloques = 0, perdido = 0;\n    for (int\
+      \ i = 0; i < 4; i++) {\n        int n = (t[i] + 4095) / 4096;\n        bloques += n;\n        perdido\
+      \ += n * 4096 - t[i];\n    }\n    printf(\"%d %d\\n\", bloques, perdido);\n    return 0;\n}"
+pistas:
+- es: Un archivo vacío no ocupa bloques.
+  en: An empty file takes up no blocks.
+explicacion:
+  es: 1, 1, 2 y 0 bloques; se pierden 3996 + 0 + 3192. Ver [[elegir-el-bloque]].
+  en: 1, 1, 2 and 0 blocks; 3996 + 0 + 3192 are lost. See [[elegir-el-bloque]].

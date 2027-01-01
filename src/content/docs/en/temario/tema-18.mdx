@@ -1,0 +1,287 @@
+---
+title: 'Topic 18. How space is allocated'
+description: 'How a file system finds free blocks, where it puts each thing so that it is close, and how it stores files with holes, copies without copying and huge folders.'
+sidebar:
+  label: '18. How space is allocated'
+  order: 18
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+[[sistemas-operativos/extensiones|Operating Systems]] covered how a file records which blocks it has. Here the question is the earlier one: when a file grows, **which blocks is it given?** Whether it is still read fast a year from now depends on that.
+
+## Knowing what is free
+
+<Explica concepto="lista-de-bloques-libres">
+
+
+The oldest way is a **list**: a free block stores the numbers of other free blocks and where the list goes on. It uses no space, because it uses blocks that hold nothing.
+
+**Example.** With 4 KiB blocks and 4-byte numbers, 1024 fit. One is for the next on the list: one block read gives 1023 free ones.
+
+Taking one is very fast. The bad thing is that the numbers come out in no order: there is no way to ask for 50 in a row.
+
+
+</Explica>
+
+<Explica concepto="buscar-en-el-mapa-de-bits">
+
+
+With a [[sistemas-operativos/mapa-de-bits|bitmap]] the neighbours can be seen: a gap of 50 blocks is 50 bits in a row at 0. It is checked 64 at a time, skipping the full groups.
+
+```c
+unsigned long mapa[3] = {~0UL, ~0UL, 0x0000ff7f};    // 1, taken
+int i = 0;
+while (mapa[i] == ~0UL)
+    i++;
+printf("%d\n", i * 64 + __builtin_ctzl(~mapa[i]));   // the first 0
+```
+
+```text
+135
+```
+
+**Example.** A 4 KiB block of bitmap is 32,768 bits: it covers 128 MiB of disk. 1 TiB needs 8192 blocks of bitmap, 32 MiB.
+
+
+</Explica>
+
+<Explica concepto="arboles-de-huecos">
+
+
+With huge disks, checking bitmaps gets tiring too. Another idea is to record each whole **gap**: where it starts and how long it is. XFS keeps them in two sorted trees at once:
+
+- By **where they start**: to find one near a place.
+- By **how long they are**: to find one of at least a given size.
+
+A newly made disk is a few huge gaps. If it fills up with small gaps, the tree grows and a bitmap would be better.
+
+
+</Explica>
+
+## Putting things close together
+
+<Explica concepto="grupos-de-bloques">
+
+
+ext4 splits the disk into **groups**, as if they were many small disks. Each has its block bitmap, its inode bitmap, its inodes and its data.
+
+The size comes naturally: what **one** bitmap block covers. With 4 KiB blocks, 32,768 blocks, 128 MiB.
+
+```text
+Group 1: (Blocks 32768-65535)
+  32639 free blocks, 8192 free inodes, 0 directories
+  Free blocks: 32897-65535
+```
+
+**Example.** Block 100,000 is in group 100,000 / 32,768 = 3, and is number 1696 in that group. Inode 20,000, with 8192 per group, is in (20,000 − 1) / 8192 = 2. Inodes are counted from 1.
+
+
+</Explica>
+
+<Explica concepto="donde-va-cada-cosa">
+
+
+ext4 follows a few simple rules:
+
+1. A new folder in the root, in a group that is **not very full**. That way folders are spread out.
+2. A file's inode, in the group of **its folder**.
+3. The data, in the group of **its inode**, and after what it already has.
+
+The idea is that what is in the same folder will be used together. An `ls -l canciones` reads the inodes of the whole folder: if they are in a row, that is few reads.
+
+
+</Explica>
+
+<Explica concepto="pedir-de-mas">
+
+
+When two files grow at once, if each asks for one block at a time they come out mixed: 1A, 1B, 1A, 1B… To avoid it, the file system **reserves** several blocks in a row each time. Whatever is left over is released on closing.
+
+A program that knows how much it will take up can ask for it all at once with `fallocate`. The blocks are reserved and marked as **unwritten**: if anyone reads them, they get zeros, not whatever was there before.
+
+**Example.** The station's recorder asks for 600 MB at the start of an hour-long programme. They are in a row, and besides it will not run out of space halfway.
+
+
+</Explica>
+
+<Explica concepto="elegir-tarde">
+
+
+`write` only copies to the cache. The file system takes the chance **not to choose blocks yet**: it only notes how many will be needed. It chooses them on saving, when it knows how many there are. This is called **delayed allocation**.
+
+- It asks once for 250 blocks, instead of 250 times for one.
+- A file that is soon deleted never gets any blocks.
+
+The bad part: after a power cut, a newly written file may appear **empty**. Whoever wants to be sure uses `fsync`.
+
+
+</Explica>
+
+<Explica concepto="repartir-entre-procesadores">
+
+
+If many processors ask for blocks at once, one group's bitmap would be the bottleneck. With many groups, each can work on its own, with its own lock.
+
+ext4 also reserves pieces for each processor, where **small** files go, one after another. That way 100 files of 4 KiB are a single write in a row, not 100 scattered ones.
+
+
+</Explica>
+
+## Recording what a file has
+
+<Explica concepto="arbol-de-extensiones">
+
+
+An extent says: from block $a$ of the file, $n$ blocks in a row, starting at block $d$ of the disk.
+
+```text
+EXTENTS:
+(0-7324):4312-11636
+```
+
+These are the 7325 blocks of a 30 MB file, with just one. In ext4, each covers at most 32,768 blocks, 128 MiB.
+
+**4** fit in the inode. If more are needed, the inode points to up to 4 blocks, and each holds 340 extents: 1360 in all. If that is not enough, another level.
+
+
+</Explica>
+
+<Explica concepto="encontrar-un-bloque">
+
+
+To read a position of the file:
+
+1. Block of the file: position / block size.
+2. Find the extent containing it.
+3. Disk block = $d$ + (block of the file − $a$).
+
+**Example.** A file has extents (0-99): 5000-5099 and (100-299): 8000-8199. Byte 500,000 is in block 122 of the file, which is 8000 + 22 = 8022 on the disk.
+
+
+</Explica>
+
+<Explica concepto="archivos-partidos">
+
+
+A file is **fragmented** if it has more pieces than necessary. On a spinning disk, each piece is a seek:
+
+$$\text{time} = \text{pieces} \cdot T_{\text{seek and rotation}} + \frac{\text{size}}{\text{speed}}$$
+
+**Example.** A 200 MB file, at 200 MB/s and with 10 ms per seek. In 1 piece, 1.01 s. In 500, 6 s.
+
+The `filefrag` command says how many pieces a file has. On an SSD it matters much less.
+
+
+</Explica>
+
+<Explica concepto="dejar-sitio-libre">
+
+
+An almost full disk only has small gaps, and everything new comes out in pieces. ext4 keeps **5%** that only `root` can use. It is for that, and so that the system can go on working when users fill it up.
+
+**Example.** On a disk of 262,144 blocks, the reserve is 13,107. That is why `df` may say it is full when there are still 51 MiB left.
+
+**Defragmenting** is joining a file's pieces by copying it to a large gap. If the disk is not full, in Linux it is seldom needed.
+
+
+</Explica>
+
+<Explica concepto="archivos-con-huecos">
+
+
+If a program jumps with `lseek` and writes further on, what is in between **takes up nothing**. There is no extent for that part, and reading it gives zeros.
+
+```text
+4 -rw-r--r-- 1 root root 104857601 Jan  1 01:02 h
+```
+
+This file is 100 MiB and one byte long, but takes up 4 KiB: the first number of `ls -s`. It is normal in the disks of virtual machines.
+
+Careful when copying it: a program that just reads and writes it will use the full 100 MiB.
+
+
+</Explica>
+
+<Explica concepto="copiar-sin-copiar">
+
+
+As an extent only says where the data is, **two files can point to the same blocks**. Copying a 10 GB video is then a matter of a moment: the extents are copied. In Linux, `cp --reflink`, if the file system can do it: Btrfs and XFS can; ext4 cannot.
+
+On changing one, the changed blocks go to a new place. A **count** must be kept of how many use each piece, so as not to release it too early.
+
+It is not a hard link: here there are two inodes, and each file goes its own way.
+
+
+</Explica>
+
+## Folders and small files
+
+<Explica concepto="entradas-de-una-carpeta">
+
+
+A folder is a file with a list of entries. In ext4 each holds the inode number (4 bytes), how long the entry is (2), how long the name is (1), the type (1) and the name. It is rounded up to a multiple of 4.
+
+**Example.** `cancion.ogg` is 11 letters: 8 + 11 = 19, rounded up to 20. About 200 fit in a 4 KiB block.
+
+On deleting one, the previous one is made longer to cover it. The name is still there until another overwrites it, but no one sees it any more. That is why a folder that once had a million files is still large even if it is empty.
+
+
+</Explica>
+
+<Explica concepto="carpetas-enormes">
+
+
+Looking for a name in a list means going through it all. With 100,000 files, opening each would mean reading, on average, half.
+
+ext4 uses a tree sorted by the **hash** of the name. With the hash you go straight to the right block, and only that one is searched.
+
+**Example.** 100,000 names, 200 per block: 500 blocks. In a list about 250 are read. With the tree, 2: the root and the block.
+
+A curious effect: `readdir` gives names in the order of the hashes, which seems to make no sense.
+
+
+</Explica>
+
+<Explica concepto="datos-dentro-del-inodo">
+
+
+A 40-byte file uses a whole block of 4096. Some systems store small data **in the inode itself**: the block is not used and need not be read separately.
+
+ext4 always does it with symbolic links under 60 letters, and with files if it is turned on. NTFS and Btrfs do it with small files without being asked.
+
+
+</Explica>
+
+<Explica concepto="elegir-el-bloque">
+
+
+The block size is chosen when the file system is created:
+
+| Block | For | Against |
+|---|---|---|
+| Small, 1 KiB | Little is wasted | More blocks to record and look for |
+| Large, 64 KiB | Large files with little bookkeeping | Each small file uses 64 KiB |
+
+On average, each file wastes **half a block**.
+
+**Example.** 200,000 files with 4 KiB blocks: about 400 MB are lost. With 64 KiB, 6.5 GB.
+
+Almost all use 4 KiB, which is also the size of a memory page.
+
+
+</Explica>
+
+<Explica concepto="escribir-siempre-al-final">
+
+
+Another way of sharing out is **not choosing**: always writing at the end, changes included, in large pieces called segments. The old data is left invalid behind. That way scattered writes become sequential.
+
+The price is the same as inside an SSD: segments must be [[limpiar-bloques|cleaned]] by copying what is still good. Linux has F2FS, designed for the flash memory in phones.
+
+
+</Explica>
+
+## To practise
+
+Unless stated otherwise, blocks are 4 KiB, and groups, 32,768 blocks. Blocks are counted from 0 and inodes, from 1.

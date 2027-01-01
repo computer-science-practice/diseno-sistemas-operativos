@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- grupos-de-bloques
+- buscar-en-el-mapa-de-bits
+enunciado:
+  es: ¿Por qué mide un grupo de ext4 justo 128 MiB con bloques de 4 KiB?
+  en: Why is an ext4 group exactly 128 MiB with 4 KiB blocks?
+opciones:
+- texto:
+    es: Es lo máximo que puede medir un archivo
+    en: It is the maximum size of a file
+  porque:
+    es: Un archivo ocupa muchos grupos.
+    en: A file takes up many groups.
+- texto:
+    es: Es lo que cubre un solo bloque de mapa
+    en: It is what a single bitmap block covers
+  correcta: true
+  porque:
+    es: 32 768 bits, uno por bloque.
+    en: 32,768 bits, one per block.
+- texto:
+    es: Es lo que mide una pista del disco
+    en: It is the size of a disk track
+  porque:
+    es: Una pista es mucho menor.
+    en: A track is much smaller.
+- texto:
+    es: Es lo que cabe en la caché del disco
+    en: It is what fits in the disk's cache
+  porque:
+    es: No depende de eso.
+    en: It does not depend on that.
+pistas:
+- es: Con un mapa de un bloque se lleva todo el grupo.
+  en: With a one-block bitmap the whole group is managed.
+explicacion:
+  es: Ver [[grupos-de-bloques]].
+  en: See [[grupos-de-bloques]].

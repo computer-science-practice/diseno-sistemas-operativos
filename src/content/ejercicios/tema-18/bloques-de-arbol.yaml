@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- arbol-de-extensiones
+enunciado:
+  es: Un archivo de ext4 está partido en 900 trozos. ¿Cuántos bloques aparte del inodo hacen falta para
+    guardar sus extensiones, si cada uno lleva 340? ¿Y si tuviera solo 4 trozos?
+  en: An ext4 file is split into 900 pieces. How many blocks besides the inode are needed to store its
+    extents, if each holds 340? And if it had only 4 pieces?
+casillas:
+- nombre:
+    es: Con 900
+    en: With 900
+  respuesta: 3
+- nombre:
+    es: Con 4
+    en: With 4
+  respuesta: 0
+pistas:
+- es: En el inodo caben 4.
+  en: The inode holds 4.
+explicacion:
+  es: 900 / 340, hacia arriba. Ver [[arbol-de-extensiones]].
+  en: 900 / 340, rounded up. See [[arbol-de-extensiones]].

@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- archivos-partidos
+enunciado:
+  es: Un archivo de 100 MB está en 50 trozos. Cada trozo cuesta 10 ms de búsqueda y giro, y se lee a 200 MB/s.
+    ¿Cuántos segundos tarda en leerse entero?
+  en: A 100 MB file is in 50 pieces. Each piece costs 10 ms of seek and rotation, and it is read at 200 MB/s.
+    How many seconds does it take to read it all?
+casillas:
+- respuesta: 1
+pistas:
+- es: Suma las búsquedas y la lectura.
+  en: Add the seeks and the reading.
+explicacion:
+  es: Ver [[archivos-partidos]].
+  en: See [[archivos-partidos]].

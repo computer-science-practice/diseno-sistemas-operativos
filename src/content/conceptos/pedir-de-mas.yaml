@@ -1,0 +1,7 @@
+nombre: { es: "Reservar de más", en: "Reserving extra" }
+tipo: regla
+definicion:
+  es: "Pedir varios bloques seguidos cada vez para que los archivos que crecen a la vez no se mezclen. `fallocate` los pide todos."
+  en: "Asking for several blocks in a row each time so that files growing at once do not mix. `fallocate` asks for all of them."
+alias: { es: ["fallocate"], en: ["fallocate"] }
+relacionados: [elegir-tarde]

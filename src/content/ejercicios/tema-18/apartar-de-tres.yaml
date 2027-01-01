@@ -1,0 +1,26 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- pedir-de-mas
+enunciado:
+  es: Un modelo de dos archivos que crecen apartando 3 bloques seguidos cada vez. ¿Qué escribe?
+  en: A model of two files growing by setting aside 3 blocks in a row each time. What does it write?
+salida: 2 2 12
+figura:
+  codigo:
+    es: "int sig, queda[2], toca[2], ultimo[2] = {-9, -9}, trozos[2];\n\nvoid crece(int f) {\n    if (!queda[f])\
+      \ {\n        toca[f] = sig;\n        sig += 3;\n        queda[f] = 3;\n    }\n    queda[f]--;\n\
+      \    if (toca[f] != ultimo[f] + 1)\n        trozos[f]++;\n    ultimo[f] = toca[f]++;\n}\n\nint main(void)\
+      \ {\n    for (char *p = \"ABABAAABB\"; *p; p++)\n        crece(*p - 'A');\n    printf(\"%d %d %d\\\
+      n\", trozos[0], trozos[1], sig);\n    return 0;\n}"
+    en: "int sig, queda[2], toca[2], ultimo[2] = {-9, -9}, trozos[2];\n\nvoid crece(int f) {\n    if (!queda[f])\
+      \ {\n        toca[f] = sig;\n        sig += 3;\n        queda[f] = 3;\n    }\n    queda[f]--;\n\
+      \    if (toca[f] != ultimo[f] + 1)\n        trozos[f]++;\n    ultimo[f] = toca[f]++;\n}\n\nint main(void)\
+      \ {\n    for (char *p = \"ABABAAABB\"; *p; p++)\n        crece(*p - 'A');\n    printf(\"%d %d %d\\\
+      n\", trozos[0], trozos[1], sig);\n    return 0;\n}"
+pistas:
+- es: Los bloques apartados se usan antes de pedir más.
+  en: Blocks set aside are used before asking for more.
+explicacion:
+  es: A pide 0-2 y 6-8; B, 3-5 y 9-11. Ver [[pedir-de-mas]].
+  en: A asks for 0-2 and 6-8; B, 3-5 and 9-11. See [[pedir-de-mas]].

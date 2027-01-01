@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- escribir-siempre-al-final
+enunciado:
+  es: Un sistema escribe siempre al final y cambia un bloque de un archivo. ¿Dónde va?
+  en: A system always writes at the end and a block of a file changes. Where does it go?
+opciones:
+- texto:
+    es: A continuación de lo último escrito
+    en: Right after the last thing written
+  correcta: true
+  porque:
+    es: El viejo queda inservible.
+    en: The old one is left invalid.
+- texto:
+    es: Al inodo
+    en: To the inode
+  porque:
+    es: Solo lo muy pequeño.
+    en: Only very small data.
+- texto:
+    es: Al mismo sitio
+    en: To the same place
+  porque:
+    es: Eso hace ext4.
+    en: That is what ext4 does.
+- texto:
+    es: Al grupo de su carpeta
+    en: To its folder's group
+  porque:
+    es: No hay grupos que elegir.
+    en: There are no groups to choose.
+pistas:
+- es: No elige nunca.
+  en: It never chooses.
+explicacion:
+  es: Ver [[escribir-siempre-al-final]].
+  en: See [[escribir-siempre-al-final]].

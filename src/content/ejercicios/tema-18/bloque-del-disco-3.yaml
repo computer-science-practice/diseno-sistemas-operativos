@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- encontrar-un-bloque
+- archivos-con-huecos
+enunciado:
+  es: 'Un archivo tiene estas extensiones, primero los bloques del archivo y luego los del disco: (0-9):
+    500-509, (30-49): 800-819, (50-54): 100-104. ¿Dónde está cada bloque del archivo? Si no está en ninguno,
+    escribe no.'
+  en: 'A file has these extents, first the file''s blocks and then the disk''s: (0-9): 500-509, (30-49):
+    800-819, (50-54): 100-104. Where is each block of the file? If it is nowhere, write no.'
+columnas:
+- es: Bloque del archivo
+  en: File block
+- es: Bloque del disco
+  en: Disk block
+filas:
+- - '9'
+  - ?509
+- - '20'
+  - ?no
+- - '33'
+  - ?803
+- - '54'
+  - ?104
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: Busca primero en qué extensión está.
+  en: First find which extent it is in.
+explicacion:
+  es: 'El bloque 20 es un hueco: se lee como ceros. Ver [[encontrar-un-bloque]].'
+  en: 'Block 20 is a hole: it reads as zeros. See [[encontrar-un-bloque]].'

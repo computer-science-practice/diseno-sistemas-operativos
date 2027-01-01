@@ -1,0 +1,22 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- carpetas-enormes
+enunciado:
+  es: 'Un modelo de una carpeta con 4 bloques: el resumen del nombre dice en cuál mirar. ¿Qué escribe?'
+  en: 'A model of a folder with 4 blocks: the hash of the name says which to check. What does it write?'
+salida: '300'
+figura:
+  codigo:
+    es: "int resumen(const char *s) {\n    int h = 0;\n    while (*s)\n        h += *s++ - 'a';\n    return\
+      \ h % 4;\n}\n\nint main(void) {\n    printf(\"%d%d%d\\n\", resumen(\"abc\"), resumen(\"bad\"), resumen(\"\
+      eco\"));\n    return 0;\n}"
+    en: "int resumen(const char *s) {\n    int h = 0;\n    while (*s)\n        h += *s++ - 'a';\n    return\
+      \ h % 4;\n}\n\nint main(void) {\n    printf(\"%d%d%d\\n\", resumen(\"abc\"), resumen(\"bad\"), resumen(\"\
+      eco\"));\n    return 0;\n}"
+pistas:
+- es: a vale 0, b vale 1, c vale 2…
+  en: a is 0, b is 1, c is 2…
+explicacion:
+  es: Suman 3, 4 y 20. Ver [[carpetas-enormes]].
+  en: They add up to 3, 4 and 20. See [[carpetas-enormes]].

@@ -1,0 +1,6 @@
+nombre: { es: "Reparto retrasado", en: "Delayed allocation" }
+tipo: regla
+definicion:
+  es: "Elegir los bloques al guardar, no al escribir: se sabe cuántos son."
+  en: "Choosing the blocks on saving, not on writing: it is known how many there are."
+relacionados: [pedir-de-mas]

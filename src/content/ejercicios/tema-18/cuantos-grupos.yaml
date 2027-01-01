@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- grupos-de-bloques
+enunciado:
+  es: Un disco de 10 GiB usa grupos de 32 768 bloques de 4 KiB, con 8192 inodos cada uno. ¿Cuántos grupos
+    hay, y cuántos archivos caben como mucho?
+  en: A 10 GiB disk uses groups of 32,768 blocks of 4 KiB, with 8192 inodes each. How many groups are
+    there, and how many files fit at most?
+casillas:
+- nombre:
+    es: Grupos
+    en: Groups
+  respuesta: 80
+- nombre:
+    es: Inodos
+    en: Inodes
+  respuesta: 655360
+pistas:
+- es: Cada grupo son 128 MiB.
+  en: Each group is 128 MiB.
+explicacion:
+  es: Ver [[grupos-de-bloques]].
+  en: See [[grupos-de-bloques]].

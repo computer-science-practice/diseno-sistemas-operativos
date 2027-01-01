@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- archivos-partidos
+enunciado:
+  es: Un archivo de 400 MB se lee a 200 MB/s, y cada trozo cuesta 10 ms. ¿En cuántos trozos tarda el doble
+    que sin ninguna búsqueda?
+  en: A 400 MB file is read at 200 MB/s, and each piece costs 10 ms. With how many pieces does it take
+    twice as long as with no seek at all?
+casillas:
+- respuesta: 200
+pistas:
+- es: Sin búsquedas son 2 segundos.
+  en: With no seeks it is 2 seconds.
+explicacion:
+  es: 2 s / 10 ms. Ver [[archivos-partidos]].
+  en: 2 s / 10 ms. See [[archivos-partidos]].

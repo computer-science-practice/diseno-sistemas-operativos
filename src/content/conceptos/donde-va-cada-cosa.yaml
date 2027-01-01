@@ -1,0 +1,6 @@
+nombre: { es: "Dónde va cada cosa", en: "Where each thing goes" }
+tipo: regla
+definicion:
+  es: "Carpetas repartidas; inodo en el grupo de su carpeta; datos en el grupo de su inodo."
+  en: "Folders spread out; inode in its folder's group; data in its inode's group."
+relacionados: [grupos-de-bloques]

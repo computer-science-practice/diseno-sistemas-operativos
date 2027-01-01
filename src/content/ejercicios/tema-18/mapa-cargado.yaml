@@ -1,0 +1,26 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- buscar-en-el-mapa-de-bits
+enunciado:
+  es: Un grupo tiene 32 768 bloques y solo está libre el último. ¿Cuántas comparaciones hacen falta para
+    encontrarlo mirando el mapa bit a bit? ¿Y de 64 en 64 bits, hasta dar con el grupo de bits que tiene
+    el libre?
+  en: A group has 32,768 blocks and only the last one is free. How many comparisons are needed to find
+    it by checking the bitmap bit by bit? And 64 bits at a time, until reaching the set of bits holding
+    the free one?
+casillas:
+- nombre:
+    es: Bit a bit
+    en: Bit by bit
+  respuesta: 32768
+- nombre:
+    es: De 64 en 64
+    en: 64 at a time
+  respuesta: 512
+pistas:
+- es: Se cuenta también la que lo encuentra.
+  en: The one that finds it counts too.
+explicacion:
+  es: Ver [[buscar-en-el-mapa-de-bits]].
+  en: See [[buscar-en-el-mapa-de-bits]].

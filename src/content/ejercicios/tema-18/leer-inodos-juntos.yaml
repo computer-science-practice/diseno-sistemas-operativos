@@ -1,0 +1,26 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- donde-va-cada-cosa
+enunciado:
+  es: Una carpeta tiene 400 archivos. Los inodos miden 256 bytes, y el disco tarda 10 ms en cada lectura
+    suelta de un bloque de 4 KiB. ¿Cuántos ms tarda un `ls -l` en leer los inodos si están seguidos, pidiendo
+    los bloques de uno en uno como sueltos? ¿Y si cada uno está en un bloque distinto?
+  en: A folder has 400 files. Inodes are 256 bytes, and the disk takes 10 ms for each separate read of
+    a 4 KiB block. How many ms does `ls -l` take to read the inodes if they are in a row, asking for the
+    blocks one at a time as separate reads? And if each is in a different block?
+casillas:
+- nombre:
+    es: Seguidos
+    en: In a row
+  respuesta: 250
+- nombre:
+    es: En bloques distintos
+    en: In different blocks
+  respuesta: 4000
+pistas:
+- es: En un bloque caben 16 inodos.
+  en: A block holds 16 inodes.
+explicacion:
+  es: 400 / 16 = 25 lecturas. Ver [[donde-va-cada-cosa]].
+  en: 400 / 16 = 25 reads. See [[donde-va-cada-cosa]].

@@ -1,0 +1,6 @@
+nombre: { es: "Entradas de una carpeta", en: "Entries of a folder" }
+tipo: regla
+definicion:
+  es: "En ext4, 8 bytes más el nombre, hasta un múltiplo de 4. Al borrar una, la anterior se alarga y la tapa."
+  en: "In ext4, 8 bytes plus the name, up to a multiple of 4. On deleting one, the previous one grows to cover it."
+relacionados: [carpetas-enormes]

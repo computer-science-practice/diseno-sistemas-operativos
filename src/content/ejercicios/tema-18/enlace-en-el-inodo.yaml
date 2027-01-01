@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- datos-dentro-del-inodo
+enunciado:
+  es: Una carpeta tiene 300 enlaces simbólicos de 20 letras. ¿Cuántos bloques de datos gastan en ext4,
+    que guarda los cortos en el inodo? ¿Y si cada uno usara un bloque?
+  en: A folder has 300 symbolic links of 20 letters. How many data blocks do they use in ext4, which stores
+    short ones in the inode? And if each used a block?
+casillas:
+- nombre:
+    es: En el inodo
+    en: In the inode
+  respuesta: 0
+- nombre:
+    es: Con bloque
+    en: With a block
+  respuesta: 300
+pistas:
+- es: Caben hasta 59 letras.
+  en: Up to 59 letters fit.
+explicacion:
+  es: Ver [[datos-dentro-del-inodo]].
+  en: See [[datos-dentro-del-inodo]].

@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- grupos-de-bloques
+enunciado:
+  es: Con grupos de 32 768 bloques, ¿en qué grupo está el bloque 40 000, y qué puesto tiene dentro, contando
+    desde 0?
+  en: With groups of 32,768 blocks, in which group is block 40,000, and what is its position inside, counting
+    from 0?
+casillas:
+- nombre:
+    es: Grupo
+    en: Group
+  respuesta: 1
+- nombre:
+    es: Puesto
+    en: Position
+  respuesta: 7232
+pistas:
+- es: Cociente y resto.
+  en: Quotient and remainder.
+explicacion:
+  es: Ver [[grupos-de-bloques]].
+  en: See [[grupos-de-bloques]].

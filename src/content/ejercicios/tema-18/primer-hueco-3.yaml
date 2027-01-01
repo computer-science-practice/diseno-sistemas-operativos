@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- buscar-en-el-mapa-de-bits
+enunciado:
+  es: 'En este mapa de bits, 1 es ocupado y el primer bloque es el 0: 1001000110000111. Se usa el primer
+    hueco en el que caben 4 bloques seguidos. ¿En qué bloque empieza? ¿Cuántos bloques libres quedan después?'
+  en: 'In this bitmap, 1 is taken and the first block is 0: 1001000110000111. The first gap holding 4
+    blocks in a row is used. At which block does it start? How many free blocks are left afterwards?'
+casillas:
+- nombre:
+    es: Empieza en
+    en: Starts at
+  respuesta: 9
+- nombre:
+    es: Quedan libres
+    en: Left free
+  respuesta: 5
+pistas:
+- es: Busca ceros seguidos.
+  en: Look for zeros in a row.
+explicacion:
+  es: 'Huecos: 2 desde el 1; 3 desde el 4; 4 desde el 9. Ver [[buscar-en-el-mapa-de-bits]].'
+  en: 'Gaps: 2 from 1; 3 from 4; 4 from 9. See [[buscar-en-el-mapa-de-bits]].'

@@ -1,0 +1,16 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- elegir-el-bloque
+enunciado:
+  es: Hay 50 000 archivos en bloques de 64 KiB. ¿Cuántos KiB se desperdician, más o menos, si cada uno
+    pierde medio bloque?
+  en: There are 50,000 files in 64 KiB blocks. Roughly how many KiB are wasted, if each loses half a block?
+casillas:
+- respuesta: 1600000
+pistas:
+- es: Medio bloque por archivo.
+  en: Half a block per file.
+explicacion:
+  es: Ver [[elegir-el-bloque]].
+  en: See [[elegir-el-bloque]].
