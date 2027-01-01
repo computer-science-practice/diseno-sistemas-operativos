@@ -1,0 +1,6 @@
+nombre: { es: "El orden importa", en: "Order matters" }
+tipo: regla
+definicion:
+  es: "C guarda las matrices por filas. Recorrerlas por columnas cambia de página en cada acceso."
+  en: "C stores matrices by rows. Going through them by columns changes page on every access."
+relacionados: [traer-varias]

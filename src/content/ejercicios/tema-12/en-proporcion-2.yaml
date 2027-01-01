@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- reparto-igual-o-proporcional
+enunciado:
+  es: Hay 40 marcos para procesos de 10 y 30 páginas (P1 a P2). ¿Cuántos recibe cada uno si se reparten
+    en proporción al tamaño?
+  en: There are 40 frames for processes of 10 and 30 pages (P1 to P2). How many does each get if they
+    are shared in proportion to size?
+casillas:
+- nombre:
+    es: P1
+    en: P1
+  respuesta: 10
+- nombre:
+    es: P2
+    en: P2
+  respuesta: 30
+pistas:
+- es: Marcos por tamaño, entre la suma de tamaños.
+  en: Frames times size, divided by the sum of sizes.
+explicacion:
+  es: La suma es 40. Ver [[reparto-igual-o-proporcional]].
+  en: The sum is 40. See [[reparto-igual-o-proporcional]].

@@ -1,0 +1,46 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- a-quien-acaba
+enunciado:
+  es: 'La memoria tiene 500000 páginas. Páginas de cada proceso: A: 200000 en memoria, 30000 en intercambio,
+    600 de tablas y ajuste −300; B: 90000 en memoria, 0 en intercambio, 300 de tablas y ajuste 100; C:
+    260000 en memoria, 0 en intercambio, 700 de tablas y ajuste −1000; D: 20000 en memoria, 60000 en intercambio,
+    200 de tablas y ajuste 0. Cada punto de ajuste son 500 páginas. ¿Cuántos puntos tiene cada uno (-
+    si no puede ser elegido) y a quién elige el OOM killer?'
+  en: 'Memory has 500000 pages. Each process''s pages: A: 200000 in memory, 30000 in swap, 600 of tables
+    and adjustment −300; B: 90000 in memory, 0 in swap, 300 of tables and adjustment 100; C: 260000 in
+    memory, 0 in swap, 700 of tables and adjustment −1000; D: 20000 in memory, 60000 in swap, 200 of tables
+    and adjustment 0. Each point of adjustment is 500 pages. How many points does each have (- if it cannot
+    be chosen) and whom does the OOM killer choose?'
+columnas:
+- es: Proceso
+  en: Process
+- es: Puntos
+  en: Points
+filas:
+- - es: A
+    en: A
+  - ?80600
+- - es: B
+    en: B
+  - ?140300
+- - es: C
+    en: C
+  - ?-
+- - es: D
+    en: D
+  - ?80200
+- - es: Elegido
+    en: Chosen
+  - ?B
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: Suma las páginas y después el ajuste.
+  en: Add up the pages and then the adjustment.
+explicacion:
+  es: Ver [[a-quien-acaba]].
+  en: See [[a-quien-acaba]].

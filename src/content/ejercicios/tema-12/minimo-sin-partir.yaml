@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- marcos-minimos
+enunciado:
+  es: Una instrucción lee un dato y lo escribe en otro sitio. Ni ella ni los datos pueden quedar partidos
+    entre dos páginas. ¿Cuántos marcos necesita como mínimo?
+  en: An instruction reads a piece of data and writes it elsewhere. Neither it nor the data can be split
+    across two pages. How many frames does it need at least?
+casillas:
+- respuesta: 3
+pistas:
+- es: La instrucción también está en la memoria.
+  en: The instruction is in memory too.
+explicacion:
+  es: 1 + 1 + 1. Ver [[marcos-minimos]].
+  en: 1 + 1 + 1. See [[marcos-minimos]].

@@ -1,0 +1,26 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- topes-de-un-grupo
+enunciado:
+  es: Un grupo tiene `memory.high` a 300 MiB y `memory.max` a 400, sin intercambio. Un programa escribe
+    50 MiB nuevos cada segundo y no suelta nada, y frenado escribe 10 por segundo. ¿A los cuántos segundos
+    empieza a frenarse? ¿A los cuántos llega al tope?
+  en: A group has `memory.high` at 300 MiB and `memory.max` at 400, with no swap. A program writes 50
+    new MiB each second and releases nothing, and when slowed down it writes 10 per second. After how
+    many seconds does it start to slow down? After how many does it reach the cap?
+casillas:
+- nombre:
+    es: Se frena
+    en: Slows down
+  respuesta: 6
+- nombre:
+    es: Llega al tope
+    en: Reaches the cap
+  respuesta: 16
+pistas:
+- es: Dos tramos con distinta velocidad.
+  en: Two stretches at different speeds.
+explicacion:
+  es: 300 / 50 y 100 / 10 más. Ver [[topes-de-un-grupo]].
+  en: 300 / 50 and 100 / 10 more. See [[topes-de-un-grupo]].

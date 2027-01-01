@@ -27,7 +27,7 @@ A full explanation of each topic in the subject.
 
 10. [Page tables and the TLB](tema-10/)
 11. [Replacement algorithms](tema-11/)
-12. How much memory to give each process
+12. [How much memory to give each process](tema-12/)
 13. The kernel's own memory
 
 ## Input and output

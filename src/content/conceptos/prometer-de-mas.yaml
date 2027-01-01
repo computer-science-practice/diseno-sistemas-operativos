@@ -1,0 +1,7 @@
+nombre: { es: "Prometer de más", en: "Overcommitting" }
+tipo: regla
+definicion:
+  es: "`vm.overcommit_memory`: 0, rechaza los disparates; 1, nada; 2, como mucho el intercambio y una parte de la memoria."
+  en: "`vm.overcommit_memory`: 0, turns down the outrageous; 1, nothing; 2, at most swap plus part of the memory."
+alias: { es: ["overcommit"], en: ["overcommit"] }
+relacionados: [a-quien-acaba]

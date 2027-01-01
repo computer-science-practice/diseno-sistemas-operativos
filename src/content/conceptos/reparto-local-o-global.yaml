@@ -1,0 +1,6 @@
+nombre: { es: "Reemplazo local o global", en: "Local or global replacement" }
+tipo: regla
+definicion:
+  es: "Local: la víctima es del mismo proceso. Global: de cualquiera. Linux es global, salvo dentro de un grupo que llega a su tope."
+  en: "Local: the victim is from the same process. Global: from anyone. Linux is global, except within a group that reaches its cap."
+relacionados: [topes-de-un-grupo]

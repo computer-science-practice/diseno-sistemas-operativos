@@ -1,0 +1,281 @@
+---
+title: 'Tema 12. Cuánta memoria dar a cada proceso'
+description: 'Cuántos marcos necesita un proceso para no perder el tiempo, cómo lo descubre el núcleo y qué hace cuando no hay para todos.'
+sidebar:
+  label: '12. Cuánta memoria dar a cada proceso'
+  order: 12
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+El tema anterior elegía **qué** página echar. Falta otra pregunta: **a quién** se la quita. Si el emisor se queda con pocos marcos, falla sin parar, por muy bueno que sea el algoritmo de reemplazo.
+
+## Repartir
+
+<Explica concepto="marcos-minimos">
+
+
+Hay un mínimo por debajo del cual un proceso ni siquiera puede avanzar: los marcos que hacen falta para **acabar una instrucción**.
+
+**Ejemplo.** Una instrucción que copia de una dirección a otra puede necesitar 3 páginas: la suya, la de origen y la de destino. Si cada una puede quedar partida entre dos páginas, son 6. Con 5 marcos podría fallar siempre, sin llegar a acabarla.
+
+Es un mínimo para que funcione, no para que vaya bien.
+
+
+</Explica>
+
+<Explica concepto="reparto-igual-o-proporcional">
+
+
+Dos formas sencillas de repartir $m$ marcos entre $n$ procesos:
+
+- **Igual**: $m / n$ para cada uno.
+- **Proporcional al tamaño**: si el proceso $i$ ocupa $s_i$ páginas, recibe $m \cdot s_i / \sum s_i$.
+
+**Ejemplo.** 60 marcos para un proceso de 20 páginas y otro de 180. A partes iguales, 30 y 30: al pequeño le sobran 10. En proporción, 6 y 54.
+
+
+Ninguna mira lo que de verdad importa: lo que cada uno está **usando ahora**.
+
+
+</Explica>
+
+<Explica concepto="reparto-local-o-global">
+
+
+Cuando un proceso falla y no hay marcos libres, ¿de quién es la víctima?
+
+- **Local**: de sus propias páginas. Lo que haga uno no estropea a los demás, pero no aprovecha lo que a otro le sobra.
+- **Global**: de cualquiera. Se aprovecha mejor la memoria, pero un programa que pide mucho puede dejar sin nada al resto.
+
+Linux es global. Los [[grupos-de-tareas|grupos]] permiten poner límites, y dentro de un grupo que llega al suyo el reemplazo es local.
+
+
+</Explica>
+
+## Lo que un proceso necesita
+
+<Explica concepto="curva-de-fallos">
+
+
+Si se dibujan los fallos según los marcos, la curva baja deprisa al principio y casi nada después. El sitio donde se dobla es el bueno: menos marcos salen muy caros, y más apenas aportan.
+
+**Ejemplo.** Un programa pasa un rato con las páginas 1, 2 y 3, y otro con 4, 5 y 6. Con LRU:
+
+| Marcos | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| Fallos | 21 | 11 | 8 | 6 | 6 | 6 |
+
+
+El programa usa 6 páginas, pero con 3 o 4 va casi igual de bien: no las usa a la vez.
+
+
+</Explica>
+
+<Explica concepto="conjunto-de-trabajo">
+
+
+El **conjunto de trabajo** de un proceso son las páginas distintas que ha usado en los últimos $\Delta$ accesos. Es una medida de lo que necesita ahora.
+
+**Ejemplo.** Con $\Delta$ = 4:
+
+| Acceso | 1 | 2 | 1 | 3 | 2 | 1 | 2 | 2 | 5 | 5 | 6 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Tamaño | 1 | 2 | 2 | 3 | 3 | 3 | 3 | 2 | 3 | 2 | 3 |
+
+
+Si el proceso tiene en memoria su conjunto de trabajo, falla poco. Al cambiar de tarea, el conjunto cambia y hay unos cuantos fallos seguidos: es normal.
+
+
+</Explica>
+
+<Explica concepto="elegir-la-ventana">
+
+
+- $\Delta$ demasiado **pequeño**: no recoge todo lo que se usa.
+- $\Delta$ demasiado **grande**: guarda páginas de una parte del programa que ya acabó.
+
+En la práctica no se cuentan accesos, sino **tiempo**: en cada tic se miran los bits de usada. Una página está en el conjunto si se ha usado en los últimos tics.
+
+
+</Explica>
+
+<Explica concepto="suma-de-conjuntos">
+
+
+Si $D$ es la suma de los conjuntos de trabajo de todos los procesos y $m$, los marcos que hay:
+
+- $D \le m$: todos caben. Si sobra sitio, se puede empezar otro proceso.
+- $D > m$: habrá [[sistemas-operativos/hiperpaginacion|hiperpaginación]]. Quitar un poco a cada uno no lo arregla.
+
+La solución es **suspender** a uno entero: se echan todas sus páginas y no se ejecuta durante un rato. Los demás van bien y acaban antes.
+
+**Ejemplo.** 100 marcos y conjuntos de 40, 35 y 45: $D$ = 120. Al suspender el de 45 quedan 75, y caben.
+
+
+
+</Explica>
+
+<Explica concepto="frecuencia-de-fallos">
+
+
+Otra forma, más barata, es mirar el resultado: **cuántos fallos por segundo** tiene cada proceso.
+
+- Si pasa de un límite **alto**, se le dan marcos.
+- Si baja de un límite **bajo**, se le quitan.
+- Si uno necesita más y no hay de dónde sacar, se suspende un proceso.
+
+No hace falta saber qué páginas usa: basta con contar.
+
+
+</Explica>
+
+## Traer mejor
+
+<Explica concepto="traer-varias">
+
+
+Traer una página del disco cuesta casi lo mismo que traer ocho seguidas. Por eso el núcleo aprovecha el viaje:
+
+- Al volver del área de intercambio, Linux lee hasta 8 páginas que estén juntas allí.
+- Al tocar una página de un archivo que ya está en la caché de disco, apunta también las de alrededor, 16 en total: se ahorra 15 fallos leves.
+
+Sale bien si se van a usar. Si no, se ha echado algo para nada.
+
+**Ejemplo.** Traer una página sola cuesta 100 µs y ocho juntas, 120. Para leer 80 seguidas: 8 ms de una en una, 1,2 ms de ocho en ocho.
+
+
+
+</Explica>
+
+<Explica concepto="orden-del-recorrido">
+
+
+El mismo programa puede fallar muchísimo o casi nada según el **orden** en que use los datos.
+
+**Ejemplo.** Una matriz de 16 × 64 enteros de 4 bytes, con páginas de 256 bytes: cada fila es una página. Hay 4 marcos.
+
+- Por filas: un fallo por fila. 16.
+- Por columnas: cada acceso cambia de página, y cuando vuelve ya no está. 1024.
+
+
+C guarda las matrices por filas: conviene que el índice que cambia más deprisa sea el último.
+
+
+</Explica>
+
+<Explica concepto="tamano-de-pagina-optimo">
+
+
+Con páginas grandes se desaprovecha de media **media página** por zona. Con pequeñas, la tabla crece. Para un proceso de $s$ bytes y filas de $e$ bytes, lo que se gasta es:
+
+$$\frac{s \cdot e}{p} + \frac{p}{2}$$
+
+El mínimo está en $p = \sqrt{2 s e}$.
+
+**Ejemplo.** Con procesos de 1 MiB y filas de 8 bytes: $\sqrt{2 \cdot 2^{20} \cdot 8}$ = 4096.
+
+
+La cuenta deja fuera el disco y la TLB, que prefieren páginas grandes. Aun así, explica por qué 4 KiB ha durado tantos años.
+
+
+</Explica>
+
+## Lo que hace Linux
+
+<Explica concepto="marcas-de-memoria-libre">
+
+
+Buscar víctimas en mitad de un fallo es lento. Linux procura tener siempre unos cuantos marcos **libres**, con tres marcas:
+
+| Marca | Qué pasa al llegar |
+|---|---|
+| `low` | Despierta `kswapd`, una tarea del núcleo que echa páginas en segundo plano |
+| `high` | `kswapd` se vuelve a dormir: ya hay bastantes |
+| `min` | Es una emergencia: quien pide memoria **tiene que echar páginas él mismo**, y espera |
+
+**Ejemplo.** En un ordenador real, `/proc/zoneinfo` dice `min 3126`, `low 3907` y `high 4688`. `kswapd` empieza al quedar 3907 marcos libres y para al llegar a 4688.
+
+
+El tercer caso es el que se nota: el programa va a tirones.
+
+
+</Explica>
+
+<Explica concepto="volver-demasiado-pronto">
+
+
+¿Cómo sabe Linux que ha echado lo que no debía? Al echar una página de un archivo deja una **marca** en su sitio, con un número que crece con cada página echada. Si vuelve pronto, la resta dice cuánto hace.
+
+Si habría cabido de no estar ocupado el sitio por páginas activas, entra directamente en la lista activa. Que vuelvan muchas así es señal de que falta memoria.
+
+
+</Explica>
+
+<Explica concepto="presion-de-memoria">
+
+
+Mirar la memoria libre dice poco. Desde la versión 4.20, Linux cuenta el **tiempo perdido** esperando memoria:
+
+```text
+some avg10=12.50 avg60=4.10 avg300=0.90 total=8123456
+full avg10=3.00 avg60=0.80 avg300=0.10 total=1034567
+```
+
+- `some`: porcentaje del tiempo en que **alguna** tarea estaba parada por eso.
+- `full`: porcentaje en que lo estaban **todas**. Es tiempo tirado.
+
+Está en `/proc/pressure/memory`. Los números 10, 60 y 300 son los segundos que abarca cada media.
+
+
+</Explica>
+
+<Explica concepto="topes-de-un-grupo">
+
+
+Un grupo o un contenedor puede tener dos límites:
+
+- `memory.high`: al pasarlo, sus tareas se frenan y tienen que echar páginas. No se acaba con nadie.
+- `memory.max`: no se puede pasar. Si no hay qué echar, se acaba con alguna **del grupo**.
+
+**Ejemplo.** Un contenedor con `memory.max` de 100 MiB pide de 10 en 10 y escribe en todo. Tras 90 MiB, el núcleo lo acaba: sale con 137. Los demás no se enteran.
+
+
+</Explica>
+
+<Explica concepto="prometer-de-mas">
+
+
+`malloc` promete direcciones, no marcos. `vm.overcommit_memory` dice cuánto se puede prometer:
+
+| Valor | Qué hace |
+|---|---|
+| 0 | Rechaza solo lo que es un disparate. Es lo normal |
+| 1 | No rechaza nada |
+| 2 | No promete más que el intercambio y una parte de la memoria (la mitad, si no se cambia) |
+
+**Ejemplo.** Con el valor 2, 8 GiB de memoria y 2 de intercambio, se pueden prometer 2 + 4 = 6 GiB. Lo siguiente devuelve `NULL`.
+
+
+Con 2 los programas se enteran a tiempo, pero se queda memoria sin usar.
+
+
+</Explica>
+
+<Explica concepto="a-quien-acaba">
+
+
+Si no queda memoria ni nada que echar, el OOM killer elige. Da puntos a cada proceso: las páginas que tiene en memoria, en el intercambio y en sus tablas. A eso le suma un **ajuste** de −1000 a 1000, que son milésimas de toda la memoria. Acaba con el de más puntos.
+
+```bash
+echo -900 > /proc/1340/oom_score_adj     # casi nunca elegirá al 1340
+```
+
+Con −1000 no lo elige nunca. En la emisora, los emisores van con un ajuste bajo y las conversiones, con uno alto: mejor repetir una conversión que cortar la emisión.
+
+
+</Explica>
+
+## Para practicar
+
+En los ejercicios, la ventana del conjunto de trabajo cuenta también el acceso actual. Los marcos empiezan vacíos.

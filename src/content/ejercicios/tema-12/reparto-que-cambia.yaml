@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- reparto-igual-o-proporcional
+enunciado:
+  es: Hay 120 marcos, repartidos en proporción entre procesos de 40, 80 y 120 páginas. Acaba el de 120.
+    ¿Cuántos marcos tenía el de 40 antes? ¿Cuántos le tocan después?
+  en: There are 120 frames, shared in proportion among processes of 40, 80 and 120 pages. The one of 120
+    ends. How many frames did the one of 40 have before? How many does it get afterwards?
+casillas:
+- nombre:
+    es: Antes
+    en: Before
+  respuesta: 20
+- nombre:
+    es: Después
+    en: After
+  respuesta: 40
+pistas:
+- es: Cambia la suma de tamaños.
+  en: The sum of sizes changes.
+explicacion:
+  es: 120 · 40 / 240 y 120 · 40 / 120. Ver [[reparto-igual-o-proporcional]].
+  en: 120 · 40 / 240 and 120 · 40 / 120. See [[reparto-igual-o-proporcional]].

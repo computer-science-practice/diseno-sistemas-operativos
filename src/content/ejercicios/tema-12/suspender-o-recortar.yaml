@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- suma-de-conjuntos
+enunciado:
+  es: Faltan 20 marcos para 5 procesos. ¿Por qué es mejor suspender a uno que quitar 4 a cada uno?
+  en: 20 frames are missing for 5 processes. Why is it better to suspend one than to take 4 from each?
+opciones:
+- texto:
+    es: El núcleo solo puede quitar marcos de 8 en 8
+    en: The kernel can only take frames eight at a time
+  porque:
+    es: No hay esa regla.
+    en: There is no such rule.
+- texto:
+    es: Recortar hace fallar a los cinco sin parar
+    en: Cutting back makes all five fault constantly
+  correcta: true
+  porque:
+    es: Ninguno tiene lo que necesita.
+    en: None has what it needs.
+- texto:
+    es: Los cinco dejarían de tener tabla de páginas
+    en: All five would lose their page table
+  porque:
+    es: La conservan.
+    en: They keep it.
+- texto:
+    es: Suspender a uno no cuesta nada
+    en: Suspending one costs nothing
+  porque:
+    es: Hay que echar sus páginas y traerlas luego.
+    en: Its pages must be thrown out and brought back later.
+pistas:
+- es: Mira qué pasa justo por debajo del conjunto de trabajo.
+  en: See what happens just below the working set.
+explicacion:
+  es: Ver [[suma-de-conjuntos]].
+  en: See [[suma-de-conjuntos]].

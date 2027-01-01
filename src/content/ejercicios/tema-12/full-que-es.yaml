@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- presion-de-memoria
+enunciado:
+  es: En la presión de memoria, ¿qué dice `full`?
+  en: In memory pressure, what does `full` say?
+opciones:
+- texto:
+    es: Que la memoria está llena
+    en: That memory is full
+  porque:
+    es: No mide eso.
+    en: It does not measure that.
+- texto:
+    es: Los procesos que han acabado
+    en: The processes that were killed
+  porque:
+    es: No los cuenta.
+    en: It does not count them.
+- texto:
+    es: El tiempo con todas paradas
+    en: The time with all stopped
+  correcta: true
+  porque:
+    es: Es tiempo tirado.
+    en: It is time thrown away.
+- texto:
+    es: El tamaño del intercambio
+    en: The size of swap
+  porque:
+    es: No sale.
+    en: It is not shown.
+pistas:
+- es: Compáralo con `some`.
+  en: Compare it with `some`.
+explicacion:
+  es: Ver [[presion-de-memoria]].
+  en: See [[presion-de-memoria]].

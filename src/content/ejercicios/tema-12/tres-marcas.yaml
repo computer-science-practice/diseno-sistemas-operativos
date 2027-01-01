@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- marcas-de-memoria-libre
+enunciado:
+  es: En un ordenador, low es 1,25 veces min y high, 1,5 veces. min vale 8000 marcos. ¿Cuántos libera
+    `kswapd` cada vez que trabaja, si nadie pide más? ¿Cuántos MiB son, con marcos de 4 KiB?
+  en: On a computer, low is 1.25 times min and high, 1.5 times. min is 8000 frames. How many does `kswapd`
+    free each time it works, if no one asks for more? How many MiB is that, with 4 KiB frames?
+casillas:
+- nombre:
+    es: Marcos
+    en: Frames
+  respuesta: 2000
+- nombre:
+    es: MiB
+    en: MiB
+  respuesta: 7.8125
+pistas:
+- es: De low a high.
+  en: From low to high.
+explicacion:
+  es: 12 000 − 10 000, y 2000 · 4 / 1024. Ver [[marcas-de-memoria-libre]].
+  en: 12,000 − 10,000, and 2000 · 4 / 1024. See [[marcas-de-memoria-libre]].

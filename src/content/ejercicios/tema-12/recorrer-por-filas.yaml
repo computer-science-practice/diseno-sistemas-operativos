@@ -1,0 +1,49 @@
+tipo: test
+dificultad: media
+conceptos:
+- orden-del-recorrido
+enunciado:
+  es: Completa el acceso para que el programa recorra la matriz seguida en la memoria y escriba 0 1 2
+    3 4 5.
+  en: Complete the access so that the program goes through the matrix in a row in memory and writes 0
+    1 2 3 4 5.
+figura:
+  codigo:
+    es: "int main(void) {\n    int m[2][3] = {{0, 1, 2}, {3, 4, 5}};\n    for (int i = 0; i < 2; i++)\n\
+      \        for (int j = 0; j < 3; j++)\n            printf(\"%d \", ____);\n    printf(\"\\n\");\n\
+      \    return 0;\n}"
+    en: "int main(void) {\n    int m[2][3] = {{0, 1, 2}, {3, 4, 5}};\n    for (int i = 0; i < 2; i++)\n\
+      \        for (int j = 0; j < 3; j++)\n            printf(\"%d \", ____);\n    printf(\"\\n\");\n\
+      \    return 0;\n}"
+opciones:
+- texto:
+    es: '`m[i][j]`'
+    en: '`m[i][j]`'
+  correcta: true
+  porque:
+    es: El que cambia más deprisa va el último.
+    en: The one that changes fastest goes last.
+- texto:
+    es: '`m[j][i]`'
+    en: '`m[j][i]`'
+  porque:
+    es: Va por columnas y se sale.
+    en: It goes by columns and out of range.
+- texto:
+    es: '`m[i][i]`'
+    en: '`m[i][i]`'
+  porque:
+    es: Repite.
+    en: It repeats.
+- texto:
+    es: '`m[i + j]`'
+    en: '`m[i + j]`'
+  porque:
+    es: Eso es una fila, no un número.
+    en: That is a row, not a number.
+pistas:
+- es: C guarda las filas seguidas.
+  en: C stores rows one after another.
+explicacion:
+  es: Ver [[orden-del-recorrido]].
+  en: See [[orden-del-recorrido]].

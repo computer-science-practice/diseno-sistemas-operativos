@@ -1,0 +1,32 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- reparto-igual-o-proporcional
+enunciado:
+  es: Hay 200 marcos para procesos de 30, 60, 150 y 260 páginas (P1 a P4). ¿Cuántos recibe cada uno si
+    se reparten en proporción al tamaño?
+  en: There are 200 frames for processes of 30, 60, 150 and 260 pages (P1 to P4). How many does each get
+    if they are shared in proportion to size?
+casillas:
+- nombre:
+    es: P1
+    en: P1
+  respuesta: 12
+- nombre:
+    es: P2
+    en: P2
+  respuesta: 24
+- nombre:
+    es: P3
+    en: P3
+  respuesta: 60
+- nombre:
+    es: P4
+    en: P4
+  respuesta: 104
+pistas:
+- es: Marcos por tamaño, entre la suma de tamaños.
+  en: Frames times size, divided by the sum of sizes.
+explicacion:
+  es: La suma es 500. Ver [[reparto-igual-o-proporcional]].
+  en: The sum is 500. See [[reparto-igual-o-proporcional]].

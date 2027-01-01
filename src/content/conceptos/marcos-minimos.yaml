@@ -1,0 +1,6 @@
+nombre: { es: "Marcos mínimos", en: "Minimum frames" }
+tipo: regla
+definicion:
+  es: "Los que hacen falta para acabar cualquier instrucción. Con menos, podría repetirse sin fin."
+  en: "Those needed to finish any instruction. With fewer, it might be repeated for ever."
+relacionados: [reparto-igual-o-proporcional]

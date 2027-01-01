@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- tamano-de-pagina-optimo
+enunciado:
+  es: Los procesos ocupan de media 1 MiB y cada fila de la tabla, 2 bytes. ¿Qué tamaño de página, en KiB,
+    gasta menos entre tabla y página a medias?
+  en: Processes take up 1 MiB on average and each table row, 2 bytes. Which page size, in KiB, spends
+    least between table and half-used page?
+casillas:
+- respuesta: 2
+pistas:
+- es: √(2 · s · e).
+  en: √(2 · s · e).
+explicacion:
+  es: √(2 · 1 · 2²⁰ · 2) = 2048. Ver [[tamano-de-pagina-optimo]].
+  en: √(2 · 1 · 2²⁰ · 2) = 2048. See [[tamano-de-pagina-optimo]].

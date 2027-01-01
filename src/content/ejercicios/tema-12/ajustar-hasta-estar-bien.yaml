@@ -1,0 +1,25 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- frecuencia-de-fallos
+enunciado:
+  es: Un proceso tiene 720 / m fallos por segundo con m marcos. Empieza con 20 marcos. Cada segundo, si
+    pasa de 20 fallos se le dan 4 marcos. ¿Con cuántos marcos se queda? ¿Cuántas veces se le dan?
+  en: A process has 720 / m faults per second with m frames. It starts with 20 frames. Each second, if
+    it has over 20 faults, it is given 4 frames. With how many frames does it end up? How many times is
+    it given some?
+casillas:
+- nombre:
+    es: Marcos
+    en: Frames
+  respuesta: 36
+- nombre:
+    es: Veces
+    en: Times
+  respuesta: 4
+pistas:
+- es: 720 / m tiene que llegar a 20 o menos.
+  en: 720 / m has to reach 20 or less.
+explicacion:
+  es: '20, 24, 28, 32 y 36: 720 / 36 = 20, que no pasa del límite. Ver [[frecuencia-de-fallos]].'
+  en: '20, 24, 28, 32 and 36: 720 / 36 = 20, which is not over the limit. See [[frecuencia-de-fallos]].'

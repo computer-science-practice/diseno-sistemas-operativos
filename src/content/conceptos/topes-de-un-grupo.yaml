@@ -1,0 +1,6 @@
+nombre: { es: "memory.high y memory.max", en: "memory.high and memory.max" }
+tipo: regla
+definicion:
+  es: "`memory.high` frena al grupo. `memory.max` no se puede pasar: si no hay qué echar, se acaba con una tarea del grupo."
+  en: "`memory.high` slows the group down. `memory.max` cannot be exceeded: if there is nothing to throw out, a task in the group is killed."
+relacionados: [a-quien-acaba]

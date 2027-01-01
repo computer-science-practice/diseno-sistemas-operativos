@@ -1,0 +1,6 @@
+nombre: { es: "Fallos según los marcos", en: "Faults against frames" }
+tipo: regla
+definicion:
+  es: "Baja deprisa y luego casi nada. Interesa dar marcos hasta donde se dobla."
+  en: "It falls fast and then hardly at all. It is worth giving frames up to where it bends."
+relacionados: [conjunto-de-trabajo]

@@ -1,0 +1,24 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- marcas-de-memoria-libre
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '8 9 7 8 9 7 8 9 7 '
+figura:
+  codigo:
+    es: "int main(void) {\n    int libres = 10, despierto = 0;\n    for (int t = 0; t < 9; t++) {\n  \
+      \      libres -= 2;\n        if (libres <= 6)\n            despierto = 1;\n        if (despierto)\n\
+      \            libres += 3;\n        if (libres >= 9)\n            despierto = 0;\n        printf(\"\
+      %d \", libres);\n    }\n    printf(\"\\n\");\n    return 0;\n}"
+    en: "int main(void) {\n    int libres = 10, despierto = 0;\n    for (int t = 0; t < 9; t++) {\n  \
+      \      libres -= 2;\n        if (libres <= 6)\n            despierto = 1;\n        if (despierto)\n\
+      \            libres += 3;\n        if (libres >= 9)\n            despierto = 0;\n        printf(\"\
+      %d \", libres);\n    }\n    printf(\"\\n\");\n    return 0;\n}"
+pistas:
+- es: low es 6 y high es 9.
+  en: low is 6 and high is 9.
+explicacion:
+  es: Despierta al llegar a 6 y se duerme al llegar a 9. Ver [[marcas-de-memoria-libre]].
+  en: It wakes on reaching 6 and sleeps on reaching 9. See [[marcas-de-memoria-libre]].

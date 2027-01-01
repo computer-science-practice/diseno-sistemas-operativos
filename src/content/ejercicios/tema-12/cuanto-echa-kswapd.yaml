@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- marcas-de-memoria-libre
+enunciado:
+  es: Las marcas son min 3000, low 3750 y high 4500 marcos. `kswapd` despierta al quedar 3750 libres y
+    nadie más pide memoria. ¿Cuántos marcos libera antes de dormirse?
+  en: The marks are min 3000, low 3750 and high 4500 frames. `kswapd` wakes when 3750 free ones are left
+    and no one else asks for memory. How many frames does it free before going back to sleep?
+casillas:
+- respuesta: 750
+pistas:
+- es: Para al llegar a high.
+  en: It stops on reaching high.
+explicacion:
+  es: 4500 − 3750. Ver [[marcas-de-memoria-libre]].
+  en: 4500 − 3750. See [[marcas-de-memoria-libre]].

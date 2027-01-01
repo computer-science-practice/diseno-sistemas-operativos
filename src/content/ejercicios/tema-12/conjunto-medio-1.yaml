@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- conjunto-de-trabajo
+enunciado:
+  es: Un proceso usa 1, 1, 2, 1, 2. Con una ventana de 2 accesos, ¿cuál es el mayor tamaño de su conjunto
+    de trabajo? ¿Y la media de todos los accesos? Con dos decimales si hace falta.
+  en: A process uses 1, 1, 2, 1, 2. With a window of 2 accesses, what is the largest size of its working
+    set? And the average over all accesses? With two decimals if needed.
+casillas:
+- nombre:
+    es: El mayor
+    en: Largest
+  respuesta: 2
+- nombre:
+    es: Media
+    en: Average
+  respuesta: 1.6
+pistas:
+- es: Calcula el tamaño tras cada acceso.
+  en: Work out the size after each access.
+explicacion:
+  es: 'Tamaños: 1, 1, 2, 2, 2. Ver [[conjunto-de-trabajo]].'
+  en: 'Sizes: 1, 1, 2, 2, 2. See [[conjunto-de-trabajo]].'

@@ -1,0 +1,25 @@
+tipo: ordenar
+dificultad: media
+conceptos:
+- marcas-de-memoria-libre
+- a-quien-acaba
+enunciado:
+  es: La memoria se va acabando y nadie suelta nada. Ordena lo que hace Linux.
+  en: Memory is running out and no one releases anything. Order what Linux does.
+pasos:
+- es: Da marcos libres sin más
+  en: It simply gives out free frames
+- es: Al bajar de low, despierta a `kswapd`
+  en: On going below low, it wakes `kswapd`
+- es: Al bajar de min, quien pide memoria echa páginas y espera
+  en: On going below min, whoever asks for memory throws out pages and waits
+- es: 'No queda nada que echar: elige al proceso con más puntos'
+  en: 'There is nothing left to throw out: it chooses the process with most points'
+- es: Lo acaba con `SIGKILL` y usa sus marcos
+  en: It kills it with `SIGKILL` and uses its frames
+pistas:
+- es: De lo que nadie nota a lo que se nota mucho.
+  en: From what no one notices to what is very noticeable.
+explicacion:
+  es: Ver [[marcas-de-memoria-libre]].
+  en: See [[marcas-de-memoria-libre]].

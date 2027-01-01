@@ -1,0 +1,27 @@
+tipo: ordenar
+dificultad: alta
+conceptos:
+- suma-de-conjuntos
+- frecuencia-de-fallos
+enunciado:
+  es: Un proceso necesita más marcos y no hay de dónde sacarlos. Ordena lo que hace el núcleo.
+  en: A process needs more frames and there is nowhere to take them from. Order what the kernel does.
+pasos:
+- es: Ve que el proceso pasa del límite alto de fallos
+  en: It sees that the process is over the high fault limit
+- es: Busca marcos libres y no hay
+  en: It looks for free frames and there are none
+- es: Elige a un proceso para suspenderlo
+  en: It chooses a process to suspend
+- es: Echa todas sus páginas, y escribe las modificadas
+  en: It throws out all its pages, writing the modified ones
+- es: Da esos marcos al que los necesita
+  en: It gives those frames to the one that needs them
+- es: Cuando alguien acaba, el suspendido vuelve
+  en: When someone ends, the suspended one comes back
+pistas:
+- es: Antes de suspender, se mira si hay otra salida.
+  en: Before suspending, it checks for another way out.
+explicacion:
+  es: Ver [[suma-de-conjuntos]].
+  en: See [[suma-de-conjuntos]].

@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- presion-de-memoria
+enunciado:
+  es: '`/proc/pressure/memory` dice `some avg60=15.00` y `full avg60=5.00`. En el último minuto, ¿cuántos
+    segundos hubo alguna tarea parada por falta de memoria, más o menos? ¿Y cuántos lo estuvieron todas?'
+  en: '`/proc/pressure/memory` says `some avg60=15.00` and `full avg60=5.00`. In the last minute, for
+    roughly how many seconds was some task stopped for lack of memory? And for how many were they all?'
+casillas:
+- nombre:
+    es: Alguna
+    en: Some
+  respuesta: 9
+- nombre:
+    es: Todas
+    en: All
+  respuesta: 3
+pistas:
+- es: Son porcentajes de 60 s.
+  en: They are percentages of 60 s.
+explicacion:
+  es: 15 % y 5 % de 60. Ver [[presion-de-memoria]].
+  en: 15% and 5% of 60. See [[presion-de-memoria]].

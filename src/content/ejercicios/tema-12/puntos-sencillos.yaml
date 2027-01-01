@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- a-quien-acaba
+enunciado:
+  es: La memoria tiene 200 000 páginas. Un proceso ocupa 30 000 y tiene un ajuste de −100. ¿Cuántos puntos
+    le da el OOM killer?
+  en: Memory has 200,000 pages. A process takes up 30,000 and has an adjustment of −100. How many points
+    does the OOM killer give it?
+casillas:
+- respuesta: 10000
+pistas:
+- es: Cada punto de ajuste es una milésima de la memoria.
+  en: Each point of adjustment is a thousandth of memory.
+explicacion:
+  es: 30 000 − 100 · 200. Ver [[a-quien-acaba]].
+  en: 30,000 − 100 · 200. See [[a-quien-acaba]].

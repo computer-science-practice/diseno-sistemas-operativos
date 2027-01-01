@@ -1,0 +1,9 @@
+nombre: { es: "Conjunto de trabajo", en: "Working set" }
+tipo: definicion
+definicion:
+  es: "Páginas distintas usadas en los últimos $\\Delta$ accesos, con el actual incluido."
+  en: "Different pages used in the last $\\Delta$ accesses, including the current one."
+relacionados: [elegir-la-ventana, suma-de-conjuntos]
+errores:
+  - es: "Contar accesos en lugar de páginas distintas."
+    en: "Counting accesses rather than different pages."

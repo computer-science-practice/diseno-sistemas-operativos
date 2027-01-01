@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- marcos-minimos
+enunciado:
+  es: Una instrucción ocupa 4 bytes, siempre dentro de una página, y copia 16 bytes de una dirección cualquiera
+    a otra. Con páginas de 4 KiB, ¿cuántos marcos hacen falta como mínimo para asegurar que se puede acabar?
+  en: An instruction takes up 4 bytes, always within one page, and copies 16 bytes from any address to
+    another. With 4 KiB pages, how many frames are needed at least to be sure it can finish?
+casillas:
+- respuesta: 5
+pistas:
+- es: El origen y el destino pueden caer entre dos páginas.
+  en: The source and the destination may fall across two pages.
+explicacion:
+  es: 1 + 2 + 2. Ver [[marcos-minimos]].
+  en: 1 + 2 + 2. See [[marcos-minimos]].

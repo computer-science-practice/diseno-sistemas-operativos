@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- conjunto-de-trabajo
+enunciado:
+  es: ¿Qué es el conjunto de trabajo?
+  en: What is the working set?
+opciones:
+- texto:
+    es: Todas las páginas del proceso
+    en: All the process's pages
+  porque:
+    es: Muchas no se usan.
+    en: Many are not in use.
+- texto:
+    es: Las páginas modificadas
+    en: The modified pages
+  porque:
+    es: Leer también cuenta.
+    en: Reading counts too.
+- texto:
+    es: Las páginas usadas hace poco
+    en: The pages used recently
+  correcta: true
+  porque:
+    es: Lo que el proceso necesita ahora.
+    en: What the process needs now.
+- texto:
+    es: Las que están en el disco
+    en: Those on disk
+  porque:
+    es: Al contrario.
+    en: On the contrary.
+pistas:
+- es: Depende de la ventana.
+  en: It depends on the window.
+explicacion:
+  es: Ver [[conjunto-de-trabajo]].
+  en: See [[conjunto-de-trabajo]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- a-quien-acaba
+enunciado:
+  es: ¿Qué ajuste del OOM killer conviene al emisor?
+  en: Which OOM killer adjustment suits the broadcaster?
+opciones:
+- texto:
+    es: −900
+    en: −900
+  correcta: true
+  porque:
+    es: 'Resta puntos: casi nunca lo elige.'
+    en: 'It takes away points: it is hardly ever chosen.'
+- texto:
+    es: '99'
+    en: '99'
+  porque:
+    es: Suma puntos.
+    en: It adds points.
+- texto:
+    es: '0'
+    en: '0'
+  porque:
+    es: Cuenta como los demás.
+    en: It counts like the others.
+- texto:
+    es: '900'
+    en: '900'
+  porque:
+    es: Sería el primero.
+    en: It would be the first.
+pistas:
+- es: Se acaba con el que tiene más puntos.
+  en: The one with most points is killed.
+explicacion:
+  es: Ver [[a-quien-acaba]].
+  en: See [[a-quien-acaba]].

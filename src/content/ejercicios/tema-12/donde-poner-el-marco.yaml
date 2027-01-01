@@ -1,0 +1,26 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- curva-de-fallos
+enunciado:
+  es: Sobra un marco. A tiene 90 fallos con 10 marcos y 84 con 11. B tiene 40 con 5 y 22 con 6. C tiene
+    200 con 20 y 196 con 21. ¿Cuántos fallos se ahorran si se da al que más conviene? ¿Y si se da al que
+    más fallos tiene?
+  en: One frame is left over. A has 90 faults with 10 frames and 84 with 11. B has 40 with 5 and 22 with
+    6. C has 200 with 20 and 196 with 21. How many faults are saved if it is given to the one it suits
+    best? And if it is given to the one with most faults?
+casillas:
+- nombre:
+    es: Al que más conviene
+    en: Best choice
+  respuesta: 18
+- nombre:
+    es: Al que más fallos tiene
+    en: Most faults
+  respuesta: 4
+pistas:
+- es: Lo que cuenta es cuánto baja.
+  en: What counts is how much it falls.
+explicacion:
+  es: 'B: 40 − 22. C: 200 − 196. Ver [[curva-de-fallos]].'
+  en: 'B: 40 − 22. C: 200 − 196. See [[curva-de-fallos]].'

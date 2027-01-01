@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- conjunto-de-trabajo
+enunciado:
+  es: Un proceso ha usado 1, 2, 3, 1, 1, 4, 1. Con una ventana de 4 accesos, ¿cuántas páginas tiene ahora
+    su conjunto de trabajo? ¿Cuánto suman sus números?
+  en: A process has used 1, 2, 3, 1, 1, 4, 1. With a window of 4 accesses, how many pages are in its working
+    set now? What do their numbers add up to?
+casillas:
+- nombre:
+    es: Páginas
+    en: Pages
+  respuesta: 2
+- nombre:
+    es: Suma
+    en: Sum
+  respuesta: 5
+pistas:
+- es: Cuenta páginas distintas, no accesos.
+  en: Count different pages, not accesses.
+explicacion:
+  es: 'Los 4 últimos: 1, 1, 4, 1. Son 1, 4. Ver [[conjunto-de-trabajo]].'
+  en: 'The last 4: 1, 1, 4, 1. They are 1, 4. See [[conjunto-de-trabajo]].'

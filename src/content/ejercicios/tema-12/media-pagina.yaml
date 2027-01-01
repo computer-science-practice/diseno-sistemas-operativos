@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- tamano-de-pagina-optimo
+enunciado:
+  es: Un proceso tiene 6 zonas y páginas de 4 KiB. ¿Cuántos KiB desaprovecha de media, a media página
+    por zona? ¿Y con páginas de 64 KiB?
+  en: A process has 6 areas and 4 KiB pages. How many KiB does it waste on average, at half a page per
+    area? And with 64 KiB pages?
+casillas:
+- nombre:
+    es: 4 KiB
+    en: 4 KiB
+  respuesta: 12
+- nombre:
+    es: 64 KiB
+    en: 64 KiB
+  respuesta: 192
+pistas:
+- es: Media página por seis.
+  en: Half a page times six.
+explicacion:
+  es: 6 · 2 y 6 · 32. Ver [[tamano-de-pagina-optimo]].
+  en: 6 · 2 and 6 · 32. See [[tamano-de-pagina-optimo]].

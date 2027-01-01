@@ -1,0 +1,6 @@
+nombre: { es: "Tamaño de página óptimo", en: "Optimal page size" }
+tipo: metodo
+definicion:
+  es: "$p = \\sqrt{2 s e}$: compensa lo que ocupa la tabla ($s e / p$) y la media página perdida ($p / 2$)."
+  en: "$p = \\sqrt{2 s e}$: it balances what the table takes up ($s e / p$) and the half page lost ($p / 2$)."
+relacionados: [curva-de-fallos]

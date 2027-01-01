@@ -1,0 +1,29 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- tamano-de-pagina-optimo
+enunciado:
+  es: Los procesos ocupan 32 MiB y cada fila, 8 bytes. ¿Cuántos KiB se gastan entre tabla y media página
+    con páginas de 8, 16 y 32 KiB? ¿Con cuál se gasta menos?
+  en: Processes take up 32 MiB and each row, 8 bytes. How many KiB are spent between table and half a
+    page with pages of 8, 16 and 32 KiB? With which is least spent?
+casillas:
+- nombre:
+    es: 8 KiB
+    en: 8 KiB
+  respuesta: 36
+- nombre:
+    es: 16 KiB
+    en: 16 KiB
+  respuesta: 24
+- nombre:
+    es: 32 KiB
+    en: 32 KiB
+  respuesta: 24
+pistas:
+- es: s · e / p + p / 2, en KiB.
+  en: s · e / p + p / 2, in KiB.
+explicacion:
+  es: '32 + 4, 16 + 8 y 8 + 16. El mínimo está entre 16 y 32: √(2 · 2²⁵ · 8) = 23 170 bytes. Ver [[tamano-de-pagina-optimo]].'
+  en: '32 + 4, 16 + 8 and 8 + 16. The minimum is between 16 and 32: √(2 · 2²⁵ · 8) = 23,170 bytes. See
+    [[tamano-de-pagina-optimo]].'

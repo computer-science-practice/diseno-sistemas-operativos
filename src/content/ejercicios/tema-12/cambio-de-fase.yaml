@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- conjunto-de-trabajo
+- elegir-la-ventana
+enunciado:
+  es: El proceso pasa de leer canciones a mezclarlas. ¿Qué se ve en su conjunto de trabajo?
+  en: The process goes from reading songs to mixing them. What is seen in its working set?
+opciones:
+- texto:
+    es: 'No cambia: depende del tamaño del programa'
+    en: 'It does not change: it depends on the program''s size'
+  porque:
+    es: Depende de lo que usa.
+    en: It depends on what it uses.
+- texto:
+    es: Crece siempre, porque no se olvida nada
+    en: It always grows, as nothing is forgotten
+  porque:
+    es: La ventana olvida.
+    en: The window forgets.
+- texto:
+    es: Crece un momento y vuelve a bajar
+    en: It grows for a moment and goes down again
+  correcta: true
+  porque:
+    es: Juntos están lo viejo y lo nuevo hasta que pasa la ventana.
+    en: Old and new are together until the window goes by.
+- texto:
+    es: Baja a 0 y ya no sube
+    en: It drops to 0 and does not go up
+  porque:
+    es: Sigue usando páginas.
+    en: It is still using pages.
+pistas:
+- es: La ventana abarca un poco de las dos fases.
+  en: The window covers a bit of both phases.
+explicacion:
+  es: Ver [[conjunto-de-trabajo]].
+  en: See [[conjunto-de-trabajo]].

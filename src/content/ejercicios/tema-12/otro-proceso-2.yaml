@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- suma-de-conjuntos
+enunciado:
+  es: Hay 1000 marcos. Los conjuntos de trabajo de los procesos en marcha son de 220, 180, 245, 90. Los
+    que esperan empezar necesitan 80 cada uno. ¿Cuántos marcos sobran? ¿Cuántos se pueden empezar?
+  en: There are 1000 frames. The working sets of the running processes are 220, 180, 245, 90. Those waiting
+    to start need 80 each. How many frames are left over? How many can be started?
+casillas:
+- nombre:
+    es: Sobran
+    en: Left over
+  respuesta: 265
+- nombre:
+    es: Empiezan
+    en: Started
+  respuesta: 3
+pistas:
+- es: Suma primero los conjuntos.
+  en: First add up the sets.
+explicacion:
+  es: 1000 − 735 = 265. Ver [[suma-de-conjuntos]].
+  en: 1000 − 735 = 265. See [[suma-de-conjuntos]].

@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- prometer-de-mas
+enunciado:
+  es: Un ordenador tiene 16 GiB de memoria y 4 de intercambio, con `vm.overcommit_memory` a 2 y la parte
+    de siempre, la mitad. ¿Cuántos GiB puede prometer?
+  en: A computer has 16 GiB of memory and 4 of swap, with `vm.overcommit_memory` at 2 and the usual share,
+    half. How many GiB can it promise?
+casillas:
+- respuesta: 12
+pistas:
+- es: Intercambio más la mitad de la memoria.
+  en: Swap plus half the memory.
+explicacion:
+  es: 4 + 16 / 2. Ver [[prometer-de-mas]].
+  en: 4 + 16 / 2. See [[prometer-de-mas]].

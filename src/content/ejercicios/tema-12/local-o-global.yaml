@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- reparto-local-o-global
+enunciado:
+  es: Escribe L si pasa con reemplazo local y G si pasa con reemplazo global.
+  en: Write L if it happens with local replacement and G if it happens with global replacement.
+columnas:
+- es: Qué pasa
+  en: What happens
+- es: Letra
+  en: Letter
+filas:
+- - es: Un proceso puede perder páginas porque falla otro
+    en: A process may lose pages because another faults
+  - ?G
+- - es: Un proceso echa siempre páginas suyas
+    en: A process always throws out its own pages
+  - ?L
+- - es: Se aprovechan los marcos que a otro le sobran
+    en: Frames another has to spare are put to use
+  - ?G
+- - es: Los fallos de un proceso dependen solo de él
+    en: A process's faults depend only on itself
+  - ?L
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: ¿De quién es la víctima?
+  en: Whose is the victim?
+explicacion:
+  es: Ver [[reparto-local-o-global]].
+  en: See [[reparto-local-o-global]].

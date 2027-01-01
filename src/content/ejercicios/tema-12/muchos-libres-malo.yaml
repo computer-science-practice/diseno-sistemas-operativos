@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- marcas-de-memoria-libre
+enunciado:
+  es: ¿Por qué no guarda Linux la mitad de la memoria libre, por si acaso?
+  en: Why does Linux not keep half the memory free, just in case?
+opciones:
+- texto:
+    es: El OOM killer se activaría sin motivo
+    en: The OOM killer would start for no reason
+  porque:
+    es: Al contrario.
+    en: On the contrary.
+- texto:
+    es: Un marco libre no sirve de nada mientras lo está
+    en: A free frame is of no use while it is free
+  correcta: true
+  porque:
+    es: Mejor con páginas de archivos, que se sueltan rápido.
+    en: Better holding pages from files, which are quickly released.
+- texto:
+    es: Los marcos libres gastan más energía que los usados
+    en: Free frames use more energy than used ones
+  porque:
+    es: Gastan lo mismo.
+    en: They use the same.
+- texto:
+    es: El procesador no puede manejar marcos libres
+    en: The processor cannot handle free frames
+  porque:
+    es: Sí puede.
+    en: It can.
+pistas:
+- es: ¿Para qué se usa la memoria que sobra?
+  en: What is spare memory used for?
+explicacion:
+  es: Ver [[marcas-de-memoria-libre]].
+  en: See [[marcas-de-memoria-libre]].

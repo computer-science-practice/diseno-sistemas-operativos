@@ -1,0 +1,30 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- prometer-de-mas
+enunciado:
+  es: Un ordenador con 8 GiB y sin intercambio. Un programa pide 6 GiB de una vez, sin escribir en ellos.
+    Hay 7 GiB libres. ¿Se los promete? Escribe S o N.
+  en: A computer with 8 GiB and no swap. A program asks for 6 GiB at once, without writing to them. 7 GiB
+    are free. Does it promise them? Write S ("sí") or N.
+columnas:
+- vm.overcommit_memory
+- es: ¿Se promete?
+  en: Promised?
+filas:
+- - '0'
+  - ?S
+- - '1'
+  - ?S
+- - '2'
+  - ?N
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: Con 2, la mitad de la memoria.
+  en: With 2, half the memory.
+explicacion:
+  es: Ver [[prometer-de-mas]].
+  en: See [[prometer-de-mas]].

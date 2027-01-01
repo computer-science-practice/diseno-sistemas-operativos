@@ -1,0 +1,30 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- a-quien-acaba
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: -10000 55000 50000 convierte
+figura:
+  codigo:
+    es: "struct p {\n    char *nombre;\n    long pag;\n    int ajuste;\n};\n\nint main(void) {\n    struct\
+      \ p v[] = {{\"emisor\", 40000, -500}, {\"convierte\", 25000, 300}, {\"mezcla\", 60000, -1000}, {\"\
+      copia\", 50000, 0}};\n    long total = 100000, max = -total;\n    char *e = \"nadie\";\n    for\
+      \ (int i = 0; i < 4; i++) {\n        if (v[i].ajuste == -1000)\n            continue;\n        long\
+      \ x = v[i].pag + v[i].ajuste * total / 1000;\n        printf(\"%ld \", x);\n        if (x > max)\
+      \ {\n            max = x;\n            e = v[i].nombre;\n        }\n    }\n    printf(\"%s\\n\"\
+      , e);\n    return 0;\n}"
+    en: "struct p {\n    char *nombre;\n    long pag;\n    int ajuste;\n};\n\nint main(void) {\n    struct\
+      \ p v[] = {{\"emisor\", 40000, -500}, {\"convierte\", 25000, 300}, {\"mezcla\", 60000, -1000}, {\"\
+      copia\", 50000, 0}};\n    long total = 100000, max = -total;\n    char *e = \"nadie\";\n    for\
+      \ (int i = 0; i < 4; i++) {\n        if (v[i].ajuste == -1000)\n            continue;\n        long\
+      \ x = v[i].pag + v[i].ajuste * total / 1000;\n        printf(\"%ld \", x);\n        if (x > max)\
+      \ {\n            max = x;\n            e = v[i].nombre;\n        }\n    }\n    printf(\"%s\\n\"\
+      , e);\n    return 0;\n}"
+pistas:
+- es: 'Uno no cuenta: tiene −1000.'
+  en: 'One does not count: it has −1000.'
+explicacion:
+  es: Ver [[a-quien-acaba]].
+  en: See [[a-quien-acaba]].

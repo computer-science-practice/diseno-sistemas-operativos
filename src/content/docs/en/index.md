@@ -50,7 +50,7 @@ Each topic builds on the previous ones, so it is best to follow the order.
 
 10. [Page tables and the TLB](temario/tema-10/) · [summary](resumen/tema-10/) · [exercises](ejercicios/tema-10/) · [exam](ejercicios/tema-10/examen/)
 11. [Replacement algorithms](temario/tema-11/) · [summary](resumen/tema-11/) · [exercises](ejercicios/tema-11/) · [exam](ejercicios/tema-11/examen/)
-12. How much memory to give each process
+12. [How much memory to give each process](temario/tema-12/) · [summary](resumen/tema-12/) · [exercises](ejercicios/tema-12/) · [exam](ejercicios/tema-12/examen/)
 13. The kernel's own memory
 
 ### Input and output

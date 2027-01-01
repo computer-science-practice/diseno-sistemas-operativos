@@ -1,0 +1,18 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- a-quien-acaba
+enunciado:
+  es: La memoria tiene 1 000 000 de páginas. El emisor ocupa 300 000 y la conversión, 120 000 con ajuste
+    0. ¿Cuál es el mayor ajuste que puede tener el emisor para que el OOM killer elija antes la conversión?
+  en: Memory has 1,000,000 pages. The broadcaster takes up 300,000 and the conversion, 120,000 with adjustment
+    0. What is the highest adjustment the broadcaster can have for the OOM killer to choose the conversion
+    first?
+casillas:
+- respuesta: -181
+pistas:
+- es: Tiene que quedar por debajo de 120 000 puntos, no igual.
+  en: It has to end up below 120,000 points, not equal.
+explicacion:
+  es: 300 000 − 180 · 1000 = 120 000, empate. Con −181, 119 000. Ver [[a-quien-acaba]].
+  en: 300,000 − 180 · 1000 = 120,000, a tie. With −181, 119,000. See [[a-quien-acaba]].

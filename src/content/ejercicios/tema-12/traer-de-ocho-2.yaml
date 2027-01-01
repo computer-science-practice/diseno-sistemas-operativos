@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- traer-varias
+enunciado:
+  es: Traer una página cuesta 90 µs y 8 seguidas, 110 µs. ¿Cuántos ms cuesta leer 1000 seguidas de una
+    en una? ¿Y de 8 en 8?
+  en: Bringing in one page takes 90 µs and 8 in a row, 110 µs. How many ms does it take to read 1000 in
+    a row one by one? And 8 at a time?
+casillas:
+- nombre:
+    es: De una en una
+    en: One by one
+  respuesta: 90
+- nombre:
+    es: De 8 en 8
+    en: 8 at a time
+  respuesta: 13.75
+pistas:
+- es: Cuenta los viajes.
+  en: Count the trips.
+explicacion:
+  es: 1000 viajes frente a 125. Ver [[traer-varias]].
+  en: 1000 trips against 125. See [[traer-varias]].

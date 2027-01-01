@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- frecuencia-de-fallos
+enunciado:
+  es: Un proceso ha tenido 90 fallos en 3 s de procesador, y otro, 14 en 7 s. Los límites son 4 y 20 por
+    segundo. ¿Cuántos fallos por segundo tiene cada uno?
+  en: A process has had 90 faults in 3 s of processor, and another, 14 in 7 s. The limits are 4 and 20
+    per second. How many faults per second does each have?
+casillas:
+- nombre:
+    es: El primero
+    en: First
+  respuesta: 30
+- nombre:
+    es: El segundo
+    en: Second
+  respuesta: 2
+pistas:
+- es: Divide.
+  en: Divide.
+explicacion:
+  es: Al primero se le dan marcos y al segundo se le quitan. Ver [[frecuencia-de-fallos]].
+  en: The first is given frames and some are taken from the second. See [[frecuencia-de-fallos]].

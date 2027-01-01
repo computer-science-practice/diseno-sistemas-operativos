@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- prometer-de-mas
+enunciado:
+  es: Con el valor 0 de siempre, `malloc` da los 3 GiB pedidos y el programa muere al rellenarlos. ¿Por
+    qué?
+  en: With the usual value 0, `malloc` gives the 3 GiB requested and the program dies on filling them.
+    Why?
+opciones:
+- texto:
+    es: '`malloc` se ha saltado el límite de 2 GiB por proceso'
+    en: '`malloc` went over the limit of 2 GiB per process'
+  porque:
+    es: No hay ese límite en 64 bits.
+    en: There is no such limit in 64 bits.
+- texto:
+    es: La TLB no puede cubrir 3 GiB seguidos
+    en: The TLB cannot cover 3 GiB in a row
+  porque:
+    es: Fallaría, no moriría.
+    en: It would miss, not die.
+- texto:
+    es: El programa ha olvidado llamar a `free` antes
+    en: The program forgot to call `free` first
+  porque:
+    es: Los quiere usar.
+    en: It wants to use them.
+- texto:
+    es: Se prometieron direcciones, y los marcos hacen falta al escribir
+    en: Addresses were promised, and frames are needed on writing
+  correcta: true
+  porque:
+    es: Entonces ya no había.
+    en: By then there were none.
+pistas:
+- es: ¿Cuándo se da un marco?
+  en: When is a frame given?
+explicacion:
+  es: Ver [[prometer-de-mas]].
+  en: See [[prometer-de-mas]].

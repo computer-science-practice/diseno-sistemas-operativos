@@ -1,0 +1,19 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- traer-varias
+enunciado:
+  es: Traer una página cuesta 100 µs y ocho juntas, 135. De las 7 de más, se usa de media una parte a.
+    Cada una que se usa ahorra un viaje de 100 µs, y las demás no molestan. ¿A partir de qué porcentaje
+    a compensa?
+  en: Bringing in one page takes 100 µs and eight together, 135. Of the 7 extra, a fraction a is used
+    on average. Each one used saves a trip of 100 µs, and the rest do no harm. From what percentage a
+    does it pay off?
+casillas:
+- respuesta: 5
+pistas:
+- es: Los 35 µs de más tienen que valer lo que se ahorra.
+  en: The extra 35 µs must be worth what is saved.
+explicacion:
+  es: 7 · a · 100 = 35. Ver [[traer-varias]].
+  en: 7 · a · 100 = 35. See [[traer-varias]].

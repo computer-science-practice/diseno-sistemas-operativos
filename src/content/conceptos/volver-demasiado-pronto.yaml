@@ -1,0 +1,6 @@
+nombre: { es: "Páginas que vuelven pronto", en: "Pages that come back soon" }
+tipo: regla
+definicion:
+  es: "Al echar una página se deja una marca. Si vuelve enseguida, se sabe que habría cabido y entra en la lista activa."
+  en: "On throwing out a page a mark is left. If it comes back at once, it is known that it would have fitted, and it goes into the active list."
+relacionados: [marcas-de-memoria-libre]

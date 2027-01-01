@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- suma-de-conjuntos
+enunciado:
+  es: Se suspende un proceso con 3000 páginas en memoria, 800 de ellas modificadas. Luego vuelve y usa
+    1200. Leer o escribir una página cuesta 0,1 ms. ¿Cuántos ms de disco cuesta todo?
+  en: A process with 3000 pages in memory, 800 of them modified, is suspended. Later it comes back and
+    uses 1200. Reading or writing a page takes 0.1 ms. How many ms of disk does it all take?
+casillas:
+- respuesta: 200
+pistas:
+- es: Se escriben las modificadas y se leen las que vuelve a usar.
+  en: The modified ones are written and those it uses again are read.
+explicacion:
+  es: (800 + 1200) · 0,1. Ver [[suma-de-conjuntos]].
+  en: (800 + 1200) · 0.1. See [[suma-de-conjuntos]].

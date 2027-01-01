@@ -1,0 +1,33 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- topes-de-un-grupo
+- prometer-de-mas
+enunciado:
+  es: '¿Con qué se consigue? H: `memory.high`. M: `memory.max`. O: `vm.overcommit_memory` a 2.'
+  en: 'What achieves it? H: `memory.high`. M: `memory.max`. O: `vm.overcommit_memory` at 2.'
+columnas:
+- es: Objetivo
+  en: Goal
+- es: Letra
+  en: Letter
+filas:
+- - es: Frenar a un grupo sin acabar con nadie
+    en: Slowing down a group without killing anyone
+  - ?H
+- - es: Que un contenedor no pase nunca de 1 GiB
+    en: A container never going over 1 GiB
+  - ?M
+- - es: Que `malloc` devuelva NULL antes de que falte memoria
+    en: '`malloc` returning NULL before memory runs out'
+  - ?O
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: Dos son de un grupo; el otro, de todo el ordenador.
+  en: Two belong to a group; the other, to the whole computer.
+explicacion:
+  es: Ver [[topes-de-un-grupo]].
+  en: See [[topes-de-un-grupo]].

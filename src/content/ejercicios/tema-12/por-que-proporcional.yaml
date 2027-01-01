@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- reparto-igual-o-proporcional
+enunciado:
+  es: ¿Qué problema tiene repartir los marcos a partes iguales?
+  en: What is the problem with sharing out frames equally?
+opciones:
+- texto:
+    es: Que es muy difícil de calcular
+    en: That it is very hard to work out
+  porque:
+    es: Es una división.
+    en: It is one division.
+- texto:
+    es: Que hace falta conocer el futuro
+    en: That it needs to know the future
+  porque:
+    es: No hace falta.
+    en: It does not.
+- texto:
+    es: Al pequeño le sobran
+    en: The small one has too many
+  correcta: true
+  porque:
+    es: No mira el tamaño.
+    en: It ignores size.
+- texto:
+    es: Que solo vale para dos procesos
+    en: That it only works for two processes
+  porque:
+    es: Vale para todos.
+    en: It works for any number.
+pistas:
+- es: Uno de 10 páginas y otro de 1000.
+  en: One of 10 pages and another of 1000.
+explicacion:
+  es: Ver [[reparto-igual-o-proporcional]].
+  en: See [[reparto-igual-o-proporcional]].

@@ -1,0 +1,39 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- presion-de-memoria
+- volver-demasiado-pronto
+- marcas-de-memoria-libre
+enunciado:
+  es: ¿Falta memoria de verdad? Escribe S si la señal lo indica y N si por sí sola no dice nada.
+  en: Is memory really short? Write S if the sign shows it ("sí") and N if on its own it says nothing.
+columnas:
+- es: Señal
+  en: Sign
+- es: S o N
+  en: S or N
+filas:
+- - es: Queda poca memoria libre
+    en: Little free memory is left
+  - ?N
+- - '`full avg60=35.00`'
+  - ?S
+- - es: Muchas páginas vuelven poco después de echarlas
+    en: Many pages come back soon after being thrown out
+  - ?S
+- - es: La caché de disco ocupa 6 GiB
+    en: The disk cache takes up 6 GiB
+  - ?N
+- - es: Los programas echan páginas ellos mismos a menudo
+    en: Programs often throw out pages themselves
+  - ?S
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: La caché de disco se suelta cuando hace falta.
+  en: The disk cache is released when needed.
+explicacion:
+  es: Ver [[presion-de-memoria]].
+  en: See [[presion-de-memoria]].

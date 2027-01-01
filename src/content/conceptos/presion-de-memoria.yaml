@@ -1,0 +1,6 @@
+nombre: { es: "Presión de memoria (PSI)", en: "Memory pressure (PSI)" }
+tipo: regla
+definicion:
+  es: "`/proc/pressure/memory`: porcentaje del tiempo con alguna tarea parada por falta de memoria (`some`) o con todas (`full`)."
+  en: "`/proc/pressure/memory`: percentage of the time with some task stopped for lack of memory (`some`) or with all of them (`full`)."
+relacionados: [marcas-de-memoria-libre, topes-de-un-grupo]

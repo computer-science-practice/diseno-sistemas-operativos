@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- topes-de-un-grupo
+- reparto-local-o-global
+enunciado:
+  es: La copia de seguridad llena la memoria de páginas de archivos y echa las del emisor. ¿Qué arregla
+    el problema sin acabar con nadie?
+  en: The backup fills memory with pages from files and drives out the broadcaster's. What fixes it without
+    killing anyone?
+opciones:
+- texto:
+    es: Darle un ajuste del OOM killer de 1000
+    en: Giving it an OOM killer adjustment of 1000
+  porque:
+    es: Acabaría con ella.
+    en: That would kill it.
+- texto:
+    es: Ponerla en un grupo con `memory.high`
+    en: Putting it in a group with `memory.high`
+  correcta: true
+  porque:
+    es: Echará sus propias páginas.
+    en: It will throw out its own pages.
+- texto:
+    es: Poner `vm.overcommit_memory` a 2
+    en: Setting `vm.overcommit_memory` to 2
+  porque:
+    es: No limita la caché de archivos.
+    en: It does not limit the file cache.
+- texto:
+    es: Subirle el nice a 19
+    en: Raising its nice to 19
+  porque:
+    es: Eso reparte procesador.
+    en: That shares out processor.
+pistas:
+- es: Hace falta que su víctima sea suya.
+  en: Its victim must be its own.
+explicacion:
+  es: Ver [[topes-de-un-grupo]].
+  en: See [[topes-de-un-grupo]].

@@ -1,0 +1,26 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- orden-del-recorrido
+enunciado:
+  es: 'Una matriz de 64 × 64 datos de 8 bytes, con páginas de 512 bytes: cada fila es una página. El proceso
+    tiene 8 marcos con LRU, vacíos. ¿Cuántos fallos hay por columnas? ¿Y si se recorre por franjas de
+    8 filas, y dentro de cada franja, por columnas?'
+  en: 'A matrix of 64 × 64 items of 8 bytes, with 512-byte pages: each row is a page. The process has
+    8 frames with LRU, empty. How many faults are there by columns? And if it is gone through in strips
+    of 8 rows, and within each strip, by columns?'
+casillas:
+- nombre:
+    es: Por columnas
+    en: By columns
+  respuesta: 4096
+- nombre:
+    es: Por franjas
+    en: By strips
+  respuesta: 64
+pistas:
+- es: Las 8 filas de una franja caben a la vez.
+  en: The 8 rows of a strip fit at once.
+explicacion:
+  es: Cada franja cuesta solo 8 fallos. Ver [[orden-del-recorrido]].
+  en: Each strip costs only 8 faults. See [[orden-del-recorrido]].

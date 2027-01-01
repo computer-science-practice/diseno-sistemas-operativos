@@ -1,0 +1,6 @@
+nombre: { es: "Repartir los marcos", en: "Sharing out the frames" }
+tipo: metodo
+definicion:
+  es: "Igual: $m / n$. Proporcional: $m \\cdot s_i / \\sum s_i$, con $s_i$ el tamaño."
+  en: "Equal: $m / n$. Proportional: $m \\cdot s_i / \\sum s_i$, with $s_i$ the size."
+relacionados: [reparto-local-o-global, conjunto-de-trabajo]

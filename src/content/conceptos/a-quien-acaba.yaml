@@ -1,0 +1,6 @@
+nombre: { es: "A quién elige el OOM killer", en: "Whom the OOM killer chooses" }
+tipo: metodo
+definicion:
+  es: "Al de más puntos: páginas en memoria, intercambio y tablas, más el ajuste (−1000 a 1000 milésimas de la memoria). Con −1000, nunca."
+  en: "The one with most points: pages in memory, swap and tables, plus the adjustment (−1000 to 1000 thousandths of memory). With −1000, never."
+relacionados: [topes-de-un-grupo, prometer-de-mas]

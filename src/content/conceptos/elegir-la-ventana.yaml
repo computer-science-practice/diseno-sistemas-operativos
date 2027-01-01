@@ -1,0 +1,6 @@
+nombre: { es: "Elegir la ventana", en: "Choosing the window" }
+tipo: regla
+definicion:
+  es: "Pequeña, no recoge todo lo que se usa; grande, guarda lo que ya no hace falta. Se mide en tiempo, con el bit de usada."
+  en: "Small, it does not take in everything in use; large, it keeps what is no longer needed. It is measured in time, with the accessed bit."
+relacionados: [conjunto-de-trabajo]

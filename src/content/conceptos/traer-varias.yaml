@@ -1,0 +1,6 @@
+nombre: { es: "Traer varias páginas juntas", en: "Bringing in several pages together" }
+tipo: regla
+definicion:
+  es: "Un viaje al disco cuesta casi lo mismo con una página que con ocho. Compensa si se van a usar."
+  en: "A trip to the disk costs almost the same with one page as with eight. It pays off if they are going to be used."
+relacionados: [orden-del-recorrido]

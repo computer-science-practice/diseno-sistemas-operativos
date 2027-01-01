@@ -1,0 +1,28 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- orden-del-recorrido
+enunciado:
+  es: Una "página" son 4 enteros seguidos. ¿Cuántas veces cambia de página cada recorrido?
+  en: A "page" is 4 integers in a row. How many times does each way of going through change page?
+salida: '8 32 '
+figura:
+  codigo:
+    es: "int main(void) {\n    int m[4][8];\n    for (int modo = 0; modo < 2; modo++) {\n        int cambios\
+      \ = 0, ant = -1;\n        for (int a = 0; a < (modo ? 8 : 4); a++)\n            for (int z = 0;\
+      \ z < (modo ? 4 : 8); z++) {\n                int *p = modo ? &m[z][a] : &m[a][z];\n           \
+      \     int pag = (p - &m[0][0]) / 4;\n                cambios += pag != ant;\n                ant\
+      \ = pag;\n            }\n        printf(\"%d \", cambios);\n    }\n    printf(\"\\n\");\n    return\
+      \ 0;\n}"
+    en: "int main(void) {\n    int m[4][8];\n    for (int modo = 0; modo < 2; modo++) {\n        int cambios\
+      \ = 0, ant = -1;\n        for (int a = 0; a < (modo ? 8 : 4); a++)\n            for (int z = 0;\
+      \ z < (modo ? 4 : 8); z++) {\n                int *p = modo ? &m[z][a] : &m[a][z];\n           \
+      \     int pag = (p - &m[0][0]) / 4;\n                cambios += pag != ant;\n                ant\
+      \ = pag;\n            }\n        printf(\"%d \", cambios);\n    }\n    printf(\"\\n\");\n    return\
+      \ 0;\n}"
+pistas:
+- es: Una fila son dos páginas.
+  en: A row is two pages.
+explicacion:
+  es: Por filas, 4 · 2; por columnas, en cada acceso. Ver [[orden-del-recorrido]].
+  en: By rows, 4 · 2; by columns, on every access. See [[orden-del-recorrido]].

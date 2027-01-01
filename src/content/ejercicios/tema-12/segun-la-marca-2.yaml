@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- marcas-de-memoria-libre
+enunciado:
+  es: Las marcas son min 4000, low 5000 y high 6000. La memoria libre va bajando y `kswapd` está dormido.
+    Con estos marcos libres, escribe N si no pasa nada, K si despierta `kswapd` y E si quien pide memoria
+    tiene que echar páginas.
+  en: The marks are min 4000, low 5000 and high 6000. Free memory is going down and `kswapd` is asleep.
+    With these free frames, write N if nothing happens, K if `kswapd` wakes and E if whoever asks for
+    memory has to throw out ("echar") pages.
+columnas:
+- es: Marcos libres
+  en: Free frames
+- es: Letra
+  en: Letter
+filas:
+- - '4500'
+  - ?K
+- - '3990'
+  - ?E
+- - '5100'
+  - ?N
+- - '4001'
+  - ?K
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: Compara primero con min y después con low.
+  en: Compare first with min and then with low.
+explicacion:
+  es: Ver [[marcas-de-memoria-libre]].
+  en: See [[marcas-de-memoria-libre]].

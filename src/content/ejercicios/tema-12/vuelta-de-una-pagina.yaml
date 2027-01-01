@@ -1,0 +1,26 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- volver-demasiado-pronto
+enunciado:
+  es: Al echar una página, el contador valía 52 000. Cuando vuelve, vale 52 900. ¿Cuántas páginas se han
+    echado entre medias? Si la lista activa tiene 1500, ¿habría cabido de no estar ocupado el sitio (1)
+    o no (0)?
+  en: When a page was thrown out, the counter was 52,000. When it comes back, it is 52,900. How many pages
+    were thrown out in between? If the active list has 1500, would it have fitted had the room not been
+    taken (1) or not (0)?
+casillas:
+- nombre:
+    es: Páginas
+    en: Pages
+  respuesta: 900
+- nombre:
+    es: ¿Cabía?
+    en: Would it fit?
+  respuesta: 1
+pistas:
+- es: Compara la resta con lo que ocupan las activas.
+  en: Compare the subtraction with what the active ones take up.
+explicacion:
+  es: 900 es menos que 1500. Ver [[volver-demasiado-pronto]].
+  en: 900 is less than 1500. See [[volver-demasiado-pronto]].

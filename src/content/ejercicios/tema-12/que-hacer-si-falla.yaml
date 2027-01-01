@@ -1,0 +1,39 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- suma-de-conjuntos
+- frecuencia-de-fallos
+enunciado:
+  es: Escribe S si ayuda contra la hiperpaginación y N si no.
+  en: Write S if it helps against thrashing ("sí") and N if not.
+columnas:
+- es: Medida
+  en: Measure
+- es: ¿Ayuda?
+  en: Does it help?
+filas:
+- - es: Suspender un proceso entero un rato
+    en: Suspending a whole process for a while
+  - ?S
+- - es: Abrir más programas, porque el procesador está libre
+    en: Opening more programs, as the processor is idle
+  - ?N
+- - es: Poner más memoria
+    en: Adding more memory
+  - ?S
+- - es: Poner un procesador más rápido
+    en: Fitting a faster processor
+  - ?N
+- - es: Recorrer las matrices por filas y no por columnas
+    en: Going through matrices by rows and not by columns
+  - ?S
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: ¿Baja lo que se necesita a la vez o sube lo que hay?
+  en: Does it lower what is needed at once or raise what there is?
+explicacion:
+  es: Ver [[suma-de-conjuntos]].
+  en: See [[suma-de-conjuntos]].

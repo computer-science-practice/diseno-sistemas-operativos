@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- suma-de-conjuntos
+enunciado:
+  es: 'Conjuntos de trabajo: A 45, B 25, C 60, D 35. Hay 130 marcos. ¿Cuánto suman? Si basta con suspender
+    a uno, ¿cuál es el tamaño del **menor** que sirve?'
+  en: 'Working sets: A 45, B 25, C 60, D 35. There are 130 frames. What do they add up to? If suspending
+    one is enough, what is the size of the **smallest** that will do?'
+casillas:
+- nombre:
+    es: Suma
+    en: Sum
+  respuesta: 165
+- nombre:
+    es: El que se suspende
+    en: The one suspended
+  respuesta: 35
+pistas:
+- es: ¿Cuántos marcos faltan?
+  en: How many frames are missing?
+explicacion:
+  es: Faltan 35. Ver [[suma-de-conjuntos]].
+  en: 35 are missing. See [[suma-de-conjuntos]].

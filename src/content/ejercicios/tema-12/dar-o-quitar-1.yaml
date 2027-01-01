@@ -1,0 +1,33 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- frecuencia-de-fallos
+enunciado:
+  es: Los límites son 5 y 20 fallos por segundo. Escribe D si al proceso se le dan marcos, Q si se le
+    quitan y N si se queda igual.
+  en: The limits are 5 and 20 faults per second. Write D if the process is given frames ("dar"), Q if
+    frames are taken away ("quitar") and N if it stays the same.
+columnas:
+- es: Fallos por segundo
+  en: Faults per second
+- es: Letra
+  en: Letter
+filas:
+- - '25'
+  - ?D
+- - '2'
+  - ?Q
+- - '10'
+  - ?N
+- - '21'
+  - ?D
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: Entre los dos límites no se toca.
+  en: Between the two limits it is left alone.
+explicacion:
+  es: Ver [[frecuencia-de-fallos]].
+  en: See [[frecuencia-de-fallos]].

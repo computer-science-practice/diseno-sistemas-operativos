@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- reparto-local-o-global
+- suma-de-conjuntos
+enunciado:
+  es: Con reemplazo local, un proceso tiene menos marcos que su conjunto de trabajo. ¿Afecta a los demás?
+  en: With local replacement, a process has fewer frames than its working set. Does it affect the others?
+opciones:
+- texto:
+    es: Sí, porque llena la cola del disco para todos
+    en: Yes, as it fills the disk queue for everyone
+  correcta: true
+  porque:
+    es: No les quita marcos, pero el disco es el mismo.
+    en: It does not take their frames, but the disk is the same.
+- texto:
+    es: Sí, porque les va quitando marcos poco a poco
+    en: Yes, as it gradually takes their frames
+  porque:
+    es: Eso es con reemplazo global.
+    en: That is with global replacement.
+- texto:
+    es: No, porque solo echa páginas suyas
+    en: No, as it only throws out its own pages
+  porque:
+    es: Olvida el disco.
+    en: It forgets the disk.
+- texto:
+    es: No, porque el proceso acaba con `SIGSEGV`
+    en: No, as the process ends with `SIGSEGV`
+  porque:
+    es: Los fallos son legítimos.
+    en: The faults are legitimate.
+pistas:
+- es: ¿Qué más comparten, aparte de la memoria?
+  en: What else do they share, apart from memory?
+explicacion:
+  es: Ver [[reparto-local-o-global]].
+  en: See [[reparto-local-o-global]].

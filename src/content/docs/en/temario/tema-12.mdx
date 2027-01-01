@@ -1,0 +1,272 @@
+---
+title: 'Topic 12. How much memory to give each process'
+description: 'How many frames a process needs so as not to waste time, how the kernel finds out and what it does when there are not enough for all.'
+sidebar:
+  label: '12. How much memory to give each process'
+  order: 12
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+The previous topic chose **which** page to throw out. Another question remains: **whose** it is. If the broadcaster is left with few frames, it faults without stopping, however good the replacement algorithm.
+
+## Sharing out
+
+<Explica concepto="marcos-minimos">
+
+
+There is a minimum below which a process cannot even move on: the frames needed to **finish one instruction**.
+
+**Example.** An instruction that copies from one address to another may need 3 pages: its own, the source and the destination. If each may be split across two pages, that is 6. With 5 frames it might always fault, without ever finishing.
+
+It is a minimum for it to work, not for it to work well.
+
+
+</Explica>
+
+<Explica concepto="reparto-igual-o-proporcional">
+
+
+Two simple ways of sharing $m$ frames among $n$ processes:
+
+- **Equal**: $m / n$ for each.
+- **Proportional to size**: if process $i$ takes up $s_i$ pages, it gets $m \cdot s_i / \sum s_i$.
+
+**Example.** 60 frames for a process of 20 pages and another of 180. In equal parts, 30 and 30: the small one has 10 to spare. In proportion, 6 and 54.
+
+Neither looks at what really matters: what each is **using now**.
+
+
+</Explica>
+
+<Explica concepto="reparto-local-o-global">
+
+
+When a process faults and there are no free frames, whose is the victim?
+
+- **Local**: from its own pages. What one does cannot harm the others, but it does not make use of what another has to spare.
+- **Global**: from anyone. Memory is better used, but a program that asks for a lot can leave the rest with nothing.
+
+Linux is global. [[grupos-de-tareas|Groups]] allow limits to be set, and within a group that reaches its own, replacement is local.
+
+
+</Explica>
+
+## What a process needs
+
+<Explica concepto="curva-de-fallos">
+
+
+If faults are plotted against frames, the curve falls fast at first and hardly at all later. The place where it bends is the good one: fewer frames are very costly, and more add hardly anything.
+
+**Example.** A program spends a while on pages 1, 2 and 3, and another while on 4, 5 and 6. With LRU:
+
+| Frames | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| Faults | 21 | 11 | 8 | 6 | 6 | 6 |
+
+The program uses 6 pages, but with 3 or 4 it does almost as well: it does not use them at once.
+
+
+</Explica>
+
+<Explica concepto="conjunto-de-trabajo">
+
+
+The **working set** of a process is the different pages it has used in the last $\Delta$ accesses. It is a measure of what it needs now.
+
+**Example.** With $\Delta$ = 4:
+
+| Access | 1 | 2 | 1 | 3 | 2 | 1 | 2 | 2 | 5 | 5 | 6 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Size | 1 | 2 | 2 | 3 | 3 | 3 | 3 | 2 | 3 | 2 | 3 |
+
+If the process has its working set in memory, it faults little. On changing to another job, the set changes and there are a few faults in a row: that is normal.
+
+
+</Explica>
+
+<Explica concepto="elegir-la-ventana">
+
+
+- $\Delta$ too **small**: it does not take in everything in use.
+- $\Delta$ too **large**: it keeps pages from a part of the program that has already ended.
+
+In practice it is not accesses that are counted but **time**: at each tick the accessed bits are looked at. A page is in the set if it has been used in the last few ticks.
+
+
+</Explica>
+
+<Explica concepto="suma-de-conjuntos">
+
+
+If $D$ is the sum of the working sets of all the processes and $m$, the frames there are:
+
+- $D \le m$: they all fit. If there is room to spare, another process can be started.
+- $D > m$: there will be [[sistemas-operativos/hiperpaginacion|thrashing]]. Taking a little from each does not fix it.
+
+The solution is to **suspend** a whole one: all its pages are thrown out and it does not run for a while. The others do well and end sooner.
+
+**Example.** 100 frames and sets of 40, 35 and 45: $D$ = 120. On suspending the one of 45, 75 are left, and they fit.
+
+
+</Explica>
+
+<Explica concepto="frecuencia-de-fallos">
+
+
+Another way, cheaper, is to look at the result: **how many faults per second** each process has.
+
+- If it goes over a **high** limit, it is given frames.
+- If it goes below a **low** limit, frames are taken from it.
+- If one needs more and there is nowhere to take them from, a process is suspended.
+
+There is no need to know which pages it uses: counting is enough.
+
+
+</Explica>
+
+## Bringing in better
+
+<Explica concepto="traer-varias">
+
+
+Bringing in one page from disk costs almost the same as bringing in eight in a row. So the kernel makes the most of the trip:
+
+- On coming back from the swap area, Linux reads up to 8 pages that are together there.
+- On touching a page of a file already in the disk cache, it also maps those around it, 16 in all: that saves 15 minor faults.
+
+It pays off if they are going to be used. If not, something has been thrown out for nothing.
+
+**Example.** Bringing in a page on its own takes 100 µs, and eight together, 120. To read 80 in a row: 8 ms one by one, 1.2 ms eight at a time.
+
+
+</Explica>
+
+<Explica concepto="orden-del-recorrido">
+
+
+The same program can fault a great deal or hardly at all depending on the **order** in which it uses the data.
+
+**Example.** A matrix of 16 × 64 integers of 4 bytes, with pages of 256 bytes: each row is a page. There are 4 frames.
+
+- By rows: one fault per row. 16.
+- By columns: each access changes page, and when it comes back it is gone. 1024.
+
+C stores matrices by rows: it is best for the index that changes fastest to be the last.
+
+
+</Explica>
+
+<Explica concepto="tamano-de-pagina-optimo">
+
+
+With large pages, on average **half a page** per area is wasted. With small ones, the table grows. For a process of $s$ bytes and rows of $e$ bytes, what is spent is:
+
+$$\frac{s \cdot e}{p} + \frac{p}{2}$$
+
+The minimum is at $p = \sqrt{2 s e}$.
+
+**Example.** With processes of 1 MiB and rows of 8 bytes: $\sqrt{2 \cdot 2^{20} \cdot 8}$ = 4096.
+
+The sum leaves out the disk and the TLB, which prefer large pages. Even so, it explains why 4 KiB has lasted so many years.
+
+
+</Explica>
+
+## What Linux does
+
+<Explica concepto="marcas-de-memoria-libre">
+
+
+Looking for victims in the middle of a fault is slow. Linux tries always to have a few **free** frames, with three marks:
+
+| Mark | What happens on reaching it |
+|---|---|
+| `low` | `kswapd` wakes up, a kernel task that throws out pages in the background |
+| `high` | `kswapd` goes back to sleep: there are enough |
+| `min` | It is an emergency: whoever asks for memory **has to throw out pages itself**, and waits |
+
+**Example.** On a real computer, `/proc/zoneinfo` says `min 3126`, `low 3907` and `high 4688`. `kswapd` starts when 3907 free frames are left and stops on reaching 4688.
+
+The third case is the one people notice: the program goes in fits and starts.
+
+
+</Explica>
+
+<Explica concepto="volver-demasiado-pronto">
+
+
+How does Linux know it has thrown out what it should not have? On throwing out a page from a file it leaves a **mark** in its place, with a number that grows with each page thrown out. If it comes back soon, the subtraction tells how long ago that was.
+
+If it would have fitted had the room not been taken by active pages, it goes straight into the active list. Many pages coming back like this is a sign that memory is short.
+
+
+</Explica>
+
+<Explica concepto="presion-de-memoria">
+
+
+Looking at free memory tells little. Since version 4.20, Linux counts the **time lost** waiting for memory:
+
+```text
+some avg10=12.50 avg60=4.10 avg300=0.90 total=8123456
+full avg10=3.00 avg60=0.80 avg300=0.10 total=1034567
+```
+
+- `some`: percentage of the time in which **some** task was stopped because of it.
+- `full`: percentage in which **all** were. It is time thrown away.
+
+It is in `/proc/pressure/memory`. The numbers 10, 60 and 300 are the seconds each average covers.
+
+
+</Explica>
+
+<Explica concepto="topes-de-un-grupo">
+
+
+A group or a container can have two limits:
+
+- `memory.high`: on going over it, its tasks are slowed down and have to throw out pages. No one is killed.
+- `memory.max`: it cannot be exceeded. If there is nothing to throw out, one **from the group** is killed.
+
+**Example.** A container with a `memory.max` of 100 MiB asks for 10 at a time and writes to it all. After 90 MiB, the kernel kills it: it exits with 137. The others do not notice.
+
+
+</Explica>
+
+<Explica concepto="prometer-de-mas">
+
+
+`malloc` promises addresses, not frames. `vm.overcommit_memory` says how much can be promised:
+
+| Value | What it does |
+|---|---|
+| 0 | It turns down only what is outrageous. It is the usual one |
+| 1 | It turns down nothing |
+| 2 | It promises no more than swap plus part of the memory (half, unless changed) |
+
+**Example.** With value 2, 8 GiB of memory and 2 of swap, 2 + 4 = 6 GiB can be promised. The next request returns `NULL`.
+
+With 2 programs find out in time, but some memory is left unused.
+
+
+</Explica>
+
+<Explica concepto="a-quien-acaba">
+
+
+If there is no memory left and nothing to throw out, the OOM killer chooses. It gives points to each process: the pages it has in memory, in swap and in its tables. To that it adds an **adjustment** from −1000 to 1000, which are thousandths of all memory. It kills the one with the most points.
+
+```bash
+echo -900 > /proc/1340/oom_score_adj     # it will hardly ever choose 1340
+```
+
+With −1000 it never chooses it. At the station, broadcasters have a low adjustment and conversions, a high one: better to repeat a conversion than to cut the broadcast.
+
+
+</Explica>
+
+## Practice
+
+In the exercises, the working set window also counts the current access. Frames start empty.

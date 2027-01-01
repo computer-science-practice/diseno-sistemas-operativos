@@ -1,0 +1,6 @@
+nombre: { es: "Frecuencia de fallos", en: "Page fault frequency" }
+tipo: metodo
+definicion:
+  es: "Por encima del límite alto se dan marcos; por debajo del bajo se quitan."
+  en: "Above the high limit frames are given; below the low one they are taken away."
+relacionados: [suma-de-conjuntos]

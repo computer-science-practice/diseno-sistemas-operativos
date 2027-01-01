@@ -1,0 +1,19 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- marcas-de-memoria-libre
+enunciado:
+  es: 'Marcas: min 3000, low 4000 y high 5000. Un programa pide 9000 marcos por segundo, y `kswapd`, desde
+    que despierta con 4000 libres, libera 5000 por segundo. ¿Cuántos ms pasan desde que despierta hasta
+    que el programa tiene que echar páginas él mismo?'
+  en: 'Marks: min 3000, low 4000 and high 5000. A program asks for 9000 frames per second, and `kswapd`,
+    from when it wakes with 4000 free, frees 5000 per second. How many ms go by from its waking until
+    the program has to throw out pages itself?'
+casillas:
+- respuesta: 250
+pistas:
+- es: ¿Cuántos marcos se pierden por segundo?
+  en: How many frames are lost per second?
+explicacion:
+  es: 1000 / (9000 − 5000) s. Ver [[marcas-de-memoria-libre]].
+  en: 1000 / (9000 − 5000) s. See [[marcas-de-memoria-libre]].

@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- tamano-de-pagina-optimo
+enunciado:
+  es: Un proceso ocupa 8 MiB y cada fila, 8 bytes. ¿Cuántos KiB se gastan, entre la tabla y media página,
+    con páginas de 4 KiB? ¿Y de 64 KiB?
+  en: A process takes up 8 MiB and each row, 8 bytes. How many KiB are spent, between the table and half
+    a page, with 4 KiB pages? And with 64 KiB?
+casillas:
+- nombre:
+    es: 4 KiB
+    en: 4 KiB
+  respuesta: 18
+- nombre:
+    es: 64 KiB
+    en: 64 KiB
+  respuesta: 33
+pistas:
+- es: s · e / p + p / 2.
+  en: s · e / p + p / 2.
+explicacion:
+  es: 16 + 2 y 1 + 32. Ver [[tamano-de-pagina-optimo]].
+  en: 16 + 2 and 1 + 32. See [[tamano-de-pagina-optimo]].

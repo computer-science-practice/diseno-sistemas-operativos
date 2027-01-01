@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tamano-de-pagina-optimo
+enunciado:
+  es: Los procesos de hoy ocupan 100 veces más que cuando se eligió 4 KiB. Según la fórmula, ¿qué pasa
+    con el mejor tamaño de página?
+  en: Today's processes take up 100 times more than when 4 KiB was chosen. By the formula, what happens
+    to the best page size?
+opciones:
+- texto:
+    es: No cambia
+    en: It does not change
+  porque:
+    es: Depende de s.
+    en: It depends on s.
+- texto:
+    es: Es 10 veces mayor
+    en: It is 10 times larger
+  correcta: true
+  porque:
+    es: Va con la raíz cuadrada.
+    en: It goes with the square root.
+- texto:
+    es: Es 100 veces mayor
+    en: It is 100 times larger
+  porque:
+    es: No es proporcional.
+    en: It is not proportional.
+- texto:
+    es: Es 10 veces menor
+    en: It is 10 times smaller
+  porque:
+    es: Crece con s.
+    en: It grows with s.
+pistas:
+- es: p = √(2 · s · e).
+  en: p = √(2 · s · e).
+explicacion:
+  es: Ver [[tamano-de-pagina-optimo]].
+  en: See [[tamano-de-pagina-optimo]].

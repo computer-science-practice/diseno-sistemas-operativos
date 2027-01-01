@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- volver-demasiado-pronto
+enunciado:
+  es: Linux ve que muchas páginas de archivos vuelven muy poco después de echarlas. ¿Qué deduce?
+  en: Linux sees that many pages from files come back very soon after being thrown out. What does it conclude?
+opciones:
+- texto:
+    es: El reloj está mal y hay que usar FIFO
+    en: The clock is wrong and FIFO must be used
+  porque:
+    es: No cambia de algoritmo.
+    en: It does not change algorithm.
+- texto:
+    es: El disco es muy lento y hay que echar más páginas
+    en: The disk is very slow and more pages must be thrown out
+  porque:
+    es: Sería peor.
+    en: That would be worse.
+- texto:
+    es: La memoria se queda corta para lo que se usa
+    en: Memory is short for what is in use
+  correcta: true
+  porque:
+    es: Y las pasa a la lista activa.
+    en: And it moves them to the active list.
+- texto:
+    es: Los programas leen archivos demasiado grandes
+    en: Programs read files that are too large
+  porque:
+    es: Leídos una vez no vuelven.
+    en: Read once, they do not come back.
+pistas:
+- es: Eran páginas que se necesitaban.
+  en: They were pages that were needed.
+explicacion:
+  es: Ver [[volver-demasiado-pronto]].
+  en: See [[volver-demasiado-pronto]].

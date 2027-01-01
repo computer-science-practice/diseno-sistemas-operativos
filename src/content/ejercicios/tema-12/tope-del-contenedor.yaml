@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- topes-de-un-grupo
+enunciado:
+  es: Un contenedor tiene `memory.max` a 512 MiB, sin intercambio. Un programa escribe en trozos de 100 MiB
+    sin soltar ninguno. ¿Cuántos trozos llega a llenar enteros antes de que lo acaben?
+  en: A container has `memory.max` at 512 MiB, with no swap. A program writes to pieces of 100 MiB without
+    releasing any. How many pieces does it fill completely before being killed?
+casillas:
+- respuesta: 5
+pistas:
+- es: No puede pasar de 512.
+  en: It cannot go over 512.
+explicacion:
+  es: 5 · 100 = 500; en el sexto se pasa. Ver [[topes-de-un-grupo]].
+  en: 5 · 100 = 500; the sixth goes over. See [[topes-de-un-grupo]].

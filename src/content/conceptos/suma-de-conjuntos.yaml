@@ -1,0 +1,6 @@
+nombre: { es: "Cuando no caben todos", en: "When they do not all fit" }
+tipo: regla
+definicion:
+  es: "Si la suma de los conjuntos de trabajo pasa de los marcos, hay hiperpaginación. Se suspende un proceso entero."
+  en: "If the sum of the working sets exceeds the frames, there is thrashing. A whole process is suspended."
+relacionados: [conjunto-de-trabajo, frecuencia-de-fallos]

@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- suma-de-conjuntos
+enunciado:
+  es: Hay 4 GiB para programas, en páginas de 4 KiB. Cada conversión tiene un conjunto de trabajo de 120
+    000 páginas. ¿Cuántas conversiones pueden ir a la vez sin hiperpaginación?
+  en: There are 4 GiB for programs, in 4 KiB pages. Each conversion has a working set of 120,000 pages.
+    How many conversions can run at once without thrashing?
+casillas:
+- respuesta: 8
+pistas:
+- es: Pasa los 4 GiB a páginas.
+  en: Turn the 4 GiB into pages.
+explicacion:
+  es: 1 048 576 / 120 000 = 8,7. Ver [[suma-de-conjuntos]].
+  en: 1,048,576 / 120,000 = 8.7. See [[suma-de-conjuntos]].

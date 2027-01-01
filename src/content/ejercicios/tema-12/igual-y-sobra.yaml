@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- reparto-igual-o-proporcional
+enunciado:
+  es: Se reparten 96 marcos a partes iguales entre 4 procesos de 10, 40, 60 y 80 páginas. ¿Cuántos recibe
+    cada uno? ¿Cuántos marcos no sirven de nada?
+  en: 96 frames are shared equally among 4 processes of 10, 40, 60 and 80 pages. How many does each get?
+    How many frames are of no use?
+casillas:
+- nombre:
+    es: Cada uno
+    en: Each
+  respuesta: 24
+- nombre:
+    es: No sirven
+    en: No use
+  respuesta: 14
+pistas:
+- es: Uno no puede llenar los suyos.
+  en: One cannot fill its own.
+explicacion:
+  es: 24 − 10. Ver [[reparto-igual-o-proporcional]].
+  en: 24 − 10. See [[reparto-igual-o-proporcional]].

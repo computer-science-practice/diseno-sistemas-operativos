@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- marcas-de-memoria-libre
+enunciado:
+  es: ¿Qué hace `kswapd`?
+  en: What does `kswapd` do?
+opciones:
+- texto:
+    es: Comprueba los permisos
+    en: It checks permissions
+  porque:
+    es: Eso es la MMU.
+    en: That is the MMU.
+- texto:
+    es: Acaba con el proceso más grande
+    en: It kills the largest process
+  porque:
+    es: Eso es el OOM killer.
+    en: That is the OOM killer.
+- texto:
+    es: Cambia de proceso
+    en: It switches process
+  porque:
+    es: Eso es el planificador.
+    en: That is the scheduler.
+- texto:
+    es: Echa páginas en segundo plano
+    en: It throws out pages in the background
+  correcta: true
+  porque:
+    es: Así hay marcos libres cuando hacen falta.
+    en: That way there are free frames when needed.
+pistas:
+- es: Trabaja mientras los demás siguen.
+  en: It works while the others go on.
+explicacion:
+  es: Ver [[marcas-de-memoria-libre]].
+  en: See [[marcas-de-memoria-libre]].

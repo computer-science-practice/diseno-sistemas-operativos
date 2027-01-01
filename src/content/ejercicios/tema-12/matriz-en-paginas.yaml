@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- orden-del-recorrido
+enunciado:
+  es: Cada fila de una matriz ocupa 8192 bytes, y empieza en una página de 4 KiB. Hay 50 filas y marcos
+    de sobra. ¿Cuántas páginas se traen al recorrerla entera?
+  en: Each row of a matrix takes up 8192 bytes, and starts at a 4 KiB page. There are 50 rows and plenty
+    of frames. How many pages are brought in on going through all of it?
+casillas:
+- respuesta: 100
+pistas:
+- es: Dos páginas por fila.
+  en: Two pages per row.
+explicacion:
+  es: 50 · 2. Con marcos de sobra, el orden no cambia los fallos. Ver [[orden-del-recorrido]].
+  en: 50 · 2. With plenty of frames, the order does not change the faults. See [[orden-del-recorrido]].

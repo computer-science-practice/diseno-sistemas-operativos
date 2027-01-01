@@ -27,7 +27,7 @@ Explicación completa de cada tema de la asignatura.
 
 10. [Tablas de páginas y TLB](tema-10/)
 11. [Algoritmos de reemplazo](tema-11/)
-12. Cuánta memoria dar a cada proceso
+12. [Cuánta memoria dar a cada proceso](tema-12/)
 13. La memoria del propio núcleo
 
 ## Entrada y salida

@@ -1,0 +1,40 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- conjunto-de-trabajo
+enunciado:
+  es: ¿Cuántas páginas tiene el conjunto de trabajo tras cada acceso, con una ventana de 2 accesos?
+  en: How many pages are in the working set after each access, with a window of 2 accesses?
+columnas:
+- es: Página
+  en: Page
+- '4'
+- '4'
+- '5'
+- '4'
+- '6'
+- '4'
+filas:
+- - es: Tamaño
+    en: Size
+  - ?1
+  - ?1
+  - ?2
+  - ?2
+  - ?2
+  - ?2
+casillas:
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+titulos: true
+pistas:
+- es: Mira el acceso actual y los 1 anteriores.
+  en: Look at the current access and the 1 before it.
+explicacion:
+  es: La media es 1,67. Ver [[conjunto-de-trabajo]].
+  en: The average is 1.67. See [[conjunto-de-trabajo]].

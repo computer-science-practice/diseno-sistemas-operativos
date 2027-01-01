@@ -1,0 +1,29 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- elegir-la-ventana
+- conjunto-de-trabajo
+enunciado:
+  es: Un proceso ha usado 9, 8, 1, 7, 7, 1, 7, 2, 1, 2, 7. ¿Cuántas páginas tiene su conjunto de trabajo,
+    tras el último acceso, con cada ventana?
+  en: A process has used 9, 8, 1, 7, 7, 1, 7, 2, 1, 2, 7. How many pages are in its working set, after
+    the last access, with each window?
+casillas:
+- nombre:
+    es: 3 accesos
+    en: 3 accesses
+  respuesta: 3
+- nombre:
+    es: 6 accesos
+    en: 6 accesses
+  respuesta: 3
+- nombre:
+    es: 9 accesos
+    en: 9 accesses
+  respuesta: 3
+pistas:
+- es: Cuenta hacia atrás desde el final.
+  en: Count backwards from the end.
+explicacion:
+  es: Una ventana mayor nunca da menos páginas. Ver [[elegir-la-ventana]].
+  en: A larger window never gives fewer pages. See [[elegir-la-ventana]].

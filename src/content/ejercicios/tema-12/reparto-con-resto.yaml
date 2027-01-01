@@ -1,0 +1,24 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- reparto-igual-o-proporcional
+enunciado:
+  es: El núcleo no tiene decimales y sobran marcos al repartir. ¿Qué escribe?
+  en: The kernel has no decimals and frames are left over when sharing. What does it write?
+salida: 11 18 33 2
+figura:
+  codigo:
+    es: "int main(void) {\n    int s[] = {30, 50, 90}, m = 64, suma = 0, dados = 0;\n    for (int i =\
+      \ 0; i < 3; i++)\n        suma += s[i];\n    for (int i = 0; i < 3; i++) {\n        int f = m *\
+      \ s[i] / suma;\n        printf(\"%d \", f);\n        dados += f;\n    }\n    printf(\"%d\\n\", m\
+      \ - dados);\n    return 0;\n}"
+    en: "int main(void) {\n    int s[] = {30, 50, 90}, m = 64, suma = 0, dados = 0;\n    for (int i =\
+      \ 0; i < 3; i++)\n        suma += s[i];\n    for (int i = 0; i < 3; i++) {\n        int f = m *\
+      \ s[i] / suma;\n        printf(\"%d \", f);\n        dados += f;\n    }\n    printf(\"%d\\n\", m\
+      \ - dados);\n    return 0;\n}"
+pistas:
+- es: La división entre enteros pierde el resto.
+  en: Integer division loses the remainder.
+explicacion:
+  es: El último número son los marcos sin dar. Ver [[reparto-igual-o-proporcional]].
+  en: The last number is the frames not given out. See [[reparto-igual-o-proporcional]].

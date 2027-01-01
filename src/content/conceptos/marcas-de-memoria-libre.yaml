@@ -1,0 +1,6 @@
+nombre: { es: "Marcas min, low y high", en: "The min, low and high marks" }
+tipo: regla
+definicion:
+  es: "En `low` despierta `kswapd`; en `high` se duerme; en `min`, quien pide memoria echa páginas y espera."
+  en: "At `low` `kswapd` wakes; at `high` it sleeps; at `min`, whoever asks for memory throws out pages and waits."
+relacionados: [presion-de-memoria]

@@ -1,0 +1,27 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- curva-de-fallos
+- suma-de-conjuntos
+enunciado:
+  es: Dos copias del mismo programa dan vueltas por 6 páginas cada una, 20 vueltas, con LRU y sin compartir.
+    Hay 10 marcos vacíos. ¿Cuántos fallos hay en total si cada una tiene 5? ¿Y si se ejecuta primero una
+    entera y después la otra, con 10?
+  en: Two copies of the same program go round 6 pages each, 20 rounds, with LRU and without sharing. There
+    are 10 empty frames. How many faults are there in total if each has 5? And if one runs to the end
+    first and then the other, with 10?
+casillas:
+- nombre:
+    es: A la vez
+    en: At once
+  respuesta: 240
+- nombre:
+    es: Una tras otra
+    en: One after another
+  respuesta: 12
+pistas:
+- es: Con 5 marcos no cabe un bucle de 6.
+  en: A loop of 6 does not fit in 5 frames.
+explicacion:
+  es: '240 frente a 12: por eso se suspende a uno. Ver [[suma-de-conjuntos]].'
+  en: '240 against 12: that is why one is suspended. See [[suma-de-conjuntos]].'

@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- traer-varias
+enunciado:
+  es: Un programa lee entero, en orden, un archivo de 1 MiB con `mmap`, que ya está en la caché de disco.
+    Páginas de 4 KiB. ¿Cuántos fallos leves hay si cada uno apunta una sola página? ¿Y si apunta 16?
+  en: A program reads the whole of a 1 MiB file, in order, with `mmap`; it is already in the disk cache.
+    4 KiB pages. How many minor faults are there if each one maps a single page? And if it maps 16?
+casillas:
+- nombre:
+    es: Una
+    en: One
+  respuesta: 256
+- nombre:
+    es: Dieciséis
+    en: Sixteen
+  respuesta: 16
+pistas:
+- es: ¿Cuántas páginas tiene el archivo?
+  en: How many pages does the file have?
+explicacion:
+  es: 1024 / 4 y 256 / 16. Ver [[traer-varias]].
+  en: 1024 / 4 and 256 / 16. See [[traer-varias]].

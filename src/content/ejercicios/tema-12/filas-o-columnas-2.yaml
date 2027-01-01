@@ -1,0 +1,25 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- orden-del-recorrido
+enunciado:
+  es: Una matriz de 20 × 64 datos de 8 bytes empieza en una página. Las páginas son de 1024 bytes y el
+    proceso tiene 4 marcos para ella, vacíos, con LRU. ¿Cuántos fallos hay al recorrerla por filas? ¿Y
+    por columnas?
+  en: A matrix of 20 × 64 items of 8 bytes starts at a page. Pages are 1024 bytes and the process has
+    4 frames for it, empty, with LRU. How many faults are there on going through it by rows? And by columns?
+casillas:
+- nombre:
+    es: Por filas
+    en: By rows
+  respuesta: 10
+- nombre:
+    es: Por columnas
+    en: By columns
+  respuesta: 640
+pistas:
+- es: ¿Cuántas páginas ocupa cada fila? ¿Cuántas filas caben en los marcos?
+  en: How many pages does each row take up? How many rows fit in the frames?
+explicacion:
+  es: Una fila ocupa 512 bytes. Ver [[orden-del-recorrido]].
+  en: A row takes up 512 bytes. See [[orden-del-recorrido]].
