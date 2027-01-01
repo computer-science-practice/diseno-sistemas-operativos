@@ -1,0 +1,49 @@
+---
+title: 'Projects'
+description: 'A Linux module that shows the processes and a device driver, with tests and a solution, in a virtual machine that boots in seconds.'
+tableOfContents: false
+---
+
+Here you write code that runs **inside the Linux kernel**. They are two projects in C, with their tests and a solution. They are not graded or handed in, and each one can be done separately.
+
+## How to work
+
+You need [Docker](https://docs.docker.com/get-started/get-docker/) running, on Windows, Mac or Linux. Inside there is an imaginary computer, made with QEMU, with its own Linux. Your computer's kernel is not touched: if your code goes wrong, the virtual machine crashes and you start again. In the `code` folder, type:
+
+```sh
+docker compose run --rm workshop make tests
+```
+
+It compiles the module, boots the machine, loads it and says what is missing. It takes a few seconds each time. To try things by hand, with a terminal inside the machine:
+
+```sh
+docker compose run --rm workshop make machine
+```
+
+**The first time takes longer.** It downloads about 200 MB (a compiler, QEMU and a kernel) and takes up nearly 1 GB. With a good connection, around a minute. It is the same for both projects, but each one prepares its own.
+
+The code compiles from the start. The `solution` folder has one way of doing it, to compare with yours at the end.
+
+## Project 1. Processes, from the inside
+
+*Topics 1–5*
+
+A module that creates the file `/proc/processes`. When it is read, it walks the kernel's list of processes and writes a table with the number, parent, state, threads, memory and name of each one.
+
+**Your work:** the whole module, five short functions. The README explains the kernel functions needed and an order that works. The tests also look at what usually fails: a zombie, a process with five threads, 500 processes at once and removing the module without leaving a trace.
+
+**To go further:** add a column with the user of each process. Where does the kernel keep it?
+
+**[Download the project](project-1.zip)** (ZIP, 16 tests)
+
+## Project 2. The calculator
+
+*Topics 13–16*
+
+QEMU comes with a device for learning, which computes factorials. Linux has no driver for it: you write it. Once done, `echo 5 > /dev/calc` and `cat /dev/calc` give 120.
+
+**Your work:** the driver, in eight steps: finding the device, handling its interrupt, writing, reading while asleep until there is a result, `poll`, `ioctl`, letting in a single program and allowing it to be unplugged in the middle of a read.
+
+**To go further:** the device can also move data by DMA. Make `/dev/calc` keep 4 KiB in its memory and give them back.
+
+**[Download the project](project-2.zip)** (ZIP, 16 tests)

@@ -1,0 +1,49 @@
+---
+title: 'Proyectos'
+description: 'Un módulo de Linux que enseña los procesos y un controlador de dispositivo, con pruebas y solución, en una máquina virtual que arranca en segundos.'
+tableOfContents: false
+---
+
+Aquí escribes código que se ejecuta **dentro del núcleo de Linux**. Son dos proyectos en C, con sus pruebas y una solución. No llevan nota ni se entregan, y cada uno se puede hacer por separado.
+
+## Cómo se trabaja
+
+Hace falta [Docker](https://docs.docker.com/get-started/get-docker/) en marcha, en Windows, Mac o Linux. Dentro va un ordenador imaginario, hecho con QEMU, con su propio Linux. El núcleo de tu ordenador no se toca: si tu código se equivoca, se cae la máquina virtual y se vuelve a empezar. En la carpeta `codigo`, escribe:
+
+```sh
+docker compose run --rm taller make pruebas
+```
+
+Compila el módulo, arranca la máquina, lo carga y dice qué falta. Son unos segundos cada vez. Para probar a mano, con una terminal dentro de la máquina:
+
+```sh
+docker compose run --rm taller make maquina
+```
+
+**La primera vez tarda más.** Descarga unos 200 MB (un compilador, QEMU y un núcleo) y ocupa cerca de 1 GB. Con una buena conexión, alrededor de un minuto. Sirve para los dos proyectos, pero cada uno prepara lo suyo.
+
+El código compila desde el principio. La carpeta `solucion` tiene una forma de hacerlo, para compararla con la tuya al final.
+
+## Proyecto 1. Los procesos, desde dentro
+
+*Temas 1–5*
+
+Un módulo que crea el archivo `/proc/procesos`. Al leerlo, recorre la lista de procesos del núcleo y escribe una tabla con el número, el padre, el estado, los hilos, la memoria y el nombre de cada uno.
+
+**Tu trabajo:** el módulo entero, cinco funciones cortas. El LEEME explica las funciones del núcleo que hacen falta y un orden que funciona. Las pruebas miran también lo que suele fallar: un zombi, un proceso con cinco hilos, 500 procesos de golpe y quitar el módulo sin dejar rastro.
+
+**Para seguir:** añade una columna con el usuario de cada proceso. ¿Dónde lo guarda el núcleo?
+
+**[Descargar el proyecto](proyecto-1.zip)** (ZIP, 16 pruebas)
+
+## Proyecto 2. La calculadora
+
+*Temas 13–16*
+
+QEMU trae un dispositivo para aprender, que calcula factoriales. Linux no tiene controlador para él: lo escribes tú. Al acabar, `echo 5 > /dev/calc` y `cat /dev/calc` dan 120.
+
+**Tu trabajo:** el controlador, en ocho pasos: encontrar el aparato, atender su interrupción, escribir, leer durmiendo hasta que haya resultado, `poll`, `ioctl`, dejar entrar a un solo programa y que se pueda desenchufar en mitad de una lectura.
+
+**Para seguir:** el aparato también sabe mover datos por DMA. Haz que `/dev/calc` guarde 4 KiB en su memoria y los devuelva.
+
+**[Descargar el proyecto](proyecto-2.zip)** (ZIP, 16 pruebas)
