@@ -1,0 +1,6 @@
+nombre: { es: "Fugas de memoria del núcleo", en: "Kernel memory leaks" }
+tipo: regla
+definicion:
+  es: "Lo que el núcleo no suelta se pierde hasta reiniciar, aunque se quite el módulo."
+  en: "What the kernel does not release is lost until a reboot, even if the module is removed."
+relacionados: [usar-tras-soltar]

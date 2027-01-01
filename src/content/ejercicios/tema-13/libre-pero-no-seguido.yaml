@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- lo-que-se-pierde-al-redondear
+- seguida-o-a-trozos
+enunciado:
+  es: Quedan 9000 páginas libres, ningún bloque mayor de 16 páginas, y un módulo necesita una tabla de
+    1 MiB para su propio uso. ¿Qué es lo mejor?
+  en: There are 9000 free pages, no block larger than 16 pages, and a module needs a 1 MiB table for its
+    own use. What is best?
+opciones:
+- texto:
+    es: Pedirla con `vmalloc`
+    en: Ask for it with `vmalloc`
+  correcta: true
+  porque:
+    es: Son 256 páginas de donde sea.
+    en: That is 256 pages from anywhere.
+- texto:
+    es: Pedirla con `kmalloc` y `GFP_ATOMIC`
+    en: Ask with `kmalloc` and `GFP_ATOMIC`
+  porque:
+    es: La reserva no da bloques seguidos.
+    en: The reserve does not give blocks in a row.
+- texto:
+    es: Repetir la petición hasta que salga
+    en: Repeat the request until it works
+  porque:
+    es: Puede no salir nunca.
+    en: It may never work.
+- texto:
+    es: 'Reiniciar: no hay memoria'
+    en: 'Reboot: there is no memory'
+  porque:
+    es: Hay 35 MiB.
+    en: There are 35 MiB.
+pistas:
+- es: No tiene que ser seguida en la física.
+  en: It need not be contiguous in physical memory.
+explicacion:
+  es: Ver [[seguida-o-a-trozos]].
+  en: See [[seguida-o-a-trozos]].

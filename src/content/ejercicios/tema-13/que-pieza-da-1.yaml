@@ -1,0 +1,37 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- kmalloc
+enunciado:
+  es: '`kmalloc` tiene piezas de 8, 16, 32, 64, 96, 128, 192, 256, 512, 1024, 2048, 4096 y 8192 bytes.
+    ¿De cuántos bytes es la pieza que da en cada petición, y cuántos se pierden?'
+  en: '`kmalloc` has pieces of 8, 16, 32, 64, 96, 128, 192, 256, 512, 1024, 2048, 4096 and 8192 bytes.
+    How many bytes is the piece it gives for each request, and how many are lost?'
+columnas:
+- es: Petición
+  en: Request
+- es: Pieza
+  en: Piece
+- es: Se pierden
+  en: Lost
+filas:
+- - '20'
+  - ?32
+  - ?12
+- - '60'
+  - ?64
+  - ?4
+- - '200'
+  - ?256
+  - ?56
+casillas:
+- texto
+- valor
+- valor
+titulos: true
+pistas:
+- es: La más pequeña en la que cabe.
+  en: The smallest one it fits in.
+explicacion:
+  es: Ver [[kmalloc]].
+  en: See [[kmalloc]].

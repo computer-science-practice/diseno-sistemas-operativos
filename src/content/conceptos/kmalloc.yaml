@@ -1,0 +1,6 @@
+nombre: { es: "kmalloc", en: "kmalloc" }
+tipo: regla
+definicion:
+  es: "Memoria del núcleo de cualquier tamaño: da la pieza más pequeña en la que cabe, de 8 bytes a 8 KiB. `kzalloc` la pone a 0 y `kfree` la suelta."
+  en: "Kernel memory of any size: gives the smallest piece it fits in, from 8 bytes to 8 KiB. `kzalloc` sets it to 0 and `kfree` releases it."
+relacionados: [puede-dormir-al-pedir, seguida-o-a-trozos]

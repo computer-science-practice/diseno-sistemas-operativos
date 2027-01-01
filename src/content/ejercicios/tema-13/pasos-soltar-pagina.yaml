@@ -1,0 +1,26 @@
+tipo: ordenar
+dificultad: alta
+conceptos:
+- unir-al-soltar
+enunciado:
+  es: De 8 páginas solo está ocupada la 5. Se suelta. Ordena lo que hace el repartidor.
+  en: Of 8 pages only page 5 is busy. It is released. Order what the allocator does.
+pasos:
+- es: Mira si está libre la página 4
+  en: It checks whether page 4 is free
+- es: Junta la 4 y la 5
+  en: It joins 4 and 5
+- es: Mira si está libre el bloque 6 a 7
+  en: It checks whether block 6 to 7 is free
+- es: Junta de la 4 a la 7
+  en: It joins 4 to 7
+- es: Mira si está libre el bloque 0 a 3
+  en: It checks whether block 0 to 3 is free
+- es: Queda un solo bloque de 8 páginas
+  en: A single block of 8 pages is left
+pistas:
+- es: Cada compañero es el doble de grande que el anterior.
+  en: Each buddy is twice as large as the one before.
+explicacion:
+  es: Ver [[unir-al-soltar]].
+  en: See [[unir-al-soltar]].

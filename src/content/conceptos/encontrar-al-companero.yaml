@@ -1,0 +1,9 @@
+nombre: { es: "El compañero de un bloque", en: "A block's buddy" }
+tipo: regla
+definicion:
+  es: "Página inicial ^ 2^k, con k el orden. Un bloque de orden k empieza en un múltiplo de 2^k."
+  en: "First page ^ 2^k, where k is the order. A block of order k starts at a multiple of 2^k."
+relacionados: [unir-al-soltar]
+errores:
+  - es: "Creer que dos bloques pegados del mismo tamaño son siempre compañeros."
+    en: "Believing that two adjacent blocks of the same size are always buddies."

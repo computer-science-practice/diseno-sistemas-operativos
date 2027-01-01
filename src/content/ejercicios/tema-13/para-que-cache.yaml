@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cache-de-objetos
+enunciado:
+  es: ¿Por qué hay una caché aparte para las fichas de tareas?
+  en: Why is there a separate cache for task records?
+opciones:
+- texto:
+    es: Son muchas y del mismo tamaño
+    en: They are many and of the same size
+  correcta: true
+  porque:
+    es: Dar una es coger la primera de una lista.
+    en: Giving one is taking the first on a list.
+- texto:
+    es: Para que no las vea el núcleo
+    en: So that the kernel does not see them
+  porque:
+    es: Son suyas.
+    en: They are its own.
+- texto:
+    es: Porque están en el disco
+    en: Because they are on disk
+  porque:
+    es: Están en memoria.
+    en: They are in memory.
+- texto:
+    es: Porque crecen con el tiempo
+    en: Because they grow over time
+  porque:
+    es: Tienen tamaño fijo.
+    en: Their size is fixed.
+pistas:
+- es: Piensa en elegir hueco.
+  en: Think about choosing a gap.
+explicacion:
+  es: Ver [[cache-de-objetos]].
+  en: See [[cache-de-objetos]].

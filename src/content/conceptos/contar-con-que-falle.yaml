@@ -1,0 +1,6 @@
+nombre: { es: "Una petición puede fallar", en: "A request can fail" }
+tipo: regla
+definicion:
+  es: "Hay que mirar siempre si devuelve `NULL`. Lo que no puede fallar lleva una reserva apartada."
+  en: "Always check whether it returns `NULL`. What cannot fail has a reserve set aside."
+relacionados: [puede-dormir-al-pedir]

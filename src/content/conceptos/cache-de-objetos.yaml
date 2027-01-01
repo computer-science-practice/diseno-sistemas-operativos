@@ -1,0 +1,7 @@
+nombre: { es: "Caché de objetos", en: "Object cache" }
+tipo: definicion
+definicion:
+  es: "Bloques de páginas cortados en piezas iguales, una caché por cada tipo de ficha."
+  en: "Blocks of pages cut into equal pieces, one cache per type of record."
+alias: { es: ["slab"], en: ["slab"] }
+relacionados: [cuantas-piezas-caben, kmalloc]

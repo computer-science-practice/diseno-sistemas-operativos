@@ -1,0 +1,6 @@
+nombre: { es: "La memoria del núcleo no se echa", en: "Kernel memory is not swapped" }
+tipo: regla
+definicion:
+  es: "En Linux, lo que pide el núcleo no va al área de intercambio: ocupa memoria hasta que se suelta."
+  en: "In Linux, what the kernel asks for does not go to the swap area: it takes up memory until released."
+relacionados: [pila-pequena-del-nucleo, fugas-del-nucleo]

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- seguida-o-a-trozos
+enunciado:
+  es: ¿De dónde saca `vmalloc` las páginas?
+  en: Where does `vmalloc` get the pages from?
+opciones:
+- texto:
+    es: Del área de intercambio
+    en: From the swap area
+  porque:
+    es: Son marcos de memoria.
+    en: They are memory frames.
+- texto:
+    es: De donde haya, sueltas
+    en: From wherever there are any, scattered
+  correcta: true
+  porque:
+    es: Una tabla las pone seguidas.
+    en: A table puts them in a row.
+- texto:
+    es: De un solo bloque seguido
+    en: From a single block in a row
+  porque:
+    es: Eso es `kmalloc`.
+    en: That is `kmalloc`.
+- texto:
+    es: De la pila de la tarea
+    en: From the task's stack
+  porque:
+    es: Ahí no caben.
+    en: They do not fit there.
+pistas:
+- es: Solo son seguidas para el núcleo.
+  en: They are in a row only for the kernel.
+explicacion:
+  es: Ver [[seguida-o-a-trozos]].
+  en: See [[seguida-o-a-trozos]].

@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- lo-que-se-pierde-al-redondear
+enunciado:
+  es: 'Estos son los bloques libres de cada orden, del 0 al 4: 120, 40, 11, 3, 2. Calcula las páginas
+    libres y de cuántas páginas es el mayor bloque que se puede dar.'
+  en: 'These are the free blocks of each order, from 0 to 4: 120, 40, 11, 3, 2. Work out the free pages
+    and how many pages the largest block that can be given has.'
+casillas:
+- nombre:
+    es: Páginas libres
+    en: Free pages
+  respuesta: 300
+- nombre:
+    es: Páginas del mayor bloque
+    en: Pages in the largest block
+  respuesta: 16
+pistas:
+- es: Un bloque de orden k son 2^k páginas.
+  en: A block of order k is 2^k pages.
+explicacion:
+  es: 120 · 1 + 40 · 2 + 11 · 4 + 3 · 8 + 2 · 16 = 300. Ver [[lo-que-se-pierde-al-redondear]].
+  en: 120 · 1 + 40 · 2 + 11 · 4 + 3 · 8 + 2 · 16 = 300. See [[lo-que-se-pierde-al-redondear]].

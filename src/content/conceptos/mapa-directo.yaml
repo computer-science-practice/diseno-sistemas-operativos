@@ -1,0 +1,6 @@
+nombre: { es: "Mapa directo", en: "Direct map" }
+tipo: definicion
+definicion:
+  es: "Zona de direcciones del núcleo donde está toda la memoria física, seguida. Dirección = principio + dirección física."
+  en: "Area of kernel addresses holding all physical memory, in a row. Address = start + physical address."
+relacionados: [seguida-o-a-trozos]

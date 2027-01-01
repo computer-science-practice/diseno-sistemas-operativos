@@ -1,0 +1,6 @@
+nombre: { es: "Fragmentación del repartidor de páginas", en: "Fragmentation in the page allocator" }
+tipo: regla
+definicion:
+  es: "Interna, por redondear a potencias de 2; externa, cuando quedan páginas sueltas sin bloques grandes. Se ve en `/proc/buddyinfo` y se arregla compactando."
+  en: "Internal, from rounding up to powers of 2; external, when single pages are left without large blocks. Seen in `/proc/buddyinfo` and fixed by compacting."
+relacionados: [repartidor-de-companeros]

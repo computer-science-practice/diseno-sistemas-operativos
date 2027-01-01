@@ -1,0 +1,7 @@
+nombre: { es: "Repartidor de compañeros", en: "Buddy allocator" }
+tipo: definicion
+definicion:
+  es: "Da bloques de 2^k páginas seguidas, con una lista de libres por cada orden k. Parte los grandes por la mitad."
+  en: "Gives blocks of 2^k pages in a row, with a free list for each order k. It splits large ones in half."
+alias: { es: ["buddy allocator, orden de un bloque"], en: ["buddy allocator, block order"] }
+relacionados: [partir-un-bloque, unir-al-soltar]

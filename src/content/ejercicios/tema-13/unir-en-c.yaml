@@ -1,0 +1,30 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- encontrar-al-companero
+- unir-al-soltar
+enunciado:
+  es: 'Un modelo del repartidor: `libre[k]` dice, con un bit por página, dónde empieza cada bloque libre
+    de orden k. ¿Qué escribe?'
+  en: 'A model of the allocator: `libre[k]` says, with one bit per page, where each free block of order
+    k starts. What does it write?'
+salida: '4 2
+
+  0 3'
+figura:
+  codigo:
+    es: "unsigned libre[4] = {0x0002, 0x0004, 0x0000, 0x0000};\n\nvoid suelta(int p, int k) {\n    while\
+      \ (k < 3 && libre[k] >> (p ^ 1 << k) & 1) {\n        libre[k] &= ~(1u << (p ^ 1 << k));\n      \
+      \  p &= ~(1 << k);\n        k++;\n    }\n    libre[k] |= 1u << p;\n    printf(\"%d %d\\n\", p, k);\n\
+      }\n\nint main(void) {\n    suelta(4, 2);\n    suelta(0, 0);\n    return 0;\n}"
+    en: "unsigned libre[4] = {0x0002, 0x0004, 0x0000, 0x0000};\n\nvoid suelta(int p, int k) {\n    while\
+      \ (k < 3 && libre[k] >> (p ^ 1 << k) & 1) {\n        libre[k] &= ~(1u << (p ^ 1 << k));\n      \
+      \  p &= ~(1 << k);\n        k++;\n    }\n    libre[k] |= 1u << p;\n    printf(\"%d %d\\n\", p, k);\n\
+      }\n\nint main(void) {\n    suelta(4, 2);\n    suelta(0, 0);\n    return 0;\n}"
+pistas:
+- es: Al principio están libres la página 1 y el bloque 2 a 3.
+  en: At first page 1 and block 2 to 3 are free.
+explicacion:
+  es: El bloque de la página 4 no tiene a su compañero libre. La página 0 se une con la 1, luego con 2
+    a 3 y luego con 4 a 7. Ver [[unir-al-soltar]].
+  en: The buddy of the block at page 4 is not free. Page 0 joins 1, then 2 to 3 and then 4 to 7. See [[unir-al-soltar]].

@@ -1,0 +1,6 @@
+nombre: { es: "Piezas por bloque", en: "Pieces per block" }
+tipo: metodo
+definicion:
+  es: "Páginas × 4096 entre el tamaño de la pieza, sin decimales. Lo que sobra se pierde."
+  en: "Pages × 4096 divided by the piece size, without decimals. What is left over is lost."
+relacionados: [cache-de-objetos]

@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- encontrar-al-companero
+enunciado:
+  es: Un bloque de 4 páginas empieza en la página 20. ¿En cuál empieza su compañero?
+  en: A block of 4 pages starts at page 20. At which one does its buddy start?
+casillas:
+- respuesta: 16
+pistas:
+- es: El bloque que los junta empieza en un múltiplo de 8.
+  en: The block joining them starts at a multiple of 8.
+explicacion:
+  es: 20 ^ 4 = 16. Ver [[encontrar-al-companero]].
+  en: 20 ^ 4 = 16. See [[encontrar-al-companero]].

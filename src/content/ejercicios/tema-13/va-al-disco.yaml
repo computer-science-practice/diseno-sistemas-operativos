@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- memoria-que-no-se-echa
+enunciado:
+  es: Falta memoria. ¿Puede Linux llevar al área de intercambio la ficha de una tarea?
+  en: Memory is short. Can Linux move a task's record to the swap area?
+opciones:
+- texto:
+    es: 'No: la memoria del núcleo no se echa'
+    en: 'No: kernel memory is not thrown out'
+  correcta: true
+  porque:
+    es: La ocupa hasta que la suelta.
+    en: It takes it up until it releases it.
+- texto:
+    es: Sí, si la tarea lleva mucho dormida
+    en: Yes, if the task has slept for long
+  porque:
+    es: Se pueden echar las páginas de la tarea, no su ficha.
+    en: The task's pages can go, not its record.
+- texto:
+    es: Solo si lo pide `root`
+    en: Only if `root` asks for it
+  porque:
+    es: Nadie puede.
+    en: No one can.
+- texto:
+    es: Sí, como cualquier otra página
+    en: Yes, like any other page
+  porque:
+    es: Las del núcleo no.
+    en: Not the kernel's.
+pistas:
+- es: ¿Quién traería de vuelta la página?
+  en: Who would bring the page back?
+explicacion:
+  es: Ver [[memoria-que-no-se-echa]].
+  en: See [[memoria-que-no-se-echa]].

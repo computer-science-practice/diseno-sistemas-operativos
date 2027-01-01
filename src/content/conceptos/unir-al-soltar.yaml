@@ -1,0 +1,6 @@
+nombre: { es: "Unir bloques al soltar", en: "Joining blocks on release" }
+tipo: metodo
+definicion:
+  es: "Si el compañero está libre y entero, se juntan en uno del orden siguiente, y se repite."
+  en: "If the buddy is free and whole, they join into one of the next order, and it is repeated."
+relacionados: [encontrar-al-companero]

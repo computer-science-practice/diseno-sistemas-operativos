@@ -1,0 +1,9 @@
+nombre: { es: "GFP_KERNEL y GFP_ATOMIC", en: "GFP_KERNEL and GFP_ATOMIC" }
+tipo: regla
+definicion:
+  es: "`GFP_KERNEL` puede dormir mientras se hace sitio. `GFP_ATOMIC` no duerme: para interrupciones y con cerrojos de giro. `GFP_NOWAIT`, tampoco, y sin reserva."
+  en: "`GFP_KERNEL` may sleep while room is made. `GFP_ATOMIC` does not sleep: for interrupts and when holding spinlocks. Neither does `GFP_NOWAIT`, and it uses no reserve."
+relacionados: [contar-con-que-falle]
+errores:
+  - es: "Pedir con `GFP_KERNEL` en una interrupción."
+    en: "Asking with `GFP_KERNEL` in an interrupt."

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- puede-dormir-al-pedir
+enunciado:
+  es: Una función que atiende una interrupción necesita memoria. ¿Con qué marca la pide?
+  en: A function serving an interrupt needs memory. Which flag does it ask with?
+opciones:
+- texto:
+    es: 'Ninguna: en una interrupción no se puede pedir'
+    en: 'None: in an interrupt one cannot ask'
+  porque:
+    es: Sí, si no se espera.
+    en: One can, if there is no waiting.
+- texto:
+    es: '`GFP_KERNEL`'
+    en: '`GFP_KERNEL`'
+  porque:
+    es: Podría dormir, y ahí no se puede.
+    en: It could sleep, and that is not allowed there.
+- texto:
+    es: '`GFP_ATOMIC`'
+    en: '`GFP_ATOMIC`'
+  correcta: true
+  porque:
+    es: No duerme.
+    en: It does not sleep.
+- texto:
+    es: Cualquiera de las dos
+    en: Either of them
+  porque:
+    es: Una puede dormir.
+    en: One may sleep.
+pistas:
+- es: ¿Se puede esperar ahí?
+  en: Is waiting allowed there?
+explicacion:
+  es: Ver [[puede-dormir-al-pedir]].
+  en: See [[puede-dormir-al-pedir]].

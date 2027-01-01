@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- pila-pequena-del-nucleo
+- kmalloc
+enunciado:
+  es: Una función de un módulo necesita 20 000 bytes de trabajo. ¿Qué es lo correcto?
+  en: A function in a module needs 20,000 bytes to work with. What is right?
+opciones:
+- texto:
+    es: Una tabla local, porque cabe en los 16 KiB
+    en: A local array, as it fits in the 16 KiB
+  porque:
+    es: 16 KiB son 16 384 bytes.
+    en: 16 KiB is 16,384 bytes.
+- texto:
+    es: Usar memoria del programa que ha llamado
+    en: Use memory of the program that called
+  porque:
+    es: No es suya y puede cambiar mientras tanto.
+    en: It is not its own and may change meanwhile.
+- texto:
+    es: 'Una tabla local: la pila crece si hace falta'
+    en: 'A local array: the stack grows if needed'
+  porque:
+    es: La del núcleo no crece.
+    en: The kernel's does not grow.
+- texto:
+    es: Pedirlos aparte y soltarlos al acabar
+    en: Ask for them separately and release them at the end
+  correcta: true
+  porque:
+    es: Y mirar si han dado `NULL`.
+    en: And check whether `NULL` came back.
+pistas:
+- es: ¿Cuánto mide la pila?
+  en: How large is the stack?
+explicacion:
+  es: Ver [[pila-pequena-del-nucleo]].
+  en: See [[pila-pequena-del-nucleo]].

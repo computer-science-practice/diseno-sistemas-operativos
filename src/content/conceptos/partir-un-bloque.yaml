@@ -1,0 +1,6 @@
+nombre: { es: "Partir bloques al pedir", en: "Splitting blocks on request" }
+tipo: metodo
+definicion:
+  es: "Redondear a potencia de 2, tomar el menor bloque que sirva y partirlo por la mitad hasta el tamaño pedido. Las mitades sobrantes quedan libres."
+  en: "Round up to a power of 2, take the smallest block that will do and halve it down to the size asked. The spare halves stay free."
+relacionados: [repartidor-de-companeros]

@@ -1,0 +1,45 @@
+tipo: test
+dificultad: media
+conceptos:
+- cuantas-piezas-caben
+enunciado:
+  es: Completa para que escriba cuántos bloques de 4096 bytes hacen falta para `n` fichas de `t` bytes.
+  en: Complete so that it writes how many blocks of 4096 bytes are needed for `n` records of `t` bytes.
+figura:
+  codigo:
+    es: "int bloques(int n, int t) {\n    int caben = 4096 / t;\n    return ____;\n}\n\nint main(void)\
+      \ {\n    printf(\"%d %d\\n\", bloques(8, 1000), bloques(9, 1000));\n    return 0;\n}"
+    en: "int bloques(int n, int t) {\n    int caben = 4096 / t;\n    return ____;\n}\n\nint main(void)\
+      \ {\n    printf(\"%d %d\\n\", bloques(8, 1000), bloques(9, 1000));\n    return 0;\n}"
+opciones:
+- texto:
+    es: '`n / caben + 1`'
+    en: '`n / caben + 1`'
+  porque:
+    es: Con 8 da 3, y bastan 2.
+    en: With 8 it gives 3, and 2 are enough.
+- texto:
+    es: '`(n + caben - 1) / caben`'
+    en: '`(n + caben - 1) / caben`'
+  correcta: true
+  porque:
+    es: 'Redondea hacia arriba: 2 y 3.'
+    en: 'It rounds up: 2 and 3.'
+- texto:
+    es: '`n / caben`'
+    en: '`n / caben`'
+  porque:
+    es: Con 9 fichas da 2, y en 2 caben 8.
+    en: With 9 records it gives 2, and 2 hold 8.
+- texto:
+    es: '`n * t / 4096`'
+    en: '`n * t / 4096`'
+  porque:
+    es: 'Da 1: no cuenta lo que se pierde.'
+    en: 'It gives 1: it ignores what is lost.'
+pistas:
+- es: En un bloque caben 4.
+  en: A block holds 4.
+explicacion:
+  es: Ver [[cuantas-piezas-caben]].
+  en: See [[cuantas-piezas-caben]].

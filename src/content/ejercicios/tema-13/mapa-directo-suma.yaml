@@ -1,0 +1,17 @@
+tipo: numero
+dificultad: media
+conceptos:
+- mapa-directo
+enunciado:
+  es: El mapa directo empieza en 0xffff888000000000 y las páginas son de 4 KiB. ¿En qué dirección del
+    núcleo empieza el marco 0x2f00c? Escríbela en hexadecimal.
+  en: The direct map starts at 0xffff888000000000 and pages are 4 KiB. At which kernel address does frame
+    0x2f00c start? Write it in hexadecimal.
+base: 16
+solucion: ffff88802f00c000
+pistas:
+- es: El marco, con tres ceros detrás, es la dirección física.
+  en: The frame, with three zeros after it, is the physical address.
+explicacion:
+  es: La física es 0x2f00c000. Ver [[mapa-directo]].
+  en: The physical one is 0x2f00c000. See [[mapa-directo]].

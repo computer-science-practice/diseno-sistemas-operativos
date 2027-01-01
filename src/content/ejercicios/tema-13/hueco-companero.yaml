@@ -1,0 +1,45 @@
+tipo: test
+dificultad: baja
+conceptos:
+- encontrar-al-companero
+enunciado:
+  es: Completa para que escriba la primera página del compañero.
+  en: Complete so that it writes the buddy's first page.
+figura:
+  codigo:
+    es: "int companero(int pagina, int orden) {\n    return ____;\n}\n\nint main(void) {\n    printf(\"\
+      %d %d\\n\", companero(0, 3), companero(8, 3));\n    return 0;\n}"
+    en: "int companero(int pagina, int orden) {\n    return ____;\n}\n\nint main(void) {\n    printf(\"\
+      %d %d\\n\", companero(0, 3), companero(8, 3));\n    return 0;\n}"
+opciones:
+- texto:
+    es: '`pagina ^ (1 << orden)`'
+    en: '`pagina ^ (1 << orden)`'
+  correcta: true
+  porque:
+    es: 'Cambia el bit del orden: 8 y 0.'
+    en: 'It flips the order''s bit: 8 and 0.'
+- texto:
+    es: '`pagina - (1 << orden)`'
+    en: '`pagina - (1 << orden)`'
+  porque:
+    es: Para el primero da −8.
+    en: For the first it gives −8.
+- texto:
+    es: '`pagina + (1 << orden)`'
+    en: '`pagina + (1 << orden)`'
+  porque:
+    es: Para el segundo da 16, que es de otra pareja.
+    en: For the second it gives 16, from another pair.
+- texto:
+    es: '`pagina ^ orden`'
+    en: '`pagina ^ orden`'
+  porque:
+    es: Falta pasar del orden al tamaño.
+    en: The order must be turned into a size.
+pistas:
+- es: A veces está a la derecha y a veces a la izquierda.
+  en: Sometimes it is on the right and sometimes on the left.
+explicacion:
+  es: Ver [[encontrar-al-companero]].
+  en: See [[encontrar-al-companero]].

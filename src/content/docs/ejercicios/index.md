@@ -29,3 +29,4 @@ número, las casillas de una tabla o lo que muestra un programa. Se corrigen al 
 10. [Tablas de páginas y TLB](tema-10/) · [examen](tema-10/examen/)
 11. [Algoritmos de reemplazo](tema-11/) · [examen](tema-11/examen/)
 12. [Cuánta memoria dar a cada proceso](tema-12/) · [examen](tema-12/examen/)
+13. [La memoria del propio núcleo](tema-13/) · [examen](tema-13/examen/)

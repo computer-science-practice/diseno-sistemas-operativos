@@ -1,0 +1,27 @@
+tipo: ordenar
+dificultad: media
+conceptos:
+- cache-de-objetos
+- repartidor-de-companeros
+enunciado:
+  es: Un módulo pide una ficha con `kmalloc` y la caché de ese tamaño no tiene ninguna pieza libre. Ordena
+    lo que pasa.
+  en: A module asks for a record with `kmalloc` and the cache of that size has no free piece. Order what
+    happens.
+pasos:
+- es: Se elige la caché de piezas de ese tamaño
+  en: The cache of pieces of that size is chosen
+- es: Se ve que no le queda ninguna libre
+  en: It is seen to have none free
+- es: Pide un bloque de páginas al repartidor de compañeros
+  en: It asks the buddy allocator for a block of pages
+- es: Corta el bloque en piezas iguales
+  en: It cuts the block into equal pieces
+- es: Da la primera y guarda las demás
+  en: It gives the first and keeps the rest
+pistas:
+- es: Los objetos salen de páginas.
+  en: Objects come from pages.
+explicacion:
+  es: Ver [[cache-de-objetos]].
+  en: See [[cache-de-objetos]].

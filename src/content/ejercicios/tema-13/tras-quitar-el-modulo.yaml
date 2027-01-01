@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- fugas-del-nucleo
+enunciado:
+  es: Un módulo pide memoria con `kmalloc`, no la suelta y se quita. ¿Qué pasa con ella?
+  en: A module asks for memory with `kmalloc`, does not release it and is removed. What happens to it?
+opciones:
+- texto:
+    es: Está perdida hasta reiniciar
+    en: It is lost until a reboot
+  correcta: true
+  porque:
+    es: En el núcleo no hay quien recoja.
+    en: In the kernel no one cleans up.
+- texto:
+    es: La suelta el siguiente módulo
+    en: The next module releases it
+  porque:
+    es: No sabe que existe.
+    en: It does not know it exists.
+- texto:
+    es: Va al área de intercambio
+    en: It goes to the swap area
+  porque:
+    es: La del núcleo no va.
+    en: The kernel's does not.
+- texto:
+    es: Vuelve sola al quitarlo
+    en: It comes back when it is removed
+  porque:
+    es: Eso pasa con los procesos.
+    en: That happens with processes.
+pistas:
+- es: Un módulo no es un proceso.
+  en: A module is not a process.
+explicacion:
+  es: Ver [[fugas-del-nucleo]].
+  en: See [[fugas-del-nucleo]].

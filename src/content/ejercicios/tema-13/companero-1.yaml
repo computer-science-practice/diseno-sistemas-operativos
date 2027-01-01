@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- encontrar-al-companero
+enunciado:
+  es: Un bloque de 2 páginas empieza en la página 6. ¿En cuál empieza su compañero?
+  en: A block of 2 pages starts at page 6. At which one does its buddy start?
+casillas:
+- respuesta: 4
+pistas:
+- es: El bloque que los junta empieza en un múltiplo de 4.
+  en: The block joining them starts at a multiple of 4.
+explicacion:
+  es: 6 ^ 2 = 4. Ver [[encontrar-al-companero]].
+  en: 6 ^ 2 = 4. See [[encontrar-al-companero]].

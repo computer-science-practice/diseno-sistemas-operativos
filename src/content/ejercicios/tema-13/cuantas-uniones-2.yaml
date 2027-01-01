@@ -1,0 +1,20 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- unir-al-soltar
+enunciado:
+  es: 'Hay un solo bloque libre de 16 páginas. Se usa el bloque más pequeño que sirva; si hay varios,
+    el de número más bajo; al partir, se da la mitad de abajo. En este orden: A pide 1; B pide 4; C pide
+    1; se suelta C. Si ahora se suelta A, ¿cuántas veces se unen dos bloques en uno?'
+  en: 'There is a single free block of 16 pages. The smallest block that will do is used; if there are
+    several, the one with the lowest number; on splitting, the lower half is given. In this order: A asks
+    for 1; B asks for 4; C asks for 1; C is released. If A is now released, how many times are two blocks
+    joined into one?'
+casillas:
+- respuesta: 2
+pistas:
+- es: Mira al compañero en cada orden, y para cuando no esté libre y entero.
+  en: Check the buddy at each order, and stop when it is not free and whole.
+explicacion:
+  es: Ver [[unir-al-soltar]].
+  en: See [[unir-al-soltar]].

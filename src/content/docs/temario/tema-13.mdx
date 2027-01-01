@@ -1,0 +1,304 @@
+---
+title: 'Tema 13. La memoria del propio núcleo'
+description: 'De dónde saca memoria el núcleo para sus propias fichas: páginas por compañeros, objetos por cachés, y qué puede hacer cada parte mientras espera.'
+sidebar:
+  label: '13. La memoria del propio núcleo'
+  order: 13
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+El núcleo también pide memoria: para la ficha de cada tarea, para cada archivo abierto, para las tablas de páginas. Pero él no puede pedírsela a nadie. Se la reparte a sí mismo, con dos repartidores puestos uno encima del otro.
+
+## Otra clase de memoria
+
+<Explica concepto="memoria-que-no-se-echa">
+
+
+La memoria del núcleo de Linux **no se lleva al área de intercambio**. Lo que pide, lo ocupa de verdad hasta que lo suelta.
+
+Hay una razón sencilla: el código que trae una página del disco no puede estar él mismo en el disco. Y muchas partes del núcleo trabajan donde no se puede esperar, como al atender una interrupción.
+
+Por eso el núcleo cuenta cada byte. Una ficha de 100 bytes de más, en un servidor con un millón de archivos recordados, son 100 MB.
+
+
+
+</Explica>
+
+<Explica concepto="mapa-directo">
+
+
+En los PC de 64 bits, el núcleo tiene a la vista **toda la memoria física**, seguida, a partir de una dirección fija. Es el **mapa directo**. Pasar de una dirección física a la del núcleo es una suma:
+
+$$\text{dirección del núcleo} = \text{principio del mapa} + \text{dirección física}$$
+
+**Ejemplo.** Si el mapa empieza en `0xffff888000000000`, el marco 0x1a4c03 está en `0xffff8881a4c03000`.
+
+
+El mapa se hace con páginas de 2 MiB o de 1 GiB, y así gasta muy poca TLB. Por seguridad, Linux elige al azar dónde empieza en cada arranque.
+
+
+</Explica>
+
+<Explica concepto="pila-pequena-del-nucleo">
+
+
+Cada tarea tiene una pila para cuando está dentro del núcleo. En los PC de 64 bits es de **16 KiB y no crece**.
+
+- Nada de tablas grandes como variables locales: se piden aparte.
+- Nada de funciones recursivas sin un límite claro.
+
+Justo debajo de la pila se deja una página sin marco. Si alguien se pasa, hay una excepción en vez de escribir encima de otra cosa.
+
+**Ejemplo.** `char linea[20000];` dentro de una función del núcleo ya no cabe.
+
+
+
+</Explica>
+
+## Repartir páginas
+
+<Explica concepto="repartidor-de-companeros">
+
+
+Abajo del todo está el que reparte marcos. Solo da bloques de **1, 2, 4, 8… páginas seguidas**. El exponente es el **orden**: un bloque de orden 3 son $2^3 = 8$ páginas. En Linux el mayor es el orden 10: 1024 páginas, 4 MiB.
+
+
+Guarda una lista de bloques libres por cada orden. Para atender una petición:
+
+1. Se redondea hacia arriba a una potencia de 2.
+2. Se busca un bloque de ese orden. Si no hay, del siguiente, y así.
+3. Si el que encuentra es mayor, lo **parte por la mitad** las veces que haga falta. Las mitades que sobran van a sus listas.
+
+Los bloques salidos de partir uno en dos son **compañeros** (*buddies*).
+
+
+</Explica>
+
+<Explica concepto="partir-un-bloque">
+
+
+**Ejemplo.** Hay un solo bloque libre de 16 páginas, de la 0 a la 15. Alguien pide 3.
+
+| Paso | Se parte | Quedan libres |
+|---|---|---|
+| 1 | 16 en 8 y 8 | 8 a 15 |
+| 2 | 8 en 4 y 4 | 4 a 7, 8 a 15 |
+
+Se dan las páginas 0 a 3. Ha hecho falta partir dos veces, y queda un bloque de 4 y otro de 8.
+
+Después alguien pide 1 página. El más pequeño que sirve es el de 4: se parte en 2 y 2, y luego en 1 y 1. Se da la 4, y quedan libres la 5, el bloque 6 a 7 y el 8 a 15.
+
+
+</Explica>
+
+<Explica concepto="encontrar-al-companero">
+
+
+Un bloque de $2^k$ páginas empieza siempre en un múltiplo de $2^k$. Su compañero está al lado, a un lado u otro. Para saber a cuál, basta con **cambiar un bit**: el $k$ del número de la primera página.
+
+```c
+int companero(int pagina, int orden) {
+    return pagina ^ (1 << orden);
+}
+
+int main(void) {
+    printf("%d %d %d\n", companero(4, 2), companero(8, 2), companero(12, 2));
+    return 0;
+}
+```
+
+```text
+0 12 8
+```
+
+El 4 y el 8 están pegados, pero **no son compañeros**: el bloque de 8 que los juntaría empezaría en el 4, que no es múltiplo de 8.
+
+
+
+</Explica>
+
+<Explica concepto="unir-al-soltar">
+
+
+Al soltar un bloque se mira a su compañero. Si está libre y entero, se juntan en uno del orden siguiente. Y se vuelve a mirar, hasta que el compañero esté ocupado o se llegue al orden mayor.
+
+**Ejemplo.** Con 16 páginas, solo están ocupadas la 4 y la 12. Se suelta la 4: se une con la 5, luego con 6 a 7 y luego con 0 a 3. Queda libre el bloque 0 a 7. Su compañero, 8 a 15, no está entero: ahí se para.
+
+Lo bueno de este repartidor es esto: unir cuesta muy pocos pasos, uno por orden, sin recorrer ninguna lista para buscar al vecino.
+
+
+</Explica>
+
+<Explica concepto="lo-que-se-pierde-al-redondear">
+
+
+Pedir 5 páginas son 8: se desperdician 3. Es fragmentación **interna**.
+
+La **externa** también existe. Puede haber muchas páginas libres y ninguna pareja junta: entonces no se puede dar ni un bloque de 2.
+
+```text
+Node 0, zone   Normal   4120   1755    310     22      3      0      0      0      0      0      0
+```
+
+Es una línea de `/proc/buddyinfo`: cuántos bloques libres hay de cada orden, del 0 al 10. Aquí hay 4120 + 2 · 1755 + 4 · 310 + 8 · 22 + 16 · 3 = 9094 páginas libres, unos 35 MiB, pero no se puede dar un bloque de 128 KiB.
+
+
+Para arreglarlo, el núcleo **compacta**: mueve páginas de los procesos, que están detrás de una tabla y se pueden cambiar de marco. Las suyas del mapa directo no las puede mover.
+
+
+</Explica>
+
+## Repartir objetos
+
+<Explica concepto="cache-de-objetos">
+
+
+Casi todo lo que pide el núcleo es mucho más pequeño que una página, y siempre de los mismos tamaños: fichas de tareas, de inodos, de archivos abiertos. Para cada tipo hay una **caché de objetos** (*slab*):
+
+- Pide un bloque de páginas al repartidor de abajo y lo corta en piezas iguales.
+- Da una pieza a quien la pide. Al soltarla, la guarda para el siguiente.
+- Cuando un bloque se queda con todas las piezas libres, puede devolver sus páginas.
+
+Dar una pieza es coger la primera de una lista. Y no hay que elegir hueco: todos miden lo mismo.
+
+```text
+# name            <active_objs> <num_objs> <objsize> <objperslab> <pagesperslab>
+task_struct             126        136       3904         8            8
+dentry                10115      10115        192        85            4
+```
+
+Es una parte de `/proc/slabinfo`, que solo puede leer `root`.
+
+
+</Explica>
+
+<Explica concepto="cuantas-piezas-caben">
+
+
+$$\text{piezas} = \left\lfloor \frac{\text{páginas} \cdot 4096}{\text{tamaño}} \right\rfloor$$
+
+**Ejemplo.** La ficha de una tarea mide 3904 bytes. En 1 página cabe 1 y se pierden 192 bytes, el 4,7 %. En 8 páginas caben 8, y se pierden 1536 de 32 768: también el 4,7 %.
+
+
+**Ejemplo.** La de un inodo de ext4 mide 1128. En 1 página caben 3 y se pierden 712 bytes, el 17,4 %. En 8 páginas caben 29 y se pierden 56, el 0,2 %. Por eso se usan bloques de varias páginas.
+
+
+
+</Explica>
+
+<Explica concepto="kmalloc">
+
+
+Para lo que no tiene caché propia está `kmalloc`, el `malloc` del núcleo. Por debajo son más cachés de objetos, de tamaños fijos: 8, 16, 32, 64, 96, 128, 192, 256, 512, 1024, 2048, 4096 y 8192 bytes. Se da la pieza más pequeña en la que cabe.
+
+```c
+struct oyente *o = kmalloc(sizeof(*o), GFP_KERNEL);     // sin poner a 0
+if (!o)
+    return -ENOMEM;
+// …
+kfree(o);
+```
+
+**Ejemplo.** Una ficha de 100 bytes ocupa 128: se pierden 28. Una de 130 ocupa 192.
+
+Lo de más de 8 KiB se pide directamente en páginas. `kzalloc` hace lo mismo y además pone la memoria a 0. Conviene usarla si algo de esa ficha va a llegar a un programa: lo que hubiera antes ahí puede ser secreto.
+
+
+</Explica>
+
+<Explica concepto="piezas-de-cada-procesador">
+
+
+Si todos los procesadores cogieran piezas de la misma lista, harían falta cerrojos y esperas. Cada procesador tiene **su propio bloque a medias** y coge de él sin molestar a nadie. Solo va al sitio común cuando se le acaba.
+
+Hay otra ventaja: la última pieza que soltó es la primera que vuelve a dar, y seguramente sigue en su caché.
+
+El repartidor de páginas hace lo mismo con las páginas sueltas.
+
+
+</Explica>
+
+## Pedir y esperar
+
+<Explica concepto="puede-dormir-al-pedir">
+
+
+Cuando no hay memoria libre, el núcleo puede echar páginas y esperar. Pero quien pide no siempre puede esperar. Lo dice con el segundo argumento:
+
+| Marca | ¿Puede dormir? | Cuándo |
+|---|---|---|
+| `GFP_KERNEL` | Sí | Lo normal: en una llamada al sistema |
+| `GFP_ATOMIC` | No. Puede gastar una reserva | En una interrupción, o con un cerrojo de giro cogido |
+| `GFP_NOWAIT` | No, y sin reserva | Si se puede seguir sin esa memoria |
+
+Pedir con `GFP_KERNEL` dentro de una interrupción es un fallo de los que salen tarde: funciona siempre… hasta el día en que falta memoria.
+
+
+</Explica>
+
+<Explica concepto="contar-con-que-falle">
+
+
+Cualquier petición puede devolver `NULL`, y hay que mirarlo **siempre**. En el núcleo, usar un puntero nulo es un *oops*.
+
+Con `GFP_KERNEL`, Linux insiste mucho en las peticiones pequeñas, de hasta 8 páginas: antes de rendirse, acaba con algún proceso. Con las grandes se rinde mucho antes.
+
+Si algo no puede fallar, como guardar en el disco lo que sobra para hacer sitio, se aparta una **reserva** de antemano (`mempool`).
+
+
+</Explica>
+
+<Explica concepto="seguida-o-a-trozos">
+
+
+`kmalloc` da memoria seguida **también en la física**. `vmalloc` coge páginas sueltas de donde haya y las pone seguidas solo en las direcciones del núcleo, con una tabla.
+
+| | `kmalloc` | `vmalloc` |
+|---|---|---|
+| Física | Seguida | Suelta |
+| Límite | Unos pocos MiB, si los hay | Casi todo lo libre |
+| Coste | Poco | Montar la tabla y más fallos de TLB |
+| ¿Sirve para el DMA de un dispositivo? | Sí | No directamente |
+
+`kvmalloc` prueba con la primera y, si no puede, usa la segunda.
+
+**Ejemplo.** Un módulo necesita una tabla de 3 MiB. Con `kmalloc` haría falta un bloque de orden 10, de 4 MiB, que tras días en marcha casi nunca queda. Con `vmalloc`, 768 páginas de donde sea.
+
+
+
+</Explica>
+
+## Cuando sale mal
+
+<Explica concepto="fugas-del-nucleo">
+
+
+Cuando un proceso acaba, su memoria vuelve sola. En el núcleo **no hay nadie que recoja**: lo que no se suelta está perdido hasta reiniciar, aunque se quite el módulo.
+
+**Ejemplo.** Un controlador olvida 256 bytes por cada canción. Con 500 canciones al día, en un año son unos 47 MB.
+
+
+En `/proc/slabinfo` se ve un número que solo sube. El núcleo se puede compilar con `kmemleak`, que busca memoria a la que ya no apunta nadie.
+
+
+</Explica>
+
+<Explica concepto="usar-tras-soltar">
+
+
+Otro error típico es seguir usando una pieza **después de soltarla**. Como las piezas se vuelven a dar enseguida, será de otro: se leen o se estropean datos ajenos. Es una de las formas más habituales de atacar un núcleo.
+
+**KASAN** es una opción de compilación para cazarlos. Guarda 1 byte de control por cada 8 de memoria y comprueba todos los accesos. Va bastante más lento, así que se usa en pruebas.
+
+**Ejemplo.** En una máquina de 16 GiB, KASAN aparta 2 GiB.
+
+
+Ayuda poner el puntero a `NULL` tras `kfree`, y soltar en un solo sitio.
+
+
+</Explica>
+
+## Para practicar
+
+En los ejercicios del repartidor de páginas se usa siempre el bloque más pequeño que sirva. Si hay varios, el de número más bajo; al partir, se da la mitad de abajo.

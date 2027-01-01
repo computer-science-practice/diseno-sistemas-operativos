@@ -1,0 +1,25 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- kmalloc
+- cuantas-piezas-caben
+enunciado:
+  es: Un módulo guarda 3000 fichas de 300 bytes. Con `kmalloc`, cada una va en una pieza de 512. Con una
+    caché propia, en bloques de 1 página de 4096 bytes. ¿Cuántas páginas usa cada forma?
+  en: A module keeps 3000 records of 300 bytes. With `kmalloc`, each goes in a piece of 512. With a cache
+    of its own, in blocks of 1 page of 4096 bytes. How many pages does each way use?
+casillas:
+- nombre:
+    es: Con kmalloc
+    en: With kmalloc
+  respuesta: 375
+- nombre:
+    es: Con caché propia
+    en: With its own cache
+  respuesta: 231
+pistas:
+- es: Primero, cuántas caben en una página.
+  en: First, how many fit in a page.
+explicacion:
+  es: 4096 / 512 = 8 y 4096 / 300 = 13; 3000 / 8 = 375 y 3000 / 13, hacia arriba, 231. Ver [[cuantas-piezas-caben]].
+  en: 4096 / 512 = 8 and 4096 / 300 = 13; 3000 / 8 = 375 and 3000 / 13, rounded up, 231. See [[cuantas-piezas-caben]].

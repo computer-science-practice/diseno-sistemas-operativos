@@ -1,0 +1,22 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- repartidor-de-companeros
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '0334'
+figura:
+  codigo:
+    es: "int orden(int paginas) {\n    int k = 0;\n    while ((1 << k) < paginas)\n        k++;\n    return\
+      \ k;\n}\n\nint main(void) {\n    printf(\"%d%d%d%d\\n\", orden(1), orden(5), orden(8), orden(9));\n\
+      \    return 0;\n}"
+    en: "int orden(int paginas) {\n    int k = 0;\n    while ((1 << k) < paginas)\n        k++;\n    return\
+      \ k;\n}\n\nint main(void) {\n    printf(\"%d%d%d%d\\n\", orden(1), orden(5), orden(8), orden(9));\n\
+      \    return 0;\n}"
+pistas:
+- es: El orden es el exponente de la potencia de 2 que alcanza.
+  en: The order is the exponent of the power of 2 that is enough.
+explicacion:
+  es: 1, 8, 8 y 16 páginas. Ver [[repartidor-de-companeros]].
+  en: 1, 8, 8 and 16 pages. See [[repartidor-de-companeros]].

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- lo-que-se-pierde-al-redondear
+- mapa-directo
+enunciado:
+  es: ¿Por qué puede el núcleo cambiar de marco las páginas de un proceso y no una pieza de `kmalloc`?
+  en: Why can the kernel move a process's pages to another frame but not a `kmalloc` piece?
+opciones:
+- texto:
+    es: Las páginas del proceso están siempre en el disco y las piezas no
+    en: The process's pages are always on disk and the pieces are not
+  porque:
+    es: No lo están.
+    en: They are not.
+- texto:
+    es: La pieza es de solo lectura
+    en: The piece is read-only
+  porque:
+    es: Se escribe en ella.
+    en: It is written to.
+- texto:
+    es: La pieza está en el mapa directo, y su dirección depende del marco
+    en: The piece is in the direct map, and its address depends on the frame
+  correcta: true
+  porque:
+    es: Los punteros a ella quedarían mal.
+    en: The pointers to it would be wrong.
+- texto:
+    es: Las piezas son demasiado pequeñas para copiarlas
+    en: The pieces are too small to copy
+  porque:
+    es: Copiar sería fácil.
+    en: Copying would be easy.
+pistas:
+- es: ¿Qué hay entre la dirección y el marco en cada caso?
+  en: What lies between the address and the frame in each case?
+explicacion:
+  es: Ver [[mapa-directo]].
+  en: See [[mapa-directo]].

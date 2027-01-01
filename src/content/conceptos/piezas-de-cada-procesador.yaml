@@ -1,0 +1,6 @@
+nombre: { es: "Piezas de cada procesador", en: "Each processor's pieces" }
+tipo: regla
+definicion:
+  es: "Cada procesador reparte de su propio bloque, sin cerrojos, y da primero la última pieza soltada."
+  en: "Each processor gives from its own block, with no locks, and gives first the last piece released."
+relacionados: [cache-de-objetos]

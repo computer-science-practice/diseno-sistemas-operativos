@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- usar-tras-soltar
+enunciado:
+  es: KASAN guarda 1 byte de control por cada 8 de memoria. ¿Cuántos MiB aparta en una máquina de pruebas
+    de 4 GiB?
+  en: KASAN keeps 1 control byte for every 8 of memory. How many MiB does it set aside on a test machine
+    with 4 GiB?
+casillas:
+- respuesta: 512
+pistas:
+- es: 4 GiB son 4096 MiB.
+  en: 4 GiB is 4096 MiB.
+explicacion:
+  es: 4096 / 8 = 512. Ver [[usar-tras-soltar]].
+  en: 4096 / 8 = 512. See [[usar-tras-soltar]].

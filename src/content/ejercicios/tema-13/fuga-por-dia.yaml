@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- fugas-del-nucleo
+enunciado:
+  es: Un controlador olvida soltar 128 bytes en cada petición, y recibe 50 000 al día. ¿Cuántos bytes
+    pierde en 30 días?
+  en: A driver forgets to release 128 bytes on each request, and it gets 50,000 a day. How many bytes
+    does it lose in 30 days?
+casillas:
+- respuesta: 192000000
+pistas:
+- es: Nadie los recoge hasta reiniciar.
+  en: No one collects them until a reboot.
+explicacion:
+  es: Son 192 MB. Ver [[fugas-del-nucleo]].
+  en: That is 192 MB. See [[fugas-del-nucleo]].

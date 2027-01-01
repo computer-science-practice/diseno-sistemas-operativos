@@ -1,0 +1,38 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- cuantas-piezas-caben
+- cache-de-objetos
+enunciado:
+  es: Hacen falta 1000 fichas de 900 bytes. Compara bloques de 1 y de 2 páginas de 4096 bytes.
+  en: 1000 records of 900 bytes are needed. Compare blocks of 1 and 2 pages of 4096 bytes.
+columnas:
+- es: Páginas por bloque
+  en: Pages per block
+- es: Piezas por bloque
+  en: Pieces per block
+- es: Bloques
+  en: Blocks
+- es: Páginas en total
+  en: Pages in total
+filas:
+- - '1'
+  - ?4
+  - ?250
+  - ?250
+- - '2'
+  - ?9
+  - ?112
+  - ?224
+casillas:
+- texto
+- valor
+- valor
+- valor
+titulos: true
+pistas:
+- es: El número de bloques se redondea hacia arriba.
+  en: The number of blocks is rounded up.
+explicacion:
+  es: Con 2 páginas se aprovecha más. Ver [[cuantas-piezas-caben]].
+  en: With 2 pages less is wasted. See [[cuantas-piezas-caben]].

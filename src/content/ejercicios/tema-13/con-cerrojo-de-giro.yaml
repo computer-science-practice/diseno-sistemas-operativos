@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- puede-dormir-al-pedir
+enunciado:
+  es: Un controlador coge un cerrojo de giro y dentro pide memoria con `GFP_KERNEL`. Lleva meses sin fallar.
+    ¿Está bien?
+  en: A driver takes a spinlock and inside it asks for memory with `GFP_KERNEL`. It has gone months without
+    failing. Is it right?
+opciones:
+- texto:
+    es: 'Sí: meses sin fallos lo demuestran'
+    en: 'Yes: months without failures prove it'
+  porque:
+    es: Solo falla si falta memoria.
+    en: It only fails when memory is short.
+- texto:
+    es: 'No: cuando falte memoria dormirá con el cerrojo cogido'
+    en: 'No: when memory is short it will sleep holding the lock'
+  correcta: true
+  porque:
+    es: Los demás girarán mientras tanto.
+    en: The others will spin meanwhile.
+- texto:
+    es: 'No: con un cerrojo no se puede pedir memoria'
+    en: 'No: memory cannot be asked for with a lock'
+  porque:
+    es: Se puede, con `GFP_ATOMIC`.
+    en: It can, with `GFP_ATOMIC`.
+- texto:
+    es: 'Sí: solo importa dentro de una interrupción'
+    en: 'Yes: it only matters inside an interrupt'
+  porque:
+    es: Con un cerrojo de giro tampoco se duerme.
+    en: One does not sleep with a spinlock either.
+pistas:
+- es: ¿Cuándo duerme `GFP_KERNEL`?
+  en: When does `GFP_KERNEL` sleep?
+explicacion:
+  es: Lo mejor es pedir antes de coger el cerrojo. Ver [[puede-dormir-al-pedir]].
+  en: It is best to ask before taking the lock. See [[puede-dormir-al-pedir]].

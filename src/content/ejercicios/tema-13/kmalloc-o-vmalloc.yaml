@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- seguida-o-a-trozos
+enunciado:
+  es: Un dispositivo va a leer por DMA, sin nada que traduzca sus direcciones, 32 KiB seguidos. ¿Cómo
+    se piden?
+  en: A device will read by DMA, with nothing translating its addresses, 32 KiB in a row. How are they
+    asked for?
+opciones:
+- texto:
+    es: Como variable local
+    en: As a local variable
+  porque:
+    es: No cabe en la pila.
+    en: It does not fit on the stack.
+- texto:
+    es: Da igual, si caben
+    en: Either one, if they fit
+  porque:
+    es: El dispositivo usa direcciones físicas.
+    en: The device uses physical addresses.
+- texto:
+    es: Con `kmalloc`
+    en: With `kmalloc`
+  correcta: true
+  porque:
+    es: Son seguidos en la memoria física.
+    en: They are in a row in physical memory.
+- texto:
+    es: Con `vmalloc`
+    en: With `vmalloc`
+  porque:
+    es: Están seguidos solo para el núcleo.
+    en: They are in a row only for the kernel.
+pistas:
+- es: ¿Qué direcciones ve el dispositivo?
+  en: Which addresses does the device see?
+explicacion:
+  es: Ver [[seguida-o-a-trozos]].
+  en: See [[seguida-o-a-trozos]].

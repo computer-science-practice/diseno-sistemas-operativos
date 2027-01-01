@@ -1,0 +1,22 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- lo-que-se-pierde-al-redondear
+enunciado:
+  es: Los bloques libres de cada orden son 5, 0, 3 y 1. ¿Qué escribe?
+  en: The free blocks of each order are 5, 0, 3 and 1. What does it write?
+salida: 25 8
+figura:
+  codigo:
+    es: "int main(void) {\n    int libres[4] = {5, 0, 3, 1}, total = 0, mayor = -1;\n    for (int k =\
+      \ 0; k < 4; k++) {\n        total += libres[k] << k;\n        if (libres[k])\n            mayor\
+      \ = 1 << k;\n    }\n    printf(\"%d %d\\n\", total, mayor);\n    return 0;\n}"
+    en: "int main(void) {\n    int libres[4] = {5, 0, 3, 1}, total = 0, mayor = -1;\n    for (int k =\
+      \ 0; k < 4; k++) {\n        total += libres[k] << k;\n        if (libres[k])\n            mayor\
+      \ = 1 << k;\n    }\n    printf(\"%d %d\\n\", total, mayor);\n    return 0;\n}"
+pistas:
+- es: Páginas libres y tamaño del mayor bloque.
+  en: Free pages and size of the largest block.
+explicacion:
+  es: 5 + 0 + 12 + 8 = 25. Ver [[lo-que-se-pierde-al-redondear]].
+  en: 5 + 0 + 12 + 8 = 25. See [[lo-que-se-pierde-al-redondear]].

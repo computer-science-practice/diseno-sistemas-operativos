@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- partir-un-bloque
+- repartidor-de-companeros
+enunciado:
+  es: 'Hay un solo bloque libre de 16 páginas, de la 0 a la 15. Se usa el bloque más pequeño que sirva;
+    si hay varios, el de número más bajo; al partir, se da la mitad de abajo. En este orden: A pide 2;
+    B pide 2; se suelta A; C pide 1. ¿En qué página empieza cada bloque dado?'
+  en: 'There is a single free block of 16 pages, from 0 to 15. The smallest block that will do is used;
+    if there are several, the one with the lowest number; on splitting, the lower half is given. In this
+    order: A asks for 2; B asks for 2; A is released; C asks for 1. At which page does each block given
+    start?'
+columnas:
+- es: Petición
+  en: Request
+- es: Primera página
+  en: First page
+filas:
+- - A
+  - ?0
+- - B
+  - ?2
+- - C
+  - ?0
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Redondea cada petición a una potencia de 2.
+  en: Round each request up to a power of 2.
+explicacion:
+  es: Ver [[partir-un-bloque]].
+  en: See [[partir-un-bloque]].

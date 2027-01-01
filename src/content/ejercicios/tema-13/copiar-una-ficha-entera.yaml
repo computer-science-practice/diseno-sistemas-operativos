@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- kmalloc
+enunciado:
+  es: Un módulo pide una ficha con `kmalloc`, rellena 3 de sus 5 campos y la copia entera al programa.
+    ¿Qué problema hay?
+  en: A module asks for a record with `kmalloc`, fills in 3 of its 5 fields and copies it whole to the
+    program. What is the problem?
+opciones:
+- texto:
+    es: El programa recibe solo los 3 campos rellenos
+    en: The program gets only the 3 filled fields
+  porque:
+    es: Se copia todo.
+    en: All of it is copied.
+- texto:
+    es: El programa lee restos de datos del núcleo
+    en: The program reads leftovers of kernel data
+  correcta: true
+  porque:
+    es: '`kmalloc` no pone a 0; `kzalloc`, sí.'
+    en: '`kmalloc` does not set to 0; `kzalloc` does.'
+- texto:
+    es: La copia falla porque faltan 2 campos
+    en: The copy fails because 2 fields are missing
+  porque:
+    es: Nadie lo comprueba.
+    en: No one checks that.
+- texto:
+    es: 'Ninguno: los otros 2 valen 0'
+    en: 'None: the other 2 are 0'
+  porque:
+    es: Solo con `kzalloc`.
+    en: Only with `kzalloc`.
+pistas:
+- es: ¿Qué había antes en esa pieza?
+  en: What was in that piece before?
+explicacion:
+  es: Ver [[kmalloc]].
+  en: See [[kmalloc]].

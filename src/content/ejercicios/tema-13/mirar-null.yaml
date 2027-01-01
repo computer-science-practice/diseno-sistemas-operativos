@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- contar-con-que-falle
+enunciado:
+  es: ¿Qué hay que hacer siempre tras un `kmalloc`?
+  en: What must always be done after a `kmalloc`?
+opciones:
+- texto:
+    es: Mirar si ha devuelto `NULL`
+    en: Check whether it returned `NULL`
+  correcta: true
+  porque:
+    es: Puede fallar.
+    en: It may fail.
+- texto:
+    es: Ponerse a dormir
+    en: Go to sleep
+  porque:
+    es: Ya ha esperado, si podía.
+    en: It has already waited, if it could.
+- texto:
+    es: Llamar a `vmalloc`
+    en: Call `vmalloc`
+  porque:
+    es: Es otra forma de pedir.
+    en: It is another way of asking.
+- texto:
+    es: 'Nada: no falla nunca'
+    en: 'Nothing: it never fails'
+  porque:
+    es: Puede no haber memoria.
+    en: There may be no memory.
+pistas:
+- es: Usar un puntero nulo es un *oops*.
+  en: Using a null pointer is an *oops*.
+explicacion:
+  es: Ver [[contar-con-que-falle]].
+  en: See [[contar-con-que-falle]].

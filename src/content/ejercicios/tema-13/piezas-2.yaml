@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- cuantas-piezas-caben
+enunciado:
+  es: Una caché de objetos corta bloques de 2 páginas de 4096 bytes en piezas de 1100 bytes. ¿Cuántas
+    salen y cuántos bytes se pierden en cada bloque?
+  en: An object cache cuts blocks of 2 pages of 4096 bytes into pieces of 1100 bytes. How many come out
+    and how many bytes are lost in each block?
+casillas:
+- nombre:
+    es: Piezas
+    en: Pieces
+  respuesta: 7
+- nombre:
+    es: Bytes perdidos
+    en: Bytes lost
+  respuesta: 492
+pistas:
+- es: Divide sin decimales.
+  en: Divide without decimals.
+explicacion:
+  es: 8192 = 7 · 1100 + 492. Ver [[cuantas-piezas-caben]].
+  en: 8192 = 7 · 1100 + 492. See [[cuantas-piezas-caben]].

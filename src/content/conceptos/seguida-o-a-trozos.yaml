@@ -1,0 +1,6 @@
+nombre: { es: "kmalloc o vmalloc", en: "kmalloc or vmalloc" }
+tipo: regla
+definicion:
+  es: "`kmalloc`: seguida también en la memoria física. `vmalloc`: páginas sueltas, seguidas solo en las direcciones del núcleo."
+  en: "`kmalloc`: contiguous in physical memory too. `vmalloc`: scattered pages, in a row only in kernel addresses."
+relacionados: [kmalloc, mapa-directo]

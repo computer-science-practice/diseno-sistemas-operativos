@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- encontrar-al-companero
+- unir-al-soltar
+enunciado:
+  es: Están libres los bloques de 2 páginas que empiezan en la 2 y en la 4, y nada más. ¿Se unen?
+  en: The 2-page blocks starting at 2 and at 4 are free, and nothing else. Are they joined?
+opciones:
+- texto:
+    es: Sí, porque están pegados y miden lo mismo
+    en: Yes, as they are adjacent and the same size
+  porque:
+    es: No basta.
+    en: That is not enough.
+- texto:
+    es: Sí, en uno de 4 que empieza en el 2
+    en: Yes, into one of 4 starting at 2
+  porque:
+    es: Los de 4 empiezan en múltiplos de 4.
+    en: Those of 4 start at multiples of 4.
+- texto:
+    es: 'No: el compañero del 2 es el 0'
+    en: 'No: the buddy of 2 is 0'
+  correcta: true
+  porque:
+    es: 2 ^ 2 = 0, y el del 4 es el 6.
+    en: 2 ^ 2 = 0, and that of 4 is 6.
+- texto:
+    es: No, porque nunca se unen bloques de 2
+    en: No, as blocks of 2 are never joined
+  porque:
+    es: Se unen con su compañero.
+    en: They are joined with their buddy.
+pistas:
+- es: Cambia el bit del orden 1.
+  en: Flip the bit of order 1.
+explicacion:
+  es: Ver [[encontrar-al-companero]].
+  en: See [[encontrar-al-companero]].

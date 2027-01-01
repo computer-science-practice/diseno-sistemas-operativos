@@ -1,0 +1,6 @@
+nombre: { es: "Pila del núcleo", en: "Kernel stack" }
+tipo: regla
+definicion:
+  es: "16 KiB por tarea en los PC de 64 bits, y no crece. Nada de tablas grandes como variables locales."
+  en: "16 KiB per task on 64-bit PCs, and it does not grow. No large arrays as local variables."
+relacionados: [kmalloc]

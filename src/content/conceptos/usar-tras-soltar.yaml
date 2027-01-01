@@ -1,0 +1,6 @@
+nombre: { es: "Usar memoria ya soltada", en: "Using memory after release" }
+tipo: regla
+definicion:
+  es: "La pieza puede ser ya de otro. KASAN lo detecta con 1 byte de control por cada 8."
+  en: "The piece may already belong to someone else. KASAN detects it with 1 control byte for every 8."
+relacionados: [fugas-del-nucleo]

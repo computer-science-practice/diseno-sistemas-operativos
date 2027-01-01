@@ -1,0 +1,25 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- cache-de-objetos
+- piezas-de-cada-procesador
+enunciado:
+  es: 'Un modelo de caché de objetos: cada pieza libre guarda el número de la siguiente. ¿Qué escribe?'
+  en: 'A model of an object cache: each free piece keeps the number of the next one. What does it write?'
+salida: 0 2 3
+figura:
+  codigo:
+    es: "int sig[4] = {1, 2, 3, -1}, primera = 0;\n\nint da(void) {\n    int p = primera;\n    if (p >=\
+      \ 0)\n        primera = sig[p];\n    return p;\n}\n\nvoid suelta(int p) {\n    sig[p] = primera;\n\
+      \    primera = p;\n}\n\nint main(void) {\n    da();\n    da();\n    suelta(0);\n    printf(\"%d\
+      \ \", da());\n    printf(\"%d \", da());\n    printf(\"%d\\n\", da());\n    return 0;\n}"
+    en: "int sig[4] = {1, 2, 3, -1}, primera = 0;\n\nint da(void) {\n    int p = primera;\n    if (p >=\
+      \ 0)\n        primera = sig[p];\n    return p;\n}\n\nvoid suelta(int p) {\n    sig[p] = primera;\n\
+      \    primera = p;\n}\n\nint main(void) {\n    da();\n    da();\n    suelta(0);\n    printf(\"%d\
+      \ \", da());\n    printf(\"%d \", da());\n    printf(\"%d\\n\", da());\n    return 0;\n}"
+pistas:
+- es: La última que se soltó es la primera que se da.
+  en: The last one released is the first one given.
+explicacion:
+  es: Ver [[piezas-de-cada-procesador]].
+  en: See [[piezas-de-cada-procesador]].

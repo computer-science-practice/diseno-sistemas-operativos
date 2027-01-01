@@ -1,0 +1,293 @@
+---
+title: 'Topic 13. The kernel''s own memory'
+description: 'Where the kernel gets memory for its own records: pages by buddies, objects by caches, and what each part may do while waiting.'
+sidebar:
+  label: '13. The kernel''s own memory'
+  order: 13
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+The kernel asks for memory too: for each task's record, for each open file, for the page tables. But it has no one to ask. It shares it out to itself, with two allocators placed one on top of the other.
+
+## Another kind of memory
+
+<Explica concepto="memoria-que-no-se-echa">
+
+
+The memory of the Linux kernel **is not moved to the swap area**. What it asks for, it really takes up until it releases it.
+
+There is a simple reason: the code that brings a page from disk cannot itself be on disk. And many parts of the kernel work where waiting is not allowed, such as when serving an interrupt.
+
+That is why the kernel counts every byte. A record with 100 bytes too many, on a server with a million files remembered, is 100 MB.
+
+
+</Explica>
+
+<Explica concepto="mapa-directo">
+
+
+On 64-bit PCs, the kernel has **all physical memory** in view, in a row, from a fixed address on. It is the **direct map**. Going from a physical address to the kernel's is one addition:
+
+$$\text{kernel address} = \text{start of the map} + \text{physical address}$$
+
+**Example.** If the map starts at `0xffff888000000000`, frame 0x1a4c03 is at `0xffff8881a4c03000`.
+
+The map is made with pages of 2 MiB or 1 GiB, so it uses very little TLB. For security, Linux picks at random where it starts on each boot.
+
+
+</Explica>
+
+<Explica concepto="pila-pequena-del-nucleo">
+
+
+Each task has a stack for when it is inside the kernel. On 64-bit PCs it is **16 KiB and does not grow**.
+
+- No large arrays as local variables: they are asked for separately.
+- No recursive functions without a clear limit.
+
+Right below the stack there is a page with no frame. If someone goes too far, there is an exception instead of writing over something else.
+
+**Example.** `char linea[20000];` inside a kernel function already does not fit.
+
+
+</Explica>
+
+## Sharing out pages
+
+<Explica concepto="repartidor-de-companeros">
+
+
+At the very bottom is the one that shares out frames. It only gives blocks of **1, 2, 4, 8… pages in a row**. The exponent is the **order**: a block of order 3 is $2^3 = 8$ pages. In Linux the largest is order 10: 1024 pages, 4 MiB.
+
+It keeps a list of free blocks for each order. To serve a request:
+
+1. It is rounded up to a power of 2.
+2. A block of that order is looked for. If there is none, one of the next, and so on.
+3. If the one found is larger, it is **split in half** as many times as needed. The halves left over go to their lists.
+
+The blocks that come from splitting one in two are **buddies**.
+
+
+</Explica>
+
+<Explica concepto="partir-un-bloque">
+
+
+**Example.** There is a single free block of 16 pages, from 0 to 15. Someone asks for 3.
+
+| Step | Split | Left free |
+|---|---|---|
+| 1 | 16 into 8 and 8 | 8 to 15 |
+| 2 | 8 into 4 and 4 | 4 to 7, 8 to 15 |
+
+Pages 0 to 3 are given. It took two splits, and a block of 4 and another of 8 are left.
+
+Then someone asks for 1 page. The smallest that will do is the one of 4: it is split into 2 and 2, and then into 1 and 1. Page 4 is given, and page 5, block 6 to 7 and block 8 to 15 are left free.
+
+
+</Explica>
+
+<Explica concepto="encontrar-al-companero">
+
+
+A block of $2^k$ pages always starts at a multiple of $2^k$. Its buddy is next to it, on one side or the other. To know which, just **flip one bit**: bit $k$ of the number of the first page.
+
+```c
+int companero(int pagina, int orden) {
+    return pagina ^ (1 << orden);
+}
+
+int main(void) {
+    printf("%d %d %d\n", companero(4, 2), companero(8, 2), companero(12, 2));
+    return 0;
+}
+```
+
+```text
+0 12 8
+```
+
+4 and 8 are next to each other, but they **are not buddies**: the block of 8 joining them would start at 4, which is not a multiple of 8.
+
+
+</Explica>
+
+<Explica concepto="unir-al-soltar">
+
+
+On releasing a block, its buddy is checked. If it is free and whole, they are joined into one of the next order. And it checks again, until the buddy is busy or the largest order is reached.
+
+**Example.** With 16 pages, only 4 and 12 are busy. Page 4 is released: it joins 5, then 6 to 7 and then 0 to 3. Block 0 to 7 is left free. Its buddy, 8 to 15, is not whole: it stops there.
+
+This is the good thing about this allocator: joining takes very few steps, one per order, without going through any list to look for the neighbour.
+
+
+</Explica>
+
+<Explica concepto="lo-que-se-pierde-al-redondear">
+
+
+Asking for 5 pages gets 8: 3 are wasted. That is **internal** fragmentation.
+
+There is **external** fragmentation too. There can be many free pages and no pair together: then not even a block of 2 can be given.
+
+```text
+Node 0, zone   Normal   4120   1755    310     22      3      0      0      0      0      0      0
+```
+
+It is a line of `/proc/buddyinfo`: how many free blocks there are of each order, from 0 to 10. Here there are 4120 + 2 · 1755 + 4 · 310 + 8 · 22 + 16 · 3 = 9094 free pages, about 35 MiB, but a block of 128 KiB cannot be given.
+
+To fix it, the kernel **compacts**: it moves pages of processes, which are behind a table and can change frame. Its own pages in the direct map it cannot move.
+
+
+</Explica>
+
+## Sharing out objects
+
+<Explica concepto="cache-de-objetos">
+
+
+Almost everything the kernel asks for is much smaller than a page, and always of the same sizes: records of tasks, of inodes, of open files. For each type there is an **object cache** (*slab*):
+
+- It asks the allocator below for a block of pages and cuts it into equal pieces.
+- It gives a piece to whoever asks. When it is released, it keeps it for the next one.
+- When all the pieces of a block are free, it can give its pages back.
+
+Giving a piece is taking the first one on a list. And there is no gap to choose: they are all the same size.
+
+```text
+# name            <active_objs> <num_objs> <objsize> <objperslab> <pagesperslab>
+task_struct             126        136       3904         8            8
+dentry                10115      10115        192        85            4
+```
+
+This is part of `/proc/slabinfo`, which only `root` can read.
+
+
+</Explica>
+
+<Explica concepto="cuantas-piezas-caben">
+
+
+$$\text{pieces} = \left\lfloor \frac{\text{pages} \cdot 4096}{\text{size}} \right\rfloor$$
+
+**Example.** A task's record is 3904 bytes. 1 fits in 1 page and 192 bytes are lost, 4.7%. In 8 pages 8 fit, and 1536 of 32,768 are lost: 4.7% too.
+
+**Example.** That of an ext4 inode is 1128. In 1 page 3 fit and 712 bytes are lost, 17.4%. In 8 pages 29 fit and 56 are lost, 0.2%. That is why blocks of several pages are used.
+
+
+</Explica>
+
+<Explica concepto="kmalloc">
+
+
+For whatever has no cache of its own there is `kmalloc`, the kernel's `malloc`. Underneath it is more object caches, of fixed sizes: 8, 16, 32, 64, 96, 128, 192, 256, 512, 1024, 2048, 4096 and 8192 bytes. The smallest piece it fits in is given.
+
+```c
+struct oyente *o = kmalloc(sizeof(*o), GFP_KERNEL);     // not set to 0
+if (!o)
+    return -ENOMEM;
+// …
+kfree(o);
+```
+
+**Example.** A record of 100 bytes takes up 128: 28 are lost. One of 130 takes up 192.
+
+Anything above 8 KiB is asked for directly in pages. `kzalloc` does the same and also sets the memory to 0. It is best to use it if any of that record is going to reach a program: what was there before may be secret.
+
+
+</Explica>
+
+<Explica concepto="piezas-de-cada-procesador">
+
+
+If all processors took pieces from the same list, locks and waits would be needed. Each processor has **its own half-used block** and takes from it without bothering anyone. It only goes to the common place when it runs out.
+
+There is another advantage: the last piece it released is the first one it gives again, and it is probably still in its cache.
+
+The page allocator does the same with single pages.
+
+
+</Explica>
+
+## Asking and waiting
+
+<Explica concepto="puede-dormir-al-pedir">
+
+
+When there is no free memory, the kernel can throw out pages and wait. But whoever asks cannot always wait. They say so with the second argument:
+
+| Flag | Can it sleep? | When |
+|---|---|---|
+| `GFP_KERNEL` | Yes | The normal case: in a system call |
+| `GFP_ATOMIC` | No. It may use up a reserve | In an interrupt, or holding a spinlock |
+| `GFP_NOWAIT` | No, and with no reserve | If one can go on without that memory |
+
+Asking with `GFP_KERNEL` inside an interrupt is one of those bugs that show up late: it always works… until the day memory runs short.
+
+
+</Explica>
+
+<Explica concepto="contar-con-que-falle">
+
+
+Any request can return `NULL`, and it must **always** be checked. In the kernel, using a null pointer is an *oops*.
+
+With `GFP_KERNEL`, Linux tries very hard on small requests, of up to 8 pages: before giving up, it kills some process. With large ones it gives up much sooner.
+
+If something cannot fail, such as saving to disk what is left over to make room, a **reserve** is set aside in advance (`mempool`).
+
+
+</Explica>
+
+<Explica concepto="seguida-o-a-trozos">
+
+
+`kmalloc` gives memory that is contiguous **in physical memory too**. `vmalloc` takes single pages from wherever there are any and puts them in a row only in the kernel's addresses, with a table.
+
+| | `kmalloc` | `vmalloc` |
+|---|---|---|
+| Physical | In a row | Scattered |
+| Limit | A few MiB, if there are any | Almost all that is free |
+| Cost | Little | Setting up the table and more TLB misses |
+| Good for a device's DMA? | Yes | Not directly |
+
+`kvmalloc` tries the first and, if it cannot, uses the second.
+
+**Example.** A module needs a table of 3 MiB. With `kmalloc` a block of order 10 would be needed, of 4 MiB, which after days running is hardly ever left. With `vmalloc`, 768 pages from anywhere.
+
+
+</Explica>
+
+## When it goes wrong
+
+<Explica concepto="fugas-del-nucleo">
+
+
+When a process ends, its memory comes back by itself. In the kernel **there is no one to clean up**: what is not released is lost until a reboot, even if the module is removed.
+
+**Example.** A driver forgets 256 bytes for each song. With 500 songs a day, in a year that is about 47 MB.
+
+In `/proc/slabinfo` you see a number that only goes up. The kernel can be compiled with `kmemleak`, which looks for memory that nothing points to any more.
+
+
+</Explica>
+
+<Explica concepto="usar-tras-soltar">
+
+
+Another typical error is to keep using a piece **after releasing it**. As pieces are given out again straight away, it will belong to someone else: other people's data is read or damaged. It is one of the most common ways to attack a kernel.
+
+**KASAN** is a compile option to catch them. It keeps 1 control byte for every 8 of memory and checks every access. It is quite a lot slower, so it is used in tests.
+
+**Example.** On a 16 GiB machine, KASAN sets aside 2 GiB.
+
+It helps to set the pointer to `NULL` after `kfree`, and to release in a single place.
+
+
+</Explica>
+
+## To practise
+
+The page allocator exercises always use the smallest block that will do. If there are several, the one with the lowest number; on splitting, the lower half is given.

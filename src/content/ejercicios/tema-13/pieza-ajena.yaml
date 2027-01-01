@@ -1,0 +1,24 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- usar-tras-soltar
+enunciado:
+  es: Un modelo de lo que pasa al usar una pieza ya soltada. ¿Qué escribe?
+  en: A model of what happens when using a piece already released. What does it write?
+salida: '8'
+figura:
+  codigo:
+    es: "int pieza[2], libre = 0;\n\nint *da(void) {\n    return &pieza[libre++];\n}\n\nvoid suelta(int\
+      \ *p) {\n    libre = p - pieza;\n}\n\nint main(void) {\n    int *oyentes = da();\n    *oyentes =\
+      \ 40;\n    suelta(oyentes);\n    int *volumen = da();\n    *volumen = 7;\n    *oyentes += 1;\n \
+      \   printf(\"%d\\n\", *volumen);\n    return 0;\n}"
+    en: "int pieza[2], libre = 0;\n\nint *da(void) {\n    return &pieza[libre++];\n}\n\nvoid suelta(int\
+      \ *p) {\n    libre = p - pieza;\n}\n\nint main(void) {\n    int *oyentes = da();\n    *oyentes =\
+      \ 40;\n    suelta(oyentes);\n    int *volumen = da();\n    *volumen = 7;\n    *oyentes += 1;\n \
+      \   printf(\"%d\\n\", *volumen);\n    return 0;\n}"
+pistas:
+- es: ¿A qué pieza apuntan los dos punteros?
+  en: Which piece do both pointers point to?
+explicacion:
+  es: 'Los dos apuntan a la misma: el volumen pasa de 7 a 8 sin que nadie lo toque. Ver [[usar-tras-soltar]].'
+  en: 'Both point to the same one: the volume goes from 7 to 8 with no one touching it. See [[usar-tras-soltar]].'

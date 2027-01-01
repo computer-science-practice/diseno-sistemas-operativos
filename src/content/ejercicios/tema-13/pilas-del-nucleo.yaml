@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- pila-pequena-del-nucleo
+enunciado:
+  es: Hay 2048 tareas, cada una con su pila de 16 KiB en el núcleo. ¿Cuántos MiB ocupan todas las pilas?
+  en: There are 2048 tasks, each with its 16 KiB kernel stack. How many MiB do all the stacks take up?
+casillas:
+- respuesta: 32
+pistas:
+- es: 1 MiB son 1024 KiB.
+  en: 1 MiB is 1024 KiB.
+explicacion:
+  es: 2048 · 16 / 1024 = 32. Ver [[pila-pequena-del-nucleo]].
+  en: 2048 · 16 / 1024 = 32. See [[pila-pequena-del-nucleo]].

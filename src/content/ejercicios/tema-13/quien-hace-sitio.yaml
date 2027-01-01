@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- contar-con-que-falle
+- memoria-que-no-se-echa
+enunciado:
+  es: Para echar una página modificada, el núcleo necesita pedir una ficha pequeña, y no queda memoria.
+    ¿Cómo se evita el atasco?
+  en: To throw out a dirty page, the kernel needs to ask for a small record, and there is no memory left.
+    How is the jam avoided?
+opciones:
+- texto:
+    es: Con fichas apartadas de antemano
+    en: With records set aside in advance
+  correcta: true
+  porque:
+    es: Es para lo que sirve una reserva.
+    en: That is what a reserve is for.
+- texto:
+    es: Esperando a que otro suelte memoria
+    en: By waiting for someone to release memory
+  porque:
+    es: Quizá esperan a que esta página salga.
+    en: Perhaps they are waiting for this page to leave.
+- texto:
+    es: Llevando la ficha al disco
+    en: By moving the record to disk
+  porque:
+    es: La memoria del núcleo no se echa.
+    en: Kernel memory is not thrown out.
+- texto:
+    es: Usando `GFP_KERNEL`, que nunca falla
+    en: By using `GFP_KERNEL`, which never fails
+  porque:
+    es: Esperaría a lo mismo que tiene que hacer él.
+    en: It would wait for the very thing it has to do.
+pistas:
+- es: Hace falta memoria para conseguir memoria.
+  en: Memory is needed to get memory.
+explicacion:
+  es: Ver [[contar-con-que-falle]].
+  en: See [[contar-con-que-falle]].

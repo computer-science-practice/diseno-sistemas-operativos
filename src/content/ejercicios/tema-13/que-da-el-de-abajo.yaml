@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- repartidor-de-companeros
+enunciado:
+  es: Un módulo pide 5 páginas al repartidor de páginas. ¿Cuántas le da?
+  en: A module asks the page allocator for 5 pages. How many does it get?
+opciones:
+- texto:
+    es: '6'
+    en: '6'
+  porque:
+    es: No es una potencia de 2.
+    en: It is not a power of 2.
+- texto:
+    es: '8'
+    en: '8'
+  correcta: true
+  porque:
+    es: Redondea a una potencia de 2.
+    en: It rounds up to a power of 2.
+- texto:
+    es: '4'
+    en: '4'
+  porque:
+    es: No caben.
+    en: They do not fit.
+- texto:
+    es: '5'
+    en: '5'
+  porque:
+    es: Solo da potencias de 2.
+    en: It only gives powers of 2.
+pistas:
+- es: Da bloques de 1, 2, 4, 8…
+  en: It gives blocks of 1, 2, 4, 8…
+explicacion:
+  es: Ver [[repartidor-de-companeros]].
+  en: See [[repartidor-de-companeros]].
