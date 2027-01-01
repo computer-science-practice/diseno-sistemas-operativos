@@ -1,0 +1,36 @@
+---
+title: Simulator
+description: See step by step how each algorithm shares out the processor and which page leaves memory, with the data you write.
+---
+import Paging from '@computer-science-practice/toolkit/system/components/Paging.astro';
+import Schedule from '@computer-science-practice/toolkit/system/components/Schedule.astro';
+
+Change the data and go step by step: each one says what happens and why. What you write is not saved and does not leave your browser.
+
+## Sharing out the processor
+
+*Topics [7](../temario/tema-7/) and [8](../temario/tema-8/)*
+
+<Schedule procesos={[['0', '6', '3'], ['1', '2 3 2', '1'], ['2', '4', '2'], ['4', '1', '3']]} />
+
+If two processes become ready at once, the first in alphabetical order goes first. If at once one loses the processor and another becomes ready, the one becoming ready goes in first. Each process waits on its own device.
+
+**Try this:**
+
+- Round robin, with quantum 1 and cost 1. How much of the time does the processor really work? And with quantum 4?
+- Look for some processes with which "Shortest job first" makes one wait for long.
+- With the queues, in which one does a process that never waits end up? And one that waits a lot?
+
+## Replacing pages
+
+*Topic [11](../temario/tema-11/)*
+
+<Paging />
+
+The frames start empty and are filled in order. Filling them also counts as a fault.
+
+**Try this:**
+
+- With the list already there and FIFO, compare 3 frames and 4. With more memory there are more faults: it is Belady's anomaly.
+- Write `1 2 3 4 1 2 3 4` with 3 frames. Why does LRU always fault?
+- With "Clock with modified bit", add some `w` and see how those pages stay longer.
