@@ -1,0 +1,28 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- escrituras-de-mas
+enunciado:
+  es: Los bloques de 100 páginas que limpia un SSD tienen 50 buenas. Para hacer sitio a 1000 páginas nuevas,
+    ¿cuántos bloques limpia, cuántas páginas copia y cuál es la amplificación?
+  en: The 100-page blocks an SSD cleans have 50 good ones. To make room for 1000 new pages, how many blocks
+    does it clean, how many pages does it copy and what is the amplification?
+casillas:
+- nombre:
+    es: Bloques
+    en: Blocks
+  respuesta: 20
+- nombre:
+    es: Páginas copiadas
+    en: Pages copied
+  respuesta: 1000
+- nombre:
+    es: Amplificación
+    en: Amplification
+  respuesta: 2
+pistas:
+- es: Cada bloque deja sitio para 50.
+  en: Each block leaves room for 50.
+explicacion:
+  es: Ver [[escrituras-de-mas]].
+  en: See [[escrituras-de-mas]].

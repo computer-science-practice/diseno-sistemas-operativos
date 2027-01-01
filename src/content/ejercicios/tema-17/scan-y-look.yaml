@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- barrer-como-un-ascensor
+enunciado:
+  es: El brazo está en la pista 120, bajando, en un disco con pistas 0 a 199. Esperan 100, 60 y 150. ¿Cuántas
+    pistas recorre con LOOK y con SCAN?
+  en: 'The arm is at track 120, going down, on a disk with tracks 0 to 199. Waiting: 100, 60 and 150.
+    How many tracks does it travel with LOOK and with SCAN?'
+casillas:
+- nombre:
+    es: LOOK
+    en: LOOK
+  respuesta: 150
+- nombre:
+    es: SCAN
+    en: SCAN
+  respuesta: 270
+pistas:
+- es: SCAN baja hasta la pista 0.
+  en: SCAN goes down to track 0.
+explicacion:
+  es: 60 + 90 y 120 + 150. Ver [[barrer-como-un-ascensor]].
+  en: 60 + 90 and 120 + 150. See [[barrer-como-un-ascensor]].

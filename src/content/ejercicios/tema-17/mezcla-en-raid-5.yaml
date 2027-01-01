@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- escribir-en-raid-5
+enunciado:
+  es: 'Un RAID 5 de 5 discos, de 180 operaciones por segundo cada uno, recibe peticiones sueltas: por
+    cada escritura hay 2 lecturas. ¿Cuántas peticiones por segundo atiende como mucho?'
+  en: 'A RAID 5 of 5 disks, of 180 operations per second each, gets small requests: for each write there
+    are 2 reads. How many requests per second can it serve at most?'
+casillas:
+- respuesta: 450
+pistas:
+- es: Cada grupo de 3 peticiones cuesta 1 + 1 + 4 operaciones.
+  en: Each group of 3 requests costs 1 + 1 + 4 operations.
+explicacion:
+  es: 900 / 6 = 150 grupos de 3. Ver [[escribir-en-raid-5]].
+  en: 900 / 6 = 150 groups of 3. See [[escribir-en-raid-5]].

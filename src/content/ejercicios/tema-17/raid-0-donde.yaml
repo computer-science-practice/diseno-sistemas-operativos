@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- repartir-y-copiar
+enunciado:
+  es: Un RAID 0 de 3 discos reparte los bloques por turnos, empezando por el disco 0. ¿En qué disco y
+    en qué franja está el bloque 17? Se cuenta desde 0.
+  en: A RAID 0 of 3 disks deals out blocks in turn, starting with disk 0. On which disk and in which stripe
+    is block 17? Counting starts at 0.
+casillas:
+- nombre:
+    es: Disco
+    en: Disk
+  respuesta: 2
+- nombre:
+    es: Franja
+    en: Stripe
+  respuesta: 5
+pistas:
+- es: 'Divide entre 3: cociente y resto.'
+  en: 'Divide by 3: quotient and remainder.'
+explicacion:
+  es: 17 = 5 · 3 + 2. Ver [[repartir-y-copiar]].
+  en: 17 = 5 · 3 + 2. See [[repartir-y-copiar]].

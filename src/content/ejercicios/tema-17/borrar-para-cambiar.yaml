@@ -1,0 +1,19 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- paginas-y-bloques-de-un-ssd
+enunciado:
+  es: Un SSD sin traductor tiene bloques de 128 páginas. Leer una página son 50 µs, escribirla, 500 µs,
+    y borrar un bloque, 3000 µs. ¿Cuántos µs cuesta cambiar una sola página en su sitio, si el bloque
+    está lleno?
+  en: An SSD with no translator has blocks of 128 pages. Reading a page takes 50 µs, writing it, 500 µs,
+    and erasing a block, 3000 µs. How many µs does it cost to change a single page in place, if the block
+    is full?
+casillas:
+- respuesta: 73350
+pistas:
+- es: Hay que leer las otras 127, borrar y escribirlas todas.
+  en: The other 127 must be read, the block erased and all of them written.
+explicacion:
+  es: 127 · 50 + 3000 + 128 · 500. Con traductor bastan 500. Ver [[paginas-y-bloques-de-un-ssd]].
+  en: 127 · 50 + 3000 + 128 · 500. With a translator 500 is enough. See [[paginas-y-bloques-de-un-ssd]].

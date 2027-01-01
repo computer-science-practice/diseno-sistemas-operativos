@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- barrer-como-un-ascensor
+enunciado:
+  es: El brazo está en la pista 50 de un disco con pistas 0 a 199, y esperan las pistas 10, 95, 60, 30,
+    por orden de llegada. Se atienden con LOOK, subiendo. ¿Cuántas pistas recorre el brazo?
+  en: The arm is at track 50 of a disk with tracks 0 to 199, and tracks 10, 95, 60, 30 are waiting, in
+    order of arrival. They are served with LOOK, going up. How many tracks does the arm travel?
+casillas:
+- respuesta: 130
+pistas:
+- es: Suma la distancia de cada salto.
+  en: Add the distance of each jump.
+explicacion:
+  es: 'Orden: 60, 95, 30, 10. Ver [[barrer-como-un-ascensor]].'
+  en: 'Order: 60, 95, 30, 10. See [[barrer-como-un-ascensor]].'

@@ -1,0 +1,24 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- traductor-del-ssd
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 643 4
+figura:
+  codigo:
+    es: "int mapa[4] = {-1, -1, -1, -1}, sig, viejas;\n\nvoid escribe(int dato) {\n    if (mapa[dato]\
+      \ >= 0)\n        viejas++;\n    mapa[dato] = sig++;\n}\n\nint main(void) {\n    int t[7] = {0, 1,\
+      \ 0, 2, 1, 0, 0};\n    for (int i = 0; i < 7; i++)\n        escribe(t[i]);\n    printf(\"%d%d%d\
+      \ %d\\n\", mapa[0], mapa[1], mapa[2], viejas);\n    return 0;\n}"
+    en: "int mapa[4] = {-1, -1, -1, -1}, sig, viejas;\n\nvoid escribe(int dato) {\n    if (mapa[dato]\
+      \ >= 0)\n        viejas++;\n    mapa[dato] = sig++;\n}\n\nint main(void) {\n    int t[7] = {0, 1,\
+      \ 0, 2, 1, 0, 0};\n    for (int i = 0; i < 7; i++)\n        escribe(t[i]);\n    printf(\"%d%d%d\
+      \ %d\\n\", mapa[0], mapa[1], mapa[2], viejas);\n    return 0;\n}"
+pistas:
+- es: Cada escritura gasta una página nueva.
+  en: Each write uses a new page.
+explicacion:
+  es: Ver [[traductor-del-ssd]].
+  en: See [[traductor-del-ssd]].

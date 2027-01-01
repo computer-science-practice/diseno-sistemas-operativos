@@ -1,0 +1,24 @@
+tipo: ordenar
+dificultad: alta
+conceptos:
+- hueco-de-escritura
+enunciado:
+  es: Ordena cómo se pierde un dato por el hueco de escritura.
+  en: Order how data is lost through the write hole.
+pasos:
+- es: El RAID escribe el dato nuevo
+  en: The RAID writes the new data
+- es: Se va la luz antes de escribir la paridad
+  en: The power goes before the parity is written
+- es: El ordenador arranca y todo parece bien
+  en: The computer boots and all seems well
+- es: Meses después falla otro disco de la franja
+  en: Months later another disk of the stripe fails
+- es: Se calcula lo que tenía con una paridad que no cuadra
+  en: What it held is worked out with a parity that does not match
+pistas:
+- es: El daño no se ve hasta el final.
+  en: The damage is not seen until the end.
+explicacion:
+  es: Ver [[hueco-de-escritura]].
+  en: See [[hueco-de-escritura]].

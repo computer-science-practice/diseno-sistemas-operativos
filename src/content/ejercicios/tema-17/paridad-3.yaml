@@ -1,0 +1,17 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- guardar-la-paridad
+enunciado:
+  es: De una franja de RAID 5 quedan los datos 0xb7, 0x1e, 0x60 y la paridad 0x1c. Se ha perdido un dato.
+    ¿Cuál era, en hexadecimal?
+  en: Of a RAID 5 stripe, data 0xb7, 0x1e, 0x60 and parity 0x1c are left. One piece of data has been lost.
+    What was it, in hexadecimal?
+base: 16
+solucion: d5
+pistas:
+- es: XOR de todo lo que queda.
+  en: XOR of everything left.
+explicacion:
+  es: Ver [[guardar-la-paridad]].
+  en: See [[guardar-la-paridad]].

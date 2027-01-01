@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- cuanto-tarda-una-peticion
+enunciado:
+  es: Un disco gira a 12 000 vueltas por minuto. ¿Cuántos ms dura una vuelta, y cuántos se espera de media
+    a que llegue el dato?
+  en: A disk spins at 12,000 turns per minute. How many ms does a turn last, and how many is the average
+    wait for the data to arrive?
+casillas:
+- nombre:
+    es: Una vuelta
+    en: One turn
+  respuesta: 5
+- nombre:
+    es: Espera media
+    en: Average wait
+  respuesta: 2.5
+pistas:
+- es: Un minuto son 60 000 ms.
+  en: A minute is 60,000 ms.
+explicacion:
+  es: Ver [[cuanto-tarda-una-peticion]].
+  en: See [[cuanto-tarda-una-peticion]].

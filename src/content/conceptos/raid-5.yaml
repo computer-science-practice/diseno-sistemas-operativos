@@ -1,0 +1,6 @@
+nombre: { es: "RAID 5", en: "RAID 5" }
+tipo: regla
+definicion:
+  es: "Una paridad por franja, cada vez en un disco. Útil: n − 1 discos. Aguanta un fallo."
+  en: "One parity per stripe, on a different disk each time. Usable: n − 1 disks. It stands one failure."
+relacionados: [escribir-en-raid-5, guardar-la-paridad]

@@ -1,0 +1,22 @@
+tipo: ordenar
+dificultad: baja
+conceptos:
+- limpiar-bloques
+enunciado:
+  es: Ordena cómo limpia un bloque un SSD.
+  en: Order how an SSD cleans a block.
+pasos:
+- es: Elige el bloque con menos páginas buenas
+  en: It picks the block with fewest good pages
+- es: Copia las buenas a páginas libres
+  en: It copies the good ones to free pages
+- es: Apunta en la tabla dónde están ahora
+  en: It notes in the table where they are now
+- es: Borra el bloque entero
+  en: It erases the whole block
+pistas:
+- es: Borrar es lo último.
+  en: Erasing comes last.
+explicacion:
+  es: Ver [[limpiar-bloques]].
+  en: See [[limpiar-bloques]].

@@ -1,0 +1,33 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- ordenar-las-peticiones
+enunciado:
+  es: El brazo está en la pista 30 de un disco con pistas 0 a 199, y esperan las pistas 45, 12, 60, por
+    orden de llegada. Se atienden con la más cercana primero (SSTF). ¿En qué orden se atienden?
+  en: The arm is at track 30 of a disk with tracks 0 to 199, and tracks 45, 12, 60 are waiting, in order
+    of arrival. They are served with nearest first (SSTF). In what order are they served?
+columnas:
+- es: Turno
+  en: Turn
+- '1'
+- '2'
+- '3'
+filas:
+- - es: Pista
+    en: Track
+  - ?45
+  - ?60
+  - ?12
+casillas:
+- texto
+- valor
+- valor
+- valor
+titulos: true
+pistas:
+- es: Cada vez se mira desde donde ha quedado el brazo.
+  en: Each time, look from where the arm has ended up.
+explicacion:
+  es: Recorre 78 pistas. Ver [[ordenar-las-peticiones]].
+  en: It travels 78 tracks. See [[ordenar-las-peticiones]].

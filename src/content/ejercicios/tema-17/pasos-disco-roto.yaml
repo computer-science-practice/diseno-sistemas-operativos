@@ -1,0 +1,24 @@
+tipo: ordenar
+dificultad: media
+conceptos:
+- reconstruir-un-disco
+enunciado:
+  es: Falla un disco de un RAID 5. Ordena lo que pasa.
+  en: A disk of a RAID 5 fails. Order what happens.
+pasos:
+- es: El RAID sigue, degradado
+  en: The RAID goes on, degraded
+- es: Lo del disco que falta se calcula con los demás
+  en: What was on the missing disk is worked out from the others
+- es: Se pone un disco nuevo
+  en: A new disk is put in
+- es: Se rellena entero, franja a franja
+  en: It is filled completely, stripe by stripe
+- es: Vuelve a aguantar un fallo
+  en: It can stand a failure again
+pistas:
+- es: Los programas no dejan de funcionar.
+  en: Programs do not stop working.
+explicacion:
+  es: Ver [[reconstruir-un-disco]].
+  en: See [[reconstruir-un-disco]].

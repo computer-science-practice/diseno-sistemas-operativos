@@ -1,0 +1,36 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- raid-5
+enunciado:
+  es: En un RAID 5 de 4 discos repartido como en el tema, la paridad de la franja 0 está en el disco 3
+    y va un disco a la izquierda cada vez. Completa la franja 5, con `P` en la paridad.
+  en: In a RAID 5 of 4 disks laid out as in this topic, the parity of stripe 0 is on disk 3 and moves
+    one disk to the left each time. Complete stripe 5, with `P` for parity.
+columnas:
+- es: Disco
+  en: Disk
+- '0'
+- '1'
+- '2'
+- '3'
+filas:
+- - es: Franja 5
+    en: Stripe 5
+  - ?16
+  - ?17
+  - ?P
+  - ?15
+casillas:
+- texto
+- texto
+- texto
+- texto
+- texto
+titulos: true
+pistas:
+- es: La franja 5 es como la 1, con los bloques 15 a 17.
+  en: Stripe 5 is like stripe 1, with blocks 15 to 17.
+explicacion:
+  es: Ver [[raid-5]].
+  en: See [[raid-5]].

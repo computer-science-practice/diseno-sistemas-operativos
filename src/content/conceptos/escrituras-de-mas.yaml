@@ -1,0 +1,6 @@
+nombre: { es: "Amplificación de escritura", en: "Write amplification" }
+tipo: metodo
+definicion:
+  es: "$(\\text{pedido} + \\text{copiado}) / \\text{pedido}$, o $1 / (1 - u)$ si los bloques limpiados tienen una parte $u$ de páginas buenas."
+  en: "$(\\text{asked} + \\text{copied}) / \\text{asked}$, or $1 / (1 - u)$ if the cleaned blocks have a share $u$ of good pages."
+relacionados: [limpiar-bloques, gastar-por-igual]

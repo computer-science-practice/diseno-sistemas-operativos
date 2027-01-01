@@ -1,0 +1,25 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- cuantos-fallan-al-ano
+enunciado:
+  es: Cada disco falla en un año con probabilidad 0,1, por separado. ¿Cuál es la probabilidad de perder
+    los datos en un año con un RAID 0 de 3 discos? ¿Y con un RAID 1 de 2, si no se cambia ninguno en todo
+    el año?
+  en: Each disk fails within a year with probability 0.1, independently. What is the probability of losing
+    the data within a year with a RAID 0 of 3 disks? And with a RAID 1 of 2, if none is replaced all year?
+casillas:
+- nombre:
+    es: RAID 0
+    en: RAID 0
+  respuesta: 0.271
+- nombre:
+    es: RAID 1
+    en: RAID 1
+  respuesta: 0.01
+pistas:
+- es: El RAID 0 se salva si no falla ninguno; el RAID 1 se pierde si fallan los dos.
+  en: RAID 0 survives if none fails; RAID 1 is lost if both fail.
+explicacion:
+  es: 1 − 0,9³ y 0,1². Ver [[cuantos-fallan-al-ano]].
+  en: 1 − 0.9³ and 0.1². See [[cuantos-fallan-al-ano]].

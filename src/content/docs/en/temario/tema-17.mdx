@@ -1,0 +1,334 @@
+---
+title: 'Topic 17. Disks, SSDs and RAID'
+description: 'In which order a spinning disk should be served, why an SSD writes more than it is asked and how a group of disks survives the failure of one.'
+sidebar:
+  label: '17. Disks, SSDs and RAID'
+  order: 17
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+The disk is the slowest part of the computer and the only one that must not be lost. This topic is about both: going fast and losing nothing.
+
+## A spinning disk
+
+<Explica concepto="dentro-de-un-disco">
+
+
+A disk has several **platters**. Each side is divided into **tracks**, which are circles, and each track into **sectors**. One arm carries all the heads at once.
+
+The outer tracks are longer and hold more sectors. As the platter always spins at the same speed, **reading is faster on the outside** than on the inside, often twice as fast.
+
+The kernel sees none of this. To it, blocks are numbered from 0 to the last. Almost always, nearby numbers really are close together.
+
+
+</Explica>
+
+<Explica concepto="cuanto-tarda-una-peticion">
+
+
+[[sistemas-operativos/tiempo-de-un-disco|Operating Systems]] covered the three times: seek, half a turn and transfer. The transfer depends on the size:
+
+$$T = T_{\text{seek}} + \frac{1}{2} \cdot \frac{60\,000}{\text{turns per minute}} + \frac{\text{size}}{\text{speed}}$$
+
+**Example.** A seek of 8 ms, 7500 turns per minute and 200 MB/s.
+
+| Request | Calculation | Total | Real speed |
+|---|---|---|---|
+| 4 KB | 8 + 4 + 0.02 | 12.02 ms | 0.33 MB/s |
+| 10 MB | 8 + 4 + 50 | 62 ms | 161 MB/s |
+
+**Asking for a lot at once** is what helps most. The second thing is saving seeks.
+
+
+</Explica>
+
+<Explica concepto="ordenar-las-peticiones">
+
+
+If several requests are waiting, the kernel chooses the order. The **tracks travelled** by the arm are compared.
+
+**Example.** The arm is at track 50. Waiting, in order of arrival, are tracks 90, 20, 60, 45 and 120.
+
+- **In order of arrival** (FCFS): 50 → 90 → 20 → 60 → 45 → 120. That is 40 + 70 + 40 + 15 + 75 = 240 tracks.
+- **The nearest** (SSTF): 50 → 45 → 60 → 90 → 120 → 20. That is 5 + 15 + 30 + 30 + 100 = 180.
+
+The nearest one travels less, but it is unfair: if requests keep arriving near the arm, those far away **are never served**.
+
+
+</Explica>
+
+<Explica concepto="barrer-como-un-ascensor">
+
+
+The arm goes in one direction serving whatever it finds, and then comes back in the other, like a lift.
+
+- **SCAN**: it goes to the edge of the disk before turning back.
+- **LOOK**: it turns round at the last request. It is what is really done.
+
+**Example.** The same requests, going up, on a disk with tracks 0 to 199.
+
+- LOOK: 50 → 60 → 90 → 120 → 45 → 20. That is 70 + 100 = 170.
+- SCAN: 50 → 60 → 90 → 120 → (199) → 45 → 20. That is 149 + 179 = 328.
+
+Here no one waits for ever: at most, two sweeps.
+
+
+</Explica>
+
+<Explica concepto="barrer-en-un-sentido">
+
+
+With the lift, tracks in the middle are visited at similar intervals, but those at the edges are not: twice almost in a row and then a long wait.
+
+**C-SCAN** and **C-LOOK** only serve in one direction. On finishing, the arm goes straight back to the other end without serving anyone.
+
+**Example.** C-LOOK, going up: 50 → 60 → 90 → 120 → 20 → 45. That is 70 + 100 + 25 = 195.
+
+It travels more, but everyone waits a similar time. That long jump costs little for how far it goes: the arm only speeds up and brakes once.
+
+
+</Explica>
+
+<Explica concepto="plazos-en-el-disco">
+
+
+Even when sweeping, a reader may be left behind hundreds of writes. That is why `mq-deadline` keeps two orders at once: by sector and by **deadline**. It goes by sector while it can, and when one misses its deadline, it jumps to it.
+
+The disk itself sorts too. It accepts several requests at once and knows the exact rotation, which the kernel does not. That is why it sometimes chooses better.
+
+
+</Explica>
+
+## An SSD
+
+<Explica concepto="paginas-y-bloques-de-un-ssd">
+
+
+An SSD has nothing that moves. It stores data in **flash** memory, with three odd rules:
+
+| Operation | How much at a time | Takes, roughly |
+|---|---|---|
+| Read | One page, of 4 to 16 KiB | 50 µs |
+| Write | One page, **if it is erased** | 500 µs |
+| Erase | A whole block, of hundreds of pages | 3 ms |
+
+It is not possible to write on top. And each block stands a limited number of erases, from about a thousand to about a hundred thousand depending on the type.
+
+
+</Explica>
+
+<Explica concepto="traductor-del-ssd">
+
+
+To look like an ordinary disk, inside there is a small computer that **translates**: the block number the kernel asks for is not where the data is. Each write goes to the next free page, is noted in a table and the old page is left as **invalid**.
+
+**Example.** Blocks of 4 pages. Data A, B, C, A, A and D is written, in this order.
+
+| | Block 0 | Block 1 |
+|---|---|---|
+| Pages | ~~A~~ B C ~~A~~ | A D · · |
+
+A has been written three times and is in page 4. Pages 0 and 3 are no good, but are still taken.
+
+
+</Explica>
+
+<Explica concepto="limpiar-bloques">
+
+
+When few free pages are left, the SSD **cleans up**: it picks a block with many invalid pages, copies the good ones elsewhere and erases it.
+
+**Example.** In the case above, cleaning block 0 means copying B and C. 4 pages are gained and 2 used up.
+
+The best choice is the block with **fewest good pages**. And that is why SSDs carry extra space they do not show: that way there is somewhere to copy to, and blocks fill up with invalid pages before being cleaned.
+
+
+</Explica>
+
+<Explica concepto="escrituras-de-mas">
+
+
+Those copies also cause wear. What is really written divided by what the computer asked for is the **write amplification**:
+
+$$\text{amplification} = \frac{\text{asked} + \text{copied}}{\text{asked}}$$
+
+If the blocks being cleaned have a share $u$ of good pages, each cleaned block only leaves room for $1 - u$, and the amplification is $\frac{1}{1 - u}$.
+
+**Example.** With 75% of good pages, 4: each GB a program writes is 4 on the SSD. With 20%, 1.25.
+
+It goes up when the disk is almost full and writes jump around. Writing in a row, whole blocks become invalid and there is nothing to copy.
+
+
+</Explica>
+
+<Explica concepto="avisar-de-lo-borrado">
+
+
+On deleting a file, the file system only changes its tables. The SSD does not find out, and when cleaning it goes on copying data nobody wants.
+
+The **TRIM** command tells it: "these blocks are no longer needed". In Linux it is given by the file system on deleting, if mounted with `discard`, or once a week by the `fstrim` program, which is the usual way.
+
+After a TRIM, that data cannot be recovered.
+
+
+</Explica>
+
+<Explica concepto="gastar-por-igual">
+
+
+If a file changes every second, always in the same place, that block would wear out in a day. The translator spreads erases among all of them, and now and then moves data that never changes so as to use its blocks too.
+
+The manufacturer says how much can be written in total:
+
+$$\text{life} = \frac{\text{total it stands}}{\text{written per day}}$$
+
+**Example.** A 1 TB SSD stands 600 TB written. At 50 GB a day, 12,000 days: over 32 years.
+
+
+</Explica>
+
+## Several disks as one
+
+<Explica concepto="repartir-y-copiar">
+
+
+**RAID** joins several disks into one. There are two ideas, and the other types mix them:
+
+- **RAID 0**, striping: blocks go one to each disk, in turn. All the space and more speed, but if **one** fails, everything is lost.
+- **RAID 1**, mirroring: each block is on every disk. With two, half the space, and one can be lost. Reads come from any; writes go to both.
+
+The **chunk** is how much goes in a row on each disk before moving to the next. Linux uses 512 KiB if nothing is said. A row of chunks, one per disk, is a **stripe**.
+
+
+</Explica>
+
+<Explica concepto="guardar-la-paridad">
+
+
+Mirroring costs half. There is something cheaper: storing the **XOR** of the blocks in a stripe. If one is missing, it is worked out from the others.
+
+```c
+int a = 0x3a, b = 0x5c, c = 0x91;
+int p = a ^ b ^ c;
+printf("%x %x\n", p, a ^ c ^ p);                 // b has been lost
+```
+
+```text
+f7 5c
+```
+
+It works because everything that appears twice goes away: a ^ c ^ (a ^ b ^ c) = b. It does not matter how many disks there are: a single parity block recovers **one** that is missing, knowing which it is.
+
+
+</Explica>
+
+<Explica concepto="raid-5">
+
+
+**RAID 5** uses one disk of each stripe for parity, and keeps changing which. If it were always the same one, all writes would go through it.
+
+This is how Linux lays them out with 4 disks:
+
+| Stripe | Disk 0 | Disk 1 | Disk 2 | Disk 3 |
+|---|---|---|---|---|
+| 0 | 0 | 1 | 2 | **P** |
+| 1 | 4 | 5 | **P** | 3 |
+| 2 | 8 | **P** | 6 | 7 |
+| 3 | **P** | 9 | 10 | 11 |
+
+Parity moves one disk to the left each time, and the data starts right after it. That way, any 4 blocks in a row are on 4 different disks.
+
+
+</Explica>
+
+<Explica concepto="escribir-en-raid-5">
+
+
+Changing a single block means changing the parity too. There is no need to read the whole stripe:
+
+$$P_{\text{new}} = P_{\text{old}} \oplus D_{\text{old}} \oplus D_{\text{new}}$$
+
+That is **4 operations**: reading the old data and parity, and writing the new ones.
+
+**Example.** A disk does 150 operations per second. With 4 disks in RAID 5 there are 600. Reading scattered blocks, 600 per second; writing, 600 / 4 = 150: the same as a single disk.
+
+If the **whole stripe** is written, nothing has to be read: parity is computed from the new data.
+
+
+</Explica>
+
+<Explica concepto="raid-6-y-10">
+
+
+- **RAID 6**: two different parities per stripe. Any 2 disks can be lost. A small write is 6 operations.
+- **RAID 10**: pairs of mirrors, striping across pairs. A write is 2 operations. One can be lost **from each pair**; if both in the same one fail, it is over.
+
+| With $n$ equal disks | Usable space | Failures it surely stands | Operations per small write |
+|---|---|---|---|
+| RAID 0 | $n$ | 0 | 1 |
+| RAID 1 | 1 | $n - 1$ | $n$ |
+| RAID 5 | $n - 1$ | 1 | 4 |
+| RAID 6 | $n - 2$ | 2 | 6 |
+| RAID 10 | $n / 2$ | 1 | 2 |
+
+
+</Explica>
+
+<Explica concepto="reconstruir-un-disco">
+
+
+When a disk fails, the RAID keeps working **degraded**: each time a block from the missing one is asked for, all the others are read. When a new one is put in, it is filled completely.
+
+$$\text{time} = \frac{\text{disk size}}{\text{speed}}$$
+
+**Example.** 16 TB at 200 MB/s is 80,000 s: over 22 hours, and only if no one else uses the disks. In RAID 5, a second failure in that time loses everything.
+
+That is why RAID 6 or 10 is used with large disks. A **spare disk**, already connected, saves the time it takes to go and change it.
+
+
+</Explica>
+
+<Explica concepto="cuantos-fallan-al-ano">
+
+
+With many disks, failures are normal. If a share $f$ of disks fails each year, out of $n$ you expect $n \cdot f$.
+
+**Example.** With 2% a year and 200 disks, 4 a year: one every three months.
+
+The probability that **none** of $n$ fails in a year is $(1 - f)^n$. For a RAID 0 of 4 disks with that 2%: $0.98^4$ = 0.922. It fails almost 8% of the time, four times more than a single one.
+
+These calculations assume each failure is one disk's own affair. It is not always so: from the same batch, with the same heat and the same power surge, they fail together.
+
+
+</Explica>
+
+<Explica concepto="hueco-de-escritura">
+
+
+Changing a block and its parity is **two writes on two disks**. If the power goes between the two, the parity no longer matches the data, and nobody notices. Months later another disk of that stripe fails, and working it out gives rubbish. This is the **write hole**.
+
+It is avoided by noting beforehand which stripes are being changed, and checking them on boot, or with a journal on another disk. Another solution is never to write on top, as Btrfs and ZFS do with their copies.
+
+
+</Explica>
+
+<Explica concepto="raid-no-es-una-copia">
+
+
+RAID protects against **a disk breaking**, and nothing else. It does not protect against:
+
+- Deleting a file by mistake: it is deleted from every disk at once.
+- A virus that encrypts everything.
+- A fire, a theft or a failure of the controller itself.
+
+That calls for **backups**: on another machine, in another place and from several dates.
+
+In Linux, the state is seen in `/proc/mdstat`. `[4/3] [UU_U]` means that 3 of 4 disks work, and the third is missing.
+
+
+</Explica>
+
+## To practise
+
+In the arm exercises, all requests are waiting from the start. SCAN and C-SCAN go to the edge; LOOK and C-LOOK do not. In the one-way ones, the return counts as tracks travelled. If in SSTF two are equally near, the one with the lower number goes first.

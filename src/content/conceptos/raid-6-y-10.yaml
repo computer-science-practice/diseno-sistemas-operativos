@@ -1,0 +1,6 @@
+nombre: { es: "RAID 6 y RAID 10", en: "RAID 6 and RAID 10" }
+tipo: regla
+definicion:
+  es: "RAID 6: dos paridades, aguanta 2 fallos, 6 operaciones por escritura. RAID 10: parejas de copias, la mitad del espacio, 2 operaciones."
+  en: "RAID 6: two parities, stands 2 failures, 6 operations per write. RAID 10: mirrored pairs, half the space, 2 operations."
+relacionados: [repartir-y-copiar]

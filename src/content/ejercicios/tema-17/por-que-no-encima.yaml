@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- paginas-y-bloques-de-un-ssd
+enunciado:
+  es: ¿Por qué no escribe un SSD encima del dato viejo?
+  en: Why does an SSD not write on top of the old data?
+opciones:
+- texto:
+    es: Por si el usuario se arrepiente
+    en: In case the user changes their mind
+  porque:
+    es: No es por eso.
+    en: That is not why.
+- texto:
+    es: Antes hay que borrar el bloque entero
+    en: The whole block must be erased first
+  correcta: true
+  porque:
+    es: Con sus cientos de páginas.
+    en: With its hundreds of pages.
+- texto:
+    es: Porque es de solo lectura
+    en: Because it is read-only
+  porque:
+    es: Se puede escribir.
+    en: It can be written.
+- texto:
+    es: Porque así gasta menos espacio
+    en: Because that uses less space
+  porque:
+    es: Gasta más.
+    en: It uses more.
+pistas:
+- es: Se borra por bloques.
+  en: It is erased by blocks.
+explicacion:
+  es: Ver [[paginas-y-bloques-de-un-ssd]].
+  en: See [[paginas-y-bloques-de-un-ssd]].

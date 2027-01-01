@@ -1,0 +1,6 @@
+nombre: { es: "Escribir en RAID 5", en: "Writing in RAID 5" }
+tipo: regla
+definicion:
+  es: "Una escritura suelta son 4 operaciones: leer dato y paridad viejos, y escribir los nuevos. Una franja entera no necesita leer."
+  en: "A small write is 4 operations: read old data and parity, and write the new ones. A whole stripe needs no reading."
+relacionados: [raid-5, hueco-de-escritura]

@@ -1,0 +1,18 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- reconstruir-un-disco
+- raid-5
+enunciado:
+  es: A un RAID 5 de 5 discos le falta uno. Llegan 1000 lecturas sueltas, repartidas por igual entre los
+    5 discos. ¿Cuántas lecturas de disco hacen falta en total?
+  en: A RAID 5 of 5 disks is missing one. 1000 small reads arrive, spread evenly over the 5 disks. How
+    many disk reads are needed in total?
+casillas:
+- respuesta: 1600
+pistas:
+- es: Las del disco que falta se calculan con los otros 4.
+  en: Those of the missing disk are worked out from the other 4.
+explicacion:
+  es: 800 + 200 · 4. Ver [[reconstruir-un-disco]].
+  en: 800 + 200 · 4. See [[reconstruir-un-disco]].

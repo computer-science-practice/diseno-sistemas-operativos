@@ -1,0 +1,27 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- barrer-en-un-sentido
+- barrer-como-un-ascensor
+enunciado:
+  es: El brazo acaba de pasar por la pista 180 subiendo, en un disco con pistas 0 a 199, y llega una petición
+    para la 175. Ya esperaban la 190 y la 20. ¿Cuántas pistas recorre el brazo hasta atender la 175 con
+    LOOK? ¿Y con C-LOOK?
+  en: The arm has just passed track 180 going up, on a disk with tracks 0 to 199, and a request for 175
+    arrives. 190 and 20 were already waiting. How many tracks does the arm travel until it serves 175
+    with LOOK? And with C-LOOK?
+casillas:
+- nombre:
+    es: LOOK
+    en: LOOK
+  respuesta: 25
+- nombre:
+    es: C-LOOK
+    en: C-LOOK
+  respuesta: 335
+pistas:
+- es: Con C-LOOK la 175 es la última de la siguiente pasada.
+  en: With C-LOOK 175 is the last of the next sweep.
+explicacion:
+  es: 10 + 15 y 10 + 170 + 155. Ver [[barrer-en-un-sentido]].
+  en: 10 + 15 and 10 + 170 + 155. See [[barrer-en-un-sentido]].

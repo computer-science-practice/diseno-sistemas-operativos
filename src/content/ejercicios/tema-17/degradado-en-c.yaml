@@ -1,0 +1,25 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- reconstruir-un-disco
+- guardar-la-paridad
+enunciado:
+  es: Un RAID 5 al que le falta el disco 2. ¿Qué escribe?
+  en: A RAID 5 missing disk 2. What does it write?
+salida: 9 10 4
+figura:
+  codigo:
+    es: "int disco[4] = {9, 12, -1, 15}, lecturas;\n\nint lee(int d) {\n    if (disco[d] >= 0) {\n   \
+      \     lecturas++;\n        return disco[d];\n    }\n    int x = 0;\n    for (int i = 0; i < 4; i++)\n\
+      \        if (i != d)\n            x ^= lee(i);\n    return x;\n}\n\nint main(void) {\n    int a\
+      \ = lee(0), c = lee(2);\n    printf(\"%d %d %d\\n\", a, c, lecturas);\n    return 0;\n}"
+    en: "int disco[4] = {9, 12, -1, 15}, lecturas;\n\nint lee(int d) {\n    if (disco[d] >= 0) {\n   \
+      \     lecturas++;\n        return disco[d];\n    }\n    int x = 0;\n    for (int i = 0; i < 4; i++)\n\
+      \        if (i != d)\n            x ^= lee(i);\n    return x;\n}\n\nint main(void) {\n    int a\
+      \ = lee(0), c = lee(2);\n    printf(\"%d %d %d\\n\", a, c, lecturas);\n    return 0;\n}"
+pistas:
+- es: 9 = 1001, 12 = 1100, 15 = 1111.
+  en: 9 = 1001, 12 = 1100, 15 = 1111.
+explicacion:
+  es: 9 ^ 12 ^ 15 = 10, con 3 lecturas. Ver [[reconstruir-un-disco]].
+  en: 9 ^ 12 ^ 15 = 10, with 3 reads. See [[reconstruir-un-disco]].

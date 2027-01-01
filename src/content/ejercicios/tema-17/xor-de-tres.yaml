@@ -1,0 +1,20 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- guardar-la-paridad
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 3 6
+figura:
+  codigo:
+    es: "int main(void) {\n    int d[3] = {1, 6, 4}, p = 0;\n    for (int i = 0; i < 3; i++)\n       \
+      \ p ^= d[i];\n    printf(\"%d %d\\n\", p, p ^ d[0] ^ d[2]);\n    return 0;\n}"
+    en: "int main(void) {\n    int d[3] = {1, 6, 4}, p = 0;\n    for (int i = 0; i < 3; i++)\n       \
+      \ p ^= d[i];\n    printf(\"%d %d\\n\", p, p ^ d[0] ^ d[2]);\n    return 0;\n}"
+pistas:
+- es: 1 = 001, 6 = 110, 4 = 100.
+  en: 1 = 001, 6 = 110, 4 = 100.
+explicacion:
+  es: El segundo número recupera d[1]. Ver [[guardar-la-paridad]].
+  en: The second number recovers d[1]. See [[guardar-la-paridad]].

@@ -1,0 +1,22 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- raid-5
+enunciado:
+  es: El reparto de un RAID 5 de 4 discos. ¿Qué escribe?
+  en: The layout of a RAID 5 of 4 disks. What does it write?
+salida: '02 21 01 '
+figura:
+  codigo:
+    es: "int main(void) {\n    int n = 4;\n    for (int b = 4; b < 9; b += 2) {\n        int franja =\
+      \ b / (n - 1);\n        int p = n - 1 - franja % n;\n        printf(\"%d%d \", (p + 1 + b % (n -\
+      \ 1)) % n, p);\n    }\n    printf(\"\\n\");\n    return 0;\n}"
+    en: "int main(void) {\n    int n = 4;\n    for (int b = 4; b < 9; b += 2) {\n        int franja =\
+      \ b / (n - 1);\n        int p = n - 1 - franja % n;\n        printf(\"%d%d \", (p + 1 + b % (n -\
+      \ 1)) % n, p);\n    }\n    printf(\"\\n\");\n    return 0;\n}"
+pistas:
+- es: Escribe el disco del dato y el de la paridad.
+  en: It writes the disk of the data and that of the parity.
+explicacion:
+  es: Son los bloques 4, 6 y 8. Ver [[raid-5]].
+  en: They are blocks 4, 6 and 8. See [[raid-5]].

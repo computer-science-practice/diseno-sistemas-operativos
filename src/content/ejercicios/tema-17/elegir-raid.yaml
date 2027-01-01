@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- raid-6-y-10
+enunciado:
+  es: Con 6 discos iguales de 2 TB, ¿qué RAID (0, 1, 5, 6 o 10) cumple cada cosa?
+  en: With 6 equal disks of 2 TB, which RAID (0, 1, 5, 6 or 10) fits each?
+columnas:
+- es: Lo que se pide
+  en: What is asked
+- es: RAID
+  en: RAID
+filas:
+- - es: 10 TB y aguantar un fallo
+    en: 10 TB and stand one failure
+  - ?5
+- - es: 8 TB y aguantar dos fallos cualesquiera
+    en: 8 TB and stand any two failures
+  - ?6
+- - es: Escrituras sueltas rápidas y aguantar un fallo, con 6 TB
+    en: Fast small writes and stand one failure, with 6 TB
+  - ?10
+- - es: 12 TB, sin importar los fallos
+    en: 12 TB, failures do not matter
+  - ?0
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Calcula el espacio de cada uno.
+  en: Work out the space of each.
+explicacion:
+  es: Ver [[raid-6-y-10]].
+  en: See [[raid-6-y-10]].

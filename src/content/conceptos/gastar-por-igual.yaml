@@ -1,0 +1,6 @@
+nombre: { es: "La vida de un SSD", en: "The life of an SSD" }
+tipo: metodo
+definicion:
+  es: "Los borrados se reparten entre todos los bloques. Vida = total que aguanta / escrito al día."
+  en: "Erases are spread among all blocks. Life = total it stands / written per day."
+relacionados: [escrituras-de-mas]

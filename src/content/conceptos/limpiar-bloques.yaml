@@ -1,0 +1,6 @@
+nombre: { es: "Limpiar un bloque", en: "Cleaning a block" }
+tipo: metodo
+definicion:
+  es: "Copiar las páginas buenas a otro sitio y borrar el bloque. Conviene el que tenga menos páginas buenas."
+  en: "Copy the good pages elsewhere and erase the block. The one with fewest good pages is best."
+relacionados: [escrituras-de-mas]

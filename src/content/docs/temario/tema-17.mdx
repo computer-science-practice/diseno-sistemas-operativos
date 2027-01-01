@@ -1,0 +1,345 @@
+---
+title: 'Tema 17. Discos, SSD y RAID'
+description: 'En qué orden conviene atender un disco que gira, por qué un SSD escribe más de lo que se le pide y cómo un grupo de discos aguanta que falle uno.'
+sidebar:
+  label: '17. Discos, SSD y RAID'
+  order: 17
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+El disco es la parte más lenta del ordenador y la única que no se puede perder. Este tema trata de las dos cosas: ir deprisa y no perder nada.
+
+## Un disco que gira
+
+<Explica concepto="dentro-de-un-disco">
+
+
+Un disco tiene varios **platos**. Cada cara está dividida en **pistas**, que son círculos, y cada pista en **sectores**. Un brazo lleva todas las cabezas a la vez.
+
+Las pistas de fuera son más largas y caben más sectores. Como el plato gira siempre igual, **fuera se lee más deprisa** que dentro, a menudo el doble.
+
+El núcleo no ve nada de esto. Para él, los bloques van numerados del 0 al último. Casi siempre, números cercanos están cerca de verdad.
+
+
+</Explica>
+
+<Explica concepto="cuanto-tarda-una-peticion">
+
+
+En [[sistemas-operativos/tiempo-de-un-disco|Sistemas Operativos]] se vieron los tres tiempos: búsqueda, media vuelta y transferencia. La transferencia depende del tamaño:
+
+$$T = T_{\text{búsqueda}} + \frac{1}{2} \cdot \frac{60\,000}{\text{vueltas por minuto}} + \frac{\text{tamaño}}{\text{velocidad}}$$
+
+**Ejemplo.** Búsqueda de 8 ms, 7500 vueltas por minuto y 200 MB/s.
+
+| Petición | Cuenta | Total | Velocidad real |
+|---|---|---|---|
+| 4 KB | 8 + 4 + 0,02 | 12,02 ms | 0,33 MB/s |
+| 10 MB | 8 + 4 + 50 | 62 ms | 161 MB/s |
+
+
+**Pedir grande** es lo que más ayuda. Lo segundo es ahorrar búsquedas.
+
+
+</Explica>
+
+<Explica concepto="ordenar-las-peticiones">
+
+
+Si hay varias peticiones esperando, el núcleo elige el orden. Se comparan las **pistas recorridas** por el brazo.
+
+**Ejemplo.** El brazo está en la pista 50. Esperan, por orden de llegada, las pistas 90, 20, 60, 45 y 120.
+
+- **Por orden de llegada** (FCFS): 50 → 90 → 20 → 60 → 45 → 120. Son 40 + 70 + 40 + 15 + 75 = 240 pistas.
+- **La más cercana** (SSTF): 50 → 45 → 60 → 90 → 120 → 20. Son 5 + 15 + 30 + 30 + 100 = 180.
+
+
+La más cercana recorre menos, pero es injusta: si no paran de llegar peticiones cerca del brazo, las de lejos **no se atienden nunca**.
+
+
+</Explica>
+
+<Explica concepto="barrer-como-un-ascensor">
+
+
+El brazo va en un sentido atendiendo lo que encuentra, y luego vuelve en el otro, como un ascensor.
+
+- **SCAN**: llega hasta el borde del disco antes de volver.
+- **LOOK**: da la vuelta en la última petición. Es lo que se hace de verdad.
+
+**Ejemplo.** Las mismas peticiones, subiendo, en un disco con las pistas 0 a 199.
+
+- LOOK: 50 → 60 → 90 → 120 → 45 → 20. Son 70 + 100 = 170.
+- SCAN: 50 → 60 → 90 → 120 → (199) → 45 → 20. Son 149 + 179 = 328.
+
+
+Aquí nadie espera para siempre: como mucho, dos pasadas.
+
+
+</Explica>
+
+<Explica concepto="barrer-en-un-sentido">
+
+
+Con el ascensor, las pistas del centro se visitan a intervalos parecidos, pero las de los bordes, no: dos veces casi seguidas y luego una espera larga.
+
+**C-SCAN** y **C-LOOK** atienden solo en un sentido. Al acabar, el brazo vuelve de un tirón a la otra punta sin atender a nadie.
+
+**Ejemplo.** C-LOOK, subiendo: 50 → 60 → 90 → 120 → 20 → 45. Son 70 + 100 + 25 = 195.
+
+
+Recorre más, pero todos esperan parecido. Ese tirón largo cuesta poco para lo lejos que va: el brazo solo acelera y frena una vez.
+
+
+</Explica>
+
+<Explica concepto="plazos-en-el-disco">
+
+
+Aun barriendo, quien lee puede quedar detrás de cientos de escrituras. Por eso `mq-deadline` lleva dos órdenes a la vez: por sector y por **plazo**. Va por sector mientras puede, y cuando a una se le pasa el plazo, salta a ella.
+
+El propio disco también ordena. Admite varias peticiones a la vez y conoce el giro exacto, cosa que el núcleo no. Por eso a veces elige mejor que él.
+
+
+</Explica>
+
+## Un SSD
+
+<Explica concepto="paginas-y-bloques-de-un-ssd">
+
+
+Un SSD no tiene nada que se mueva. Guarda los datos en memoria **flash**, con tres reglas raras:
+
+| Operación | De cuánto en cuánto | Tarda, más o menos |
+|---|---|---|
+| Leer | Una página, de 4 a 16 KiB | 50 µs |
+| Escribir | Una página, **si está borrada** | 500 µs |
+| Borrar | Un bloque entero, de cientos de páginas | 3 ms |
+
+No se puede escribir encima. Y cada bloque aguanta un número limitado de borrados, de unos mil a unos cien mil según el tipo.
+
+
+</Explica>
+
+<Explica concepto="traductor-del-ssd">
+
+
+Para que parezca un disco normal, dentro hay un pequeño ordenador que **traduce**: el número de bloque que pide el núcleo no es donde está el dato. Cada escritura va a la siguiente página libre, se apunta en una tabla y la página vieja queda como **inservible**.
+
+**Ejemplo.** Bloques de 4 páginas. Se escriben, por este orden, los datos A, B, C, A, A y D.
+
+| | Bloque 0 | Bloque 1 |
+|---|---|---|
+| Páginas | ~~A~~ B C ~~A~~ | A D · · |
+
+A se ha escrito tres veces y está en la página 4. Las páginas 0 y 3 no valen, pero siguen ocupadas.
+
+
+</Explica>
+
+<Explica concepto="limpiar-bloques">
+
+
+Cuando quedan pocas páginas libres, el SSD **limpia**: elige un bloque con muchas páginas inservibles, copia las buenas a otro sitio y lo borra.
+
+**Ejemplo.** En el caso anterior, limpiar el bloque 0 obliga a copiar B y C. Se ganan 4 páginas y se gastan 2.
+
+Lo mejor es elegir el bloque con **menos páginas buenas**. Y por eso los SSD llevan espacio de más que no enseñan: así hay donde copiar, y los bloques se llenan de páginas inservibles antes de limpiarlos.
+
+
+</Explica>
+
+<Explica concepto="escrituras-de-mas">
+
+
+Esas copias también gastan. Lo que se escribe de verdad entre lo que pidió el ordenador es la **amplificación de escritura**:
+
+$$\text{amplificación} = \frac{\text{pedido} + \text{copiado}}{\text{pedido}}$$
+
+Si los bloques que se limpian tienen una parte $u$ de páginas buenas, cada bloque limpiado deja sitio solo para $1 - u$, y la amplificación es $\frac{1}{1 - u}$.
+
+**Ejemplo.** Con el 75 % de páginas buenas, 4: cada GB que escribe un programa son 4 en el SSD. Con el 20 %, 1,25.
+
+
+Sube cuando el disco está casi lleno y se escribe a saltos. Escribiendo seguido, los bloques quedan inservibles enteros y no hay nada que copiar.
+
+
+</Explica>
+
+<Explica concepto="avisar-de-lo-borrado">
+
+
+Al borrar un archivo, el sistema de archivos solo cambia sus tablas. El SSD no se entera, y al limpiar sigue copiando datos que ya no quiere nadie.
+
+La orden **TRIM** se lo dice: "estos bloques ya no sirven". En Linux la da el sistema de archivos al borrar, si se monta con `discard`, o una vez por semana el programa `fstrim`, que es lo habitual.
+
+Después de un TRIM, esos datos no se pueden recuperar.
+
+
+</Explica>
+
+<Explica concepto="gastar-por-igual">
+
+
+Si un archivo se cambia cada segundo, siempre en el mismo sitio, ese bloque se gastaría en un día. El traductor reparte los borrados entre todos, y de vez en cuando mueve datos que nunca cambian para usar también sus bloques.
+
+El fabricante dice cuánto se puede escribir en total:
+
+$$\text{vida} = \frac{\text{total que aguanta}}{\text{escrito al día}}$$
+
+**Ejemplo.** Un SSD de 1 TB aguanta 600 TB escritos. A 50 GB al día, 12 000 días: más de 32 años.
+
+
+
+</Explica>
+
+## Varios discos como uno
+
+<Explica concepto="repartir-y-copiar">
+
+
+**RAID** junta varios discos en uno. Hay dos ideas, y los demás tipos las mezclan:
+
+- **RAID 0**, repartir: los bloques van uno a cada disco, por turnos. Todo el espacio y más velocidad, pero si falla **uno**, se pierde todo.
+- **RAID 1**, copiar: cada bloque está en todos los discos. Con dos, la mitad del espacio, y se puede perder uno. Se lee de cualquiera; se escribe en los dos.
+
+El **trozo** (*chunk*) es cuánto va seguido en cada disco antes de pasar al siguiente. Linux usa 512 KiB si no se dice nada. Una fila de trozos, uno por disco, es una **franja**.
+
+
+</Explica>
+
+<Explica concepto="guardar-la-paridad">
+
+
+Copiar cuesta la mitad. Hay algo más barato: guardar el **XOR** de los bloques de una franja. Si falta uno, se saca con los demás.
+
+```c
+int a = 0x3a, b = 0x5c, c = 0x91;
+int p = a ^ b ^ c;
+printf("%x %x\n", p, a ^ c ^ p);                 // se ha perdido b
+```
+
+```text
+f7 5c
+```
+
+Funciona porque todo lo que aparece dos veces se va: a ^ c ^ (a ^ b ^ c) = b. Da igual cuántos discos haya: con un solo bloque de paridad se recupera **uno** que falte, sabiendo cuál es.
+
+
+
+</Explica>
+
+<Explica concepto="raid-5">
+
+
+**RAID 5** usa un disco de cada franja para la paridad, y va cambiando cuál. Si fuera siempre el mismo, todas las escrituras pasarían por él.
+
+Así los reparte Linux con 4 discos:
+
+| Franja | Disco 0 | Disco 1 | Disco 2 | Disco 3 |
+|---|---|---|---|---|
+| 0 | 0 | 1 | 2 | **P** |
+| 1 | 4 | 5 | **P** | 3 |
+| 2 | 8 | **P** | 6 | 7 |
+| 3 | **P** | 9 | 10 | 11 |
+
+La paridad va un disco a la izquierda cada vez, y los datos empiezan justo detrás de ella. Así, 4 bloques seguidos cualesquiera están en 4 discos distintos.
+
+
+</Explica>
+
+<Explica concepto="escribir-en-raid-5">
+
+
+Cambiar un solo bloque obliga a cambiar también la paridad. No hace falta leer la franja entera:
+
+$$P_{\text{nueva}} = P_{\text{vieja}} \oplus D_{\text{viejo}} \oplus D_{\text{nuevo}}$$
+
+Son **4 operaciones**: leer el dato y la paridad viejos, y escribir los nuevos.
+
+**Ejemplo.** Un disco hace 150 operaciones por segundo. Con 4 discos en RAID 5 hay 600. Leyendo bloques sueltos, 600 por segundo; escribiendo, 600 / 4 = 150: lo mismo que un disco solo.
+
+
+Si se escribe la **franja entera**, no hay que leer nada: se calcula la paridad con los datos nuevos.
+
+
+</Explica>
+
+<Explica concepto="raid-6-y-10">
+
+
+- **RAID 6**: dos paridades distintas por franja. Se pueden perder 2 discos cualesquiera. Una escritura suelta son 6 operaciones.
+- **RAID 10**: parejas de copias, y se reparte entre parejas. Una escritura son 2 operaciones. Se puede perder uno **de cada pareja**; si caen los dos de la misma, se acabó.
+
+| Con $n$ discos iguales | Espacio útil | Fallos que aguanta seguro | Operaciones por escritura suelta |
+|---|---|---|---|
+| RAID 0 | $n$ | 0 | 1 |
+| RAID 1 | 1 | $n - 1$ | $n$ |
+| RAID 5 | $n - 1$ | 1 | 4 |
+| RAID 6 | $n - 2$ | 2 | 6 |
+| RAID 10 | $n / 2$ | 1 | 2 |
+
+
+</Explica>
+
+<Explica concepto="reconstruir-un-disco">
+
+
+Cuando falla un disco, el RAID sigue funcionando **degradado**: cada vez que se pide un bloque del que falta, se leen todos los demás. Al poner uno nuevo, se rellena entero.
+
+$$\text{tiempo} = \frac{\text{tamaño del disco}}{\text{velocidad}}$$
+
+**Ejemplo.** 16 TB a 200 MB/s son 80 000 s: más de 22 horas, y eso si nadie más usa los discos. En RAID 5, un segundo fallo en ese rato lo pierde todo.
+
+
+Por eso con discos grandes se usa RAID 6 o 10. Un **disco de reserva**, ya conectado, ahorra lo que se tarda en ir a cambiarlo.
+
+
+</Explica>
+
+<Explica concepto="cuantos-fallan-al-ano">
+
+
+Con muchos discos, los fallos son normales. Si cada año falla una parte $f$ de los discos, de $n$ se esperan $n \cdot f$.
+
+**Ejemplo.** Con un 2 % al año y 200 discos, 4 al año: uno cada tres meses.
+
+
+Que **no falle ninguno** de $n$ en un año tiene probabilidad $(1 - f)^n$. Para un RAID 0 de 4 discos con ese 2 %: $0{,}98^4$ = 0,922. Falla casi el 8 %, cuatro veces más que uno solo.
+
+
+Estas cuentas suponen que cada fallo es cosa de un disco. No siempre: del mismo lote, con el mismo calor y el mismo golpe de tensión, fallan juntos.
+
+
+</Explica>
+
+<Explica concepto="hueco-de-escritura">
+
+
+Cambiar un dato y su paridad son **dos escrituras en dos discos**. Si se va la luz entre las dos, la paridad ya no cuadra con los datos, y nadie lo nota. Meses después falla otro disco de esa franja, y al calcularlo sale basura. Es el **hueco de escritura**.
+
+Se evita apuntando antes qué franjas se están cambiando, y revisándolas al arrancar, o con un diario en otro disco. Otra solución es no escribir nunca encima, como hacen Btrfs y ZFS con sus copias.
+
+
+</Explica>
+
+<Explica concepto="raid-no-es-una-copia">
+
+
+RAID protege de **que se rompa un disco**, y de nada más. No protege de:
+
+- Borrar un archivo sin querer: se borra en todos los discos a la vez.
+- Un virus que lo cifra todo.
+- Un incendio, un robo o un fallo del propio controlador.
+
+Para eso hacen falta **copias de seguridad**: en otro aparato, en otro lugar y de varias fechas.
+
+En Linux, el estado se ve en `/proc/mdstat`. `[4/3] [UU_U]` quiere decir que de 4 discos funcionan 3, y que falta el tercero.
+
+
+</Explica>
+
+## Para practicar
+
+En los ejercicios del brazo, todas las peticiones están esperando desde el principio. SCAN y C-SCAN llegan hasta el borde; LOOK y C-LOOK, no. En los de un solo sentido, la vuelta cuenta como pistas recorridas. Si en SSTF dos están igual de cerca, va antes la de número menor.

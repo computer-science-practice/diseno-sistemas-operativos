@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- avisar-de-lo-borrado
+enunciado:
+  es: ¿Qué le dice TRIM al SSD?
+  en: What does TRIM tell the SSD?
+opciones:
+- texto:
+    es: Que recupere lo borrado
+    en: To recover what was deleted
+  porque:
+    es: Ya no se podrá.
+    en: That will no longer be possible.
+- texto:
+    es: Que vaya más despacio
+    en: To go more slowly
+  porque:
+    es: Al contrario.
+    en: On the contrary.
+- texto:
+    es: Qué bloques ya no usa nadie
+    en: Which blocks no one uses any more
+  correcta: true
+  porque:
+    es: No los copiará al limpiar.
+    en: It will not copy them when cleaning.
+- texto:
+    es: Que ordene los archivos
+    en: To sort the files
+  porque:
+    es: No sabe de archivos.
+    en: It knows nothing about files.
+pistas:
+- es: El SSD no ve los archivos.
+  en: The SSD does not see files.
+explicacion:
+  es: Ver [[avisar-de-lo-borrado]].
+  en: See [[avisar-de-lo-borrado]].

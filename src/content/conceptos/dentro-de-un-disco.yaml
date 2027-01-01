@@ -1,0 +1,6 @@
+nombre: { es: "Por dentro de un disco", en: "Inside a disk" }
+tipo: regla
+definicion:
+  es: "Platos, pistas y sectores, con un brazo para todas las cabezas. Las pistas de fuera se leen más deprisa."
+  en: "Platters, tracks and sectors, with one arm for all the heads. The outer tracks are read faster."
+relacionados: [cuanto-tarda-una-peticion]

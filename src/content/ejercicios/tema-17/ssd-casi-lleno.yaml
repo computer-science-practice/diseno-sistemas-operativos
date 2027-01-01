@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- escrituras-de-mas
+enunciado:
+  es: Un SSD va bien hasta que está al 95 %, y entonces escribe mucho más lento. ¿Por qué?
+  en: An SSD works well until it is 95% full, and then writes much more slowly. Why?
+opciones:
+- texto:
+    es: Los bloques que limpia están casi llenos de páginas buenas
+    en: The blocks it cleans are almost full of good pages
+  correcta: true
+  porque:
+    es: Copia mucho para ganar poco.
+    en: It copies a lot to gain little.
+- texto:
+    es: El brazo tiene que recorrer más distancia en cada escritura
+    en: The arm has to travel further on each write
+  porque:
+    es: No tiene brazo.
+    en: It has no arm.
+- texto:
+    es: Las celdas llenas de datos se vuelven lentas al leer
+    en: Cells full of data become slow to read
+  porque:
+    es: Leer va igual.
+    en: Reading is the same.
+- texto:
+    es: El sistema de archivos tarda más en mirar los permisos
+    en: The file system takes longer to check permissions
+  porque:
+    es: No cambia.
+    en: That does not change.
+pistas:
+- es: ¿Cuánto vale 1 / (1 − u) si u es casi 1?
+  en: What is 1 / (1 − u) if u is almost 1?
+explicacion:
+  es: Ver [[escrituras-de-mas]].
+  en: See [[escrituras-de-mas]].

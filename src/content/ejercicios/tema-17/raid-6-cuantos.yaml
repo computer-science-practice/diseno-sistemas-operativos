@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- raid-6-y-10
+enunciado:
+  es: ¿Cuántos discos puede perder a la vez un RAID 6 sin perder datos?
+  en: How many disks can a RAID 6 lose at once without losing data?
+opciones:
+- texto:
+    es: '1'
+    en: '1'
+  porque:
+    es: Eso es RAID 5.
+    en: That is RAID 5.
+- texto:
+    es: '6'
+    en: '6'
+  porque:
+    es: El número es solo un nombre.
+    en: The number is just a name.
+- texto:
+    es: La mitad
+    en: Half
+  porque:
+    es: Eso puede pasar en RAID 10, con suerte.
+    en: That may happen in RAID 10, with luck.
+- texto:
+    es: '2'
+    en: '2'
+  correcta: true
+  porque:
+    es: Tiene dos paridades.
+    en: It has two parities.
+pistas:
+- es: Tantos como paridades.
+  en: As many as parities.
+explicacion:
+  es: Ver [[raid-6-y-10]].
+  en: See [[raid-6-y-10]].

@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- barrer-como-un-ascensor
+enunciado:
+  es: El brazo está en la pista 100 de un disco con pistas 0 a 199, y esperan las pistas 150, 35, 90,
+    60, 170, por orden de llegada. Se atienden con SCAN, bajando. ¿Cuántas pistas recorre el brazo?
+  en: The arm is at track 100 of a disk with tracks 0 to 199, and tracks 150, 35, 90, 60, 170 are waiting,
+    in order of arrival. They are served with SCAN, going down. How many tracks does the arm travel?
+casillas:
+- respuesta: 270
+pistas:
+- es: Llega hasta el borde antes de volver.
+  en: It goes to the edge before turning back.
+explicacion:
+  es: 'Orden: 90, 60, 35, 150, 170. Ver [[barrer-como-un-ascensor]].'
+  en: 'Order: 90, 60, 35, 150, 170. See [[barrer-como-un-ascensor]].'

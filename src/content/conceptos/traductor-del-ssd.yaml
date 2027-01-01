@@ -1,0 +1,7 @@
+nombre: { es: "El traductor de un SSD", en: "An SSD's translator" }
+tipo: regla
+definicion:
+  es: "Cada escritura va a la siguiente página libre y una tabla recuerda dónde. La página vieja queda inservible."
+  en: "Each write goes to the next free page and a table remembers where. The old page becomes invalid."
+alias: { es: ["FTL"], en: ["FTL"] }
+relacionados: [limpiar-bloques]

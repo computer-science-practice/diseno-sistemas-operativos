@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- raid-no-es-una-copia
+enunciado:
+  es: Alguien borra las canciones por error. La emisora tiene RAID 1. ¿Se pueden recuperar del otro disco?
+  en: Someone deletes the songs by mistake. The station has RAID 1. Can they be recovered from the other
+    disk?
+opciones:
+- texto:
+    es: Sí, para eso es RAID
+    en: Yes, that is what RAID is for
+  porque:
+    es: Solo protege de un disco roto.
+    en: It only protects against a broken disk.
+- texto:
+    es: 'No: también se han borrado ahí'
+    en: 'No: they were deleted there too'
+  correcta: true
+  porque:
+    es: RAID copia todos los cambios.
+    en: RAID copies every change.
+- texto:
+    es: Sí, si se hace enseguida
+    en: Yes, if done at once
+  porque:
+    es: Se borra a la vez.
+    en: It is deleted at the same time.
+- texto:
+    es: Solo con RAID 6
+    en: Only with RAID 6
+  porque:
+    es: Tampoco.
+    en: Not with that either.
+pistas:
+- es: ¿Cuándo se escribe el segundo disco?
+  en: When is the second disk written?
+explicacion:
+  es: Ver [[raid-no-es-una-copia]].
+  en: See [[raid-no-es-una-copia]].

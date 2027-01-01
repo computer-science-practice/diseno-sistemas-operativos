@@ -1,0 +1,20 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- reconstruir-un-disco
+- cuantos-fallan-al-ano
+enunciado:
+  es: Un RAID 5 de 5 discos ha perdido uno, y reconstruirlo tarda 20 horas. Cada uno de los otros 4 falla
+    en una hora cualquiera con probabilidad 1/100 000. ¿Cuál es, en tanto por ciento y sumando las probabilidades,
+    la de perderlo todo mientras tanto?
+  en: A RAID 5 of 5 disks has lost one, and rebuilding it takes 20 hours. Each of the other 4 fails in
+    any given hour with probability 1/100,000. What is, as a percentage and adding up the probabilities,
+    that of losing everything meanwhile?
+casillas:
+- respuesta: 0.08
+pistas:
+- es: Son 4 discos durante 20 horas.
+  en: That is 4 disks for 20 hours.
+explicacion:
+  es: 80 / 100 000. Con tan pocas, sumar vale; con muchas, no. Ver [[reconstruir-un-disco]].
+  en: 80 / 100,000. With so few, adding works; with many, it does not. See [[reconstruir-un-disco]].

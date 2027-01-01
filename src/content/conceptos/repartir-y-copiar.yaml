@@ -1,0 +1,6 @@
+nombre: { es: "RAID 0 y RAID 1", en: "RAID 0 and RAID 1" }
+tipo: regla
+definicion:
+  es: "RAID 0 reparte los bloques: rápido, sin protección. RAID 1 los copia: se pierde espacio y aguanta fallos."
+  en: "RAID 0 stripes the blocks: fast, no protection. RAID 1 mirrors them: space is lost and it stands failures."
+relacionados: [raid-5, raid-6-y-10]

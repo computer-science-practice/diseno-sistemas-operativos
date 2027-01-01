@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- ordenar-las-peticiones
+enunciado:
+  es: Atendiendo siempre la más cercana, ¿quién puede esperar para siempre?
+  en: Always serving the nearest, who may wait for ever?
+opciones:
+- texto:
+    es: Las peticiones lejos del brazo
+    en: Requests far from the arm
+  correcta: true
+  porque:
+    es: Siempre llega otra más cerca.
+    en: Another nearer one always arrives.
+- texto:
+    es: Nadie
+    en: No one
+  porque:
+    es: Eso es con el ascensor.
+    en: That is with the lift.
+- texto:
+    es: Las que llegaron primero
+    en: Those that arrived first
+  porque:
+    es: Depende de dónde estén.
+    en: It depends on where they are.
+- texto:
+    es: Las de la pista 0
+    en: Those on track 0
+  porque:
+    es: Solo si el brazo anda lejos.
+    en: Only if the arm is far away.
+pistas:
+- es: Imagina que no paran de llegar.
+  en: Imagine they keep arriving.
+explicacion:
+  es: Ver [[ordenar-las-peticiones]].
+  en: See [[ordenar-las-peticiones]].

@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- cuanto-tarda-una-peticion
+enunciado:
+  es: Un disco tarda 4 ms en buscar, gira a 10000 vueltas por minuto y lee a 150 MB/s. ¿Cuántos ms tarda
+    una petición de 3000 KB? (1 MB/s es 1 KB por ms.)
+  en: A disk takes 4 ms to seek, spins at 10000 turns per minute and reads at 150 MB/s. How many ms does
+    a request of 3000 KB take? (1 MB/s is 1 KB per ms.)
+casillas:
+- respuesta: 27
+pistas:
+- es: Media vuelta son 30 000 entre las vueltas por minuto, en ms.
+  en: Half a turn is 30,000 divided by the turns per minute, in ms.
+explicacion:
+  es: 4 + 3 + 20. Ver [[cuanto-tarda-una-peticion]].
+  en: 4 + 3 + 20. See [[cuanto-tarda-una-peticion]].

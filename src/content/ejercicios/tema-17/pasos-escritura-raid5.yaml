@@ -1,0 +1,22 @@
+tipo: ordenar
+dificultad: media
+conceptos:
+- escribir-en-raid-5
+enunciado:
+  es: Ordena cómo se cambia un solo bloque en un RAID 5.
+  en: Order how a single block is changed in a RAID 5.
+pasos:
+- es: Leer el dato viejo y la paridad vieja
+  en: Read the old data and the old parity
+- es: Quitar de la paridad el dato viejo
+  en: Take the old data out of the parity
+- es: Añadir a la paridad el dato nuevo
+  en: Add the new data to the parity
+- es: Escribir el dato y la paridad nuevos
+  en: Write the new data and parity
+pistas:
+- es: No se puede calcular sin leer.
+  en: It cannot be worked out without reading.
+explicacion:
+  es: Ver [[escribir-en-raid-5]].
+  en: See [[escribir-en-raid-5]].

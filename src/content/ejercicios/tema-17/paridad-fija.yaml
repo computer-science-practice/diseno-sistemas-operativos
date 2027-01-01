@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- raid-5
+enunciado:
+  es: Si en RAID 5 la paridad estuviera siempre en el mismo disco, ¿qué pasaría?
+  en: If in RAID 5 the parity were always on the same disk, what would happen?
+opciones:
+- texto:
+    es: No se podría recuperar ningún dato
+    en: No data could be recovered
+  porque:
+    es: Se recuperaría igual.
+    en: It would be recovered all the same.
+- texto:
+    es: Las lecturas sueltas serían más rápidas
+    en: Small reads would be faster
+  porque:
+    es: Habría un disco menos para leer.
+    en: There would be one disk fewer to read from.
+- texto:
+    es: Ese disco frenaría todas las escrituras
+    en: That disk would hold back all writes
+  correcta: true
+  porque:
+    es: Cada una tiene que pasar por él.
+    en: Each one has to go through it.
+- texto:
+    es: Quedaría menos espacio útil
+    en: There would be less usable space
+  porque:
+    es: El mismo.
+    en: The same.
+pistas:
+- es: ¿Qué se escribe siempre?
+  en: What is always written?
+explicacion:
+  es: Ver [[raid-5]].
+  en: See [[raid-5]].

@@ -1,0 +1,32 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- ordenar-las-peticiones
+- barrer-como-un-ascensor
+enunciado:
+  es: El brazo está en la pista 60, subiendo, en un disco con pistas 0 a 199. Esperan 120, 30, 90, por
+    orden de llegada. ¿Cuántas pistas recorre con cada forma?
+  en: 'The arm is at track 60, going up, on a disk with tracks 0 to 199. Waiting, in order of arrival:
+    120, 30, 90. How many tracks does it travel each way?'
+columnas:
+- es: Forma
+  en: Way
+- es: Pistas
+  en: Tracks
+filas:
+- - FCFS
+  - ?210
+- - SSTF
+  - ?120
+- - LOOK
+  - ?150
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Escribe primero el orden de cada una.
+  en: First write the order for each.
+explicacion:
+  es: Ver [[ordenar-las-peticiones]].
+  en: See [[ordenar-las-peticiones]].

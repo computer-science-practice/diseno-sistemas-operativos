@@ -1,0 +1,6 @@
+nombre: { es: "Cuántos discos fallan", en: "How many disks fail" }
+tipo: metodo
+definicion:
+  es: "Se esperan $n \\cdot f$ al año; que no falle ninguno, $(1 - f)^n$."
+  en: "$n \\cdot f$ are expected per year; none failing, $(1 - f)^n$."
+relacionados: [reconstruir-un-disco]

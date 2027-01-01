@@ -61,7 +61,7 @@ Each topic builds on the previous ones, so it is best to follow the order.
 
 ### Files
 
-17. Disks, SSDs and RAID
+17. [Disks, SSDs and RAID](temario/tema-17/) · [summary](resumen/tema-17/) · [exercises](ejercicios/tema-17/) · [exam](ejercicios/tema-17/examen/)
 18. How space is allocated
 19. Performance and reliability
 20. Real systems: FAT, ext4, NTFS and Btrfs

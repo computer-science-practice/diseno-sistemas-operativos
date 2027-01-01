@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- reconstruir-un-disco
+enunciado:
+  es: Se cambia un disco de 9 TB de un RAID 5. El nuevo se rellena a 250 MB/s. ¿Cuántos segundos tarda?
+    (1 TB = 1 000 000 MB.)
+  en: A 9 TB disk of a RAID 5 is replaced. The new one is filled at 250 MB/s. How many seconds does it
+    take? (1 TB = 1,000,000 MB.)
+casillas:
+- respuesta: 36000
+pistas:
+- es: Tamaño entre velocidad.
+  en: Size divided by speed.
+explicacion:
+  es: Son 10 horas. Ver [[reconstruir-un-disco]].
+  en: That is 10 hours. See [[reconstruir-un-disco]].

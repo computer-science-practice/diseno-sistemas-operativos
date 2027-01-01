@@ -1,0 +1,16 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- paginas-y-bloques-de-un-ssd
+enunciado:
+  es: Un SSD tiene páginas de 8 KiB y bloques de 256 páginas. ¿Cuántos MiB se borran de una vez, como
+    poco?
+  en: An SSD has 8 KiB pages and blocks of 256 pages. How many MiB are erased at once, at least?
+casillas:
+- respuesta: 2
+pistas:
+- es: Se borra un bloque entero.
+  en: A whole block is erased.
+explicacion:
+  es: 256 · 8 = 2048 KiB. Ver [[paginas-y-bloques-de-un-ssd]].
+  en: 256 · 8 = 2048 KiB. See [[paginas-y-bloques-de-un-ssd]].

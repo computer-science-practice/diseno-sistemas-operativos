@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- barrer-en-un-sentido
+enunciado:
+  es: El brazo está en la pista 100 de un disco con pistas 0 a 199, y esperan las pistas 150, 35, 90,
+    60, 170, por orden de llegada. Se atienden con C-SCAN, subiendo. ¿Cuántas pistas recorre el brazo?
+  en: The arm is at track 100 of a disk with tracks 0 to 199, and tracks 150, 35, 90, 60, 170 are waiting,
+    in order of arrival. They are served with C-SCAN, going up. How many tracks does the arm travel?
+casillas:
+- respuesta: 388
+pistas:
+- es: Llega al borde, vuelve al otro borde y sigue.
+  en: It goes to the edge, back to the other edge and goes on.
+explicacion:
+  es: 'Orden: 150, 170, 35, 60, 90. Ver [[barrer-en-un-sentido]].'
+  en: 'Order: 150, 170, 35, 60, 90. See [[barrer-en-un-sentido]].'

@@ -1,0 +1,23 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- raid-6-y-10
+enunciado:
+  es: Un programa hace 50 escrituras sueltas. ¿Cuántas operaciones de disco son en un RAID 10? ¿Y en un
+    RAID 6?
+  en: A program makes 50 small writes. How many disk operations is that in a RAID 10? And in a RAID 6?
+casillas:
+- nombre:
+    es: RAID 10
+    en: RAID 10
+  respuesta: 100
+- nombre:
+    es: RAID 6
+    en: RAID 6
+  respuesta: 300
+pistas:
+- es: Cada escritura cuesta 2 y 6.
+  en: Each write costs 2 and 6.
+explicacion:
+  es: Ver [[raid-6-y-10]].
+  en: See [[raid-6-y-10]].

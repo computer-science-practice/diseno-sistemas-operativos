@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cuantos-fallan-al-ano
+- reconstruir-un-disco
+enunciado:
+  es: Un RAID 5 con discos comprados el mismo día pierde uno a los 4 años, y otro durante la reconstrucción.
+    ¿Por qué no es tanta casualidad?
+  en: A RAID 5 with disks bought on the same day loses one after 4 years, and another during the rebuild.
+    Why is that not such a coincidence?
+opciones:
+- texto:
+    es: Al faltar uno, los demás giran más deprisa para compensar
+    en: With one missing, the others spin faster to make up for it
+  porque:
+    es: Giran igual.
+    en: They spin the same.
+- texto:
+    es: RAID 5 falla siempre de dos en dos
+    en: RAID 5 always fails two at a time
+  porque:
+    es: No hay nada así.
+    en: There is no such thing.
+- texto:
+    es: Tienen la misma edad y reconstruir los hace trabajar a tope
+    en: They are the same age and rebuilding works them hard
+  correcta: true
+  porque:
+    es: Los fallos no son independientes.
+    en: The failures are not independent.
+- texto:
+    es: La paridad solo dura 4 años y después hay que volver a calcularla
+    en: Parity only lasts 4 years and must then be recomputed
+  porque:
+    es: No caduca.
+    en: It does not expire.
+pistas:
+- es: ¿Qué tienen en común esos discos?
+  en: What do those disks have in common?
+explicacion:
+  es: Ver [[reconstruir-un-disco]].
+  en: See [[reconstruir-un-disco]].

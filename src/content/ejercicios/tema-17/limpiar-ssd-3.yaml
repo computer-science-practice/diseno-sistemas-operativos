@@ -1,0 +1,26 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- limpiar-bloques
+enunciado:
+  es: Un SSD vacío tiene bloques de 4 páginas y cada escritura va a la siguiente libre. Se escriben, por
+    este orden, A, B, C, D, A, B, E, A. Se limpia el bloque 0. ¿Cuántas páginas hay que copiar antes y
+    cuántas se ganan de verdad?
+  en: An empty SSD has blocks of 4 pages and each write goes to the next free one. A, B, C, D, A, B, E,
+    A is written, in this order. Block 0 is cleaned. How many pages must be copied first and how many
+    are really gained?
+casillas:
+- nombre:
+    es: Se copian
+    en: Copied
+  respuesta: 2
+- nombre:
+    es: Se ganan
+    en: Gained
+  respuesta: 2
+pistas:
+- es: Las inservibles no se copian.
+  en: Invalid ones are not copied.
+explicacion:
+  es: En el bloque 0 hay 2 inservibles. Ver [[limpiar-bloques]].
+  en: Block 0 has 2 invalid ones. See [[limpiar-bloques]].

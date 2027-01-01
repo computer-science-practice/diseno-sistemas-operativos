@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- repartir-y-copiar
+enunciado:
+  es: Un RAID 1 de 2 discos que hacen 160 operaciones por segundo cada uno. ¿Cuántas lecturas sueltas
+    por segundo da? ¿Y escrituras?
+  en: A RAID 1 of 2 disks that do 160 operations per second each. How many small reads per second does
+    it give? And writes?
+casillas:
+- nombre:
+    es: Lecturas
+    en: Reads
+  respuesta: 320
+- nombre:
+    es: Escrituras
+    en: Writes
+  respuesta: 160
+pistas:
+- es: Se lee de uno; se escribe en los dos.
+  en: Reads come from one; writes go to both.
+explicacion:
+  es: Ver [[repartir-y-copiar]].
+  en: See [[repartir-y-copiar]].

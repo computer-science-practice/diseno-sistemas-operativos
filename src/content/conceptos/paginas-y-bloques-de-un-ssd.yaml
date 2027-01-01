@@ -1,0 +1,6 @@
+nombre: { es: "Páginas y bloques de un SSD", en: "Pages and blocks of an SSD" }
+tipo: regla
+definicion:
+  es: "Se lee y escribe por páginas, se borra por bloques, y una página no se escribe dos veces sin borrar."
+  en: "Read and written by pages, erased by blocks, and a page is not written twice without erasing."
+relacionados: [traductor-del-ssd]

@@ -1,0 +1,6 @@
+nombre: { es: "Paridad", en: "Parity" }
+tipo: regla
+definicion:
+  es: "El XOR de los bloques de una franja. Recupera uno que falte haciendo el XOR de todos los demás."
+  en: "The XOR of the blocks in a stripe. It recovers one that is missing by XORing all the others."
+relacionados: [raid-5]

@@ -1,0 +1,6 @@
+nombre: { es: "TRIM", en: "TRIM" }
+tipo: regla
+definicion:
+  es: "El sistema de archivos dice al SSD qué bloques ya no sirven, para que no los copie al limpiar."
+  en: "The file system tells the SSD which blocks are no longer needed, so that it does not copy them when cleaning."
+relacionados: [limpiar-bloques]

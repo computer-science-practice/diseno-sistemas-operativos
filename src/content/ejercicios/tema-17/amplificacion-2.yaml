@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- escrituras-de-mas
+enunciado:
+  es: Los programas han escrito 80 GB, y el SSD ha copiado por su cuenta 220 GB más al limpiar. ¿Cuál
+    es la amplificación de escritura?
+  en: Programs have written 80 GB, and the SSD has copied another 220 GB on its own when cleaning. What
+    is the write amplification?
+casillas:
+- respuesta: 3.75
+pistas:
+- es: Lo escrito de verdad entre lo pedido.
+  en: What was really written divided by what was asked.
+explicacion:
+  es: 300 / 80. Ver [[escrituras-de-mas]].
+  en: 300 / 80. See [[escrituras-de-mas]].

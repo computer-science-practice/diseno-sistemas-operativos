@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- dentro-de-un-disco
+enunciado:
+  es: Un disco gira a 6000 vueltas por minuto. Una pista de fuera tiene 2000 sectores de 512 bytes, y
+    una de dentro, 1000. ¿Cuántos KB por segundo se leen en cada una? (1 KB = 1000 bytes.)
+  en: A disk spins at 6000 turns per minute. An outer track has 2000 sectors of 512 bytes, and an inner
+    one, 1000. How many KB per second are read on each? (1 KB = 1000 bytes.)
+casillas:
+- nombre:
+    es: Fuera
+    en: Outer
+  respuesta: 102400
+- nombre:
+    es: Dentro
+    en: Inner
+  respuesta: 51200
+pistas:
+- es: Son 100 vueltas por segundo.
+  en: That is 100 turns per second.
+explicacion:
+  es: Ver [[dentro-de-un-disco]].
+  en: See [[dentro-de-un-disco]].

@@ -1,0 +1,45 @@
+tipo: test
+dificultad: media
+conceptos:
+- escribir-en-raid-5
+enunciado:
+  es: Completa para actualizar la paridad sin leer los demás datos. Debe escribir 7 7.
+  en: Complete so that parity is updated without reading the other data. It must write 7 7.
+figura:
+  codigo:
+    es: "int main(void) {\n    int a = 1, b = 2, c = 5, p = a ^ b ^ c;\n    int nuevo = 3;\n    p = ____;\n\
+      \    b = nuevo;\n    printf(\"%d %d\\n\", p, a ^ b ^ c);\n    return 0;\n}"
+    en: "int main(void) {\n    int a = 1, b = 2, c = 5, p = a ^ b ^ c;\n    int nuevo = 3;\n    p = ____;\n\
+      \    b = nuevo;\n    printf(\"%d %d\\n\", p, a ^ b ^ c);\n    return 0;\n}"
+opciones:
+- texto:
+    es: '`p ^ nuevo`'
+    en: '`p ^ nuevo`'
+  porque:
+    es: Deja dentro el dato viejo.
+    en: It leaves the old data in.
+- texto:
+    es: '`p ^ b ^ nuevo`'
+    en: '`p ^ b ^ nuevo`'
+  correcta: true
+  porque:
+    es: Quita el viejo y pone el nuevo.
+    en: It removes the old one and adds the new one.
+- texto:
+    es: '`p ^ b`'
+    en: '`p ^ b`'
+  porque:
+    es: Solo quita el viejo.
+    en: It only removes the old one.
+- texto:
+    es: '`p | nuevo`'
+    en: '`p | nuevo`'
+  porque:
+    es: La paridad es XOR, no O.
+    en: Parity is XOR, not OR.
+pistas:
+- es: Lo que aparece dos veces se va.
+  en: What appears twice goes away.
+explicacion:
+  es: Ver [[escribir-en-raid-5]].
+  en: See [[escribir-en-raid-5]].

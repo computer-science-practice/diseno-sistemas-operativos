@@ -1,0 +1,32 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- escribir-en-raid-5
+- raid-6-y-10
+enunciado:
+  es: Hay 12 discos que hacen 200 operaciones por segundo cada uno. ¿Cuántas escrituras sueltas por segundo
+    da cada RAID?
+  en: There are 12 disks that do 200 operations per second each. How many small writes per second does
+    each RAID give?
+columnas:
+- es: RAID
+  en: RAID
+- es: Escrituras
+  en: Writes
+filas:
+- - RAID 5
+  - ?600
+- - RAID 6
+  - ?400
+- - RAID 10
+  - ?1200
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Divide el total de operaciones entre las que cuesta cada escritura.
+  en: Divide the total operations by what each write costs.
+explicacion:
+  es: Ver [[escribir-en-raid-5]].
+  en: See [[escribir-en-raid-5]].

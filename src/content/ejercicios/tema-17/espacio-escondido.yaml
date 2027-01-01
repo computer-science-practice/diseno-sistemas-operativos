@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- limpiar-bloques
+- escrituras-de-mas
+enunciado:
+  es: Un SSD de 1000 GB tiene por dentro 1070. ¿Para qué son los 70 que no enseña?
+  en: A 1000 GB SSD has 1070 inside. What are the 70 it does not show for?
+opciones:
+- texto:
+    es: Para tener dónde copiar y limpiar bloques con menos páginas buenas
+    en: To have somewhere to copy and to clean blocks with fewer good pages
+  correcta: true
+  porque:
+    es: Baja la amplificación.
+    en: It lowers the amplification.
+- texto:
+    es: Para guardar una copia de los archivos más importantes
+    en: To keep a copy of the most important files
+  porque:
+    es: No sabe cuáles son.
+    en: It does not know which they are.
+- texto:
+    es: Para el área de intercambio del núcleo
+    en: For the kernel's swap area
+  porque:
+    es: El núcleo no los ve.
+    en: The kernel does not see them.
+- texto:
+    es: Para la paridad de todos los datos, como en un RAID 5
+    en: For the parity of all the data, as in a RAID 5
+  porque:
+    es: No es para eso.
+    en: It is not for that.
+pistas:
+- es: ¿Qué necesita el SSD para limpiar?
+  en: What does the SSD need in order to clean?
+explicacion:
+  es: También sustituyen a los bloques gastados. Ver [[limpiar-bloques]].
+  en: They also replace worn-out blocks. See [[limpiar-bloques]].

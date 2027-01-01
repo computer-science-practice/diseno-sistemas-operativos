@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- cuanto-tarda-una-peticion
+enunciado:
+  es: Un disco tarda 7 ms en buscar, 3 ms en media vuelta y lee a 200 MB/s. Hay que leer 100 bloques de
+    20 KB. ¿Cuántos ms son si están seguidos? ¿Y repartidos por todo el disco?
+  en: A disk takes 7 ms to seek, 3 ms for half a turn and reads at 200 MB/s. 100 blocks of 20 KB must
+    be read. How many ms is it if they are in a row? And scattered all over the disk?
+casillas:
+- nombre:
+    es: Seguidos
+    en: In a row
+  respuesta: 20
+- nombre:
+    es: Repartidos
+    en: Scattered
+  respuesta: 1010
+pistas:
+- es: Seguidos, la búsqueda y el giro se pagan una vez.
+  en: In a row, seek and rotation are paid once.
+explicacion:
+  es: 7 + 3 + 10 y 100 · (7 + 3 + 0,1). Ver [[cuanto-tarda-una-peticion]].
+  en: 7 + 3 + 10 and 100 · (7 + 3 + 0.1). See [[cuanto-tarda-una-peticion]].

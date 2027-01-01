@@ -1,0 +1,7 @@
+nombre: { es: "C-SCAN y C-LOOK", en: "C-SCAN and C-LOOK" }
+tipo: metodo
+definicion:
+  es: "Atender solo en un sentido y volver de un tirón. Todos esperan parecido."
+  en: "Serve in one direction only and go straight back. Everyone waits a similar time."
+alias: { es: ["C-SCAN, C-LOOK"], en: ["C-SCAN, C-LOOK"] }
+relacionados: [barrer-como-un-ascensor]

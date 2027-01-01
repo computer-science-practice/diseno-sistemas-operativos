@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- escribir-en-raid-5
+enunciado:
+  es: Un RAID 5 de 5 discos escribe un vídeo seguido muy deprisa y una base de datos, con cambios sueltos,
+    muy despacio. ¿Por qué?
+  en: A 5-disk RAID 5 writes a video in a row very fast and a database, with scattered changes, very slowly.
+    Why?
+opciones:
+- texto:
+    es: El vídeo llena franjas enteras y no hay que leer nada antes
+    en: The video fills whole stripes and nothing must be read first
+  correcta: true
+  porque:
+    es: Son 5 operaciones para 4 bloques.
+    en: That is 5 operations for 4 blocks.
+- texto:
+    es: La paridad de los números cuesta más que la del vídeo
+    en: Parity for numbers costs more than for video
+  porque:
+    es: Son bytes iguales.
+    en: Bytes are bytes.
+- texto:
+    es: El vídeo se guarda sin paridad porque es muy grande
+    en: The video is stored without parity as it is very large
+  porque:
+    es: Todo lleva paridad.
+    en: Everything has parity.
+- texto:
+    es: La base de datos no puede usar la caché de páginas
+    en: The database cannot use the page cache
+  porque:
+    es: Puede, y no es lo que frena.
+    en: It can, and that is not what slows it.
+pistas:
+- es: Cuenta operaciones por cada bloque útil.
+  en: Count operations per useful block.
+explicacion:
+  es: Ver [[escribir-en-raid-5]].
+  en: See [[escribir-en-raid-5]].

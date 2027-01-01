@@ -1,0 +1,24 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- barrer-en-un-sentido
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 40 190
+figura:
+  codigo:
+    es: "int main(void) {\n    int q[5] = {15, 40, 66, 90, 120}, pos = 60, rec = 0, i = 0;\n    while\
+      \ (q[i] < pos)\n        i++;\n    for (int k = 0; k < 5; k++) {\n        int x = q[(i + k) % 5];\n\
+      \        rec += x > pos ? x - pos : pos - x;\n        pos = x;\n    }\n    printf(\"%d %d\\n\",\
+      \ pos, rec);\n    return 0;\n}"
+    en: "int main(void) {\n    int q[5] = {15, 40, 66, 90, 120}, pos = 60, rec = 0, i = 0;\n    while\
+      \ (q[i] < pos)\n        i++;\n    for (int k = 0; k < 5; k++) {\n        int x = q[(i + k) % 5];\n\
+      \        rec += x > pos ? x - pos : pos - x;\n        pos = x;\n    }\n    printf(\"%d %d\\n\",\
+      \ pos, rec);\n    return 0;\n}"
+pistas:
+- es: Las pistas están ordenadas, y se empieza por la primera que no quede atrás.
+  en: The tracks are sorted, and it starts with the first one not left behind.
+explicacion:
+  es: '66, 90, 120, 15 y 40: 60 + 105 + 25. Ver [[barrer-en-un-sentido]].'
+  en: '66, 90, 120, 15 and 40: 60 + 105 + 25. See [[barrer-en-un-sentido]].'

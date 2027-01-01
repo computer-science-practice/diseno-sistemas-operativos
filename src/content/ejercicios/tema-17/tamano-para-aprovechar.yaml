@@ -1,0 +1,25 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- cuanto-tarda-una-peticion
+enunciado:
+  es: Un disco tarda 12 ms entre búsqueda y giro, y lee a 150 MB/s. ¿De cuántos KB tiene que ser cada
+    petición para que la mitad del tiempo sea de lectura? ¿Y para que lo sean tres cuartas partes? (1 MB/s
+    es 1 KB por ms.)
+  en: A disk takes 12 ms for seek and rotation, and reads at 150 MB/s. How many KB must each request be
+    so that half the time is reading? And three quarters? (1 MB/s is 1 KB per ms.)
+casillas:
+- nombre:
+    es: La mitad
+    en: Half
+  respuesta: 1800
+- nombre:
+    es: Tres cuartas partes
+    en: Three quarters
+  respuesta: 5400
+pistas:
+- es: Para la mitad, la lectura tiene que durar 12 ms.
+  en: For half, reading must last 12 ms.
+explicacion:
+  es: 12 · 150 y 36 · 150. Ver [[cuanto-tarda-una-peticion]].
+  en: 12 · 150 and 36 · 150. See [[cuanto-tarda-una-peticion]].

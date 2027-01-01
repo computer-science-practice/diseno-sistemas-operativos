@@ -1,0 +1,34 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- raid-5
+enunciado:
+  es: 'Un RAID 5 de 4 discos reparte como en el tema: en la franja 0 la paridad está en el disco 3, cada
+    franja va uno a la izquierda, y los datos empiezan detrás de ella. ¿Dónde está cada bloque?'
+  en: 'A RAID 5 of 4 disks lays blocks out as in this topic: in stripe 0 parity is on disk 3, each stripe
+    it moves one to the left, and data starts right after it. Where is each block?'
+columnas:
+- es: Bloque
+  en: Block
+- es: Franja
+  en: Stripe
+- es: Disco
+  en: Disk
+filas:
+- - '5'
+  - ?1
+  - ?1
+- - '10'
+  - ?3
+  - ?2
+casillas:
+- texto
+- valor
+- valor
+titulos: true
+pistas:
+- es: En cada franja hay 3 bloques de datos.
+  en: Each stripe has 3 data blocks.
+explicacion:
+  es: Ver [[raid-5]].
+  en: See [[raid-5]].

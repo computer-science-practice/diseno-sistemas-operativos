@@ -1,0 +1,6 @@
+nombre: { es: "Reconstruir un disco", en: "Rebuilding a disk" }
+tipo: metodo
+definicion:
+  es: "Tamaño entre velocidad. Mientras tanto, el RAID está degradado: en RAID 5, otro fallo lo pierde todo."
+  en: "Size divided by speed. Meanwhile the RAID is degraded: in RAID 5, another failure loses everything."
+relacionados: [cuantos-fallan-al-ano]

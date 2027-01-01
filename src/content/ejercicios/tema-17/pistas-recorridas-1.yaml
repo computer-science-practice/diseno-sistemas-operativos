@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- ordenar-las-peticiones
+enunciado:
+  es: El brazo está en la pista 40 de un disco con pistas 0 a 199, y esperan las pistas 30, 80, 50. Se
+    atienden por orden de llegada (FCFS). ¿Cuántas pistas recorre el brazo?
+  en: The arm is at track 40 of a disk with tracks 0 to 199, and tracks 30, 80, 50 are waiting. They are
+    served in order of arrival (FCFS). How many tracks does the arm travel?
+casillas:
+- respuesta: 90
+pistas:
+- es: Suma la distancia de cada salto.
+  en: Add the distance of each jump.
+explicacion:
+  es: 'Orden: 30, 80, 50. Ver [[ordenar-las-peticiones]].'
+  en: 'Order: 30, 80, 50. See [[ordenar-las-peticiones]].'

@@ -38,7 +38,7 @@ Explicación completa de cada tema de la asignatura.
 
 ## Archivos
 
-17. Discos, SSD y RAID
+17. [Discos, SSD y RAID](tema-17/)
 18. Cómo se reparte el espacio
 19. Rendimiento y fiabilidad
 20. Sistemas reales: FAT, ext4, NTFS y Btrfs

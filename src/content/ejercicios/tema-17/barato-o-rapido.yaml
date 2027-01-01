@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- raid-6-y-10
+- escribir-en-raid-5
+enunciado:
+  es: Una base de datos hace casi solo escrituras sueltas. Con 8 discos, ¿por qué se elige RAID 10 y no
+    RAID 5?
+  en: A database makes almost only small writes. With 8 disks, why is RAID 10 chosen over RAID 5?
+opciones:
+- texto:
+    es: RAID 5 no admite escrituras sueltas
+    en: RAID 5 does not accept small writes
+  porque:
+    es: Sí, pero salen caras.
+    en: It does, but they are expensive.
+- texto:
+    es: Cada escritura cuesta 2 operaciones en vez de 4
+    en: Each write costs 2 operations instead of 4
+  correcta: true
+  porque:
+    es: A cambio, hay menos espacio.
+    en: In return, there is less space.
+- texto:
+    es: Aguanta dos fallos cualesquiera, y RAID 5 no
+    en: It stands any two failures, and RAID 5 does not
+  porque:
+    es: Solo si no son pareja.
+    en: Only if they are not partners.
+- texto:
+    es: Tiene más espacio útil que RAID 5
+    en: It has more usable space than RAID 5
+  porque:
+    es: Tiene 4 discos frente a 7.
+    en: It has 4 disks against 7.
+pistas:
+- es: Cuenta operaciones por escritura.
+  en: Count operations per write.
+explicacion:
+  es: Ver [[raid-6-y-10]].
+  en: See [[raid-6-y-10]].

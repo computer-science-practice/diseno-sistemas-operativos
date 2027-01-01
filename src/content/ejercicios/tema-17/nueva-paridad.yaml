@@ -1,0 +1,18 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- escribir-en-raid-5
+- guardar-la-paridad
+enunciado:
+  es: En un RAID 5, un dato pasa de 0x35 a 0xa1, y la paridad de su franja era 0x7c. ¿Cuál es la nueva
+    paridad, en hexadecimal?
+  en: In a RAID 5, a piece of data goes from 0x35 to 0xa1, and its stripe's parity was 0x7c. What is the
+    new parity, in hexadecimal?
+base: 16
+solucion: e8
+pistas:
+- es: No hace falta conocer los otros datos.
+  en: The other data need not be known.
+explicacion:
+  es: 0x7c ^ 0x35 ^ 0xa1. Ver [[escribir-en-raid-5]].
+  en: 0x7c ^ 0x35 ^ 0xa1. See [[escribir-en-raid-5]].

@@ -1,0 +1,25 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- gastar-por-igual
+- escrituras-de-mas
+enunciado:
+  es: Las celdas de un SSD aguantan 600 TB escritos de verdad. Los programas escriben 100 GB al día y
+    la amplificación es 3. ¿Cuántos días dura? ¿Y si dejando más sitio libre la amplificación baja a 1,5?
+  en: An SSD's cells stand 600 TB really written. Programs write 100 GB a day and the amplification is
+    3. How many days does it last? And if leaving more free space brings the amplification down to 1.5?
+casillas:
+- nombre:
+    es: Con 3
+    en: With 3
+  respuesta: 2000
+- nombre:
+    es: Con 1,5
+    en: With 1.5
+  respuesta: 4000
+pistas:
+- es: Lo que se escribe de verdad es lo pedido por la amplificación.
+  en: What is really written is what was asked times the amplification.
+explicacion:
+  es: 600 000 / 300 y 600 000 / 150. Ver [[escrituras-de-mas]].
+  en: 600,000 / 300 and 600,000 / 150. See [[escrituras-de-mas]].

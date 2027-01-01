@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- barrer-en-un-sentido
+enunciado:
+  es: ¿Qué se gana con C-LOOK, si recorre más pistas que LOOK?
+  en: What is gained with C-LOOK, if it travels more tracks than LOOK?
+opciones:
+- texto:
+    es: Que no haga falta ordenar las peticiones
+    en: That requests need not be sorted
+  porque:
+    es: Hay que ordenarlas.
+    en: They must be sorted.
+- texto:
+    es: Que el brazo no tenga que volver nunca
+    en: That the arm never has to come back
+  porque:
+    es: Vuelve de un tirón.
+    en: It comes straight back.
+- texto:
+    es: Que la media de espera sea siempre la menor
+    en: That the average wait is always the smallest
+  porque:
+    es: Esa no es la ganancia.
+    en: That is not the gain.
+- texto:
+    es: Que las esperas sean parecidas en todo el disco
+    en: Similar waits all over the disk
+  correcta: true
+  porque:
+    es: En LOOK, los bordes esperan muy desigual.
+    en: In LOOK, the edges wait very unevenly.
+pistas:
+- es: Piensa en quien acaba de quedar detrás del brazo.
+  en: Think of whoever has just been left behind the arm.
+explicacion:
+  es: Ver [[barrer-en-un-sentido]].
+  en: See [[barrer-en-un-sentido]].

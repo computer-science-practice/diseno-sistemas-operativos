@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- dentro-de-un-disco
+enunciado:
+  es: ¿Por qué se lee más deprisa en las pistas de fuera?
+  en: Why is reading faster on the outer tracks?
+opciones:
+- texto:
+    es: Tienen más sectores y la vuelta dura igual
+    en: They have more sectors and a turn lasts the same
+  correcta: true
+  porque:
+    es: Pasan más datos por vuelta.
+    en: More data goes by per turn.
+- texto:
+    es: El plato gira más deprisa por fuera
+    en: The platter spins faster on the outside
+  porque:
+    es: Da las mismas vueltas.
+    en: It makes the same number of turns.
+- texto:
+    es: El brazo está más cerca
+    en: The arm is nearer
+  porque:
+    es: No influye en leer.
+    en: It does not affect reading.
+- texto:
+    es: Hay más cabezas fuera
+    en: There are more heads outside
+  porque:
+    es: Son las mismas.
+    en: They are the same.
+pistas:
+- es: ¿Cuánto mide cada círculo?
+  en: How long is each circle?
+explicacion:
+  es: Ver [[dentro-de-un-disco]].
+  en: See [[dentro-de-un-disco]].

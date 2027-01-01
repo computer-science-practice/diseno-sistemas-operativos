@@ -1,0 +1,31 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- traductor-del-ssd
+enunciado:
+  es: Un SSD vacío tiene bloques de 4 páginas, y cada escritura va a la siguiente página libre, empezando
+    por la 0. Se escriben, por este orden, los datos A, B, A, C. ¿En qué página está ahora cada uno?
+  en: An empty SSD has blocks of 4 pages, and each write goes to the next free page, starting at 0. Data
+    A, B, A, C is written, in this order. In which page is each one now?
+columnas:
+- es: Dato
+  en: Data
+- es: Página
+  en: Page
+filas:
+- - A
+  - ?2
+- - B
+  - ?1
+- - C
+  - ?3
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Vale la última vez que se escribió.
+  en: The last time it was written is the one that counts.
+explicacion:
+  es: Quedan 1 páginas inservibles. Ver [[traductor-del-ssd]].
+  en: 1 invalid pages are left. See [[traductor-del-ssd]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- traductor-del-ssd
+enunciado:
+  es: Un programa escribe dos veces el mismo bloque de un SSD. ¿Dónde queda la segunda vez?
+  en: A program writes the same block of an SSD twice. Where does the second one end up?
+opciones:
+- texto:
+    es: En otra página, y la tabla lo apunta
+    en: In another page, and the table notes it
+  correcta: true
+  porque:
+    es: La primera queda inservible.
+    en: The first is left invalid.
+- texto:
+    es: En la paridad
+    en: In the parity
+  porque:
+    es: Eso es de los RAID.
+    en: That is for RAIDs.
+- texto:
+    es: En la memoria del núcleo
+    en: In the kernel's memory
+  porque:
+    es: Está en el SSD.
+    en: It is on the SSD.
+- texto:
+    es: En la misma página
+    en: In the same page
+  porque:
+    es: No se puede escribir encima.
+    en: It cannot be written over.
+pistas:
+- es: El número de bloque no dice dónde está.
+  en: The block number does not say where it is.
+explicacion:
+  es: Ver [[traductor-del-ssd]].
+  en: See [[traductor-del-ssd]].

@@ -1,0 +1,39 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- barrer-en-un-sentido
+enunciado:
+  es: El brazo está en la pista 90 de un disco con pistas 0 a 199, y esperan las pistas 120, 40, 15, 95,
+    160, por orden de llegada. Se atienden con C-LOOK, bajando. ¿En qué orden se atienden?
+  en: The arm is at track 90 of a disk with tracks 0 to 199, and tracks 120, 40, 15, 95, 160 are waiting,
+    in order of arrival. They are served with C-LOOK, going down. In what order are they served?
+columnas:
+- es: Turno
+  en: Turn
+- '1'
+- '2'
+- '3'
+- '4'
+- '5'
+filas:
+- - es: Pista
+    en: Track
+  - ?40
+  - ?15
+  - ?160
+  - ?120
+  - ?95
+casillas:
+- texto
+- valor
+- valor
+- valor
+- valor
+- valor
+titulos: true
+pistas:
+- es: Solo se atiende en un sentido.
+  en: Serving is in one direction only.
+explicacion:
+  es: Recorre 285 pistas. Ver [[barrer-en-un-sentido]].
+  en: It travels 285 tracks. See [[barrer-en-un-sentido]].

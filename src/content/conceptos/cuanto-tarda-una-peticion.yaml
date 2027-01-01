@@ -1,0 +1,6 @@
+nombre: { es: "Tiempo de una petición", en: "Time of a request" }
+tipo: metodo
+definicion:
+  es: "Búsqueda + media vuelta (30 000 / vueltas por minuto, en ms) + tamaño / velocidad."
+  en: "Seek + half a turn (30,000 / turns per minute, in ms) + size / speed."
+relacionados: [ordenar-las-peticiones]

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- ordenar-las-peticiones
+- paginas-y-bloques-de-un-ssd
+enunciado:
+  es: ¿Sirve de algo ordenar las peticiones por sector en un SSD?
+  en: Is there any use in sorting requests by sector on an SSD?
+opciones:
+- texto:
+    es: 'Nada: un SSD atiende las peticiones de una en una'
+    en: 'None: an SSD serves requests one at a time'
+  porque:
+    es: Atiende muchas a la vez.
+    en: It serves many at once.
+- texto:
+    es: 'Poco: ayuda a juntar las seguidas, no a ahorrar camino'
+    en: 'Little: it helps merge adjacent ones, not save distance'
+  correcta: true
+  porque:
+    es: No hay brazo.
+    en: There is no arm.
+- texto:
+    es: 'Mucho: el SSD tarda más cuanto más lejos están'
+    en: 'A lot: the SSD takes longer the further apart they are'
+  porque:
+    es: Tarda igual.
+    en: It takes the same.
+- texto:
+    es: 'Es obligatorio: si no, hay que borrar el bloque'
+    en: 'It is required: otherwise the block must be erased'
+  porque:
+    es: No tiene que ver.
+    en: It is unrelated.
+pistas:
+- es: ¿Qué se mueve en un SSD?
+  en: What moves in an SSD?
+explicacion:
+  es: Ver [[paginas-y-bloques-de-un-ssd]].
+  en: See [[paginas-y-bloques-de-un-ssd]].

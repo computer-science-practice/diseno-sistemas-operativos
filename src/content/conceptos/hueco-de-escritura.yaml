@@ -1,0 +1,6 @@
+nombre: { es: "Hueco de escritura", en: "Write hole" }
+tipo: regla
+definicion:
+  es: "Si se corta entre escribir el dato y la paridad, no cuadran, y se descubre al fallar otro disco."
+  en: "If it is cut off between writing the data and the parity, they do not match, and it is found out when another disk fails."
+relacionados: [escribir-en-raid-5]

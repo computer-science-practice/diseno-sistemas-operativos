@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- repartir-y-copiar
+enunciado:
+  es: Falla un disco de un RAID 0 de 4. ¿Qué se pierde?
+  en: One disk of a 4-disk RAID 0 fails. What is lost?
+opciones:
+- texto:
+    es: La cuarta parte de los archivos
+    en: A quarter of the files
+  porque:
+    es: Cada uno está repartido.
+    en: Each one is spread out.
+- texto:
+    es: Todo
+    en: Everything
+  correcta: true
+  porque:
+    es: A casi cada archivo le falta un trozo.
+    en: Almost every file is missing a piece.
+- texto:
+    es: Solo la paridad
+    en: Only the parity
+  porque:
+    es: No tiene.
+    en: It has none.
+- texto:
+    es: Nada
+    en: Nothing
+  porque:
+    es: No hay copias.
+    en: There are no copies.
+pistas:
+- es: Cada archivo está en los 4.
+  en: Each file is on all 4.
+explicacion:
+  es: Ver [[repartir-y-copiar]].
+  en: See [[repartir-y-copiar]].

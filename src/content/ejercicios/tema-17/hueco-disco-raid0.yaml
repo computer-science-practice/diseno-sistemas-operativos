@@ -1,0 +1,45 @@
+tipo: test
+dificultad: baja
+conceptos:
+- repartir-y-copiar
+enunciado:
+  es: 'Completa para que diga en qué disco de un RAID 0 está cada bloque: 0, 1, 2, 0.'
+  en: 'Complete so that it says on which disk of a RAID 0 each block is: 0, 1, 2, 0.'
+figura:
+  codigo:
+    es: "int main(void) {\n    int n = 3;\n    for (int b = 0; b < 4; b++)\n        printf(\"%d \", ____);\n\
+      \    printf(\"\\n\");\n    return 0;\n}"
+    en: "int main(void) {\n    int n = 3;\n    for (int b = 0; b < 4; b++)\n        printf(\"%d \", ____);\n\
+      \    printf(\"\\n\");\n    return 0;\n}"
+opciones:
+- texto:
+    es: '`b % n`'
+    en: '`b % n`'
+  correcta: true
+  porque:
+    es: Por turnos.
+    en: In turn.
+- texto:
+    es: '`b / n`'
+    en: '`b / n`'
+  porque:
+    es: Esa es la franja.
+    en: That is the stripe.
+- texto:
+    es: '`n - b`'
+    en: '`n - b`'
+  porque:
+    es: Da 3, que no existe.
+    en: It gives 3, which does not exist.
+- texto:
+    es: '`b ^ n`'
+    en: '`b ^ n`'
+  porque:
+    es: Da 3 al empezar.
+    en: It gives 3 at the start.
+pistas:
+- es: El disco se repite cada 3 bloques.
+  en: The disk repeats every 3 blocks.
+explicacion:
+  es: Ver [[repartir-y-copiar]].
+  en: See [[repartir-y-copiar]].

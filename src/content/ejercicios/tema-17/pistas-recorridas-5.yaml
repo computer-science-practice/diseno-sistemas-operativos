@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- barrer-en-un-sentido
+enunciado:
+  es: El brazo está en la pista 80 de un disco con pistas 0 a 199, y esperan las pistas 55, 180, 70, 10,
+    110, por orden de llegada. Se atienden con C-LOOK, subiendo. ¿Cuántas pistas recorre el brazo?
+  en: The arm is at track 80 of a disk with tracks 0 to 199, and tracks 55, 180, 70, 10, 110 are waiting,
+    in order of arrival. They are served with C-LOOK, going up. How many tracks does the arm travel?
+casillas:
+- respuesta: 330
+pistas:
+- es: La vuelta también cuenta.
+  en: The return counts too.
+explicacion:
+  es: 'Orden: 110, 180, 10, 55, 70. Ver [[barrer-en-un-sentido]].'
+  en: 'Order: 110, 180, 10, 55, 70. See [[barrer-en-un-sentido]].'

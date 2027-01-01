@@ -1,0 +1,18 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- ordenar-las-peticiones
+enunciado:
+  es: El brazo está en la pista 53 de un disco con pistas 0 a 199, y esperan las pistas 98, 40, 122, 14,
+    65, por orden de llegada. Se atienden con la más cercana primero (SSTF). ¿Cuántas pistas recorre el
+    brazo?
+  en: The arm is at track 53 of a disk with tracks 0 to 199, and tracks 98, 40, 122, 14, 65 are waiting,
+    in order of arrival. They are served with nearest first (SSTF). How many tracks does the arm travel?
+casillas:
+- respuesta: 171
+pistas:
+- es: Suma la distancia de cada salto.
+  en: Add the distance of each jump.
+explicacion:
+  es: 'Orden: 65, 40, 14, 98, 122. Ver [[ordenar-las-peticiones]].'
+  en: 'Order: 65, 40, 14, 98, 122. See [[ordenar-las-peticiones]].'

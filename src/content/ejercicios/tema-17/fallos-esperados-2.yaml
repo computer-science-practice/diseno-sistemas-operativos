@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- cuantos-fallan-al-ano
+enunciado:
+  es: Cada año falla el 3 % de los discos. En un centro con 1200, ¿cuántos fallos se esperan al año?
+  en: 3% of disks fail each year. In a centre with 1200, how many failures are expected per year?
+casillas:
+- respuesta: 36
+pistas:
+- es: Multiplica.
+  en: Multiply.
+explicacion:
+  es: Ver [[cuantos-fallan-al-ano]].
+  en: See [[cuantos-fallan-al-ano]].

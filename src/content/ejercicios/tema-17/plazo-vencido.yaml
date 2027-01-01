@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- plazos-en-el-disco
+enunciado:
+  es: ¿Qué hace `mq-deadline` cuando a una petición se le pasa el plazo?
+  en: What does `mq-deadline` do when a request misses its deadline?
+opciones:
+- texto:
+    es: Devuelve un error
+    en: It returns an error
+  porque:
+    es: Solo va tarde.
+    en: It is only late.
+- texto:
+    es: La borra
+    en: It deletes it
+  porque:
+    es: Alguien la espera.
+    en: Someone is waiting for it.
+- texto:
+    es: La atiende aunque esté lejos
+    en: It serves it even if it is far away
+  correcta: true
+  porque:
+    es: Luego sigue por sector.
+    en: Then it goes on by sector.
+- texto:
+    es: Le da otro plazo
+    en: It gives it another deadline
+  porque:
+    es: Esperaría siempre.
+    en: It would wait for ever.
+pistas:
+- es: Lleva dos órdenes.
+  en: It keeps two orders.
+explicacion:
+  es: Ver [[plazos-en-el-disco]].
+  en: See [[plazos-en-el-disco]].

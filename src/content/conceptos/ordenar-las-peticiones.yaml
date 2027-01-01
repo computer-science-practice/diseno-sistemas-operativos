@@ -1,0 +1,7 @@
+nombre: { es: "FCFS y SSTF", en: "FCFS and SSTF" }
+tipo: metodo
+definicion:
+  es: "Por orden de llegada, o siempre la más cercana. La segunda recorre menos, pero puede no atender nunca a las de lejos."
+  en: "In order of arrival, or always the nearest. The second travels less, but may never serve those far away."
+alias: { es: ["SSTF, FCFS"], en: ["SSTF, FCFS"] }
+relacionados: [barrer-como-un-ascensor]

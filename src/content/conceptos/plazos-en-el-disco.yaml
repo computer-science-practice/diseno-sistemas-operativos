@@ -1,0 +1,6 @@
+nombre: { es: "Plazos en el disco", en: "Deadlines on the disk" }
+tipo: regla
+definicion:
+  es: "`mq-deadline` ordena por sector, pero salta a la petición a la que se le pasa el plazo."
+  en: "`mq-deadline` sorts by sector, but jumps to a request whose deadline has passed."
+relacionados: [barrer-como-un-ascensor]

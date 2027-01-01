@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- raid-6-y-10
+enunciado:
+  es: En un RAID 10 de 4 discos falla uno. De los 3 que quedan, falla otro al azar. ¿Con qué probabilidad
+    se pierden los datos?
+  en: In a RAID 10 of 4 disks one fails. Of the 3 left, another fails at random. With what probability
+    is the data lost?
+opciones:
+- texto:
+    es: 1/2
+    en: 1/2
+  porque:
+    es: Quedan 3, no 2.
+    en: There are 3 left, not 2.
+- texto:
+    es: '1'
+    en: '1'
+  porque:
+    es: Puede caer uno de la otra pareja.
+    en: One from the other pair may fall.
+- texto:
+    es: '0'
+    en: '0'
+  porque:
+    es: Si cae su pareja, se pierde.
+    en: If its partner falls, it is lost.
+- texto:
+    es: 1/3
+    en: 1/3
+  correcta: true
+  porque:
+    es: Solo es grave si es su pareja.
+    en: It is only serious if it is its partner.
+pistas:
+- es: ¿Cuántos de los 3 son su pareja?
+  en: How many of the 3 are its partner?
+explicacion:
+  es: Ver [[raid-6-y-10]].
+  en: See [[raid-6-y-10]].

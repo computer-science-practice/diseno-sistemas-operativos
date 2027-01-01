@@ -1,0 +1,26 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- ordenar-las-peticiones
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 35 60 90 10 140
+figura:
+  codigo:
+    es: "int main(void) {\n    int q[4] = {90, 35, 60, 10}, pos = 40, total = 0;\n    for (int k = 0;\
+      \ k < 4; k++) {\n        int m = -1;\n        for (int i = 0; i < 4; i++)\n            if (q[i]\
+      \ >= 0 && (m < 0 || abs(q[i] - pos) < abs(q[m] - pos)))\n                m = i;\n        total +=\
+      \ abs(q[m] - pos);\n        pos = q[m];\n        q[m] = -1;\n        printf(\"%d \", pos);\n   \
+      \ }\n    printf(\"%d\\n\", total);\n    return 0;\n}"
+    en: "int main(void) {\n    int q[4] = {90, 35, 60, 10}, pos = 40, total = 0;\n    for (int k = 0;\
+      \ k < 4; k++) {\n        int m = -1;\n        for (int i = 0; i < 4; i++)\n            if (q[i]\
+      \ >= 0 && (m < 0 || abs(q[i] - pos) < abs(q[m] - pos)))\n                m = i;\n        total +=\
+      \ abs(q[m] - pos);\n        pos = q[m];\n        q[m] = -1;\n        printf(\"%d \", pos);\n   \
+      \ }\n    printf(\"%d\\n\", total);\n    return 0;\n}"
+pistas:
+- es: Busca siempre la más cercana. Con un empate, la primera de la tabla.
+  en: It always looks for the nearest. In a tie, the first in the table.
+explicacion:
+  es: 'Desde 35, las dos siguientes están a 25: gana la que va antes en la tabla. Ver [[ordenar-las-peticiones]].'
+  en: 'From 35, the next two are both 25 away: the earlier one in the table wins. See [[ordenar-las-peticiones]].'

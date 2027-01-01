@@ -1,0 +1,7 @@
+nombre: { es: "SCAN y LOOK", en: "SCAN and LOOK" }
+tipo: metodo
+definicion:
+  es: "Atender en un sentido y luego en el otro. SCAN llega al borde; LOOK da la vuelta en la última petición."
+  en: "Serve in one direction and then in the other. SCAN goes to the edge; LOOK turns round at the last request."
+alias: { es: ["SCAN, LOOK"], en: ["SCAN, LOOK"] }
+relacionados: [barrer-en-un-sentido]

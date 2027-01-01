@@ -1,0 +1,30 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- raid-6-y-10
+- repartir-y-copiar
+enunciado:
+  es: Hay 4 discos de 2 TB. ¿Cuántos TB quedan útiles con cada RAID?
+  en: There are 4 disks of 2 TB. How many TB are usable with each RAID?
+columnas:
+- es: RAID
+  en: RAID
+- es: TB útiles
+  en: Usable TB
+filas:
+- - RAID 0
+  - ?8
+- - RAID 5
+  - ?6
+- - RAID 10
+  - ?4
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Resta lo que se va en paridad o en copias.
+  en: Subtract what goes on parity or copies.
+explicacion:
+  es: Ver [[raid-6-y-10]].
+  en: See [[raid-6-y-10]].

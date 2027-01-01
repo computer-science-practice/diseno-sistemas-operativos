@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- escribir-en-raid-5
+enunciado:
+  es: Un RAID 5 de 6 discos tiene que escribir 20 bloques. ¿Cuántas operaciones de disco son si están
+    sueltos? ¿Y si llenan franjas enteras?
+  en: A RAID 5 of 6 disks has to write 20 blocks. How many disk operations is it if they are scattered?
+    And if they fill whole stripes?
+casillas:
+- nombre:
+    es: Sueltos
+    en: Scattered
+  respuesta: 80
+- nombre:
+    es: Franjas enteras
+    en: Whole stripes
+  respuesta: 24
+pistas:
+- es: En cada franja caben 5 bloques de datos.
+  en: Each stripe holds 5 data blocks.
+explicacion:
+  es: 20 · 4 y 4 franjas de 6. Ver [[escribir-en-raid-5]].
+  en: 20 · 4 and 4 stripes of 6. See [[escribir-en-raid-5]].

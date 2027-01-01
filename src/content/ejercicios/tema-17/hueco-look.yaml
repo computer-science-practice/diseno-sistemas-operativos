@@ -1,0 +1,47 @@
+tipo: test
+dificultad: media
+conceptos:
+- barrer-como-un-ascensor
+enunciado:
+  es: 'Las pistas están ordenadas y el brazo sube desde la 50. Completa para que escriba lo que recorre
+    con LOOK: 130.'
+  en: 'The tracks are sorted and the arm goes up from 50. Complete so that it writes what it travels with
+    LOOK: 130.'
+figura:
+  codigo:
+    es: "int main(void) {\n    int q[4] = {20, 40, 70, 100}, pos = 50;\n    int menor = q[0], mayor =\
+      \ q[3];\n    printf(\"%d\\n\", ____);\n    return 0;\n}"
+    en: "int main(void) {\n    int q[4] = {20, 40, 70, 100}, pos = 50;\n    int menor = q[0], mayor =\
+      \ q[3];\n    printf(\"%d\\n\", ____);\n    return 0;\n}"
+opciones:
+- texto:
+    es: '`(mayor - pos) + (mayor - menor)`'
+    en: '`(mayor - pos) + (mayor - menor)`'
+  correcta: true
+  porque:
+    es: Sube hasta la última y baja hasta la primera.
+    en: It goes up to the last and down to the first.
+- texto:
+    es: '`(mayor - pos) + (pos - menor)`'
+    en: '`(mayor - pos) + (pos - menor)`'
+  porque:
+    es: 'Cuenta 80: falta volver hasta el 50.'
+    en: 'It counts 80: going back to 50 is missing.'
+- texto:
+    es: '`mayor - menor`'
+    en: '`mayor - menor`'
+  porque:
+    es: Falta el primer tramo.
+    en: The first stretch is missing.
+- texto:
+    es: '`(199 - pos) + (199 - menor)`'
+    en: '`(199 - pos) + (199 - menor)`'
+  porque:
+    es: Eso es SCAN.
+    en: That is SCAN.
+pistas:
+- es: Son dos tramos.
+  en: There are two stretches.
+explicacion:
+  es: Ver [[barrer-como-un-ascensor]].
+  en: See [[barrer-como-un-ascensor]].

@@ -1,0 +1,16 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- gastar-por-igual
+enunciado:
+  es: Un SSD aguanta 1200 TB escritos. Se escriben 200 GB al día. ¿Cuántos días dura? (1 TB = 1000 GB.)
+  en: An SSD stands 1200 TB written. 200 GB are written per day. How many days does it last? (1 TB = 1000
+    GB.)
+casillas:
+- respuesta: 6000
+pistas:
+- es: Total entre lo de un día.
+  en: Total divided by one day's worth.
+explicacion:
+  es: Ver [[gastar-por-igual]].
+  en: See [[gastar-por-igual]].

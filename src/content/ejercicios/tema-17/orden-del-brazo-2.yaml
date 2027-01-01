@@ -1,0 +1,33 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- barrer-como-un-ascensor
+enunciado:
+  es: El brazo está en la pista 50 de un disco con pistas 0 a 199, y esperan las pistas 80, 20, 100, por
+    orden de llegada. Se atienden con LOOK, subiendo. ¿En qué orden se atienden?
+  en: The arm is at track 50 of a disk with tracks 0 to 199, and tracks 80, 20, 100 are waiting, in order
+    of arrival. They are served with LOOK, going up. In what order are they served?
+columnas:
+- es: Turno
+  en: Turn
+- '1'
+- '2'
+- '3'
+filas:
+- - es: Pista
+    en: Track
+  - ?80
+  - ?100
+  - ?20
+casillas:
+- texto
+- valor
+- valor
+- valor
+titulos: true
+pistas:
+- es: Primero todas las de un lado.
+  en: First all those on one side.
+explicacion:
+  es: Recorre 130 pistas. Ver [[barrer-como-un-ascensor]].
+  en: It travels 130 tracks. See [[barrer-como-un-ascensor]].

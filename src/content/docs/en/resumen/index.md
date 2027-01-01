@@ -38,7 +38,7 @@ A condensed version of each topic, for revision.
 
 ## Files
 
-17. Disks, SSDs and RAID
+17. [Disks, SSDs and RAID](tema-17/)
 18. How space is allocated
 19. Performance and reliability
 20. Real systems: FAT, ext4, NTFS and Btrfs

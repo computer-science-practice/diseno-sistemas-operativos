@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- raid-no-es-una-copia
+enunciado:
+  es: '`/proc/mdstat` dice `[5/4] [U_UUU]` de un RAID 5. ¿Cómo está?'
+  en: '`/proc/mdstat` says `[5/4] [U_UUU]` about a RAID 5. How is it?'
+opciones:
+- texto:
+    es: Funciona, pero otro fallo lo pierde todo
+    en: It works, but another failure loses everything
+  correcta: true
+  porque:
+    es: Falta el segundo disco.
+    en: The second disk is missing.
+- texto:
+    es: Está parado hasta que se cambie el disco
+    en: It is stopped until the disk is changed
+  porque:
+    es: Sigue, degradado.
+    en: It goes on, degraded.
+- texto:
+    es: 'Está bien: el que falta es el de reserva'
+    en: 'It is fine: the missing one is the spare'
+  porque:
+    es: Los de reserva no salen ahí.
+    en: Spares do not appear there.
+- texto:
+    es: Ha perdido la quinta parte de los datos
+    en: It has lost a fifth of the data
+  porque:
+    es: Se calculan con los demás.
+    en: They are worked out from the others.
+pistas:
+- es: 5 discos, 4 en marcha.
+  en: 5 disks, 4 running.
+explicacion:
+  es: Ver [[reconstruir-un-disco]].
+  en: See [[reconstruir-un-disco]].

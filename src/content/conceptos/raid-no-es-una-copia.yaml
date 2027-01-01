@@ -1,0 +1,9 @@
+nombre: { es: "RAID no es una copia de seguridad", en: "RAID is not a backup" }
+tipo: regla
+definicion:
+  es: "Solo protege de un disco roto. Lo borrado o cifrado se borra o cifra en todos."
+  en: "It only protects against a broken disk. What is deleted or encrypted is so on all of them."
+relacionados: [reconstruir-un-disco]
+errores:
+  - es: "No hacer copias de seguridad porque hay RAID."
+    en: "Not making backups because there is RAID."

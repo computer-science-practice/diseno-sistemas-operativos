@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- reconstruir-un-disco
+enunciado:
+  es: ¿Qué ahorra un disco de reserva ya conectado?
+  en: What does an already connected spare disk save?
+opciones:
+- texto:
+    es: La paridad
+    en: The parity
+  porque:
+    es: Sigue haciendo falta.
+    en: It is still needed.
+- texto:
+    es: Las copias de seguridad
+    en: The backups
+  porque:
+    es: Nada las sustituye.
+    en: Nothing replaces them.
+- texto:
+    es: El tiempo de rellenarlo
+    en: The time to fill it
+  porque:
+    es: Hay que rellenarlo igual.
+    en: It still has to be filled.
+- texto:
+    es: El rato hasta que alguien lo cambia
+    en: The time until someone changes it
+  correcta: true
+  porque:
+    es: La reconstrucción empieza sola.
+    en: Rebuilding starts by itself.
+pistas:
+- es: ¿Qué pasa si falla de madrugada?
+  en: What if it fails at dawn?
+explicacion:
+  es: Ver [[reconstruir-un-disco]].
+  en: See [[reconstruir-un-disco]].
