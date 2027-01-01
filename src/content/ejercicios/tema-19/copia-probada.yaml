@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tres-dos-uno
+enunciado:
+  es: ¿Cómo se sabe que una copia sirve?
+  en: How do you know that a backup works?
+opciones:
+- texto:
+    es: Haciendo otra igual
+    en: By making another the same
+  porque:
+    es: Fallaría igual.
+    en: It would fail the same way.
+- texto:
+    es: Recuperando archivos de ella
+    en: By restoring files from it
+  correcta: true
+  porque:
+    es: Es la única prueba.
+    en: It is the only proof.
+- texto:
+    es: Mirando su tamaño
+    en: By looking at its size
+  porque:
+    es: Podría estar llena de errores.
+    en: It could be full of errors.
+- texto:
+    es: Porque no dio avisos
+    en: Because it gave no warnings
+  porque:
+    es: No basta.
+    en: That is not enough.
+pistas:
+- es: ¿Para qué es una copia?
+  en: What is a backup for?
+explicacion:
+  es: Ver [[tres-dos-uno]].
+  en: See [[tres-dos-uno]].

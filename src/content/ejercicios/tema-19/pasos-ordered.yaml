@@ -1,0 +1,22 @@
+tipo: ordenar
+dificultad: media
+conceptos:
+- que-va-al-diario
+enunciado:
+  es: Un archivo crece un bloque en ext4 con `ordered`. Ordena las escrituras.
+  en: A file grows by one block in ext4 with `ordered`. Order the writes.
+pasos:
+- es: Los datos, en su sitio
+  en: The data, in its place
+- es: El mapa y el inodo nuevos, en el diario
+  en: The new bitmap and inode, in the journal
+- es: La marca de final
+  en: The commit mark
+- es: El mapa y el inodo, en su sitio
+  en: The bitmap and inode, in their place
+pistas:
+- es: Los datos no pasan por el diario.
+  en: Data does not go through the journal.
+explicacion:
+  es: Ver [[que-va-al-diario]].
+  en: See [[que-va-al-diario]].

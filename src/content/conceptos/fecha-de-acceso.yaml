@@ -1,0 +1,6 @@
+nombre: { es: "Fecha de acceso", en: "Access date" }
+tipo: regla
+definicion:
+  es: "Actualizarla en cada lectura obligaría a escribir. `relatime`: solo si es más vieja que el último cambio o de hace más de un día."
+  en: "Updating it on each read would mean writing. `relatime`: only if it is older than the last change or over a day old."
+relacionados: [abrir-una-ruta]

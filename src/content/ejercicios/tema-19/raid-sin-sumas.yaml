@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- sumas-de-comprobacion
+enunciado:
+  es: Un RAID 1 normal lee las dos copias de un bloque y son distintas. ¿Qué sabe?
+  en: An ordinary RAID 1 reads both copies of a block and they differ. What does it know?
+opciones:
+- texto:
+    es: Que la buena es la del primer disco
+    en: That the good one is the first disk's
+  porque:
+    es: No hay motivo.
+    en: There is no reason.
+- texto:
+    es: Que la buena es la más reciente, por la fecha
+    en: That the good one is the most recent, by its date
+  porque:
+    es: Un bloque no lleva fecha.
+    en: A block carries no date.
+- texto:
+    es: Que las dos están mal
+    en: That both are wrong
+  porque:
+    es: Una puede estar bien.
+    en: One may be right.
+- texto:
+    es: Que una está mal, pero no cuál
+    en: That one is wrong, but not which
+  correcta: true
+  porque:
+    es: Con una suma guardada lo sabría.
+    en: With a stored checksum it would know.
+pistas:
+- es: ¿Hay algo con lo que comparar?
+  en: Is there anything to compare with?
+explicacion:
+  es: Ver [[sumas-de-comprobacion]].
+  en: See [[sumas-de-comprobacion]].

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- ordenar-las-escrituras
+enunciado:
+  es: Sin diario, al crear un archivo se escribe antes el inodo que el nombre. Si se corta en medio, ¿qué
+    queda?
+  en: With no journal, when creating a file the inode is written before the name. If it is cut in between,
+    what is left?
+opciones:
+- texto:
+    es: Un nombre que señala a un inodo vacío
+    en: A name pointing to an empty inode
+  porque:
+    es: Eso pasaría al revés.
+    en: That would happen the other way round.
+- texto:
+    es: Dos archivos con el mismo bloque
+    en: Two files with the same block
+  porque:
+    es: No es lo que se ha escrito.
+    en: That is not what was written.
+- texto:
+    es: Un inodo ocupado que nadie nombra
+    en: A used inode that nothing names
+  correcta: true
+  porque:
+    es: Se pierde sitio, pero no se estropea nada.
+    en: Room is lost, but nothing is damaged.
+- texto:
+    es: Una carpeta que no se puede leer
+    en: A folder that cannot be read
+  porque:
+    es: No se ha tocado.
+    en: It was not touched.
+pistas:
+- es: ¿Qué se escribió y qué no?
+  en: What was written and what was not?
+explicacion:
+  es: Ver [[ordenar-las-escrituras]].
+  en: See [[ordenar-las-escrituras]].

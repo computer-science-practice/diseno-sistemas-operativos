@@ -1,0 +1,25 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- vaciar-la-cache-del-disco
+- diario-por-dentro
+enunciado:
+  es: Cada marca de final cuesta 8 ms, y entre tanto llegan peticiones de 16 programas. ¿Cuántos `fsync`
+    por segundo se acaban si cada uno lleva su marca? ¿Y si los 16 comparten cada una?
+  en: Each commit mark costs 8 ms, and meanwhile requests arrive from 16 programs. How many `fsync` calls
+    finish per second if each has its own mark? And if all 16 share each one?
+casillas:
+- nombre:
+    es: Uno por marca
+    en: One per mark
+  respuesta: 125
+- nombre:
+    es: 16 por marca
+    en: 16 per mark
+  respuesta: 2000
+pistas:
+- es: En un segundo caben 125 marcas.
+  en: 125 marks fit in a second.
+explicacion:
+  es: Ver [[vaciar-la-cache-del-disco]].
+  en: See [[vaciar-la-cache-del-disco]].

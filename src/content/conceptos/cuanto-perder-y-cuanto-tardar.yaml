@@ -1,0 +1,7 @@
+nombre: { es: "Cuánto perder y cuánto tardar", en: "How much to lose and how long to take" }
+tipo: regla
+definicion:
+  es: "Lo que se pierde es lo que hay entre dos copias (RPO); lo que se tarda, hasta volver a funcionar (RTO)."
+  en: "What is lost is what lies between two backups (RPO); what it takes, until it works again (RTO)."
+alias: { es: ["RPO, RTO"], en: ["RPO, RTO"] }
+relacionados: [disponibilidad]

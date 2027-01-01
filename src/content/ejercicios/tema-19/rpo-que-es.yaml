@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cuanto-perder-y-cuanto-tardar
+enunciado:
+  es: Se hace una copia cada noche a las 2. El disco se rompe a las 20. ¿Cuánto trabajo se pierde?
+  en: A backup is made every night at 2. The disk breaks at 20:00. How much work is lost?
+opciones:
+- texto:
+    es: 24 horas
+    en: 24 hours
+  porque:
+    es: Es lo peor que puede pasar.
+    en: That is the worst case.
+- texto:
+    es: 6 horas
+    en: 6 hours
+  porque:
+    es: Eso es lo que falta para la siguiente.
+    en: That is the time left to the next one.
+- texto:
+    es: Nada
+    en: Nothing
+  porque:
+    es: La copia es de las 2.
+    en: The backup is from 2.
+- texto:
+    es: 18 horas
+    en: 18 hours
+  correcta: true
+  porque:
+    es: Lo hecho desde la copia.
+    en: What was done since the backup.
+pistas:
+- es: Cuenta desde la última copia.
+  en: Count from the last backup.
+explicacion:
+  es: Ver [[cuanto-perder-y-cuanto-tardar]].
+  en: See [[cuanto-perder-y-cuanto-tardar]].

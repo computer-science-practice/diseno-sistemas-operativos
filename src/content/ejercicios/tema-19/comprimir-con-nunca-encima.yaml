@@ -1,0 +1,26 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- nunca-encima
+enunciado:
+  es: Un árbol tiene 3 niveles por encima de las hojas. Cambiar una hoja obliga a escribirla y a escribir
+    los 3 bloques de arriba. ¿Cuántos bloques se escriben si 10 hojas del mismo padre se cambian en 10
+    operaciones separadas? ¿Y en una sola?
+  en: A tree has 3 levels above the leaves. Changing a leaf means writing it and the 3 blocks above. How
+    many blocks are written if 10 leaves with the same parent are changed in 10 separate operations? And
+    in a single one?
+casillas:
+- nombre:
+    es: Separadas
+    en: Separate
+  respuesta: 40
+- nombre:
+    es: En una
+    en: In one
+  respuesta: 13
+pistas:
+- es: En una sola, lo de arriba se escribe una vez.
+  en: In a single one, what is above is written once.
+explicacion:
+  es: Ver [[nunca-encima]].
+  en: See [[nunca-encima]].

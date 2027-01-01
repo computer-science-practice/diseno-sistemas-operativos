@@ -1,0 +1,22 @@
+tipo: ordenar
+dificultad: media
+conceptos:
+- cambiar-un-archivo-entero
+enunciado:
+  es: Ordena cómo se cambia un archivo importante sin riesgo.
+  en: Order how an important file is changed safely.
+pasos:
+- es: Escribir un archivo nuevo con otro nombre
+  en: Write a new file under another name
+- es: Llamar a `fsync` sobre él
+  en: Call `fsync` on it
+- es: Ponerle el nombre bueno con `rename`
+  en: Give it the good name with `rename`
+- es: Llamar a `fsync` sobre la carpeta
+  en: Call `fsync` on the folder
+pistas:
+- es: Los datos antes que el nombre.
+  en: The data before the name.
+explicacion:
+  es: Ver [[cambiar-un-archivo-entero]].
+  en: See [[cambiar-un-archivo-entero]].

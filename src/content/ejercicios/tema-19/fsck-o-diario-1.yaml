@@ -1,0 +1,25 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- revisar-el-disco
+- repetir-el-diario
+enunciado:
+  es: Un disco de 1 TB se lee a 100 MB/s, y revisarlo obliga a leer la décima parte. Su diario es de 100 MB.
+    ¿Cuántos segundos se tarda en revisar el disco, y cuántos en leer el diario entero?
+  en: A 1 TB disk is read at 100 MB/s, and checking it means reading a tenth of it. Its journal is 100 MB.
+    How many seconds does it take to check the disk, and how many to read the whole journal?
+casillas:
+- nombre:
+    es: Revisar
+    en: Check
+  respuesta: 1000
+- nombre:
+    es: Diario
+    en: Journal
+  respuesta: 1
+pistas:
+- es: 1 TB son 1 000 000 MB.
+  en: 1 TB is 1,000,000 MB.
+explicacion:
+  es: Ver [[repetir-el-diario]].
+  en: See [[repetir-el-diario]].

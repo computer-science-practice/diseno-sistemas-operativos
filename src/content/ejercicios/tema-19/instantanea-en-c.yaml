@@ -1,0 +1,24 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- instantaneas
+enunciado:
+  es: 'Un modelo: cada letra es un bloque y una instantánea comparte los que no cambian. ¿Qué escribe?'
+  en: 'A model: each letter is a block and a snapshot shares those that do not change. What does it write?'
+salida: rstu 2
+figura:
+  codigo:
+    es: "int main(void) {\n    char *disco[4] = {\"r\", \"s\", \"t\", \"u\"}, *foto[4];\n    memcpy(foto,\
+      \ disco, sizeof foto);\n    disco[1] = \"x\";\n    disco[3] = NULL;\n    int solo_foto = 0;\n  \
+      \  for (int i = 0; i < 4; i++) {\n        printf(\"%s\", foto[i]);\n        solo_foto += foto[i]\
+      \ != disco[i];\n    }\n    printf(\" %d\\n\", solo_foto);\n    return 0;\n}"
+    en: "int main(void) {\n    char *disco[4] = {\"r\", \"s\", \"t\", \"u\"}, *foto[4];\n    memcpy(foto,\
+      \ disco, sizeof foto);\n    disco[1] = \"x\";\n    disco[3] = NULL;\n    int solo_foto = 0;\n  \
+      \  for (int i = 0; i < 4; i++) {\n        printf(\"%s\", foto[i]);\n        solo_foto += foto[i]\
+      \ != disco[i];\n    }\n    printf(\" %d\\n\", solo_foto);\n    return 0;\n}"
+pistas:
+- es: Copiar los punteros no copia los bloques.
+  en: Copying the pointers does not copy the blocks.
+explicacion:
+  es: Ver [[instantaneas]].
+  en: See [[instantaneas]].

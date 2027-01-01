@@ -1,0 +1,24 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- repetir-el-diario
+enunciado:
+  es: 'Un modelo del arranque tras un corte: `f` es la marca de final. ¿Qué escribe?'
+  en: 'A model of booting after a cut: `f` is the commit mark. What does it write?'
+salida: '320'
+figura:
+  codigo:
+    es: "int main(void) {\n    char *diario = \"a1b2fa3fb7c5\";\n    int disco[3] = {0}, nuevo[3] = {0};\n\
+      \    for (char *p = diario; *p; p++) {\n        if (*p == 'f')\n            memcpy(disco, nuevo,\
+      \ sizeof disco);\n        else {\n            nuevo[*p - 'a'] = p[1] - '0';\n            p++;\n\
+      \        }\n    }\n    printf(\"%d%d%d\\n\", disco[0], disco[1], disco[2]);\n    return 0;\n}"
+    en: "int main(void) {\n    char *diario = \"a1b2fa3fb7c5\";\n    int disco[3] = {0}, nuevo[3] = {0};\n\
+      \    for (char *p = diario; *p; p++) {\n        if (*p == 'f')\n            memcpy(disco, nuevo,\
+      \ sizeof disco);\n        else {\n            nuevo[*p - 'a'] = p[1] - '0';\n            p++;\n\
+      \        }\n    }\n    printf(\"%d%d%d\\n\", disco[0], disco[1], disco[2]);\n    return 0;\n}"
+pistas:
+- es: Lo que va detrás de la última f no cuenta.
+  en: Whatever comes after the last f does not count.
+explicacion:
+  es: Ver [[repetir-el-diario]].
+  en: See [[repetir-el-diario]].

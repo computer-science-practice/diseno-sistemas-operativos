@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- tipos-de-copia
+enunciado:
+  es: Hay 200 GB y cada día cambian 5 GB distintos. Se hace una copia completa y después 4 más, una por
+    día. ¿Cuántos GB se guardan en total, según cómo sean esas 4?
+  en: There are 200 GB and a different 5 GB changes each day. A full backup is made and then 4 more, one
+    per day. How many GB are stored in all, depending on what those 4 are?
+casillas:
+- nombre:
+    es: Incrementales
+    en: Incremental
+  respuesta: 220
+- nombre:
+    es: Diferenciales
+    en: Differential
+  respuesta: 250
+pistas:
+- es: La diferencial crece cada día.
+  en: The differential one grows each day.
+explicacion:
+  es: 200 + 4 · 5 y 200 + 5 · (1 + … + 4). Ver [[tipos-de-copia]].
+  en: 200 + 4 · 5 and 200 + 5 · (1 + … + 4). See [[tipos-de-copia]].

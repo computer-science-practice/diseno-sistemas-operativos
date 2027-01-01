@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- que-va-al-diario
+enunciado:
+  es: Con `writeback`, tras un corte, un archivo nuevo enseña trozos de otro ya borrado. ¿Cómo ha pasado?
+  en: With `writeback`, after a cut, a new file shows pieces of another already deleted. How did it happen?
+opciones:
+- texto:
+    es: La caché de nombres confundió los dos inodos
+    en: The name cache mixed up the two inodes
+  porque:
+    es: No tiene que ver.
+    en: It is unrelated.
+- texto:
+    es: Las tablas llegaron al disco antes que los datos
+    en: The tables reached the disk before the data
+  correcta: true
+  porque:
+    es: El inodo señala bloques con lo que hubiera antes.
+    en: The inode points to blocks with whatever was there before.
+- texto:
+    es: El mapa de bits dio el bloque a los dos archivos
+    en: The bitmap gave the block to both files
+  porque:
+    es: Las tablas están bien.
+    en: The tables are fine.
+- texto:
+    es: El diario repitió los datos de otra transacción
+    en: The journal replayed another transaction's data
+  porque:
+    es: No guarda datos.
+    en: It does not store data.
+pistas:
+- es: ¿Qué orden no se respeta en ese modo?
+  en: Which order is not respected in that mode?
+explicacion:
+  es: Es también un problema de seguridad. Ver [[que-va-al-diario]].
+  en: It is a security problem too. See [[que-va-al-diario]].

@@ -1,0 +1,19 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- cache-de-nombres
+- abrir-una-ruta
+enunciado:
+  es: Se leen los inodos de 100 archivos de `/radio/canciones`, uno detrás de otro, cada inodo en un bloque
+    distinto. Al empezar no hay nada en memoria, y lo que se lee se queda. ¿Cuántas lecturas del disco
+    son?
+  en: The inodes of 100 files in `/radio/canciones` are read, one after another, each inode in a different
+    block. At the start nothing is in memory, and what is read stays. How many disk reads is that?
+casillas:
+- respuesta: 106
+pistas:
+- es: Las carpetas solo se leen la primera vez.
+  en: The folders are only read the first time.
+explicacion:
+  es: 6 de las tres carpetas y 100 inodos. Ver [[cache-de-nombres]].
+  en: 6 for the three folders and 100 inodes. See [[cache-de-nombres]].

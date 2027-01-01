@@ -1,0 +1,18 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- tipos-de-copia
+- cuanto-perder-y-cuanto-tardar
+enunciado:
+  es: Una copia completa de 900 GB y 5 incrementales de 30 GB se leen a 250 MB/s, y cambiar de copia cuesta
+    2 minutos cada vez. ¿Cuántos minutos se tarda en recuperar todo?
+  en: A 900 GB full backup and 5 incremental ones of 30 GB are read at 250 MB/s, and switching backups
+    takes 2 minutes each time. How many minutes does it take to recover everything?
+casillas:
+- respuesta: 80
+pistas:
+- es: Hay 1050 GB y 5 cambios.
+  en: There are 1050 GB and 5 switches.
+explicacion:
+  es: 1 050 000 / 250 = 4200 s, que son 70 min, más 10. Ver [[tipos-de-copia]].
+  en: 1,050,000 / 250 = 4200 s, which is 70 min, plus 10. See [[tipos-de-copia]].

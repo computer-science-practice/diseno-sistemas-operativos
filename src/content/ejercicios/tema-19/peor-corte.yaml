@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- crear-son-varias-escrituras
+enunciado:
+  es: Se escribieron el inodo y los datos de un archivo nuevo, pero no el mapa de bits. ¿Por qué es lo
+    más peligroso?
+  en: A new file's inode and data were written, but not the bitmap. Why is this the most dangerous?
+opciones:
+- texto:
+    es: El bloque parece libre y se le dará a otro archivo
+    en: The block seems free and will be given to another file
+  correcta: true
+  porque:
+    es: Los dos se pisarán.
+    en: They will overwrite each other.
+- texto:
+    es: El archivo no aparecerá en ninguna carpeta
+    en: The file will not appear in any folder
+  porque:
+    es: Eso no estropea otros.
+    en: That does not damage others.
+- texto:
+    es: Los datos son basura
+    en: The data is rubbish
+  porque:
+    es: Sí se escribieron.
+    en: They were written.
+- texto:
+    es: El disco no podrá arrancar más
+    en: The disk will no longer boot
+  porque:
+    es: Arranca.
+    en: It boots.
+pistas:
+- es: ¿Quién mira el mapa?
+  en: Who looks at the bitmap?
+explicacion:
+  es: Ver [[crear-son-varias-escrituras]].
+  en: See [[crear-son-varias-escrituras]].

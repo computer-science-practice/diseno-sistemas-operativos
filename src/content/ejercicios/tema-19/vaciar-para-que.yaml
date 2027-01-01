@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- vaciar-la-cache-del-disco
+enunciado:
+  es: ¿Por qué se le manda al disco vaciar su caché antes de la marca de final?
+  en: Why is the disk told to flush its cache before the commit mark?
+opciones:
+- texto:
+    es: Para borrar lo viejo
+    en: To delete the old data
+  porque:
+    es: No borra nada.
+    en: It deletes nothing.
+- texto:
+    es: Para que vaya más rápido
+    en: To make it faster
+  porque:
+    es: Va más lento.
+    en: It goes slower.
+- texto:
+    es: Podría escribir la marca antes que lo demás
+    en: It might write the mark before the rest
+  correcta: true
+  porque:
+    es: Y el diario mentiría.
+    en: And the journal would lie.
+- texto:
+    es: Para que quepa la marca
+    en: So that the mark fits
+  porque:
+    es: Cabe de sobra.
+    en: It fits easily.
+pistas:
+- es: El disco cambia el orden.
+  en: The disk changes the order.
+explicacion:
+  es: Ver [[vaciar-la-cache-del-disco]].
+  en: See [[vaciar-la-cache-del-disco]].

@@ -1,0 +1,19 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- nunca-encima
+enunciado:
+  es: Un sistema que nunca escribe encima usa un árbol de 4 niveles, contando la raíz y las hojas. Se
+    cambian 50 hojas en una sola operación, todas del mismo padre. ¿Cuántos bloques nuevos se escriben,
+    sin contar el sector que dice dónde está la raíz?
+  en: A system that never overwrites uses a tree of 4 levels, counting the root and the leaves. 50 leaves
+    are changed in a single operation, all with the same parent. How many new blocks are written, not
+    counting the sector that says where the root is?
+casillas:
+- respuesta: 53
+pistas:
+- es: Cada bloque nuevo obliga a otro nuevo encima, hasta la raíz.
+  en: Each new block forces another new one above it, up to the root.
+explicacion:
+  es: 50 + 1 + 2. Ver [[nunca-encima]].
+  en: 50 + 1 + 2. See [[nunca-encima]].

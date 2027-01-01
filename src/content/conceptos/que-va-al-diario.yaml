@@ -1,0 +1,6 @@
+nombre: { es: "Modos del diario de ext4", en: "ext4 journal modes" }
+tipo: regla
+definicion:
+  es: "`journal`: tablas y datos. `ordered`: tablas, con los datos ya escritos. `writeback`: tablas, sin orden."
+  en: "`journal`: tables and data. `ordered`: tables, with the data already written. `writeback`: tables, in no order."
+relacionados: [diario-por-dentro]

@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- media-con-cache
+enunciado:
+  es: La memoria contesta en 1 µs y el disco en 5001 µs. Aciertan en la caché 98 de cada 100 lecturas.
+    ¿Cuántos µs tarda una lectura de media?
+  en: Memory answers in 1 µs and the disk in 5001 µs. 98 out of every 100 reads hit the cache. How many
+    µs does a read take on average?
+casillas:
+- respuesta: 101
+pistas:
+- es: Cada parte por su tiempo.
+  en: Each share times its time.
+explicacion:
+  es: Ver [[media-con-cache]].
+  en: See [[media-con-cache]].

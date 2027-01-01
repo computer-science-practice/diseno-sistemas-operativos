@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- disponibilidad
+enunciado:
+  es: Un equipo funciona 95 horas de media entre fallo y fallo, y cada arreglo dura 5. ¿Qué tanto por
+    ciento del tiempo está disponible?
+  en: A machine works 95 hours on average between failures, and each repair lasts 5. What percentage of
+    the time is it available?
+casillas:
+- respuesta: 95
+pistas:
+- es: Lo que funciona entre el total.
+  en: The time it works divided by the total.
+explicacion:
+  es: 95 / 100. Ver [[disponibilidad]].
+  en: 95 / 100. See [[disponibilidad]].

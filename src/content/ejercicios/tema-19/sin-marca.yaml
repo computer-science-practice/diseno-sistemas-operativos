@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- repetir-el-diario
+enunciado:
+  es: Al arrancar, la última transacción del diario no tiene marca de final. ¿Qué se hace con ella?
+  en: On boot, the last transaction in the journal has no commit mark. What is done with it?
+opciones:
+- texto:
+    es: Se repite
+    en: It is replayed
+  porque:
+    es: Podría faltar algún bloque.
+    en: Some block might be missing.
+- texto:
+    es: Se pasa `fsck`
+    en: '`fsck` is run'
+  porque:
+    es: Lo que hay en su sitio está bien.
+    en: What is in place is fine.
+- texto:
+    es: Se pregunta al usuario
+    en: The user is asked
+  porque:
+    es: No hace falta.
+    en: There is no need.
+- texto:
+    es: Se olvida
+    en: It is forgotten
+  correcta: true
+  porque:
+    es: No se sabe si está entera.
+    en: It is not known whether it is whole.
+pistas:
+- es: ¿Se llegó a cambiar algo en su sitio?
+  en: Was anything changed in place?
+explicacion:
+  es: Ver [[repetir-el-diario]].
+  en: See [[repetir-el-diario]].

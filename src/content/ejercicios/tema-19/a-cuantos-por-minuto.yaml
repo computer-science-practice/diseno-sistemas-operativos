@@ -1,0 +1,26 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- que-va-al-diario
+enunciado:
+  es: Cada segundo se crean 50 archivos de 2 bloques. Las tablas que cambian en un segundo son siempre
+    20 bloques distintos, y van en una transacción por segundo, con su principio y su marca. En un minuto,
+    ¿cuántos bloques se escriben con `ordered`? ¿Y con `journal`?
+  en: Each second 50 files of 2 blocks are created. The tables that change in a second are always 20 different
+    blocks, and go in one transaction per second, with its start and its mark. In a minute, how many blocks
+    are written with `ordered`? And with `journal`?
+casillas:
+- nombre:
+    es: ordered
+    en: ordered
+  respuesta: 8520
+- nombre:
+    es: journal
+    en: journal
+  respuesta: 14520
+pistas:
+- es: Calcula un segundo y multiplica por 60.
+  en: Work out one second and multiply by 60.
+explicacion:
+  es: 60 · (100 + 2 · 20 + 2) y 60 · (2 · 120 + 2). Ver [[que-va-al-diario]].
+  en: 60 · (100 + 2 · 20 + 2) and 60 · (2 · 120 + 2). See [[que-va-al-diario]].

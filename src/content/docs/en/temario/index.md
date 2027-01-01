@@ -40,7 +40,7 @@ A full explanation of each topic in the subject.
 
 17. [Disks, SSDs and RAID](tema-17/)
 18. [How space is allocated](tema-18/)
-19. Performance and reliability
+19. [Performance and reliability](tema-19/)
 20. Real systems: FAT, ext4, NTFS and Btrfs
 
 ## Concurrency

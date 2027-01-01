@@ -1,0 +1,26 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- media-con-cache
+enunciado:
+  es: De cada 100 lecturas, 80 se contestan desde la memoria en 1 µs. De las otras, la mitad, desde un
+    SSD en 100 µs, y la otra mitad, desde un disco en 10 000 µs. ¿Cuántos µs tarda una de media? ¿Y si
+    se quita el SSD y todas ellas van al disco?
+  en: Out of every 100 reads, 80 are answered from memory in 1 µs. Of the others, half from an SSD in
+    100 µs, and the other half from a disk in 10,000 µs. How many µs does one take on average? And if
+    the SSD is removed and all of them go to the disk?
+casillas:
+- nombre:
+    es: Con SSD
+    en: With the SSD
+  respuesta: 1010.8
+- nombre:
+    es: Sin SSD
+    en: Without it
+  respuesta: 2000.8
+pistas:
+- es: Son 80, 10 y 10 de cada 100.
+  en: They are 80, 10 and 10 out of every 100.
+explicacion:
+  es: Ver [[media-con-cache]].
+  en: See [[media-con-cache]].

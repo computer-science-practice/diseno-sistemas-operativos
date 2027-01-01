@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cache-de-nombres
+enunciado:
+  es: ¿Qué ahorra la caché de nombres?
+  en: What does the name cache save?
+opciones:
+- texto:
+    es: Comprobar los permisos
+    en: Checking permissions
+  porque:
+    es: Se comprueban siempre.
+    en: They are always checked.
+- texto:
+    es: Leer los datos del archivo
+    en: Reading the file's data
+  porque:
+    es: De eso se ocupa otra.
+    en: Another cache does that.
+- texto:
+    es: Buscar otra vez en cada carpeta
+    en: Searching each folder again
+  correcta: true
+  porque:
+    es: Recuerda a qué inodo lleva cada nombre.
+    en: It remembers which inode each name leads to.
+- texto:
+    es: Escribir el diario en el disco
+    en: Writing the journal to disk
+  porque:
+    es: No tiene que ver.
+    en: It is unrelated.
+pistas:
+- es: ¿Qué se busca al recorrer una ruta?
+  en: What is searched when walking a path?
+explicacion:
+  es: Ver [[cache-de-nombres]].
+  en: See [[cache-de-nombres]].

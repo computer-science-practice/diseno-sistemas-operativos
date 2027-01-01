@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- sumas-de-comprobacion
+enunciado:
+  es: Por cada bloque de 4096 bytes se guarda una suma de 4. ¿Cuántos MiB de sumas hay para 64 GiB de
+    datos?
+  en: For each 4096-byte block a 4-byte checksum is kept. How many MiB of checksums are there for 64 GiB
+    of data?
+casillas:
+- respuesta: 64
+pistas:
+- es: Divide entre 1024.
+  en: Divide by 1024.
+explicacion:
+  es: Ver [[sumas-de-comprobacion]].
+  en: See [[sumas-de-comprobacion]].

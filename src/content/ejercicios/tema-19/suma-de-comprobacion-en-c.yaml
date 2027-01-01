@@ -1,0 +1,22 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- sumas-de-comprobacion
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '10'
+figura:
+  codigo:
+    es: "int suma(const char *s) {\n    int t = 0;\n    while (*s)\n        t = (t + *s++) % 10;\n   \
+      \ return t;\n}\n\nint main(void) {\n    int buena = suma(\"AB\");\n    printf(\"%d%d\\n\", suma(\"\
+      AB\") == buena, suma(\"AC\") == buena);\n    return 0;\n}"
+    en: "int suma(const char *s) {\n    int t = 0;\n    while (*s)\n        t = (t + *s++) % 10;\n   \
+      \ return t;\n}\n\nint main(void) {\n    int buena = suma(\"AB\");\n    printf(\"%d%d\\n\", suma(\"\
+      AB\") == buena, suma(\"AC\") == buena);\n    return 0;\n}"
+pistas:
+- es: Una letra ha cambiado en el segundo.
+  en: One letter has changed in the second.
+explicacion:
+  es: Ver [[sumas-de-comprobacion]].
+  en: See [[sumas-de-comprobacion]].

@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- medir-un-disco
+enunciado:
+  es: Un SSD hace 50 000 lecturas de 4 KB por segundo. ¿Cuántos MB por segundo son? (1 MB = 1000 KB.)
+  en: An SSD does 50,000 reads of 4 KB per second. How many MB per second is that? (1 MB = 1000 KB.)
+casillas:
+- respuesta: 200
+pistas:
+- es: Multiplica y divide entre 1000.
+  en: Multiply and divide by 1000.
+explicacion:
+  es: Ver [[medir-un-disco]].
+  en: See [[medir-un-disco]].

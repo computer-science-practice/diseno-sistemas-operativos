@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- repetir-el-diario
+enunciado:
+  es: Se va la luz otra vez **mientras** se repite el diario. ¿Qué pasa?
+  en: The power goes again **while** the journal is being replayed. What happens?
+opciones:
+- texto:
+    es: Se pierden las transacciones ya repetidas
+    en: The transactions already replayed are lost
+  porque:
+    es: Siguen en el diario.
+    en: They are still in the journal.
+- texto:
+    es: 'Nada: se repite otra vez desde el principio'
+    en: 'Nothing: it is replayed again from the start'
+  correcta: true
+  porque:
+    es: Escribir lo mismo dos veces deja lo mismo.
+    en: Writing the same thing twice leaves the same.
+- texto:
+    es: 'Hay que pasar `fsck`: las tablas quedan a medias'
+    en: '`fsck` must be run: the tables are left half done'
+  porque:
+    es: El diario sigue entero.
+    en: The journal is still whole.
+- texto:
+    es: Cada bloque queda cambiado dos veces y está mal
+    en: Each block is changed twice and is wrong
+  porque:
+    es: Se guarda el valor, no una suma.
+    en: The value is stored, not an increment.
+pistas:
+- es: El diario guarda cómo queda el bloque.
+  en: The journal stores how the block ends up.
+explicacion:
+  es: Ver [[repetir-el-diario]].
+  en: See [[repetir-el-diario]].

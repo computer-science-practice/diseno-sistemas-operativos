@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- crear-son-varias-escrituras
+enunciado:
+  es: ¿Cuánto asegura un disco que se escribe entero o nada?
+  en: How much does a disk guarantee is written whole or not at all?
+opciones:
+- texto:
+    es: Un sector
+    en: One sector
+  correcta: true
+  porque:
+    es: Por eso la marca de final ocupa uno.
+    en: That is why the commit mark takes up one.
+- texto:
+    es: Un archivo
+    en: One file
+  porque:
+    es: Son muchas escrituras.
+    en: That is many writes.
+- texto:
+    es: Nada
+    en: Nothing
+  porque:
+    es: Algo sí asegura.
+    en: It does guarantee something.
+- texto:
+    es: Todo lo de un `write`
+    en: Everything in a `write`
+  porque:
+    es: El disco no sabe de llamadas.
+    en: The disk knows nothing about calls.
+pistas:
+- es: Es muy poco.
+  en: It is very little.
+explicacion:
+  es: Ver [[crear-son-varias-escrituras]].
+  en: See [[crear-son-varias-escrituras]].

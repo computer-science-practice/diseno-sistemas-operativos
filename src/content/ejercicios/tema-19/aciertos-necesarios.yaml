@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- media-con-cache
+enunciado:
+  es: La memoria tarda 0 µs, a efectos prácticos, y el disco, 200 µs. ¿Qué tanto por ciento de aciertos
+    hace falta para una media de 10 µs? ¿Y de 1 µs?
+  en: Memory takes 0 µs, in practice, and the disk, 200 µs. What percentage of hits is needed for an average
+    of 10 µs? And of 1 µs?
+casillas:
+- nombre:
+    es: Para 10 µs
+    en: For 10 µs
+  respuesta: 95
+- nombre:
+    es: Para 1 µs
+    en: For 1 µs
+  respuesta: 99.5
+pistas:
+- es: La media son los fallos por 200.
+  en: The average is the misses times 200.
+explicacion:
+  es: Ver [[media-con-cache]].
+  en: See [[media-con-cache]].

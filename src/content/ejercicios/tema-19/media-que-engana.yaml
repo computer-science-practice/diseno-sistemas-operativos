@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- medir-un-disco
+enunciado:
+  es: De 1000 lecturas, 990 tardan 2 ms y 10 tardan 402 ms. ¿Cuántos ms es la media? ¿Cuántas de las 1000
+    tardan más que la media?
+  en: Out of 1000 reads, 990 take 2 ms and 10 take 402 ms. How many ms is the average? How many of the
+    1000 take longer than the average?
+casillas:
+- nombre:
+    es: Media
+    en: Average
+  respuesta: 6
+- nombre:
+    es: Más que la media
+    en: Longer than average
+  respuesta: 10
+pistas:
+- es: Suma todo y divide.
+  en: Add everything and divide.
+explicacion:
+  es: (1980 + 4020) / 1000. El 99 % tarda la tercera parte de la media. Ver [[medir-un-disco]].
+  en: (1980 + 4020) / 1000. 99% take a third of the average. See [[medir-un-disco]].

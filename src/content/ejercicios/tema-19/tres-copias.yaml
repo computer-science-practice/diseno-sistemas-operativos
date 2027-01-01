@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tres-dos-uno
+enunciado:
+  es: En la regla 3-2-1, ¿qué es el 1?
+  en: In the 3-2-1 rule, what is the 1?
+opciones:
+- texto:
+    es: Una persona encargada
+    en: One person in charge
+  porque:
+    es: No es eso.
+    en: It is not that.
+- texto:
+    es: Una sola copia cada año
+    en: A single copy each year
+  porque:
+    es: No habla de fechas.
+    en: It does not mention dates.
+- texto:
+    es: Un solo disco
+    en: A single disk
+  porque:
+    es: Al contrario.
+    en: On the contrary.
+- texto:
+    es: Una copia en otro lugar
+    en: One copy elsewhere
+  correcta: true
+  porque:
+    es: Por si hay un incendio.
+    en: In case of fire.
+pistas:
+- es: 3 copias, 2 tipos de aparato…
+  en: 3 copies, 2 kinds of device…
+explicacion:
+  es: Ver [[tres-dos-uno]].
+  en: See [[tres-dos-uno]].

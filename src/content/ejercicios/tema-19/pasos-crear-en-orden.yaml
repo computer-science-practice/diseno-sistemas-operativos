@@ -1,0 +1,24 @@
+tipo: ordenar
+dificultad: alta
+conceptos:
+- ordenar-las-escrituras
+enunciado:
+  es: Sin diario, ordena las escrituras para crear un archivo de un bloque de modo que un corte nunca
+    deje nada señalando a algo sin escribir.
+  en: With no journal, order the writes to create a one-block file so that a cut never leaves anything
+    pointing to something unwritten.
+pasos:
+- es: Dar por ocupado el bloque en el mapa
+  en: Mark the block as taken in the bitmap
+- es: Escribir los datos en el bloque
+  en: Write the data in the block
+- es: Escribir el inodo, que señala al bloque
+  en: Write the inode, which points to the block
+- es: Escribir el nombre en la carpeta
+  en: Write the name in the folder
+pistas:
+- es: Lo último es lo que hace visible el archivo. Empieza por reservar el sitio.
+  en: What makes the file visible comes last. Start by reserving the room.
+explicacion:
+  es: Ver [[ordenar-las-escrituras]].
+  en: See [[ordenar-las-escrituras]].

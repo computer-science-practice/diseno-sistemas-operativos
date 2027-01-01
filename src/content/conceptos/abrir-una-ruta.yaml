@@ -1,0 +1,6 @@
+nombre: { es: "Lecturas para abrir un archivo", en: "Reads to open a file" }
+tipo: metodo
+definicion:
+  es: "Inodo y bloque de cada carpeta, y el inodo del archivo: $2n + 1$ con $n$ carpetas, contando la raíz."
+  en: "Inode and block of each folder, and the file's inode: $2n + 1$ with $n$ folders, counting the root."
+relacionados: [cache-de-nombres]

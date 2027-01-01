@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- tipos-de-copia
+enunciado:
+  es: Hay 1000 GB y cada día cambian 20 GB distintos. Se hace una copia completa y después 6 más, una
+    por día. ¿Cuántos GB se guardan en total, según cómo sean esas 6?
+  en: There are 1000 GB and a different 20 GB changes each day. A full backup is made and then 6 more,
+    one per day. How many GB are stored in all, depending on what those 6 are?
+casillas:
+- nombre:
+    es: Incrementales
+    en: Incremental
+  respuesta: 1120
+- nombre:
+    es: Diferenciales
+    en: Differential
+  respuesta: 1420
+pistas:
+- es: La diferencial crece cada día.
+  en: The differential one grows each day.
+explicacion:
+  es: 1000 + 6 · 20 y 1000 + 20 · (1 + … + 6). Ver [[tipos-de-copia]].
+  en: 1000 + 6 · 20 and 1000 + 20 · (1 + … + 6). See [[tipos-de-copia]].

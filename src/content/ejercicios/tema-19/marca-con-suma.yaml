@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- diario-por-dentro
+- sumas-de-comprobacion
+enunciado:
+  es: Si la marca de final lleva una suma de todos los bloques de la transacción, ¿qué se puede ahorrar?
+  en: If the commit mark carries a checksum of all the transaction's blocks, what can be saved?
+opciones:
+- texto:
+    es: Leer el diario al arrancar después de un corte de luz
+    en: Reading the journal on boot after a power cut
+  porque:
+    es: Hay que leerlo para comprobarla.
+    en: It must be read to check it.
+- texto:
+    es: Escribir los bloques en su sitio después de la marca
+    en: Writing the blocks in place after the mark
+  porque:
+    es: Eso hace falta siempre.
+    en: That is always needed.
+- texto:
+    es: Guardar los bloques en el diario, porque la suma los contiene
+    en: Keeping the blocks in the journal, as the checksum contains them
+  porque:
+    es: Una suma no permite rehacerlos.
+    en: A checksum cannot rebuild them.
+- texto:
+    es: Esperar a que los bloques estén antes de mandar la marca
+    en: Waiting for the blocks to be there before sending the mark
+  correcta: true
+  porque:
+    es: Si falta alguno, la suma no cuadra y se olvida.
+    en: If one is missing, the checksum does not match and it is forgotten.
+pistas:
+- es: ¿Para qué servía el orden?
+  en: What was the order for?
+explicacion:
+  es: Ver [[diario-por-dentro]].
+  en: See [[diario-por-dentro]].

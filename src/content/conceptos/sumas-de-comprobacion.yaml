@@ -1,0 +1,6 @@
+nombre: { es: "Sumas de comprobación", en: "Checksums" }
+tipo: regla
+definicion:
+  es: "Un número por bloque que descubre datos estropeados en silencio. Con otra copia, se puede arreglar."
+  en: "A number per block that reveals silently damaged data. With another copy, it can be fixed."
+relacionados: [nunca-encima]

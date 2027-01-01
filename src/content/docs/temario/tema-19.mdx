@@ -1,0 +1,338 @@
+---
+title: 'Tema 19. Rendimiento y fiabilidad'
+description: 'Cuántas lecturas cuesta abrir un archivo, qué queda a medias si se va la luz, cómo lo arreglan el diario y los sistemas que nunca escriben encima, y cómo se hacen bien las copias de seguridad.'
+sidebar:
+  label: '19. Rendimiento y fiabilidad'
+  order: 19
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+Un sistema de archivos tiene dos trabajos: contestar deprisa y seguir entero pase lo que pase. El primero se arregla con cachés. El segundo es más difícil, porque la luz se puede ir en **cualquier** momento.
+
+## Deprisa
+
+<Explica concepto="abrir-una-ruta">
+
+
+Para abrir `/radio/canciones/a.ogg` hay que ir paso a paso. Por cada carpeta, leer su **inodo** y los **bloques** donde están sus nombres:
+
+| Lectura | Para saber |
+|---|---|
+| Inodo de `/`, bloque de `/` | Qué inodo es `radio` |
+| Inodo y bloque de `radio` | Qué inodo es `canciones` |
+| Inodo y bloque de `canciones` | Qué inodo es `a.ogg` |
+| Inodo de `a.ogg` | Permisos y dónde están los datos |
+
+Son 7 lecturas, y todavía no se ha leído ni una nota. Con $n$ carpetas, contando la raíz, $2n + 1$.
+
+
+
+</Explica>
+
+<Explica concepto="cache-de-nombres">
+
+
+Por eso el núcleo guarda los últimos pasos en la **caché de nombres**: "en esta carpeta, este nombre es este inodo". Con ella, abrir un archivo usado hace poco no toca el disco.
+
+También apunta los nombres que **no existen**. Un programa puede buscar una biblioteca en seis carpetas cada vez que arranca. Las cinco primeras contestan que no, y eso también conviene recordarlo.
+
+Linux llama *dentry* a cada entrada. Es una de las cachés que más memoria usan del propio núcleo.
+
+
+</Explica>
+
+<Explica concepto="media-con-cache">
+
+
+Con una parte $a$ de aciertos, el tiempo medio es:
+
+$$T = a \cdot T_{\text{memoria}} + (1 - a) \cdot T_{\text{disco}}$$
+
+**Ejemplo.** La memoria tarda 1 µs y el disco, 100 µs. Con un 90 % de aciertos, 10,9 µs. Con un 99 %, 1,99 µs.
+
+
+Pasar del 90 al 99 % parece poco y es ir cinco veces más rápido: lo que cuenta son los **fallos**, que pasan de 10 a 1.
+
+
+</Explica>
+
+<Explica concepto="fecha-de-acceso">
+
+
+El inodo guarda cuándo se **leyó** el archivo por última vez. Cumplirlo a rajatabla obliga a **escribir** cada vez que se lee.
+
+Linux la actualiza solo si la que hay es más vieja que el último cambio o tiene más de un día. Es la opción `relatime`, que va puesta. Con `noatime` no se actualiza nunca.
+
+
+</Explica>
+
+<Explica concepto="medir-un-disco">
+
+
+Tres medidas que no son lo mismo:
+
+- **Peticiones por segundo**: importa si son pequeñas y sueltas.
+- **MB por segundo**: importa si son grandes y seguidas.
+- **Cuánto tarda cada una**: lo que nota quien espera.
+
+Dos cuidados al medir. La segunda vez los datos ya están en la memoria: hay que vaciar la caché o medir más datos de los que caben. Y la **media engaña**: si de 100 lecturas 99 tardan 1 ms y una tarda 500, la media es 6 ms, que no es lo que tarda ninguna. Se dice mejor "el 99 % tarda menos de…".
+
+
+
+</Explica>
+
+## A medias
+
+<Explica concepto="crear-son-varias-escrituras">
+
+
+Crear un archivo de un bloque cambia varios sitios del disco. Lo mínimo:
+
+- El **mapa de bits**: ese bloque está ocupado.
+- El **inodo**: existe y señala al bloque.
+- Los **datos**.
+
+El disco solo asegura que se escribe entero **un sector**. Si se va la luz con algo escrito y algo no:
+
+| Solo se escribió… | Queda |
+|---|---|
+| Los datos | Nada malo: nadie los ve |
+| El mapa | Un bloque ocupado que no es de nadie |
+| El inodo | Señala a un bloque que el mapa da por libre, con basura dentro |
+| Mapa e inodo | Todo cuadra, pero el contenido es basura |
+| Inodo y datos | El mapa dice que está libre: se lo darán a otro |
+
+La última es la peor: dos archivos acabarán usando el mismo bloque.
+
+
+</Explica>
+
+<Explica concepto="revisar-el-disco">
+
+
+La solución antigua es mirar **todo** el disco al arrancar y arreglar lo que no cuadre. En Linux, `fsck`. Recorre los inodos, apunta qué bloques usa cada uno y lo compara con los mapas; recorre las carpetas y cuenta cuántos nombres tiene cada inodo.
+
+```text
+Pass 4: Checking reference counts
+Inode 13 ref count is 3, should be 1.  Fix? no
+Unattached inode 15
+Connect to /lost+found? no
+```
+
+El inodo 15 no está en ninguna carpeta: se pone en `lost+found` con su número como nombre.
+
+Tiene dos problemas. Tarda según lo grande que sea el **disco**, aunque solo se estuviera tocando un archivo. Y deja las tablas bien, pero no sabe qué **quería** el usuario.
+
+
+</Explica>
+
+<Explica concepto="ordenar-las-escrituras">
+
+
+Se evita mucho daño escribiendo en buen orden. La regla: **nunca señalar a algo que aún no está escrito**.
+
+- Al crear: primero los datos, después el inodo, y al final el nombre en la carpeta.
+- Al borrar, al revés: primero quitar el nombre, y al final dar el bloque por libre.
+
+Así, lo peor que puede quedar es un bloque perdido, que no estropea nada. Cuesta que el disco no pueda ordenar las escrituras a su gusto.
+
+
+</Explica>
+
+<Explica concepto="diario-por-dentro">
+
+
+El [[sistemas-operativos/diario|diario]] apunta primero lo que se va a hacer. Un grupo de cambios que tienen que ir juntos es una **transacción**:
+
+1. Se escriben en el diario los bloques nuevos de la transacción.
+2. Se escribe la **marca de final**. Ocupa un solo sector: o está o no está.
+3. Con calma, se escribe cada bloque en su sitio.
+4. Se da por libre ese trozo del diario.
+
+ext4 junta en una sola transacción lo de unos 5 segundos, de todos los programas a la vez.
+
+
+</Explica>
+
+<Explica concepto="repetir-el-diario">
+
+
+Al arrancar tras un corte, se lee el diario:
+
+- **Con** marca de final: se vuelve a escribir cada bloque en su sitio. Si ya estaba, no pasa nada: se escribe lo mismo encima.
+- **Sin** marca: se olvida. Es como si no hubiera pasado.
+
+Se tarda según lo grande que sea el **diario**, no el disco: segundos en lugar de horas.
+
+**Ejemplo.** Transacciones 7, 8 y 9 en el diario. La 7 y la 8 tienen su marca; la 9, no. Se repiten la 7 y la 8, por ese orden. El orden importa: si las dos cambian el mismo bloque, tiene que quedar lo de la 8.
+
+
+</Explica>
+
+<Explica concepto="que-va-al-diario">
+
+
+Escribir todo dos veces es caro. ext4 deja elegir qué se apunta:
+
+| Modo | En el diario | Tras un corte |
+|---|---|---|
+| `journal` | Tablas y datos | Todo bien. Los datos se escriben dos veces |
+| `ordered` | Solo las tablas, **después** de escribir los datos en su sitio | Tablas bien; ningún archivo nuevo enseña basura |
+| `writeback` | Solo las tablas, sin orden con los datos | Tablas bien; un archivo puede enseñar basura |
+
+Lo normal es `ordered`. Las **tablas** son todo lo que no es contenido: inodos, mapas y carpetas.
+
+**Ejemplo.** Una transacción cambia 3 bloques de tablas y 100 de datos. Con `journal` se escriben 103 en el diario, su principio y su marca, y otros 103 en su sitio: 208. Con `ordered`, 100 + 3 + 2 + 3 = 108.
+
+
+
+</Explica>
+
+<Explica concepto="vaciar-la-cache-del-disco">
+
+
+El disco tiene su propia memoria, y dice "hecho" cuando el dato llega a ella, no al plato. Además, cambia el orden. Si la marca de final se escribe antes que los bloques de la transacción, el diario **miente**.
+
+Por eso hay una orden para el disco: **vacía lo que tengas**. Se manda antes y después de la marca. Es lo que más tarda de un `fsync`.
+
+Los discos de servidores llevan condensadores: si se va la luz, les da tiempo a guardar. Para ellos esa orden es casi gratis.
+
+
+</Explica>
+
+<Explica concepto="nunca-encima">
+
+
+Otro camino: **no cambiar nunca un bloque en su sitio**. Btrfs y ZFS guardan todo en un árbol. Para cambiar una hoja:
+
+1. Se escribe la hoja nueva en un sitio libre.
+2. Su padre tiene que señalar a la nueva: también se escribe uno nuevo. Y así hasta la raíz.
+3. Al final se cambia **un solo sector**, el que dice dónde está la raíz.
+
+Hasta el paso 3, el árbol viejo está entero. Después, lo está el nuevo. No hace falta diario, ni hay momento malo.
+
+**Ejemplo.** Con un árbol de 4 niveles, cambiar una hoja son 4 bloques nuevos. Cambiar 100 hojas del mismo padre, 100 + 3.
+
+El precio: los archivos que se cambian a saltos, como las bases de datos, acaban muy partidos.
+
+
+</Explica>
+
+<Explica concepto="instantaneas">
+
+
+Si lo viejo no se pisa, guardarlo es gratis: basta con no soltarlo. Una **instantánea** es apuntar la raíz de ahora. Se hace en un momento, y al principio no ocupa nada. Crece con lo que se vaya cambiando o **borrando** después.
+
+**Ejemplo.** Un disco de 100 GB con una instantánea. Se borran 30 GB: no se libera **nada**, porque la instantánea los usa. Se liberan al quitarla.
+
+Es perfecta para volver atrás tras un error, o para copiar un disco mientras se usa: la copia se hace de la instantánea, que no cambia. **No es una copia de seguridad**: está en el mismo disco.
+
+
+</Explica>
+
+<Explica concepto="sumas-de-comprobacion">
+
+
+Un disco a veces devuelve un dato equivocado **sin decir nada**. Para notarlo, se guarda con cada bloque un número calculado con todos sus bytes. Al leer se vuelve a calcular, y si no coincide, el bloque está mal.
+
+- ext4 lo hace con las tablas. Btrfs y ZFS, también con los datos.
+- Si hay otra copia, se lee esa y se arregla la mala. Un RAID 1 normal no puede: ve dos copias distintas y no sabe cuál es la buena.
+
+Conviene leerlo todo de vez en cuando, aunque nadie lo pida. Si no, el fallo se descubre el día que falta la otra copia.
+
+
+</Explica>
+
+<Explica concepto="cambiar-un-archivo-entero">
+
+
+Un programa quiere cambiar un archivo importante sin que nunca quede a medias. Hace falta todo esto, y en este orden:
+
+```c
+int f = open("lista.tmp", O_WRONLY | O_CREAT | O_TRUNC, 0644);
+write(f, nueva, n);
+fsync(f);                                        // los datos, al disco
+close(f);
+rename("lista.tmp", "lista.txt");                // de una vez
+int d = open(".", O_RDONLY | O_DIRECTORY);
+fsync(d);                                        // el cambio de nombre, al disco
+```
+
+Sin el primer `fsync`, el nombre nuevo puede llegar al disco antes que los datos: queda un archivo vacío con el nombre bueno. Sin el segundo, tras un corte puede volver el viejo, que al menos está entero.
+
+
+</Explica>
+
+## Copias de seguridad
+
+<Explica concepto="tipos-de-copia">
+
+
+| Copia | Qué guarda | Para recuperar |
+|---|---|---|
+| **Completa** | Todo | Solo ella |
+| **Incremental** | Lo cambiado desde la última copia, del tipo que sea | La completa y **todas** las siguientes, en orden |
+| **Diferencial** | Lo cambiado desde la última **completa** | La completa y la última diferencial |
+
+**Ejemplo.** 500 GB, y cada día cambian 10 GB distintos. Completa el domingo y copia los otros seis días.
+
+- Completa cada día: 3500 GB por semana.
+- Incremental: 500 + 6 · 10 = 560 GB. Para recuperar el sábado, 7 copias.
+- Diferencial: 500 + 10 + 20 + … + 60 = 710 GB. Para recuperar el sábado, 2 copias.
+
+
+Si una incremental de en medio se estropea, las siguientes no sirven.
+
+
+</Explica>
+
+<Explica concepto="tres-dos-uno">
+
+
+Una regla fácil de recordar: **3** copias de los datos, en **2** tipos de aparato, con **1** fuera del edificio.
+
+Conviene que al menos una esté **desconectada** o no se pueda cambiar: un programa malicioso cifra todo lo que alcanza, también las copias.
+
+Y una copia que nunca se ha recuperado no se sabe si es una copia. **Hay que probarlas.**
+
+
+</Explica>
+
+<Explica concepto="cuanto-perder-y-cuanto-tardar">
+
+
+Antes de elegir, dos preguntas:
+
+- **¿Cuánto trabajo se puede perder?** Lo que hay entre dos copias. Con una cada noche, hasta 24 horas.
+- **¿Cuánto se puede estar parado?** Lo que se tarda en volver a funcionar.
+
+En inglés, RPO y RTO.
+
+**Ejemplo.** Recuperar 2 TB a 200 MB/s son 10 000 s, casi 3 horas. Si la emisora no puede callar más de 10 minutos, una copia no basta: hace falta otro equipo listo.
+
+
+
+</Explica>
+
+<Explica concepto="disponibilidad">
+
+
+La parte del tiempo que algo funciona:
+
+$$D = \frac{\text{tiempo entre fallos}}{\text{tiempo entre fallos} + \text{tiempo de arreglo}}$$
+
+- Si hacen falta **todas** las piezas, se multiplican: $D_1 \cdot D_2$.
+- Si basta con **una**, falla solo si fallan todas: $1 - (1 - D_1)(1 - D_2)$.
+
+**Ejemplo.** Falla cada 990 horas y se arregla en 10: 99 %. Dos piezas así, necesarias las dos, 98,01 %. Si basta con una, 99,99 %.
+
+
+Reducir a la mitad el tiempo de arreglo mejora tanto como fallar la mitad de veces, y suele ser más barato.
+
+
+</Explica>
+
+## Para practicar
+
+Salvo que se diga otra cosa, los nombres de cada carpeta caben en un bloque y no hay nada en memoria. En los ejercicios del diario, cada transacción gasta además un bloque de principio y otro de marca de final.

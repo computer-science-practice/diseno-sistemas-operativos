@@ -1,0 +1,6 @@
+nombre: { es: "Medir un disco", en: "Measuring a disk" }
+tipo: regla
+definicion:
+  es: "Peticiones por segundo, MB por segundo y cuánto tarda cada una. Sin la caché, y mirando más que la media."
+  en: "Requests per second, MB per second and how long each takes. Without the cache, and looking beyond the average."
+relacionados: [media-con-cache]

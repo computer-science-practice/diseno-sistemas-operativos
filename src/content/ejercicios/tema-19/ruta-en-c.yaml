@@ -1,0 +1,22 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- abrir-una-ruta
+enunciado:
+  es: Cuenta las lecturas para llegar al inodo de una ruta. ¿Qué escribe?
+  en: It counts the reads to get to a path's inode. What does it write?
+salida: 3 7
+figura:
+  codigo:
+    es: "int lecturas(const char *ruta) {\n    int n = 1;\n    for (; *ruta; ruta++)\n        if (*ruta\
+      \ == '/')\n            n += 2;\n    return n;\n}\n\nint main(void) {\n    printf(\"%d %d\\n\", lecturas(\"\
+      /a\"), lecturas(\"/a/b/c\"));\n    return 0;\n}"
+    en: "int lecturas(const char *ruta) {\n    int n = 1;\n    for (; *ruta; ruta++)\n        if (*ruta\
+      \ == '/')\n            n += 2;\n    return n;\n}\n\nint main(void) {\n    printf(\"%d %d\\n\", lecturas(\"\
+      /a\"), lecturas(\"/a/b/c\"));\n    return 0;\n}"
+pistas:
+- es: Dos por barra, más una.
+  en: Two per slash, plus one.
+explicacion:
+  es: Ver [[abrir-una-ruta]].
+  en: See [[abrir-una-ruta]].

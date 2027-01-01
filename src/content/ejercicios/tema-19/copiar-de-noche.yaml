@@ -1,0 +1,25 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- cuanto-perder-y-cuanto-tardar
+- tipos-de-copia
+enunciado:
+  es: 'La copia solo puede hacerse de 2 a 6 de la madrugada, a 100 MB/s. ¿Cuántos GB caben como mucho?
+    Hay 2160 GB y cada día cambian 36: ¿cuántos minutos tarda la incremental? (1 GB = 1000 MB.)'
+  en: 'The backup can only run from 2 to 6 in the morning, at 100 MB/s. How many GB fit at most? There
+    are 2160 GB and 36 change each day: how many minutes does the incremental one take? (1 GB = 1000 MB.)'
+casillas:
+- nombre:
+    es: Caben
+    en: Fit
+  respuesta: 1440
+- nombre:
+    es: Minutos
+    en: Minutes
+  respuesta: 6
+pistas:
+- es: Son 14 400 segundos.
+  en: That is 14,400 seconds.
+explicacion:
+  es: La completa no cabe en una noche. Ver [[tipos-de-copia]].
+  en: The full one does not fit in one night. See [[tipos-de-copia]].

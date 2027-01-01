@@ -1,0 +1,6 @@
+nombre: { es: "Tipos de copia de seguridad", en: "Types of backup" }
+tipo: regla
+definicion:
+  es: "Completa: todo. Incremental: desde la última copia. Diferencial: desde la última completa."
+  en: "Full: everything. Incremental: since the last backup. Differential: since the last full one."
+relacionados: [tres-dos-uno, cuanto-perder-y-cuanto-tardar]

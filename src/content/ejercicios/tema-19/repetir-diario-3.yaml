@@ -1,0 +1,31 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- repetir-el-diario
+enunciado:
+  es: 'Antes todos los bloques valían 0, y no dio tiempo a escribir nada en su sitio. Al arrancar, el
+    diario tiene: transacción 7: C = 4, y marca de final; transacción 8: A = 3, C = 9, y marca de final;
+    transacción 9: A = 8, y marca de final. ¿Qué queda en cada bloque?'
+  en: 'Before, every block was 0, and there was no time to write anything in place. On boot, the journal
+    has: transaction 7: C = 4, and commit mark; transaction 8: A = 3, C = 9, and commit mark; transaction
+    9: A = 8, and commit mark. What is left in each block?'
+columnas:
+- es: Bloque
+  en: Block
+- es: Valor
+  en: Value
+filas:
+- - A
+  - ?8
+- - C
+  - ?9
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Solo cuentan las que tienen marca, en orden.
+  en: Only those with a mark count, in order.
+explicacion:
+  es: Ver [[repetir-el-diario]].
+  en: See [[repetir-el-diario]].

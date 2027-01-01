@@ -1,0 +1,16 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- cuanto-perder-y-cuanto-tardar
+enunciado:
+  es: La emisora acepta perder como mucho 4 horas de trabajo. ¿Cuántas copias tiene que hacer al día,
+    como poco?
+  en: The station accepts losing at most 4 hours of work. How many backups must it make per day, at least?
+casillas:
+- respuesta: 6
+pistas:
+- es: Lo que se pierde es lo que hay entre dos copias.
+  en: What is lost is what lies between two backups.
+explicacion:
+  es: Ver [[cuanto-perder-y-cuanto-tardar]].
+  en: See [[cuanto-perder-y-cuanto-tardar]].

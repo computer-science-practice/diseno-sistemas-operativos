@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- instantaneas
+enunciado:
+  es: Un disco tiene 200 GB de datos y se hace una instantánea. Después se cambian 30 GB de los que había.
+    ¿Cuántos GB ocupa todo? ¿Cuántos se liberan al quitar la instantánea?
+  en: A disk has 200 GB of data and a snapshot is made. Then 30 GB of what was there are changed. How
+    many GB does everything take up? How many are freed on removing the snapshot?
+casillas:
+- nombre:
+    es: Ocupa
+    en: Takes up
+  respuesta: 230
+- nombre:
+    es: Se liberan
+    en: Freed
+  respuesta: 30
+pistas:
+- es: Lo viejo sigue ahí mientras lo use la instantánea.
+  en: The old data stays as long as the snapshot uses it.
+explicacion:
+  es: Ver [[instantaneas]].
+  en: See [[instantaneas]].

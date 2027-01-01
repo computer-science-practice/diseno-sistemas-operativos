@@ -1,0 +1,25 @@
+tipo: ordenar
+dificultad: media
+conceptos:
+- tipos-de-copia
+enunciado:
+  es: Copia completa el domingo e incrementales cada noche. El miércoles por la mañana se rompe el disco.
+    Ordena.
+  en: Full backup on Sunday and incremental ones each night. On Wednesday morning the disk breaks. Order.
+pasos:
+- es: Poner un disco nuevo
+  en: Put in a new disk
+- es: Recuperar la copia del domingo
+  en: Restore Sunday's backup
+- es: Aplicar la del lunes
+  en: Apply Monday's
+- es: Aplicar la del martes
+  en: Apply Tuesday's
+- es: Comprobar que los archivos se abren
+  en: Check that the files open
+pistas:
+- es: De la más vieja a la más nueva.
+  en: From the oldest to the newest.
+explicacion:
+  es: Ver [[tipos-de-copia]].
+  en: See [[tipos-de-copia]].

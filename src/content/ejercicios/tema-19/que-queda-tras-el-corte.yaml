@@ -1,0 +1,49 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- crear-son-varias-escrituras
+enunciado:
+  es: 'Se crea un archivo de un bloque: hay que escribir el mapa de bits (M), el inodo (I) y los datos
+    (D). Se va la luz con solo algunas escritas. ¿Cuadran el mapa y el inodo entre sí, y se ve basura
+    en algún archivo?'
+  en: 'A one-block file is created: the bitmap (M), the inode (I) and the data (D) must be written. The
+    power goes with only some written. Do the bitmap and the inode match, and does any file show rubbish?'
+columnas:
+- es: Se ha escrito
+  en: Written
+- es: ¿Cuadran? (sí/no)
+  en: Match? (sí = yes, no)
+- es: ¿Basura? (sí/no)
+  en: Rubbish? (sí = yes, no)
+filas:
+- - es: D
+    en: D
+  - ?sí
+  - ?no
+- - es: M
+    en: M
+  - ?no
+  - ?no
+- - es: M, I
+    en: M, I
+  - ?sí
+  - ?sí
+- - es: I, D
+    en: I, D
+  - ?no
+  - ?no
+- - es: M, D
+    en: M, D
+  - ?no
+  - ?no
+casillas:
+- texto
+- texto
+- texto
+titulos: true
+pistas:
+- es: Basura hay cuando el inodo señala a un bloque que no se escribió.
+  en: There is rubbish when the inode points to a block that was not written.
+explicacion:
+  es: Ver [[crear-son-varias-escrituras]].
+  en: See [[crear-son-varias-escrituras]].

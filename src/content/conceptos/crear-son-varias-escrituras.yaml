@@ -1,0 +1,6 @@
+nombre: { es: "Crear un archivo son varias escrituras", en: "Creating a file is several writes" }
+tipo: regla
+definicion:
+  es: "Mapa, inodo y datos. Un corte entre medias deja las tablas sin cuadrar o basura en el archivo."
+  en: "Bitmap, inode and data. A cut in between leaves the tables not matching or rubbish in the file."
+relacionados: [ordenar-las-escrituras, diario-por-dentro]

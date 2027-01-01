@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- instantaneas
+enunciado:
+  es: El disco se rompe. ¿Sirve de algo la instantánea de anoche?
+  en: The disk breaks. Is last night's snapshot of any use?
+opciones:
+- texto:
+    es: Solo las tablas
+    en: Only the tables
+  porque:
+    es: Tampoco.
+    en: Not those either.
+- texto:
+    es: 'Sí: tiene todos los datos'
+    en: 'Yes: it has all the data'
+  porque:
+    es: Los comparte con el disco roto.
+    en: It shares them with the broken disk.
+- texto:
+    es: 'No: estaba en el mismo disco'
+    en: 'No: it was on the same disk'
+  correcta: true
+  porque:
+    es: Hacía falta una copia fuera.
+    en: A copy elsewhere was needed.
+- texto:
+    es: Sí, si es reciente
+    en: Yes, if it is recent
+  porque:
+    es: Da igual la fecha.
+    en: The date does not matter.
+pistas:
+- es: ¿Dónde están sus bloques?
+  en: Where are its blocks?
+explicacion:
+  es: Ver [[instantaneas]].
+  en: See [[instantaneas]].

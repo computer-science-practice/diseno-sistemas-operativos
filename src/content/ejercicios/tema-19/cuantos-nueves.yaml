@@ -1,0 +1,22 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- disponibilidad
+enunciado:
+  es: Un año tiene 8760 horas. ¿Cuántas horas puede estar caído un servicio con un 99,9 %? ¿Y con un 99,5 %?
+  en: A year has 8760 hours. How many hours may a service be down with 99.9%? And with 99.5%?
+casillas:
+- nombre:
+    es: 99,9 %
+    en: 99.9%
+  respuesta: 8.76
+- nombre:
+    es: 99,5 %
+    en: 99.5%
+  respuesta: 43.8
+pistas:
+- es: Es el 0,1 % y el 0,5 % de las horas.
+  en: It is 0.1% and 0.5% of the hours.
+explicacion:
+  es: Ver [[disponibilidad]].
+  en: See [[disponibilidad]].

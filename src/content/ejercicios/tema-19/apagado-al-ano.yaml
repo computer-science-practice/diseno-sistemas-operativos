@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- disponibilidad
+enunciado:
+  es: Un servicio está disponible el 99 % del tiempo. ¿Cuántas horas está caído en un mes de 30 días?
+  en: A service is available 99% of the time. How many hours is it down in a 30-day month?
+casillas:
+- respuesta: 7.2
+pistas:
+- es: Un mes así tiene 720 horas.
+  en: Such a month has 720 hours.
+explicacion:
+  es: Ver [[disponibilidad]].
+  en: See [[disponibilidad]].

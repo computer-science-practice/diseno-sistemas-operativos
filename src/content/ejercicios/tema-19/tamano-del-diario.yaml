@@ -1,0 +1,26 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- diario-por-dentro
+enunciado:
+  es: Un diario tiene 32 768 bloques de 4 KiB. Cada transacción gasta 30 bloques de tablas, su principio
+    y su marca, y nada se ha escrito aún en su sitio. ¿Cuántos MiB ocupa el diario, y cuántas transacciones
+    caben enteras?
+  en: A journal has 32,768 blocks of 4 KiB. Each transaction uses 30 blocks of tables, its start and its
+    mark, and nothing has been written in place yet. How many MiB does the journal take up, and how many
+    whole transactions fit?
+casillas:
+- nombre:
+    es: MiB
+    en: MiB
+  respuesta: 128
+- nombre:
+    es: Transacciones
+    en: Transactions
+  respuesta: 1024
+pistas:
+- es: Cada una gasta 32.
+  en: Each uses 32.
+explicacion:
+  es: Cuando se llena, hay que esperar a que se escriba algo en su sitio. Ver [[diario-por-dentro]].
+  en: When it fills up, it has to wait for something to be written in place. See [[diario-por-dentro]].

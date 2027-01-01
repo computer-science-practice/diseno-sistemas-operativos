@@ -1,0 +1,9 @@
+nombre: { es: "Repetir el diario", en: "Replaying the journal" }
+tipo: regla
+definicion:
+  es: "Al arrancar se repiten, en orden, las transacciones con marca de final; las demás se olvidan."
+  en: "On boot, transactions with a commit mark are replayed, in order; the others are forgotten."
+relacionados: [diario-por-dentro]
+errores:
+  - es: "Creer que se recupera lo que no llegó a tener marca."
+    en: "Believing that what never got its mark is recovered."

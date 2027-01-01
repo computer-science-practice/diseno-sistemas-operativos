@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- instantaneas
+enunciado:
+  es: Un disco está lleno. Se borran 50 GB y `df` sigue diciendo que está lleno. ¿Qué puede pasar?
+  en: A disk is full. 50 GB are deleted and `df` still says it is full. What may be going on?
+opciones:
+- texto:
+    es: El diario guarda los archivos borrados
+    en: The journal keeps the deleted files
+  porque:
+    es: Es pequeño y se reutiliza.
+    en: It is small and reused.
+- texto:
+    es: La caché de nombres los recuerda
+    en: The name cache remembers them
+  porque:
+    es: No ocupa disco.
+    en: It takes up no disk.
+- texto:
+    es: Una instantánea sigue usando esos bloques
+    en: A snapshot is still using those blocks
+  correcta: true
+  porque:
+    es: Hasta que se quite.
+    en: Until it is removed.
+- texto:
+    es: '`fsck` tiene que pasar antes'
+    en: '`fsck` must be run first'
+  porque:
+    es: Borrar libera al momento.
+    en: Deleting frees at once.
+pistas:
+- es: ¿Quién más señala a los bloques?
+  en: Who else points to the blocks?
+explicacion:
+  es: Ver [[instantaneas]].
+  en: See [[instantaneas]].

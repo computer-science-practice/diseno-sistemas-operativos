@@ -1,0 +1,45 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cambiar-un-archivo-entero
+enunciado:
+  es: El nombre nuevo también tiene que llegar al disco. Completa.
+  en: The new name must also reach the disk. Complete.
+figura:
+  codigo:
+    es: "int asegura(const char *carpeta) {\n    int d = open(carpeta, O_RDONLY | O_DIRECTORY);\n    if\
+      \ (d < 0)\n        return -1;\n    int r = ____;\n    close(d);\n    return r;\n}"
+    en: "int asegura(const char *carpeta) {\n    int d = open(carpeta, O_RDONLY | O_DIRECTORY);\n    if\
+      \ (d < 0)\n        return -1;\n    int r = ____;\n    close(d);\n    return r;\n}"
+opciones:
+- texto:
+    es: '`write(d, carpeta, 1)`'
+    en: '`write(d, carpeta, 1)`'
+  porque:
+    es: En una carpeta no se escribe así.
+    en: A folder is not written like that.
+- texto:
+    es: '`fsync(d)`'
+    en: '`fsync(d)`'
+  correcta: true
+  porque:
+    es: Los nombres son los datos de la carpeta.
+    en: Names are the folder's data.
+- texto:
+    es: '`unlink(carpeta)`'
+    en: '`unlink(carpeta)`'
+  porque:
+    es: Borra nombres, y de carpetas no.
+    en: It deletes names, and not of folders.
+- texto:
+    es: '`rename(carpeta, carpeta)`'
+    en: '`rename(carpeta, carpeta)`'
+  porque:
+    es: No cambia ni asegura nada.
+    en: It neither changes nor guarantees anything.
+pistas:
+- es: Una carpeta también se puede asegurar.
+  en: A folder can be secured too.
+explicacion:
+  es: Ver [[cambiar-un-archivo-entero]].
+  en: See [[cambiar-un-archivo-entero]].

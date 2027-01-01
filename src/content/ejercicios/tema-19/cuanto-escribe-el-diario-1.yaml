@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- que-va-al-diario
+enunciado:
+  es: Una transacción cambia 4 bloques de tablas y 50 de datos. Cuentan también su bloque de principio
+    y su marca de final. ¿Cuántos bloques se escriben en total con cada modo de ext4?
+  en: A transaction changes 4 blocks of tables and 50 of data. Its start block and its commit mark count
+    too. How many blocks are written in all with each ext4 mode?
+casillas:
+- nombre:
+    es: journal
+    en: journal
+  respuesta: 110
+- nombre:
+    es: ordered
+    en: ordered
+  respuesta: 60
+pistas:
+- es: Con journal, todo va dos veces.
+  en: With journal, everything goes twice.
+explicacion:
+  es: Ver [[que-va-al-diario]].
+  en: See [[que-va-al-diario]].

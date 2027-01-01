@@ -1,0 +1,7 @@
+nombre: { es: "Caché de nombres", en: "Name cache" }
+tipo: regla
+definicion:
+  es: "Recuerda qué inodo es cada nombre de una carpeta, y también los nombres que no existen."
+  en: "Remembers which inode each name in a folder is, and also names that do not exist."
+alias: { es: ["dentry"], en: ["dentry"] }
+relacionados: [abrir-una-ruta]

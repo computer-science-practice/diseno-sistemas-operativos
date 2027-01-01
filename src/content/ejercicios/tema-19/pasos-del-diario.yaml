@@ -1,0 +1,22 @@
+tipo: ordenar
+dificultad: baja
+conceptos:
+- diario-por-dentro
+enunciado:
+  es: Ordena lo que hace un sistema con diario para cambiar unas tablas.
+  en: Order what a system with a journal does to change some tables.
+pasos:
+- es: Escribe los bloques nuevos en el diario
+  en: It writes the new blocks in the journal
+- es: Escribe la marca de final
+  en: It writes the commit mark
+- es: Escribe cada bloque en su sitio
+  en: It writes each block in its place
+- es: Da por libre ese trozo del diario
+  en: It marks that piece of the journal as free
+pistas:
+- es: Primero se apunta, luego se hace.
+  en: First it is noted, then it is done.
+explicacion:
+  es: Ver [[diario-por-dentro]].
+  en: See [[diario-por-dentro]].

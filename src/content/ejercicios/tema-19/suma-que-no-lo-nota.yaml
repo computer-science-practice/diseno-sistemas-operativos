@@ -1,0 +1,24 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- sumas-de-comprobacion
+enunciado:
+  es: La misma idea con dos formas de sumar. ¿Qué escribe?
+  en: The same idea with two ways of adding. What does it write?
+salida: '10'
+figura:
+  codigo:
+    es: "int una(const char *s) {\n    int t = 0;\n    while (*s)\n        t += *s++;\n    return t;\n\
+      }\n\nint otra(const char *s) {\n    int t = 0;\n    while (*s)\n        t = t * 3 + *s++;\n    return\
+      \ t;\n}\n\nint main(void) {\n    printf(\"%d%d\\n\", una(\"roma\") == una(\"amor\"), otra(\"roma\"\
+      ) == otra(\"amor\"));\n    return 0;\n}"
+    en: "int una(const char *s) {\n    int t = 0;\n    while (*s)\n        t += *s++;\n    return t;\n\
+      }\n\nint otra(const char *s) {\n    int t = 0;\n    while (*s)\n        t = t * 3 + *s++;\n    return\
+      \ t;\n}\n\nint main(void) {\n    printf(\"%d%d\\n\", una(\"roma\") == una(\"amor\"), otra(\"roma\"\
+      ) == otra(\"amor\"));\n    return 0;\n}"
+pistas:
+- es: Las mismas letras en otro orden.
+  en: The same letters in another order.
+explicacion:
+  es: Sumar sin más no nota los cambios de sitio. Ver [[sumas-de-comprobacion]].
+  en: Plain adding does not notice changes of position. See [[sumas-de-comprobacion]].

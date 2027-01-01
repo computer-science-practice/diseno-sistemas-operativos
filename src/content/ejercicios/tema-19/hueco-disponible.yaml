@@ -1,0 +1,45 @@
+tipo: test
+dificultad: media
+conceptos:
+- disponibilidad
+enunciado:
+  es: 'Completa para que escriba el tanto por ciento disponible: 96.'
+  en: 'Complete so that it writes the percentage available: 96.'
+figura:
+  codigo:
+    es: "int main(void) {\n    int funciona = 48, arreglo = 2;\n    printf(\"%d\\n\", ____);\n    return\
+      \ 0;\n}"
+    en: "int main(void) {\n    int funciona = 48, arreglo = 2;\n    printf(\"%d\\n\", ____);\n    return\
+      \ 0;\n}"
+opciones:
+- texto:
+    es: '`100 * funciona / arreglo`'
+    en: '`100 * funciona / arreglo`'
+  porque:
+    es: Da 2400.
+    en: It gives 2400.
+- texto:
+    es: '`100 - arreglo`'
+    en: '`100 - arreglo`'
+  porque:
+    es: 'Da 98: mezcla horas con tanto por ciento.'
+    en: 'It gives 98: it mixes hours with percentages.'
+- texto:
+    es: '`100 * funciona / (funciona + arreglo)`'
+    en: '`100 * funciona / (funciona + arreglo)`'
+  correcta: true
+  porque:
+    es: Lo bueno entre el total.
+    en: The good time over the total.
+- texto:
+    es: '`funciona / (funciona + arreglo) * 100`'
+    en: '`funciona / (funciona + arreglo) * 100`'
+  porque:
+    es: 'Da 0: la división entre enteros va primero.'
+    en: 'It gives 0: the integer division goes first.'
+pistas:
+- es: Cuidado con el orden en los enteros.
+  en: Mind the order with integers.
+explicacion:
+  es: Ver [[disponibilidad]].
+  en: See [[disponibilidad]].

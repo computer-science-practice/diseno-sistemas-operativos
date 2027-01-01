@@ -1,0 +1,6 @@
+nombre: { es: "Tiempo medio con caché", en: "Average time with a cache" }
+tipo: metodo
+definicion:
+  es: "$a \\cdot T_{\\text{memoria}} + (1 - a) \\cdot T_{\\text{disco}}$. Mandan los fallos."
+  en: "$a \\cdot T_{\\text{memory}} + (1 - a) \\cdot T_{\\text{disk}}$. Misses dominate."
+relacionados: [medir-un-disco]

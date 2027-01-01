@@ -1,0 +1,6 @@
+nombre: { es: "Cambiar un archivo sin riesgo", en: "Changing a file safely" }
+tipo: metodo
+definicion:
+  es: "Escribir otro, `fsync`, `rename` y `fsync` de la carpeta."
+  en: "Write another, `fsync`, `rename` and `fsync` of the folder."
+relacionados: [ordenar-las-escrituras]

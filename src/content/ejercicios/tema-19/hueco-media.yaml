@@ -1,0 +1,45 @@
+tipo: test
+dificultad: baja
+conceptos:
+- media-con-cache
+enunciado:
+  es: 'Completa para que escriba el tiempo medio: 12.'
+  en: 'Complete so that it writes the average time: 12.'
+figura:
+  codigo:
+    es: "int main(void) {\n    int aciertos = 90, memoria = 2, disco = 102;\n    printf(\"%d\\n\", (____)\
+      \ / 100);\n    return 0;\n}"
+    en: "int main(void) {\n    int aciertos = 90, memoria = 2, disco = 102;\n    printf(\"%d\\n\", (____)\
+      \ / 100);\n    return 0;\n}"
+opciones:
+- texto:
+    es: '`100 * (memoria + disco) / 2`'
+    en: '`100 * (memoria + disco) / 2`'
+  porque:
+    es: 'Da 52: no cuenta los aciertos.'
+    en: 'It gives 52: it ignores the hits.'
+- texto:
+    es: '`aciertos * disco + (100 - aciertos) * memoria`'
+    en: '`aciertos * disco + (100 - aciertos) * memoria`'
+  porque:
+    es: 'Están cambiados: da 92.'
+    en: 'They are swapped: it gives 92.'
+- texto:
+    es: '`aciertos * (memoria + disco)`'
+    en: '`aciertos * (memoria + disco)`'
+  porque:
+    es: 'Da 93: suma el disco también en los aciertos.'
+    en: 'It gives 93: it adds the disk to hits too.'
+- texto:
+    es: '`aciertos * memoria + (100 - aciertos) * disco`'
+    en: '`aciertos * memoria + (100 - aciertos) * disco`'
+  correcta: true
+  porque:
+    es: Cada tiempo por su parte.
+    en: Each time by its share.
+pistas:
+- es: Los fallos son los que faltan hasta 100.
+  en: Misses are what is left up to 100.
+explicacion:
+  es: Ver [[media-con-cache]].
+  en: See [[media-con-cache]].

@@ -1,0 +1,30 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- disponibilidad
+enunciado:
+  es: Un equipo funciona 480 horas entre fallos y se arregla en 20. ¿Qué tanto por ciento está disponible?
+    ¿Y si se arregla en 5? ¿En cuántas horas habría que arreglarlo para llegar al 99 %, aproximadamente,
+    redondeando a la centésima?
+  en: A machine works 480 hours between failures and is repaired in 20. What percentage of the time is
+    it available? And if repaired in 5? In how many hours should it be repaired to reach 99%, approximately,
+    rounded to two decimals?
+casillas:
+- nombre:
+    es: En 20
+    en: In 20
+  respuesta: 96
+- nombre:
+    es: En 5, con dos decimales
+    en: In 5, with two decimals
+  respuesta: 98.97
+- nombre:
+    es: Horas para el 99 %
+    en: Hours for 99%
+  respuesta: 4.85
+pistas:
+- es: Para el 99 %, el arreglo es 1/99 de lo que funciona.
+  en: For 99%, the repair is 1/99 of the working time.
+explicacion:
+  es: Ver [[disponibilidad]].
+  en: See [[disponibilidad]].

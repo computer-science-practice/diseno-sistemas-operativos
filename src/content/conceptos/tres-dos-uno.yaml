@@ -1,0 +1,6 @@
+nombre: { es: "Regla 3-2-1", en: "3-2-1 rule" }
+tipo: regla
+definicion:
+  es: "3 copias, en 2 tipos de aparato, 1 fuera. Una sin conexión, y todas probadas."
+  en: "3 copies, on 2 kinds of device, 1 elsewhere. One offline, and all tested."
+relacionados: [tipos-de-copia]

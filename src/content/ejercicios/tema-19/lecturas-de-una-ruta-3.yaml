@@ -1,0 +1,19 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- abrir-una-ruta
+- cache-de-nombres
+enunciado:
+  es: ¿Cuántas lecturas del disco hacen falta para tener el inodo de `/home/radio/guiones/lunes.txt`,
+    si los nombres de cada carpeta caben en un bloque? Ya están en memoria el inodo y los nombres de `/`,
+    `/home`.
+  en: How many disk reads are needed to get the inode of `/home/radio/guiones/lunes.txt`, if each folder's
+    names fit in one block? The inode and names of `/`, `/home` are already in memory.
+casillas:
+- respuesta: 5
+pistas:
+- es: Dos por carpeta y una por el archivo.
+  en: Two per folder and one for the file.
+explicacion:
+  es: Ver [[abrir-una-ruta]].
+  en: See [[abrir-una-ruta]].

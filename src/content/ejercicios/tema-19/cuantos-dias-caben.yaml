@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- instantaneas
+enunciado:
+  es: Un disco de 1000 GB tiene 700 GB de datos. Cada día cambian 25 GB distintos y cada noche se hace
+    una instantánea que no se quita. Si no se borra nada, ¿en cuántos días se llena?
+  en: A 1000 GB disk has 700 GB of data. Each day a different 25 GB changes and each night a snapshot
+    is made and never removed. If nothing is deleted, in how many days does it fill up?
+casillas:
+- respuesta: 12
+pistas:
+- es: Cada día ocupa 25 GB más.
+  en: Each day takes up 25 GB more.
+explicacion:
+  es: Ver [[instantaneas]].
+  en: See [[instantaneas]].

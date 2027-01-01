@@ -1,0 +1,47 @@
+tipo: test
+dificultad: media
+conceptos:
+- cambiar-un-archivo-entero
+enunciado:
+  es: Completa para que nunca quede un archivo a medias con el nombre bueno.
+  en: Complete so that a half-done file is never left with the good name.
+figura:
+  codigo:
+    es: "int guarda(const char *t, size_t n) {\n    int f = open(\"lista.tmp\", O_WRONLY | O_CREAT | O_TRUNC,\
+      \ 0644);\n    write(f, t, n);\n    ____;\n    close(f);\n    return rename(\"lista.tmp\", \"lista.txt\"\
+      );\n}"
+    en: "int guarda(const char *t, size_t n) {\n    int f = open(\"lista.tmp\", O_WRONLY | O_CREAT | O_TRUNC,\
+      \ 0644);\n    write(f, t, n);\n    ____;\n    close(f);\n    return rename(\"lista.tmp\", \"lista.txt\"\
+      );\n}"
+opciones:
+- texto:
+    es: '`fsync(f)`'
+    en: '`fsync(f)`'
+  correcta: true
+  porque:
+    es: Los datos llegan al disco antes que el nombre.
+    en: The data reaches the disk before the name.
+- texto:
+    es: '`ftruncate(f, 0)`'
+    en: '`ftruncate(f, 0)`'
+  porque:
+    es: Borra lo que se acaba de escribir.
+    en: It deletes what was just written.
+- texto:
+    es: '`lseek(f, 0, SEEK_SET)`'
+    en: '`lseek(f, 0, SEEK_SET)`'
+  porque:
+    es: Solo mueve la posición.
+    en: It only moves the position.
+- texto:
+    es: '`unlink("lista.txt")`'
+    en: '`unlink("lista.txt")`'
+  porque:
+    es: Habría un rato sin ningún archivo.
+    en: There would be a while with no file at all.
+pistas:
+- es: Nunca señalar a algo que aún no está escrito.
+  en: Never point to something not yet written.
+explicacion:
+  es: Ver [[cambiar-un-archivo-entero]].
+  en: See [[cambiar-un-archivo-entero]].

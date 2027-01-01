@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- abrir-una-ruta
+enunciado:
+  es: ¿Cuántas lecturas del disco hacen falta para tener el inodo de `/etc/hostname`, si los nombres de
+    cada carpeta caben en un bloque? No hay nada en memoria.
+  en: How many disk reads are needed to get the inode of `/etc/hostname`, if each folder's names fit in
+    one block? Nothing is in memory.
+casillas:
+- respuesta: 5
+pistas:
+- es: Dos por carpeta y una por el archivo.
+  en: Two per folder and one for the file.
+explicacion:
+  es: Ver [[abrir-una-ruta]].
+  en: See [[abrir-una-ruta]].

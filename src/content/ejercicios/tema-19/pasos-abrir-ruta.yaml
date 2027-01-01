@@ -1,0 +1,24 @@
+tipo: ordenar
+dificultad: baja
+conceptos:
+- abrir-una-ruta
+enunciado:
+  es: Ordena lo que se lee para llegar a `/radio/a.ogg` sin nada en memoria.
+  en: Order what is read to get to `/radio/a.ogg` with nothing in memory.
+pasos:
+- es: El inodo de la raíz
+  en: The root's inode
+- es: Los nombres de la raíz
+  en: The root's names
+- es: El inodo de `radio`
+  en: The inode of `radio`
+- es: Los nombres de `radio`
+  en: The names in `radio`
+- es: El inodo de `a.ogg`
+  en: The inode of `a.ogg`
+pistas:
+- es: De izquierda a derecha de la ruta.
+  en: Left to right along the path.
+explicacion:
+  es: Ver [[abrir-una-ruta]].
+  en: See [[abrir-una-ruta]].

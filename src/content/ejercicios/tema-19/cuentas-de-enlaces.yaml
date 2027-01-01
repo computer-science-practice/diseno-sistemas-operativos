@@ -1,0 +1,24 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- revisar-el-disco
+enunciado:
+  es: 'Un modelo de lo que mira `fsck`: cada inodo dice cuántos nombres tiene. ¿Qué escribe?'
+  en: 'A model of what `fsck` checks: each inode says how many names it has. What does it write?'
+salida: '1:2 2:1 3:0 4:2 '
+figura:
+  codigo:
+    es: "int main(void) {\n    int dice[5] = {0, 1, 2, 1, 1}, hay[5] = {0};\n    int nombres[5] = {1,\
+      \ 2, 4, 4, 1};\n    for (int i = 0; i < 5; i++)\n        hay[nombres[i]]++;\n    for (int i = 1;\
+      \ i < 5; i++)\n        if (hay[i] != dice[i])\n            printf(\"%d:%d \", i, hay[i]);\n    printf(\"\
+      \\n\");\n    return 0;\n}"
+    en: "int main(void) {\n    int dice[5] = {0, 1, 2, 1, 1}, hay[5] = {0};\n    int nombres[5] = {1,\
+      \ 2, 4, 4, 1};\n    for (int i = 0; i < 5; i++)\n        hay[nombres[i]]++;\n    for (int i = 1;\
+      \ i < 5; i++)\n        if (hay[i] != dice[i])\n            printf(\"%d:%d \", i, hay[i]);\n    printf(\"\
+      \\n\");\n    return 0;\n}"
+pistas:
+- es: Escribe los inodos cuya cuenta está mal, y la buena.
+  en: It writes the inodes whose count is wrong, and the right one.
+explicacion:
+  es: 'El 3 no está en ninguna carpeta: iría a `lost+found`. Ver [[revisar-el-disco]].'
+  en: 'Inode 3 is in no folder: it would go to `lost+found`. See [[revisar-el-disco]].'

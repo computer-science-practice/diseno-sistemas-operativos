@@ -1,0 +1,9 @@
+nombre: { es: "Instantáneas", en: "Snapshots" }
+tipo: regla
+definicion:
+  es: "Guardar la raíz de ahora y no soltar lo que usa. Ocupa lo que se cambie o borre después."
+  en: "Keeping today's root and not releasing what it uses. It takes up whatever is later changed or deleted."
+relacionados: [nunca-encima, tipos-de-copia]
+errores:
+  - es: "Usarlas como única copia de seguridad."
+    en: "Using them as the only backup."

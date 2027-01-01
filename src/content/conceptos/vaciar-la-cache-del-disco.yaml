@@ -1,0 +1,6 @@
+nombre: { es: "Vaciar la caché del disco", en: "Flushing the disk's cache" }
+tipo: regla
+definicion:
+  es: "Antes y después de la marca de final, para que el disco no cambie el orden. Es lo que más tarda de un `fsync`."
+  en: "Before and after the commit mark, so that the disk does not change the order. It is what takes longest in an `fsync`."
+relacionados: [diario-por-dentro]

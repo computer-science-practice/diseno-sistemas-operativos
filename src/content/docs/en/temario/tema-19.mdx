@@ -1,0 +1,331 @@
+---
+title: 'Topic 19. Performance and reliability'
+description: 'How many reads it takes to open a file, what is left half done if the power goes, how the journal and the systems that never overwrite fix it, and how to make backups properly.'
+sidebar:
+  label: '19. Performance and reliability'
+  order: 19
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+A file system has two jobs: answering quickly and staying whole whatever happens. The first is solved with caches. The second is harder, because the power can go at **any** moment.
+
+## Quickly
+
+<Explica concepto="abrir-una-ruta">
+
+
+To open `/radio/canciones/a.ogg` you have to go step by step. For each folder, read its **inode** and the **blocks** holding its names:
+
+| Read | To find out |
+|---|---|
+| Inode of `/`, block of `/` | Which inode `radio` is |
+| Inode and block of `radio` | Which inode `canciones` is |
+| Inode and block of `canciones` | Which inode `a.ogg` is |
+| Inode of `a.ogg` | Permissions and where the data is |
+
+That is 7 reads, and not a single note has been read yet. With $n$ folders, counting the root, $2n + 1$.
+
+
+</Explica>
+
+<Explica concepto="cache-de-nombres">
+
+
+That is why the kernel keeps the latest steps in the **name cache**: "in this folder, this name is this inode". With it, opening a recently used file does not touch the disk.
+
+It also records names that **do not exist**. A program may look for a library in six folders each time it starts. The first five say no, and that is worth remembering too.
+
+Linux calls each entry a *dentry*. It is one of the caches using most of the kernel's own memory.
+
+
+</Explica>
+
+<Explica concepto="media-con-cache">
+
+
+With a share $a$ of hits, the average time is:
+
+$$T = a \cdot T_{\text{memory}} + (1 - a) \cdot T_{\text{disk}}$$
+
+**Example.** Memory takes 1 µs and the disk, 100 µs. With 90% of hits, 10.9 µs. With 99%, 1.99 µs.
+
+Going from 90 to 99% seems little and is five times faster: what counts is the **misses**, which go from 10 to 1.
+
+
+</Explica>
+
+<Explica concepto="fecha-de-acceso">
+
+
+The inode stores when the file was last **read**. Sticking to that strictly means **writing** every time something is read.
+
+Linux updates it only if the one stored is older than the last change or over a day old. It is the `relatime` option, which is on by default. With `noatime` it is never updated.
+
+
+</Explica>
+
+<Explica concepto="medir-un-disco">
+
+
+Three measures that are not the same:
+
+- **Requests per second**: matters if they are small and scattered.
+- **MB per second**: matters if they are large and in a row.
+- **How long each one takes**: what whoever is waiting notices.
+
+Two cautions when measuring. The second time, the data is already in memory: the cache must be emptied or more data measured than fits. And the **average misleads**: if out of 100 reads 99 take 1 ms and one takes 500, the average is 6 ms, which is not what any of them takes. It is better to say "99% take less than…".
+
+
+</Explica>
+
+## Half done
+
+<Explica concepto="crear-son-varias-escrituras">
+
+
+Creating a one-block file changes several places on the disk. At the very least:
+
+- The **bitmap**: that block is taken.
+- The **inode**: it exists and points to the block.
+- The **data**.
+
+The disk only guarantees that **one sector** is written whole. If the power goes with some written and some not:
+
+| Only written… | What is left |
+|---|---|
+| The data | Nothing bad: no one sees it |
+| The bitmap | A taken block that belongs to no one |
+| The inode | It points to a block the bitmap gives as free, with rubbish in it |
+| Bitmap and inode | Everything matches, but the contents are rubbish |
+| Inode and data | The bitmap says it is free: it will be given to another |
+
+The last is the worst: two files will end up using the same block.
+
+
+</Explica>
+
+<Explica concepto="revisar-el-disco">
+
+
+The old solution is to check the **whole** disk at boot and fix whatever does not match. In Linux, `fsck`. It goes through the inodes, notes which blocks each uses and compares that with the bitmaps; it goes through the folders and counts how many names each inode has.
+
+```text
+Pass 4: Checking reference counts
+Inode 13 ref count is 3, should be 1.  Fix? no
+Unattached inode 15
+Connect to /lost+found? no
+```
+
+Inode 15 is in no folder: it is put in `lost+found` with its number as its name.
+
+It has two problems. It takes as long as the **disk** is large, even if only one file was being touched. And it leaves the tables right, but does not know what the user **wanted**.
+
+
+</Explica>
+
+<Explica concepto="ordenar-las-escrituras">
+
+
+Much damage is avoided by writing in the right order. The rule: **never point to something not yet written**.
+
+- On creating: first the data, then the inode, and last the name in the folder.
+- On deleting, the other way round: first remove the name, and last mark the block as free.
+
+That way, the worst that can be left is a lost block, which damages nothing. The cost is that the disk cannot sort the writes as it likes.
+
+
+</Explica>
+
+<Explica concepto="diario-por-dentro">
+
+
+The [[sistemas-operativos/diario|journal]] first notes what is going to be done. A group of changes that must go together is a **transaction**:
+
+1. The transaction's new blocks are written in the journal.
+2. The **commit mark** is written. It takes a single sector: it is either there or not.
+3. Without hurry, each block is written in its place.
+4. That piece of the journal is marked as free.
+
+ext4 joins in a single transaction about 5 seconds' worth, from all programs at once.
+
+
+</Explica>
+
+<Explica concepto="repetir-el-diario">
+
+
+On booting after a cut, the journal is read:
+
+- **With** a commit mark: each block is written in its place again. If it was already there, no harm done: the same is written on top.
+- **Without** one: it is forgotten. It is as if it had not happened.
+
+It takes as long as the **journal** is large, not the disk: seconds instead of hours.
+
+**Example.** Transactions 7, 8 and 9 in the journal. 7 and 8 have their mark; 9 does not. 7 and 8 are replayed, in that order. The order matters: if both change the same block, what must remain is 8's version.
+
+
+</Explica>
+
+<Explica concepto="que-va-al-diario">
+
+
+Writing everything twice is expensive. ext4 lets you choose what is noted:
+
+| Mode | In the journal | After a cut |
+|---|---|---|
+| `journal` | Tables and data | All fine. Data is written twice |
+| `ordered` | Only the tables, **after** writing the data in its place | Tables fine; no new file shows rubbish |
+| `writeback` | Only the tables, in no order with the data | Tables fine; a file may show rubbish |
+
+The usual one is `ordered`. The **tables** are everything that is not contents: inodes, bitmaps and folders (metadata).
+
+**Example.** A transaction changes 3 blocks of tables and 100 of data. With `journal`, 103 are written in the journal, its start and its mark, and another 103 in place: 208. With `ordered`, 100 + 3 + 2 + 3 = 108.
+
+
+</Explica>
+
+<Explica concepto="vaciar-la-cache-del-disco">
+
+
+The disk has its own memory, and says "done" when the data reaches it, not the platter. Besides, it changes the order. If the commit mark is written before the transaction's blocks, the journal **lies**.
+
+That is why there is a command for the disk: **flush what you have**. It is sent before and after the mark. It is what takes longest in an `fsync`.
+
+Server disks carry capacitors: if the power goes, they have time to save. For them that command is almost free.
+
+
+</Explica>
+
+<Explica concepto="nunca-encima">
+
+
+Another way: **never change a block in place**. Btrfs and ZFS keep everything in a tree. To change a leaf:
+
+1. The new leaf is written in a free place.
+2. Its parent has to point to the new one: a new one is written too. And so on up to the root.
+3. At the end **a single sector** is changed, the one that says where the root is.
+
+Until step 3, the old tree is whole. After it, the new one is. No journal is needed, and there is no bad moment.
+
+**Example.** With a 4-level tree, changing a leaf is 4 new blocks. Changing 100 leaves of the same parent, 100 + 3.
+
+The price: files that change here and there, such as databases, end up in many pieces.
+
+
+</Explica>
+
+<Explica concepto="instantaneas">
+
+
+If the old data is not overwritten, keeping it is free: just do not release it. A **snapshot** is noting today's root. It is done in a moment, and at first takes up nothing. It grows with whatever is later changed or **deleted**.
+
+**Example.** A 100 GB disk with a snapshot. 30 GB are deleted: **nothing** is freed, because the snapshot uses them. They are freed on removing it.
+
+It is perfect for going back after a mistake, or for copying a disk while it is being used: the copy is made from the snapshot, which does not change. **It is not a backup**: it is on the same disk.
+
+
+</Explica>
+
+<Explica concepto="sumas-de-comprobacion">
+
+
+A disk sometimes returns wrong data **without saying anything**. To notice, a number worked out from all its bytes is stored with each block. On reading it is worked out again, and if it does not match, the block is bad.
+
+- ext4 does it with the tables. Btrfs and ZFS, with the data too.
+- If there is another copy, that one is read and the bad one is fixed. An ordinary RAID 1 cannot: it sees two different copies and does not know which is the good one.
+
+It is worth reading everything now and then, even if no one asks. Otherwise, the fault is found on the day the other copy is missing.
+
+
+</Explica>
+
+<Explica concepto="cambiar-un-archivo-entero">
+
+
+A program wants to change an important file without it ever being left half done. All of this is needed, in this order:
+
+```c
+int f = open("lista.tmp", O_WRONLY | O_CREAT | O_TRUNC, 0644);
+write(f, nueva, n);
+fsync(f);                                        // the data, to disk
+close(f);
+rename("lista.tmp", "lista.txt");                // all at once
+int d = open(".", O_RDONLY | O_DIRECTORY);
+fsync(d);                                        // the renaming, to disk
+```
+
+Without the first `fsync`, the new name may reach the disk before the data: an empty file with the good name is left. Without the second, after a cut the old one may come back, which is at least whole.
+
+
+</Explica>
+
+## Backups
+
+<Explica concepto="tipos-de-copia">
+
+
+| Backup | What it stores | To recover |
+|---|---|---|
+| **Full** | Everything | Just that one |
+| **Incremental** | What changed since the last backup, of any kind | The full one and **all** those after it, in order |
+| **Differential** | What changed since the last **full** one | The full one and the last differential |
+
+**Example.** 500 GB, and each day a different 10 GB changes. A full backup on Sunday and one on each of the other six days.
+
+- Full every day: 3500 GB per week.
+- Incremental: 500 + 6 · 10 = 560 GB. To recover Saturday, 7 backups.
+- Differential: 500 + 10 + 20 + … + 60 = 710 GB. To recover Saturday, 2 backups.
+
+If an incremental in the middle is damaged, those after it are useless.
+
+
+</Explica>
+
+<Explica concepto="tres-dos-uno">
+
+
+A rule that is easy to remember: **3** copies of the data, on **2** kinds of device, with **1** outside the building.
+
+At least one should be **disconnected** or impossible to change: a malicious program encrypts everything it can reach, backups included.
+
+And a backup that has never been recovered may not be a backup at all. **They must be tested.**
+
+
+</Explica>
+
+<Explica concepto="cuanto-perder-y-cuanto-tardar">
+
+
+Before choosing, two questions:
+
+- **How much work can be lost?** What lies between two backups. With one each night, up to 24 hours.
+- **How long can it be stopped?** What it takes to get going again.
+
+They are known as RPO and RTO.
+
+**Example.** Recovering 2 TB at 200 MB/s is 10,000 s, almost 3 hours. If the station cannot be silent for over 10 minutes, a backup is not enough: another machine must be ready.
+
+
+</Explica>
+
+<Explica concepto="disponibilidad">
+
+
+The share of time something works:
+
+$$D = \frac{\text{time between failures}}{\text{time between failures} + \text{repair time}}$$
+
+- If **all** the parts are needed, they are multiplied: $D_1 \cdot D_2$.
+- If **one** is enough, it only fails if all fail: $1 - (1 - D_1)(1 - D_2)$.
+
+**Example.** It fails every 990 hours and is repaired in 10: 99%. Two parts like that, both needed, 98.01%. If one is enough, 99.99%.
+
+Halving the repair time helps as much as failing half as often, and is usually cheaper.
+
+
+</Explica>
+
+## To practise
+
+Unless stated otherwise, each folder's names fit in one block and nothing is in memory. In the journal exercises, each transaction also uses one block for its start and another for its commit mark.

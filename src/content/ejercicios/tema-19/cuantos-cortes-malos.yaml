@@ -1,0 +1,26 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- crear-son-varias-escrituras
+enunciado:
+  es: 'Añadir un bloque a un archivo son 3 escrituras: mapa, inodo y datos, en cualquier orden. ¿De cuántas
+    maneras pueden quedar escritas solo algunas, sin contar ni todas ni ninguna? ¿En cuántas de ellas
+    el inodo está escrito y algo de lo demás no?'
+  en: 'Adding a block to a file is 3 writes: bitmap, inode and data, in any order. In how many ways can
+    only some be written, not counting all or none? In how many of them is the inode written and something
+    else not?'
+casillas:
+- nombre:
+    es: A medias
+    en: Half done
+  respuesta: 6
+- nombre:
+    es: Con el inodo
+    en: With the inode
+  respuesta: 3
+pistas:
+- es: 'Cada una está o no está: 2 · 2 · 2.'
+  en: 'Each one is there or not: 2 · 2 · 2.'
+explicacion:
+  es: 'Con el inodo: solo él, con el mapa o con los datos. Ver [[crear-son-varias-escrituras]].'
+  en: 'With the inode: on its own, with the bitmap or with the data. See [[crear-son-varias-escrituras]].'

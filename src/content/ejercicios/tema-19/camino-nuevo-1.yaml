@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- nunca-encima
+enunciado:
+  es: Un sistema que nunca escribe encima usa un árbol de 3 niveles, contando la raíz y las hojas. Se
+    cambia 1 hoja. ¿Cuántos bloques nuevos se escriben, sin contar el sector que dice dónde está la raíz?
+  en: A system that never overwrites uses a tree of 3 levels, counting the root and the leaves. 1 leaf
+    is changed. How many new blocks are written, not counting the sector that says where the root is?
+casillas:
+- respuesta: 3
+pistas:
+- es: Cada bloque nuevo obliga a otro nuevo encima, hasta la raíz.
+  en: Each new block forces another new one above it, up to the root.
+explicacion:
+  es: 1 + 1 + 1. Ver [[nunca-encima]].
+  en: 1 + 1 + 1. See [[nunca-encima]].

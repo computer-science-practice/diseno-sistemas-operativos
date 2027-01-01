@@ -1,0 +1,22 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- tipos-de-copia
+enunciado:
+  es: Cada cifra es lo que cambia un día. ¿Qué escribe?
+  en: Each digit is what changes in a day. What does it write?
+salida: 20 35
+figura:
+  codigo:
+    es: "int main(void) {\n    char *cambia = \"3142\";\n    int a = 10, c = 10, suma = 0;\n    for (char\
+      \ *p = cambia; *p; p++) {\n        suma += *p - '0';\n        a += *p - '0';\n        c += suma;\n\
+      \    }\n    printf(\"%d %d\\n\", a, c);\n    return 0;\n}"
+    en: "int main(void) {\n    char *cambia = \"3142\";\n    int a = 10, c = 10, suma = 0;\n    for (char\
+      \ *p = cambia; *p; p++) {\n        suma += *p - '0';\n        a += *p - '0';\n        c += suma;\n\
+      \    }\n    printf(\"%d %d\\n\", a, c);\n    return 0;\n}"
+pistas:
+- es: a guarda lo del día; c, todo lo cambiado desde el principio.
+  en: a keeps the day's changes; c, everything changed since the start.
+explicacion:
+  es: El primero son incrementales y el segundo, diferenciales. Ver [[tipos-de-copia]].
+  en: The first is incremental and the second, differential. See [[tipos-de-copia]].

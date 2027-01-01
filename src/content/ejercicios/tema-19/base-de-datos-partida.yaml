@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- nunca-encima
+enunciado:
+  es: Una base de datos de 20 GB cambia filas sueltas durante meses en Btrfs. Luego, leerla seguida es
+    lento. ¿Por qué?
+  en: A 20 GB database changes scattered rows for months on Btrfs. Then reading it in order is slow. Why?
+opciones:
+- texto:
+    es: Cada bloque cambiado se ha ido a otro sitio del disco
+    en: Each changed block has gone elsewhere on the disk
+  correcta: true
+  porque:
+    es: El archivo está en miles de trozos.
+    en: The file is in thousands of pieces.
+- texto:
+    es: Las versiones viejas de cada fila se leen también
+    en: The old versions of each row are read too
+  porque:
+    es: Solo se lee la última.
+    en: Only the latest is read.
+- texto:
+    es: El diario ha crecido tanto como la base de datos
+    en: The journal has grown as large as the database
+  porque:
+    es: No usa diario.
+    en: It uses no journal.
+- texto:
+    es: El árbol tiene que volver a calcular todas las sumas
+    en: The tree has to recompute all the checksums
+  porque:
+    es: Eso es rápido.
+    en: That is fast.
+pistas:
+- es: ¿Dónde se escribe un bloque que cambia?
+  en: Where is a changed block written?
+explicacion:
+  es: Ver [[nunca-encima]].
+  en: See [[nunca-encima]].

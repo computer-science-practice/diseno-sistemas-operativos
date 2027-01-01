@@ -1,0 +1,37 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- fecha-de-acceso
+enunciado:
+  es: Un archivo se cambió el lunes a las 10 y se leyó, con la fecha apuntada, el lunes a las 12. Con
+    `relatime`, ¿se escribe una fecha de acceso nueva en cada una de estas lecturas?
+  en: A file was changed on Monday at 10 and read, with the date recorded, on Monday at 12. With `relatime`,
+    is a new access date written on each of these reads?
+columnas:
+- es: Lectura
+  en: Read
+- es: ¿Se escribe? (sí o no)
+  en: 'Written? (yes: sí, no: no)'
+filas:
+- - es: Lunes a las 15
+    en: Monday at 15
+  - ?no
+- - es: Lunes a las 20
+    en: Monday at 20
+  - ?no
+- - es: Miércoles a las 9
+    en: Wednesday at 9
+  - ?sí
+- - es: Miércoles a las 10
+    en: Wednesday at 10
+  - ?no
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: Hace falta que haya cambiado después o que pase un día.
+  en: It must have changed since, or a day must have gone by.
+explicacion:
+  es: Ver [[fecha-de-acceso]].
+  en: See [[fecha-de-acceso]].

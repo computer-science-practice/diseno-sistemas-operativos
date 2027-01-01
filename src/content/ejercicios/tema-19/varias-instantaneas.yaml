@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- instantaneas
+enunciado:
+  es: Se hace una instantánea cada noche y se guardan las 7 últimas. Cada día cambian 5 GB distintos de
+    un disco de 300 GB, y no se añade nada. ¿Cuántos GB ocupa todo justo después de hacer la séptima?
+  en: A snapshot is made every night and the last 7 are kept. Each day a different 5 GB of a 300 GB disk
+    changes, and nothing is added. How many GB does everything take up right after making the seventh?
+casillas:
+- respuesta: 330
+pistas:
+- es: Entre la primera y la séptima pasan 6 días.
+  en: Between the first and the seventh 6 days go by.
+explicacion:
+  es: 300 + 6 · 5. Ver [[instantaneas]].
+  en: 300 + 6 · 5. See [[instantaneas]].

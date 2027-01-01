@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- disponibilidad
+enunciado:
+  es: Un equipo funciona 1996 horas de media entre fallo y fallo, y cada arreglo dura 4. ¿Qué tanto por
+    ciento del tiempo está disponible?
+  en: A machine works 1996 hours on average between failures, and each repair lasts 4. What percentage
+    of the time is it available?
+casillas:
+- respuesta: 99.8
+pistas:
+- es: Lo que funciona entre el total.
+  en: The time it works divided by the total.
+explicacion:
+  es: 1996 / 2000. Ver [[disponibilidad]].
+  en: 1996 / 2000. See [[disponibilidad]].

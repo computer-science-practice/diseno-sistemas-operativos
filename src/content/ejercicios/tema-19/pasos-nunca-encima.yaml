@@ -1,0 +1,24 @@
+tipo: ordenar
+dificultad: media
+conceptos:
+- nunca-encima
+enunciado:
+  es: Ordena cómo cambia un bloque un sistema que nunca escribe encima.
+  en: Order how a system that never overwrites changes a block.
+pasos:
+- es: Escribe la hoja nueva en un sitio libre
+  en: It writes the new leaf in a free place
+- es: Escribe un padre nuevo que señala a ella
+  en: It writes a new parent pointing to it
+- es: Escribe una raíz nueva
+  en: It writes a new root
+- es: Cambia el sector que dice dónde está la raíz
+  en: It changes the sector saying where the root is
+- es: Da por libres los bloques viejos
+  en: It marks the old blocks as free
+pistas:
+- es: De abajo arriba.
+  en: From the bottom up.
+explicacion:
+  es: Ver [[nunca-encima]].
+  en: See [[nunca-encima]].

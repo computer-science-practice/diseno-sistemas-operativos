@@ -1,0 +1,7 @@
+nombre: { es: "El diario por dentro", en: "Inside the journal" }
+tipo: metodo
+definicion:
+  es: "Bloques al diario, marca de final, cada bloque a su sitio y liberar el diario."
+  en: "Blocks to the journal, commit mark, each block to its place and freeing the journal."
+alias: { es: ["transacción"], en: ["transaction"] }
+relacionados: [repetir-el-diario, que-va-al-diario]

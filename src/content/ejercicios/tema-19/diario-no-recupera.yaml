@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- repetir-el-diario
+- diario-por-dentro
+enunciado:
+  es: Un programa escribe un texto sin `fsync` y se va la luz a los 2 segundos. El disco tiene diario.
+    ¿Qué pasa con el texto?
+  en: A program writes a text without `fsync` and the power goes 2 seconds later. The disk has a journal.
+    What happens to the text?
+opciones:
+- texto:
+    es: Puede perderse; el diario solo cuida las tablas
+    en: It may be lost; the journal only looks after the tables
+  correcta: true
+  porque:
+    es: Aún estaba en la memoria.
+    en: It was still in memory.
+- texto:
+    es: Se recupera entero del diario al arrancar
+    en: It is recovered whole from the journal on boot
+  porque:
+    es: No había llegado.
+    en: It had not got there.
+- texto:
+    es: Queda a medias, con letras sueltas
+    en: It is left half done, with loose letters
+  porque:
+    es: Con `ordered`, no.
+    en: With `ordered`, no.
+- texto:
+    es: Hay que pasar `fsck` para verlo
+    en: '`fsck` must be run to see it'
+  porque:
+    es: No serviría.
+    en: It would not help.
+pistas:
+- es: ¿Dónde estaban los datos a los 2 segundos?
+  en: Where was the data after 2 seconds?
+explicacion:
+  es: Ver [[repetir-el-diario]].
+  en: See [[repetir-el-diario]].

@@ -1,0 +1,28 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- diario-por-dentro
+enunciado:
+  es: Cien programas crean un archivo cada uno en la misma carpeta. Cada creación cambia el mapa de inodos,
+    el bloque de la carpeta y un bloque de la tabla de inodos, que son los mismos para todos. Con una
+    transacción por archivo, cada una con su principio y su marca, ¿cuántos bloques van al diario? ¿Y
+    juntándolas en una?
+  en: A hundred programs create a file each in the same folder. Each creation changes the inode bitmap,
+    the folder's block and one block of the inode table, which are the same for all. With one transaction
+    per file, each with its start and its mark, how many blocks go to the journal? And joining them into
+    one?
+casillas:
+- nombre:
+    es: Una por archivo
+    en: One per file
+  respuesta: 500
+- nombre:
+    es: Todas juntas
+    en: All together
+  respuesta: 5
+pistas:
+- es: Juntas, cada bloque se apunta una vez, como queda al final.
+  en: Together, each block is noted once, as it ends up.
+explicacion:
+  es: Ver [[diario-por-dentro]].
+  en: See [[diario-por-dentro]].

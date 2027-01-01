@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- disponibilidad
+enunciado:
+  es: Para emitir hacen falta el disco y la red, y cada uno está disponible el 90 % del tiempo, por separado.
+    ¿Qué tanto por ciento se puede emitir? ¿Y si se ponen dos redes y basta con una?
+  en: Broadcasting needs the disk and the network, and each is available 90% of the time, independently.
+    What percentage of the time can it broadcast? And if two networks are put in and one is enough?
+casillas:
+- nombre:
+    es: Una red
+    en: One network
+  respuesta: 81
+- nombre:
+    es: Dos redes
+    en: Two networks
+  respuesta: 89.1
+pistas:
+- es: Primero calcula la pareja de redes.
+  en: First work out the pair of networks.
+explicacion:
+  es: 0,9 · 0,9 y 0,9 · 0,99. Ver [[disponibilidad]].
+  en: 0.9 · 0.9 and 0.9 · 0.99. See [[disponibilidad]].

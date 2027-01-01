@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- disponibilidad
+- tres-dos-uno
+enunciado:
+  es: Un servicio tiene tres equipos iguales y un 99,99 % de disponibilidad. Alguien borra una tabla por
+    error. ¿De qué sirven los tres equipos?
+  en: A service has three identical machines and 99.99% availability. Someone deletes a table by mistake.
+    What use are the three machines?
+opciones:
+- texto:
+    es: Votan, y la mayoría decide no borrarla
+    en: They vote, and the majority decides not to delete it
+  porque:
+    es: La orden es válida para los tres.
+    en: The order is valid for all three.
+- texto:
+    es: 'De nada: los tres la borran a la vez'
+    en: 'None: all three delete it at once'
+  correcta: true
+  porque:
+    es: Estar disponible no es tener copias.
+    en: Being available is not having backups.
+- texto:
+    es: Uno de los tres aún la tendrá, y se copia
+    en: One of the three will still have it, and it is copied
+  porque:
+    es: Repiten lo mismo al momento.
+    en: They repeat the same thing at once.
+- texto:
+    es: El que más tarde en caer conserva los datos
+    en: The one that fails last keeps the data
+  porque:
+    es: No ha caído ninguno.
+    en: None has failed.
+pistas:
+- es: ¿Ha fallado algún equipo?
+  en: Has any machine failed?
+explicacion:
+  es: Ver [[disponibilidad]].
+  en: See [[disponibilidad]].

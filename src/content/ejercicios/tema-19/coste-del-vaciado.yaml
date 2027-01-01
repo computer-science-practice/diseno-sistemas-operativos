@@ -1,0 +1,26 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- vaciar-la-cache-del-disco
+enunciado:
+  es: Un `fsync` manda al disco vaciar su caché antes y después de la marca de final. Cada vaciado tarda
+    4 ms, y lo demás, 0,5 ms. ¿Cuántos ms tarda un `fsync`, y cuántos se pueden hacer seguidos en un segundo,
+    sin pasarse?
+  en: An `fsync` tells the disk to flush its cache before and after the commit mark. Each flush takes
+    4 ms, and the rest, 0.5 ms. How many ms does an `fsync` take, and how many can be done in a row in
+    a second, without going over?
+casillas:
+- nombre:
+    es: Un fsync
+    en: One fsync
+  respuesta: 8.5
+- nombre:
+    es: Por segundo
+    en: Per second
+  respuesta: 117
+pistas:
+- es: Son dos vaciados.
+  en: There are two flushes.
+explicacion:
+  es: 1000 / 8,5 = 117,6. Ver [[vaciar-la-cache-del-disco]].
+  en: 1000 / 8.5 = 117.6. See [[vaciar-la-cache-del-disco]].

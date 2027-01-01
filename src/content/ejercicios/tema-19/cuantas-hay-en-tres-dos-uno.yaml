@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- tres-dos-uno
+enunciado:
+  es: La emisora guarda sus programas en el ordenador, en un disco externo que está al lado y en un servidor
+    de otra ciudad. ¿Cuántas copias hay en total? ¿Cuántas quedan si se quema el edificio?
+  en: The station keeps its programmes on the computer, on an external disk next to it and on a server
+    in another city. How many copies are there in all? How many are left if the building burns down?
+casillas:
+- nombre:
+    es: En total
+    en: In all
+  respuesta: 3
+- nombre:
+    es: Tras el incendio
+    en: After the fire
+  respuesta: 1
+pistas:
+- es: Mira dónde está cada una.
+  en: Look at where each one is.
+explicacion:
+  es: Ver [[tres-dos-uno]].
+  en: See [[tres-dos-uno]].

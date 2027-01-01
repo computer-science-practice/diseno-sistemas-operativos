@@ -1,0 +1,6 @@
+nombre: { es: "Disponibilidad", en: "Availability" }
+tipo: metodo
+definicion:
+  es: "Entre fallos / (entre fallos + arreglo). Necesarias todas: se multiplican. Basta una: $1 - (1 - D_1)(1 - D_2)$."
+  en: "Between failures / (between failures + repair). All needed: multiplied. One is enough: $1 - (1 - D_1)(1 - D_2)$."
+relacionados: [cuanto-perder-y-cuanto-tardar]

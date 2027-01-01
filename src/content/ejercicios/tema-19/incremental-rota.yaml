@@ -1,0 +1,26 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- tipos-de-copia
+enunciado:
+  es: Copia completa el día 0 e incrementales del 1 al 9. La del día 4 está estropeada. ¿Hasta qué día
+    se puede recuperar? ¿Y si fueran diferenciales y fallara la del día 4, cuál es el último día que se
+    recupera?
+  en: Full backup on day 0 and incremental ones on days 1 to 9. The one from day 4 is damaged. Up to which
+    day can it be recovered? And if they were differential and day 4's failed, what is the last day that
+    can be recovered?
+casillas:
+- nombre:
+    es: Incrementales
+    en: Incremental
+  respuesta: 3
+- nombre:
+    es: Diferenciales
+    en: Differential
+  respuesta: 9
+pistas:
+- es: Una incremental solo sirve si están todas las anteriores.
+  en: An incremental one is only useful if all those before it are there.
+explicacion:
+  es: Ver [[tipos-de-copia]].
+  en: See [[tipos-de-copia]].

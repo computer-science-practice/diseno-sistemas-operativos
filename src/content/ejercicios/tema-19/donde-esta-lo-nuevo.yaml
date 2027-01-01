@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- nunca-encima
+enunciado:
+  es: En un sistema que nunca escribe encima, ¿dónde va un bloque que cambia?
+  en: In a system that never overwrites, where does a changed block go?
+opciones:
+- texto:
+    es: Al final del disco
+    en: To the end of the disk
+  porque:
+    es: No tiene por qué.
+    en: Not necessarily.
+- texto:
+    es: Encima del viejo
+    en: Over the old one
+  porque:
+    es: Es lo que evita.
+    en: That is what it avoids.
+- texto:
+    es: A un sitio libre
+    en: To a free place
+  correcta: true
+  porque:
+    es: Y el viejo queda entero.
+    en: And the old one stays whole.
+- texto:
+    es: Al diario
+    en: To the journal
+  porque:
+    es: No hace falta.
+    en: It is not needed.
+pistas:
+- es: Lo dice su nombre.
+  en: Its name says it.
+explicacion:
+  es: Ver [[nunca-encima]].
+  en: See [[nunca-encima]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- medir-un-disco
+enunciado:
+  es: Un disco anuncia 7000 MB/s. ¿Cuándo los da?
+  en: A disk advertises 7000 MB/s. When does it reach that?
+opciones:
+- texto:
+    es: Leyendo seguido, en peticiones grandes
+    en: Reading in order, in large requests
+  correcta: true
+  porque:
+    es: Es su mejor caso.
+    en: It is its best case.
+- texto:
+    es: Al escribir durante horas
+    en: When writing for hours
+  porque:
+    es: Entonces baja.
+    en: Then it drops.
+- texto:
+    es: Con peticiones pequeñas y sueltas
+    en: With small scattered requests
+  porque:
+    es: Da mucho menos.
+    en: It gives much less.
+- texto:
+    es: Siempre
+    en: Always
+  porque:
+    es: Depende del trabajo.
+    en: It depends on the work.
+pistas:
+- es: Los anuncios eligen lo mejor.
+  en: Adverts pick the best.
+explicacion:
+  es: Ver [[medir-un-disco]].
+  en: See [[medir-un-disco]].

@@ -1,0 +1,46 @@
+tipo: test
+dificultad: alta
+conceptos:
+- diario-por-dentro
+- vaciar-la-cache-del-disco
+enunciado:
+  es: Estas funciones escriben en un disco que cambia el orden de lo que tiene en su caché. Completa.
+  en: These functions write to a disk that changes the order of what it has in its cache. Complete.
+figura:
+  codigo:
+    es: "void escribe(int bloque);\nvoid vacia(void);\n\nvoid transaccion(int principio, int a, int c,\
+      \ int final) {\n    escribe(principio);\n    escribe(a);\n    escribe(c);\n    ____\n}"
+    en: "void escribe(int bloque);\nvoid vacia(void);\n\nvoid transaccion(int principio, int a, int c,\
+      \ int final) {\n    escribe(principio);\n    escribe(a);\n    escribe(c);\n    ____\n}"
+opciones:
+- texto:
+    es: '`escribe(final); escribe(final);`'
+    en: '`escribe(final); escribe(final);`'
+  porque:
+    es: Dos marcas no aseguran el orden.
+    en: Two marks do not guarantee the order.
+- texto:
+    es: '`escribe(final); vacia();`'
+    en: '`escribe(final); vacia();`'
+  porque:
+    es: La marca podría llegar antes que los bloques.
+    en: The mark could arrive before the blocks.
+- texto:
+    es: '`vacia(); vacia(); escribe(final);`'
+    en: '`vacia(); vacia(); escribe(final);`'
+  porque:
+    es: No se sabe cuándo llega la marca.
+    en: It is not known when the mark arrives.
+- texto:
+    es: '`vacia(); escribe(final); vacia();`'
+    en: '`vacia(); escribe(final); vacia();`'
+  correcta: true
+  porque:
+    es: La marca solo llega si ya está lo demás.
+    en: The mark only arrives if the rest is already there.
+pistas:
+- es: Hay que vaciar antes y después.
+  en: Flush before and after.
+explicacion:
+  es: Ver [[diario-por-dentro]].
+  en: See [[diario-por-dentro]].

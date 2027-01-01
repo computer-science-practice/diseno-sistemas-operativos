@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- fecha-de-acceso
+enunciado:
+  es: ¿Qué gana `relatime` frente a apuntar cada lectura?
+  en: What does `relatime` gain over recording every read?
+opciones:
+- texto:
+    es: Ninguna escritura, porque deja de guardar esa fecha para siempre
+    en: No writes, as it stops storing that date for good
+  porque:
+    es: Eso es `noatime`.
+    en: That is `noatime`.
+- texto:
+    es: Muchas menos escrituras, y aún se sabe si se leyó tras cambiar
+    en: Far fewer writes, and it is still known if it was read after changing
+  correcta: true
+  porque:
+    es: Algún programa de correo lo necesita.
+    en: Some mail programs need it.
+- texto:
+    es: Fechas más exactas, con menos diferencia entre equipos
+    en: More accurate dates, with less drift between machines
+  porque:
+    es: Son menos exactas.
+    en: They are less accurate.
+- texto:
+    es: Lecturas que ya no pasan por la caché del sistema
+    en: Reads that no longer go through the system's cache
+  porque:
+    es: No tiene que ver.
+    en: It is unrelated.
+pistas:
+- es: No deja de apuntar del todo.
+  en: It does not stop recording altogether.
+explicacion:
+  es: Ver [[fecha-de-acceso]].
+  en: See [[fecha-de-acceso]].

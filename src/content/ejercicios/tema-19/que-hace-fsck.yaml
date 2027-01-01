@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- revisar-el-disco
+enunciado:
+  es: ¿Qué arregla `fsck`?
+  en: What does `fsck` fix?
+opciones:
+- texto:
+    es: Las tablas que no cuadran entre sí
+    en: Tables that do not match each other
+  correcta: true
+  porque:
+    es: Inodos, mapas y carpetas.
+    en: Inodes, bitmaps and folders.
+- texto:
+    es: Los archivos borrados por error
+    en: Files deleted by mistake
+  porque:
+    es: Para eso están las copias.
+    en: That is what backups are for.
+- texto:
+    es: Los sectores rotos del disco
+    en: The disk's broken sectors
+  porque:
+    es: No se pueden arreglar.
+    en: They cannot be fixed.
+- texto:
+    es: El contenido de los documentos
+    en: The contents of documents
+  porque:
+    es: No sabe qué querías escribir.
+    en: It does not know what you meant to write.
+pistas:
+- es: Compara lo que dicen unas y otras.
+  en: It compares what each of them says.
+explicacion:
+  es: Ver [[revisar-el-disco]].
+  en: See [[revisar-el-disco]].

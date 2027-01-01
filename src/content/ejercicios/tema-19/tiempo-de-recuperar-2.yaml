@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- cuanto-perder-y-cuanto-tardar
+enunciado:
+  es: Hay que recuperar 3000 GB de una copia que se lee a 250 MB/s. ¿Cuántos minutos se tarda? (1 GB =
+    1000 MB.)
+  en: 3000 GB must be recovered from a backup read at 250 MB/s. How many minutes does it take? (1 GB =
+    1000 MB.)
+casillas:
+- respuesta: 200
+pistas:
+- es: Tamaño entre velocidad, y de segundos a minutos.
+  en: Size divided by speed, and from seconds to minutes.
+explicacion:
+  es: Ver [[cuanto-perder-y-cuanto-tardar]].
+  en: See [[cuanto-perder-y-cuanto-tardar]].

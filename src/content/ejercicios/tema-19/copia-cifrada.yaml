@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tres-dos-uno
+- tipos-de-copia
+enunciado:
+  es: Un programa malicioso cifra los archivos un lunes y nadie lo nota hasta el viernes. Hay una sola
+    copia, que se hace cada noche encima de la anterior. ¿Qué queda?
+  en: A malicious program encrypts the files on a Monday and no one notices until Friday. There is a single
+    backup, made every night over the previous one. What is left?
+opciones:
+- texto:
+    es: Solo los archivos cifrados, también en la copia
+    en: Only the encrypted files, in the backup too
+  correcta: true
+  porque:
+    es: Hacen falta copias de varias fechas.
+    en: Backups from several dates are needed.
+- texto:
+    es: Los del domingo, si la copia es completa
+    en: Sunday's, if the backup is full
+  porque:
+    es: Se ha escrito encima.
+    en: It has been written over.
+- texto:
+    es: Todo, pasando el diario del disco hacia atrás
+    en: Everything, by running the disk's journal backwards
+  porque:
+    es: No sirve para eso.
+    en: It is not for that.
+- texto:
+    es: Los archivos buenos, porque la copia está en otro disco
+    en: The good files, as the backup is on another disk
+  porque:
+    es: Se ha copiado lo cifrado.
+    en: What was encrypted has been copied.
+pistas:
+- es: ¿Qué se copió el lunes por la noche?
+  en: What was backed up on Monday night?
+explicacion:
+  es: Ver [[tres-dos-uno]].
+  en: See [[tres-dos-uno]].

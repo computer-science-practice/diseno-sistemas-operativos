@@ -1,0 +1,7 @@
+nombre: { es: "Nunca escribir encima", en: "Never overwriting" }
+tipo: metodo
+definicion:
+  es: "Se escribe un camino nuevo de la hoja a la raíz, y al final se cambia un solo sector."
+  en: "A new path from leaf to root is written, and at the end a single sector is changed."
+alias: { es: ["copy-on-write"], en: ["copy-on-write"] }
+relacionados: [instantaneas]

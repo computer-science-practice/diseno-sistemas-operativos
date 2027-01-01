@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- medir-un-disco
+enunciado:
+  es: 'Se mide leer un archivo de 1 GB: 5 s. Se repite: 0,1 s. ¿Cuál es la velocidad del disco?'
+  en: 'Reading a 1 GB file is measured: 5 s. It is repeated: 0.1 s. What is the disk''s speed?'
+opciones:
+- texto:
+    es: '200 MB/s: la segunda vez no se usó el disco'
+    en: '200 MB/s: the second time the disk was not used'
+  correcta: true
+  porque:
+    es: Estaba en la caché.
+    en: It was in the cache.
+- texto:
+    es: No se puede saber
+    en: It cannot be known
+  porque:
+    es: La primera vale.
+    en: The first one counts.
+- texto:
+    es: La media de las dos
+    en: The average of the two
+  porque:
+    es: No son la misma cosa.
+    en: They are not the same thing.
+- texto:
+    es: '10 000 MB/s: la segunda es la buena'
+    en: '10,000 MB/s: the second is the right one'
+  porque:
+    es: Esa es la memoria.
+    en: That is the memory.
+pistas:
+- es: ¿De dónde salieron los datos la segunda vez?
+  en: Where did the data come from the second time?
+explicacion:
+  es: Ver [[medir-un-disco]].
+  en: See [[medir-un-disco]].

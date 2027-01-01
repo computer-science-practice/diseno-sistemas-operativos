@@ -41,3 +41,4 @@ número, las casillas de una tabla o lo que muestra un programa. Se corrigen al 
 
 17. [Discos, SSD y RAID](tema-17/) · [examen](tema-17/examen/)
 18. [Cómo se reparte el espacio](tema-18/) · [examen](tema-18/examen/)
+19. [Rendimiento y fiabilidad](tema-19/) · [examen](tema-19/examen/)

@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- tipos-de-copia
+enunciado:
+  es: Hay 800 GB y cada día cambian 15 GB distintos. Se hace una copia completa y después 13 más, una
+    por día. ¿Cuántos GB se guardan en total, según cómo sean esas 13?
+  en: There are 800 GB and a different 15 GB changes each day. A full backup is made and then 13 more,
+    one per day. How many GB are stored in all, depending on what those 13 are?
+casillas:
+- nombre:
+    es: Incrementales
+    en: Incremental
+  respuesta: 995
+- nombre:
+    es: Diferenciales
+    en: Differential
+  respuesta: 2165
+pistas:
+- es: La diferencial crece cada día.
+  en: The differential one grows each day.
+explicacion:
+  es: 800 + 13 · 15 y 800 + 15 · (1 + … + 13). Ver [[tipos-de-copia]].
+  en: 800 + 13 · 15 and 800 + 15 · (1 + … + 13). See [[tipos-de-copia]].

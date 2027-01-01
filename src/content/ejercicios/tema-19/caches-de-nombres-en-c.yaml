@@ -1,0 +1,24 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- cache-de-nombres
+enunciado:
+  es: Un modelo de la caché de nombres, que también recuerda los que no existen. ¿Qué escribe?
+  en: A model of the name cache, which also remembers those that do not exist. What does it write?
+salida: 4 3
+figura:
+  codigo:
+    es: "char sabe[8];\nint n, disco;\n\nint existe(char c) {\n    if (!strchr(sabe, c)) {\n        sabe[n++]\
+      \ = c;\n        disco++;\n    }\n    return c < 'm';\n}\n\nint main(void) {\n    int hay = 0;\n\
+      \    for (char *p = \"azazbzb\"; *p; p++)\n        hay += existe(*p);\n    printf(\"%d %d\\n\",\
+      \ hay, disco);\n    return 0;\n}"
+    en: "char sabe[8];\nint n, disco;\n\nint existe(char c) {\n    if (!strchr(sabe, c)) {\n        sabe[n++]\
+      \ = c;\n        disco++;\n    }\n    return c < 'm';\n}\n\nint main(void) {\n    int hay = 0;\n\
+      \    for (char *p = \"azazbzb\"; *p; p++)\n        hay += existe(*p);\n    printf(\"%d %d\\n\",\
+      \ hay, disco);\n    return 0;\n}"
+pistas:
+- es: La z no existe, pero solo se pregunta una vez al disco.
+  en: z does not exist, but the disk is only asked once.
+explicacion:
+  es: Ver [[cache-de-nombres]].
+  en: See [[cache-de-nombres]].

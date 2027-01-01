@@ -1,0 +1,6 @@
+nombre: { es: "Ordenar las escrituras", en: "Ordering the writes" }
+tipo: regla
+definicion:
+  es: "Nunca señalar a algo que aún no está escrito: datos, inodo, nombre. Al borrar, al revés."
+  en: "Never point to something not yet written: data, inode, name. On deleting, the other way round."
+relacionados: [crear-son-varias-escrituras]

@@ -1,0 +1,6 @@
+nombre: { es: "fsck", en: "fsck" }
+tipo: regla
+definicion:
+  es: "Recorre inodos, mapas y carpetas y arregla lo que no cuadra. Tarda según el tamaño del disco."
+  en: "Goes through inodes, bitmaps and folders and fixes what does not match. It takes as long as the disk is large."
+relacionados: [diario-por-dentro]
