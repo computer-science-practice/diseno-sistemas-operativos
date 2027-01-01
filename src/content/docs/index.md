@@ -26,6 +26,17 @@ variar: compáralo con la guía docente de la tuya.
 - **Conceptos**: una ficha por definición, regla o método. Los términos enlazados del texto abren
   una ventanita con la definición, sin salir de la página.
 - **Resumen**: cada tema en una página, para repasar.
+- **[Ejercicios](ejercicios/)**: 60 o 100 por tema, de nivel fácil, medio y difícil, con pistas y corrección al momento. Muchos son de
+  calcular y completar tablas. Cada tema tiene además un examen.
+- **[Práctica rápida](practica-rapida/)**: ejercicios al azar de uno en uno, para un rato suelto.
+  Eliges los temas y el nivel, y lo dejas cuando quieras.
+- **[Examen final](examen-final/)**: diez preguntas de nivel medio y difícil de los temas que
+  elijas, sin saber de cuál es cada una.
+- **[Simulador](simulador/)**: escribes unos procesos o unos accesos a memoria y ves, paso a paso, qué hace cada algoritmo.
+- **[Proyectos](proyectos/)**: un módulo y un controlador para Linux, en C, con pruebas y solución.
+- **[Recursos](recursos/)**: libros abiertos, vídeos y herramientas gratuitas.
+- **[Referencias](referencias/)**: de dónde sale el material, con la bibliografía de la asignatura.
+
 
 Cada tema se apoya en los anteriores, así que lo mejor es seguir el orden.
 

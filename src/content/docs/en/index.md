@@ -26,6 +26,17 @@ may also vary: compare it with the syllabus of your own course.
 - **Concepts**: one card per definition, rule or method. Linked terms in the text open a small window
   with the definition, without leaving the page.
 - **Summary**: each topic on one page, for revision.
+- **[Exercises](ejercicios/)**: 60 or 100 per topic, easy, intermediate and hard, with hints and instant checking. Many are about working
+  things out and filling in tables. Each topic also has an exam.
+- **[Quick practice](practica-rapida/)**: random exercises one at a time, for when you have a
+  moment. You choose the topics and the level, and stop whenever you want.
+- **[Final exam](examen-final/)**: ten intermediate and hard questions from the topics you
+  choose, without knowing which topic each one comes from.
+- **[Simulator](simulador/)**: you type some processes or some memory accesses and see, step by step, what each algorithm does.
+- **[Projects](proyectos/)**: a module and a driver for Linux, in C, with tests and a solution.
+- **[Resources](recursos/)**: open books, videos and free tools.
+- **[References](referencias/)**: where the material comes from, with the subject's bibliography.
+
 
 Each topic builds on the previous ones, so it is best to follow the order.
 
