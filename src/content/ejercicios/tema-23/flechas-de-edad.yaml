@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- esperar-o-morir
+enunciado:
+  es: En "herir o esperar", ¿por qué no se puede cerrar un círculo?
+  en: In wound-wait, why can no circle close?
+opciones:
+- texto:
+    es: Solo los jóvenes esperan a los viejos
+    en: Only the young wait for the old
+  correcta: true
+  porque:
+    es: Siguiendo las flechas la edad siempre sube.
+    en: Following the arrows, age always goes up.
+- texto:
+    es: Se busca un ciclo en cada petición
+    en: A cycle is looked for at each request
+  porque:
+    es: No hace falta.
+    en: There is no need.
+- texto:
+    es: Nadie espera nunca a nadie
+    en: Nobody ever waits for anyone
+  porque:
+    es: Los jóvenes sí.
+    en: The young do.
+- texto:
+    es: Solo los viejos esperan a los jóvenes
+    en: Only the old wait for the young
+  porque:
+    es: Eso es "esperar o morir".
+    en: That is wait-die.
+pistas:
+- es: ¿Hacia dónde van todas las flechas?
+  en: Which way do all the arrows go?
+explicacion:
+  es: Ver [[esperar-o-morir]].
+  en: See [[esperar-o-morir]].

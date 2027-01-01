@@ -1,0 +1,24 @@
+tipo: ordenar
+dificultad: media
+conceptos:
+- esperar-mensajes
+enunciado:
+  es: Ordena cómo se paran dos programas que se hablan por dos tuberías.
+  en: Order how two programs talking through two pipes get stuck.
+pasos:
+- es: A empieza a mandar muchos datos, sin leer
+  en: A starts sending a lot of data, without reading
+- es: B lee y va contestando
+  en: B reads and answers as it goes
+- es: Se llena la tubería de B a A
+  en: The pipe from B to A fills up
+- es: B se para al escribir y deja de leer
+  en: B gets stuck writing and stops reading
+- es: Se llena la de A a B, y A también se para
+  en: The one from A to B fills up, and A gets stuck too
+pistas:
+- es: Primero se llena la que nadie lee.
+  en: The one nobody reads fills up first.
+explicacion:
+  es: Ver [[esperar-mensajes]].
+  en: See [[esperar-mensajes]].

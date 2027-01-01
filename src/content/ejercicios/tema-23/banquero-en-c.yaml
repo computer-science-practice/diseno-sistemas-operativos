@@ -1,0 +1,30 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- banquero-con-varios-recursos
+enunciado:
+  es: Dos recursos y tres procesos. ¿Qué escribe?
+  en: Two resources and three processes. What does it write?
+salida: 12 2 2
+figura:
+  codigo:
+    es: "int main(void) {\n    int tiene[3][2] = {{1, 2}, {2, 0}, {0, 1}};\n    int falta[3][2] = {{3,\
+      \ 1}, {0, 1}, {1, 1}};\n    int libres[2] = {0, 1}, hecho[3] = {0};\n    for (int vez = 0; vez <\
+      \ 3; vez++)\n        for (int i = 0; i < 3; i++)\n            if (!hecho[i] && falta[i][0] <= libres[0]\
+      \ && falta[i][1] <= libres[1]) {\n                libres[0] += tiene[i][0];\n                libres[1]\
+      \ += tiene[i][1];\n                hecho[i] = 1;\n                printf(\"%d\", i);\n         \
+      \       break;\n            }\n    printf(\" %d %d\\n\", libres[0], libres[1]);\n    return 0;\n\
+      }"
+    en: "int main(void) {\n    int tiene[3][2] = {{1, 2}, {2, 0}, {0, 1}};\n    int falta[3][2] = {{3,\
+      \ 1}, {0, 1}, {1, 1}};\n    int libres[2] = {0, 1}, hecho[3] = {0};\n    for (int vez = 0; vez <\
+      \ 3; vez++)\n        for (int i = 0; i < 3; i++)\n            if (!hecho[i] && falta[i][0] <= libres[0]\
+      \ && falta[i][1] <= libres[1]) {\n                libres[0] += tiene[i][0];\n                libres[1]\
+      \ += tiene[i][1];\n                hecho[i] = 1;\n                printf(\"%d\", i);\n         \
+      \       break;\n            }\n    printf(\" %d %d\\n\", libres[0], libres[1]);\n    return 0;\n\
+      }"
+pistas:
+- es: Al 0 le faltan 3 del primero, y no hay nunca tantos.
+  en: 0 still needs 3 of the first, and there are never that many.
+explicacion:
+  es: 'No llega a acabar: el estado no era seguro. Ver [[banquero-con-varios-recursos]].'
+  en: 'It never finishes: the state was not safe. See [[banquero-con-varios-recursos]].'

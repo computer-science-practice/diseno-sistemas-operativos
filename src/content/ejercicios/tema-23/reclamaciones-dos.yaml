@@ -1,0 +1,38 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- reclamaciones
+enunciado:
+  es: Hay una copia de R, S y T. A podría pedir R y S; B, S y T; C, T y R. Nadie tiene nada. Se hacen
+    estas peticiones, seguidas, y quien espera no insiste. ¿Qué se contesta? Escribe `sí` o `espera`.
+  en: There is one copy of R, S and T. A might ask for R and S; B, S and T; C, T and R. Nobody has anything.
+    These requests are made, one after another, and whoever waits does not insist. What is the answer?
+    Write `sí` (yes) or `espera` (wait).
+columnas:
+- es: Pide
+  en: Asks
+- es: Respuesta
+  en: Answer
+filas:
+- - es: A pide R
+    en: A asks for R
+  - ?sí
+- - es: B pide S
+    en: B asks for S
+  - ?sí
+- - es: C pide T
+    en: C asks for T
+  - ?espera
+- - es: B pide T
+    en: B asks for T
+  - ?sí
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: 'Un círculo de tres: A espera S, B espera T, C espera R.'
+  en: 'A circle of three: A waits for S, B for T, C for R.'
+explicacion:
+  es: Con las dos primeras aún no hay círculo; con la tercera se cerraría. Ver [[reclamaciones]].
+  en: With the first two there is no circle yet; the third would close it. See [[reclamaciones]].

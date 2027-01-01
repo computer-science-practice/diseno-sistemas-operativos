@@ -1,0 +1,24 @@
+tipo: ordenar
+dificultad: media
+conceptos:
+- pedir-al-banquero
+enunciado:
+  es: Ordena lo que hace el banquero ante una petición que al final concede.
+  en: Order what the banker does with a request it ends up granting.
+pasos:
+- es: Mirar que no pasa de lo que dijo
+  en: Check it does not go over what was stated
+- es: Mirar que hay tanto libre
+  en: Check that much is free
+- es: Apuntar como si ya se le hubiera dado
+  en: Write it down as if already granted
+- es: Comprobar que el estado sigue siendo seguro
+  en: Check the state is still safe
+- es: Dárselo de verdad
+  en: Actually grant it
+pistas:
+- es: Lo más barato se mira primero.
+  en: The cheapest check goes first.
+explicacion:
+  es: Ver [[pedir-al-banquero]].
+  en: See [[pedir-al-banquero]].

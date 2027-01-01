@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- ordenes-entre-clases
+enunciado:
+  es: Un programa de pruebas pasa por todo el núcleo menos por una función, y lockdep no avisa de nada.
+    ¿Qué se sabe?
+  en: A test program goes through the whole kernel except one function, and lockdep warns of nothing.
+    What is known?
+opciones:
+- texto:
+    es: Que no puede haber ningún interbloqueo
+    en: That there can be no deadlock
+  porque:
+    es: Falta una función, y los que no son de cerrojos.
+    en: One function is missing, and those not of locks.
+- texto:
+    es: Que todos los cerrojos son de la misma clase
+    en: That all the locks are of the same class
+  porque:
+    es: No tiene que ver.
+    en: It is unrelated.
+- texto:
+    es: Nada, porque no hubo ningún interbloqueo
+    en: Nothing, as there was no deadlock
+  porque:
+    es: Avisa sin que lo haya.
+    en: It warns without there being one.
+- texto:
+    es: Que no hay círculo entre lo que se ha ejecutado
+    en: That there is no circle among what has run
+  correcta: true
+  porque:
+    es: De esa función no se sabe nada.
+    en: Nothing is known of that function.
+pistas:
+- es: Solo apunta lo que pasa.
+  en: It only notes what happens.
+explicacion:
+  es: Ver [[ordenes-entre-clases]].
+  en: See [[ordenes-entre-clases]].

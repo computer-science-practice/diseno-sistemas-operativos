@@ -1,0 +1,47 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- esperar-o-morir
+enunciado:
+  es: Cada operación se conoce por la hora a la que empezó. Una pide algo que tiene otra. ¿Qué operación
+    se cancela con cada regla? Escribe 0 si ninguna.
+  en: Each operation is known by the time it started. One asks for something another holds. Which operation
+    is cancelled with each rule? Write 0 if none.
+columnas:
+- es: Pide
+  en: Asks
+- es: Lo tiene
+  en: Held by
+- es: Esperar o morir
+  en: Wait-die
+- es: Herir o esperar
+  en: Wound-wait
+filas:
+- - '5'
+  - '3'
+  - ?5
+  - ?0
+- - '200'
+  - '199'
+  - ?200
+  - ?0
+- - '3'
+  - '200'
+  - ?0
+  - ?200
+- - '199'
+  - '5'
+  - ?199
+  - ?0
+casillas:
+- texto
+- texto
+- valor
+- valor
+titulos: true
+pistas:
+- es: Siempre se cancela la más joven, si se cancela alguna.
+  en: It is always the youngest that is cancelled, if any is.
+explicacion:
+  es: Ver [[esperar-o-morir]].
+  en: See [[esperar-o-morir]].

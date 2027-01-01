@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- camino-de-los-recursos
+enunciado:
+  es: 'Ana y Leo hacen lo mismo: L1 L2 U2 U1 (L cierra, U abre). ¿Cuántos órdenes habría sin contar los
+    cerrojos? ¿Cuántos quedan con ellos?'
+  en: 'Ana and Leo do the same: L1 L2 U2 U1 (L locks, U unlocks). How many orders would there be without
+    counting the locks? How many are left with them?'
+casillas:
+- nombre:
+    es: Sin cerrojos
+    en: Without locks
+  respuesta: 70
+- nombre:
+    es: Con cerrojos
+    en: With locks
+  respuesta: 2
+pistas:
+- es: Con el cerrojo 1 cogido, el otro no puede ni empezar.
+  en: With lock 1 taken, the other cannot even start.
+explicacion:
+  es: Va uno entero y luego el otro. Ver [[camino-de-los-recursos]].
+  en: One goes whole and then the other. See [[camino-de-los-recursos]].

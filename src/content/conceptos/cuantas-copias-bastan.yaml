@@ -1,0 +1,6 @@
+nombre: { es: "Cuántas copias bastan", en: "How many copies are enough" }
+tipo: regla
+definicion:
+  es: "Con n procesos que necesitan como mucho k cada uno, n × (k − 1) + 1. Si es distinto, la suma de (máximo − 1), más 1."
+  en: "With n processes needing at most k each, n × (k − 1) + 1. If it differs, the sum of (maximum − 1), plus 1."
+relacionados: [sistemas-operativos/estado-seguro]

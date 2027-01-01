@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- por-que-funciona-el-orden
+enunciado:
+  es: Todos piden los recursos de menor a mayor. ¿Quién puede seguir seguro?
+  en: Everyone asks for resources lowest first. Who can go on for sure?
+opciones:
+- texto:
+    es: Quien tiene el recurso de número más bajo
+    en: Whoever holds the lowest-numbered resource
+  porque:
+    es: Puede pedir uno cogido.
+    en: It may ask for one that is taken.
+- texto:
+    es: Quien tiene el recurso de número más alto
+    en: Whoever holds the highest-numbered resource
+  correcta: true
+  porque:
+    es: Lo que pida no lo tiene nadie.
+    en: Nobody holds what it asks for.
+- texto:
+    es: Quien más recursos tiene
+    en: Whoever holds the most resources
+  porque:
+    es: Puede faltarle otro más alto.
+    en: It may lack a higher one.
+- texto:
+    es: Quien llegó el primero
+    en: Whoever arrived first
+  porque:
+    es: El orden no es de llegada.
+    en: The order is not by arrival.
+pistas:
+- es: ¿Qué números le quedan por pedir?
+  en: Which numbers does it have left to ask for?
+explicacion:
+  es: Ver [[por-que-funciona-el-orden]].
+  en: See [[por-que-funciona-el-orden]].

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cada-capa-lo-suyo
+enunciado:
+  es: Un solo programa tiene la impresora, y los demás le mandan trabajos. ¿Qué condición del interbloqueo
+    se quita?
+  en: A single program holds the printer, and the others send it jobs. Which deadlock condition is removed?
+opciones:
+- texto:
+    es: La exclusión mutua entre los demás
+    en: Mutual exclusion among the others
+  correcta: true
+  porque:
+    es: Nadie más la pide.
+    en: Nobody else asks for it.
+- texto:
+    es: Ninguna de las cuatro
+    en: None of the four
+  porque:
+    es: Se quita una.
+    en: One is removed.
+- texto:
+    es: Que no se pueda quitar
+    en: That it cannot be taken away
+  porque:
+    es: No se le quita a nadie.
+    en: It is not taken from anyone.
+- texto:
+    es: La espera en círculo de la cola
+    en: The circular wait of the queue
+  porque:
+    es: La cola no es un círculo.
+    en: The queue is not a circle.
+pistas:
+- es: ¿Siguen compitiendo por ella?
+  en: Do they still compete for it?
+explicacion:
+  es: Ver [[cada-capa-lo-suyo]].
+  en: See [[cada-capa-lo-suyo]].

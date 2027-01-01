@@ -1,0 +1,30 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- cada-cuanto-buscar
+enunciado:
+  es: Buscar cuesta 100 µs. Hay 400 peticiones por segundo que no se pueden dar. ¿Qué tanto por ciento
+    de un procesador se va en buscar en cada una? ¿Y si se busca cada 5 segundos? En ese caso, si los
+    interbloqueos llegan en cualquier momento, ¿cuántos segundos dura uno de media sin descubrirse?
+  en: Searching costs 100 µs. There are 400 requests per second that cannot be granted. What percentage
+    of a processor goes on searching at each one? And if searching every 5 seconds? In that case, if deadlocks
+    come at any moment, how many seconds does one last on average before being found?
+casillas:
+- nombre:
+    es: En cada una
+    en: At each
+  respuesta: 4
+- nombre:
+    es: Cada 5 s
+    en: Every 5 s
+  respuesta: 0.002
+- nombre:
+    es: Segundos
+    en: Seconds
+  respuesta: 2.5
+pistas:
+- es: 400 · 100 µs en cada segundo.
+  en: 400 · 100 µs in each second.
+explicacion:
+  es: Ver [[cada-cuanto-buscar]].
+  en: See [[cada-cuanto-buscar]].

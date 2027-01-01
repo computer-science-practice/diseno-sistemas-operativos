@@ -1,0 +1,6 @@
+nombre: { es: "Banquero con varios recursos", en: "Banker with several resources" }
+tipo: metodo
+definicion:
+  es: "Le falta = máximo − tiene. Es seguro si se puede ir acabando a todos, con todos los recursos a la vez."
+  en: "Still needs = maximum − has. It is safe if all can be finished one by one, with all the resources at once."
+relacionados: [pedir-al-banquero, sistemas-operativos/estado-seguro]

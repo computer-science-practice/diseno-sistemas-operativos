@@ -1,0 +1,20 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- esperar-o-morir
+enunciado:
+  es: La regla de esperar o morir. ¿Qué escribe?
+  en: The wait-die rule. What does it write?
+salida: EME
+figura:
+  codigo:
+    es: "char regla(int pide, int dueno) {\n    return pide < dueno ? 'E' : 'M';\n}\n\nint main(void)\
+      \ {\n    printf(\"%c%c%c\\n\", regla(4, 9), regla(9, 4), regla(1, 2));\n    return 0;\n}"
+    en: "char regla(int pide, int dueno) {\n    return pide < dueno ? 'E' : 'M';\n}\n\nint main(void)\
+      \ {\n    printf(\"%c%c%c\\n\", regla(4, 9), regla(9, 4), regla(1, 2));\n    return 0;\n}"
+pistas:
+- es: El más viejo tiene la hora más baja, y espera.
+  en: The oldest has the lowest time, and waits.
+explicacion:
+  es: Ver [[esperar-o-morir]].
+  en: See [[esperar-o-morir]].

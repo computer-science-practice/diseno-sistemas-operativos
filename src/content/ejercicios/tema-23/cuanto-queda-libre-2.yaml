@@ -1,0 +1,28 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- matrices-de-recursos
+enunciado:
+  es: Hay 9, 5, 7 copias de 3 recursos, en ese orden. A tiene 3, 0, 2; B tiene 1, 2, 2; C tiene 2, 2,
+    0; D tiene 1, 0, 3. ¿Cuántas quedan libres de cada uno?
+  en: There are 9, 5, 7 copies of 3 resources, in that order. A has 3, 0, 2; B has 1, 2, 2; C has 2, 2,
+    0; D has 1, 0, 3. How many of each are free?
+casillas:
+- nombre:
+    es: Recurso 1
+    en: Resource 1
+  respuesta: 2
+- nombre:
+    es: Recurso 2
+    en: Resource 2
+  respuesta: 1
+- nombre:
+    es: Recurso 3
+    en: Resource 3
+  respuesta: 0
+pistas:
+- es: Total menos lo que tienen entre todos.
+  en: Total minus what they all have.
+explicacion:
+  es: Ver [[matrices-de-recursos]].
+  en: See [[matrices-de-recursos]].

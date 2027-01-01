@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- esperar-mensajes
+enunciado:
+  es: En una tubería caben 64 KiB. Un programa escribe 150 KiB sin que nadie lea todavía. ¿Cuántos KiB
+    ha escrito cuando se queda parado?
+  en: A pipe holds 64 KiB. A program writes 150 KiB with nobody reading yet. How many KiB has it written
+    when it gets stuck?
+casillas:
+- respuesta: 64
+pistas:
+- es: Espera a que haya sitio.
+  en: It waits for room.
+explicacion:
+  es: Ver [[esperar-mensajes]].
+  en: See [[esperar-mensajes]].

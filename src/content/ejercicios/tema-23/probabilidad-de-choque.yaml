@@ -1,0 +1,25 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- cerrar-en-dos-fases
+enunciado:
+  es: Una base de datos hace 2000 operaciones por segundo y cancela 1 de cada 500 por un interbloqueo.
+    Repetir una cuesta 30 ms. ¿Cuántas se cancelan por segundo? ¿Cuántos ms de trabajo se repiten cada
+    segundo?
+  en: A database does 2000 operations per second and cancels 1 in 500 because of a deadlock. Repeating
+    one costs 30 ms. How many are cancelled per second? How many ms of work are repeated each second?
+casillas:
+- nombre:
+    es: Canceladas
+    en: Cancelled
+  respuesta: 4
+- nombre:
+    es: ms
+    en: ms
+  respuesta: 120
+pistas:
+- es: 2000 entre 500.
+  en: 2000 divided by 500.
+explicacion:
+  es: Ver [[cerrar-en-dos-fases]].
+  en: See [[cerrar-en-dos-fases]].

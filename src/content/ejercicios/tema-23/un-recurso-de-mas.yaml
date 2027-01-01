@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- cuantas-copias-bastan
+enunciado:
+  es: Seis hilos necesitan 2 conexiones cada uno, de una en una. ¿Cuántas conexiones pueden estar cogidas
+    sin que ninguno pueda acabar? ¿Con cuántas en total no pasa nunca?
+  en: Six threads need 2 connections each, one at a time. How many connections can be taken without any
+    of them being able to finish? With how many in all does it never happen?
+casillas:
+- nombre:
+    es: Cogidas
+    en: Taken
+  respuesta: 6
+- nombre:
+    es: En total
+    en: In all
+  respuesta: 7
+pistas:
+- es: Una cada uno.
+  en: One each.
+explicacion:
+  es: Ver [[cuantas-copias-bastan]].
+  en: See [[cuantas-copias-bastan]].

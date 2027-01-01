@@ -1,0 +1,25 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- detectar-con-varias-copias
+enunciado:
+  es: Un recurso con 1 copias libres. A tiene 1 y pide 2; B tiene 2 y pide 9; C tiene 4 y pide 3; D tiene
+    1 y pide 4. ¿Cuántos procesos están atrapados? ¿Cuántas copias libres hay cuando han acabado los demás?
+  en: A resource with 1 free copies. A has 1 and asks for 2; B has 2 and asks for 9; C has 4 and asks
+    for 3; D has 1 and asks for 4. How many processes are trapped? How many free copies are there when
+    the others have finished?
+casillas:
+- nombre:
+    es: Atrapados
+    en: Trapped
+  respuesta: 4
+- nombre:
+    es: Libres
+    en: Free
+  respuesta: 1
+pistas:
+- es: Cada uno que acaba devuelve lo que tenía.
+  en: Each one that finishes returns what it had.
+explicacion:
+  es: Ver [[detectar-con-varias-copias]].
+  en: See [[detectar-con-varias-copias]].

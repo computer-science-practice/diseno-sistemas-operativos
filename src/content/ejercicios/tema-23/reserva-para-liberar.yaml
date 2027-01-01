@@ -1,0 +1,26 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- memoria-para-soltar-memoria
+enunciado:
+  es: Echar una página al disco gasta 2 páginas mientras se escribe, y luego las devuelve junto con la
+    echada. El núcleo solo tiene 6 páginas de reserva. ¿Cuántas puede echar a la vez? ¿Cuántas páginas
+    libres tiene cuando acaban todas?
+  en: Evicting a page to disk uses 2 pages while it is being written, and then returns them along with
+    the evicted one. The kernel only has 6 reserve pages. How many can it evict at once? How many free
+    pages does it have when they all finish?
+casillas:
+- nombre:
+    es: A la vez
+    en: At once
+  respuesta: 3
+- nombre:
+    es: Libres
+    en: Free
+  respuesta: 9
+pistas:
+- es: Cada una devuelve 3.
+  en: Each returns 3.
+explicacion:
+  es: Sin reserva no podría echar ni la primera. Ver [[memoria-para-soltar-memoria]].
+  en: With no reserve it could not evict even the first. See [[memoria-para-soltar-memoria]].

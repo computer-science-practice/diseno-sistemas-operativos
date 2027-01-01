@@ -1,0 +1,39 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- pedir-al-banquero
+enunciado:
+  es: Quedan libres 1, 2. A tiene 1, 1 y dijo que llegaría a 3, 2; B tiene 1, 0 y dijo que llegaría a
+    2, 2; C tiene 0, 2 y dijo que llegaría a 2, 3. Cada petición se hace por separado, desde este mismo
+    estado. ¿Qué contesta el banquero? Escribe `sí`, `no` (hay, pero no es seguro), `espera` (no hay)
+    o `error`.
+  en: 1, 2 are free. A has 1, 1 and said it would reach 3, 2; B has 1, 0 and said it would reach 2, 2;
+    C has 0, 2 and said it would reach 2, 3. Each request is made separately, from this same state. What
+    does the banker answer? Write `sí` (yes), `no` (available, but not safe), `espera` (not available)
+    or `error`.
+columnas:
+- es: Pide
+  en: Asks for
+- es: Respuesta
+  en: Answer
+filas:
+- - 'A: 1, 0'
+  - ?no
+- - 'B: 1, 1'
+  - ?sí
+- - 'C: 2, 0'
+  - ?espera
+- - 'C: 0, 2'
+  - ?error
+- - 'B: 0, 1'
+  - ?sí
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: Primero, si dijo tanto; después, si hay; y al final, si queda seguro.
+  en: First, whether it said that much; then, whether there is enough; and finally, whether it stays safe.
+explicacion:
+  es: Ver [[pedir-al-banquero]].
+  en: See [[pedir-al-banquero]].

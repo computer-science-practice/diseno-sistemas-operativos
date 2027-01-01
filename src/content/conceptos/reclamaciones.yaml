@@ -1,0 +1,6 @@
+nombre: { es: "Flechas de lo que se podría pedir", en: "Claim arrows" }
+tipo: metodo
+definicion:
+  es: "Con una copia de cada recurso, se da solo si no cierra un ciclo contando lo que los demás podrían pedir."
+  en: "With one copy of each resource, grant only if it does not close a cycle counting what others might ask for."
+relacionados: [pedir-al-banquero, sistemas-operativos/grafo-de-esperas]

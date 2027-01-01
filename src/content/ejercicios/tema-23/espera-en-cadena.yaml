@@ -1,0 +1,22 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- detectar-con-varias-copias
+enunciado:
+  es: Con una copia de cada cosa, `espera[i]` es a quién espera el proceso i, o −1. ¿Qué escribe?
+  en: With one copy of each thing, `espera[i]` is who process i is waiting for, or −1. What does it write?
+salida: '111100'
+figura:
+  codigo:
+    es: "int main(void) {\n    int espera[6] = {1, 2, 0, 1, -1, 4};\n    for (int i = 0; i < 6; i++) {\n\
+      \        int p = i;\n        for (int paso = 0; paso < 6 && p != -1; paso++)\n            p = espera[p];\n\
+      \        printf(\"%d\", p != -1);\n    }\n    printf(\"\\n\");\n    return 0;\n}"
+    en: "int main(void) {\n    int espera[6] = {1, 2, 0, 1, -1, 4};\n    for (int i = 0; i < 6; i++) {\n\
+      \        int p = i;\n        for (int paso = 0; paso < 6 && p != -1; paso++)\n            p = espera[p];\n\
+      \        printf(\"%d\", p != -1);\n    }\n    printf(\"\\n\");\n    return 0;\n}"
+pistas:
+- es: Si tras 6 pasos no se ha llegado a −1, es que se dan vueltas.
+  en: If after 6 steps −1 has not been reached, it is going round in circles.
+explicacion:
+  es: El 3 no está en el círculo, pero también está atrapado. Ver [[detectar-con-varias-copias]].
+  en: Process 3 is not in the circle, but it is trapped too. See [[detectar-con-varias-copias]].

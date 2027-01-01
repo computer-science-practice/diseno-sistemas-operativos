@@ -1,0 +1,6 @@
+nombre: { es: "Memoria para soltar memoria", en: "Memory to free memory" }
+tipo: regla
+definicion:
+  es: "Liberar memoria necesita memoria, o un cerrojo que ya se tiene. Se evita con una reserva y con `GFP_NOFS`."
+  en: "Freeing memory needs memory, or a lock already held. Avoided with a reserve and with `GFP_NOFS`."
+relacionados: [puede-dormir-al-pedir]

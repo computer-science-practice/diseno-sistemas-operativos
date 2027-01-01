@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- cada-cuanto-buscar
+enunciado:
+  es: Buscar atrapados con 50 procesos y 20 recursos cuesta, en el peor caso, n² · m comparaciones. ¿Cuántas
+    son? Si cada una tarda 2 ns, ¿cuántos µs se tarda?
+  en: Looking for trapped processes with 50 processes and 20 resources costs, at worst, n² · m comparisons.
+    How many is that? If each takes 2 ns, how many µs does it take?
+casillas:
+- nombre:
+    es: Comparaciones
+    en: Comparisons
+  respuesta: 50000
+- nombre:
+    es: µs
+    en: µs
+  respuesta: 100
+pistas:
+- es: 50 · 50 · 20.
+  en: 50 · 50 · 20.
+explicacion:
+  es: Ver [[cada-cuanto-buscar]].
+  en: See [[cada-cuanto-buscar]].

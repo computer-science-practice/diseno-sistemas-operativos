@@ -1,0 +1,26 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- detectar-con-varias-copias
+enunciado:
+  es: Detección con un solo recurso. ¿Qué escribe?
+  en: Detection with a single resource. What does it write?
+salida: 0101 3
+figura:
+  codigo:
+    es: "int main(void) {\n    int tiene[4] = {2, 1, 3, 1}, pide[4] = {4, 1, 9, 2};\n    int acabado[4]\
+      \ = {0}, libres = 1, sigue = 1;\n    while (sigue) {\n        sigue = 0;\n        for (int i = 0;\
+      \ i < 4; i++)\n            if (!acabado[i] && pide[i] <= libres) {\n                libres += tiene[i];\n\
+      \                acabado[i] = sigue = 1;\n            }\n    }\n    for (int i = 0; i < 4; i++)\n\
+      \        printf(\"%d\", acabado[i]);\n    printf(\" %d\\n\", libres);\n    return 0;\n}"
+    en: "int main(void) {\n    int tiene[4] = {2, 1, 3, 1}, pide[4] = {4, 1, 9, 2};\n    int acabado[4]\
+      \ = {0}, libres = 1, sigue = 1;\n    while (sigue) {\n        sigue = 0;\n        for (int i = 0;\
+      \ i < 4; i++)\n            if (!acabado[i] && pide[i] <= libres) {\n                libres += tiene[i];\n\
+      \                acabado[i] = sigue = 1;\n            }\n    }\n    for (int i = 0; i < 4; i++)\n\
+      \        printf(\"%d\", acabado[i]);\n    printf(\" %d\\n\", libres);\n    return 0;\n}"
+pistas:
+- es: Da vueltas hasta que ya no acaba nadie más.
+  en: It goes round until nobody else finishes.
+explicacion:
+  es: Ver [[detectar-con-varias-copias]].
+  en: See [[detectar-con-varias-copias]].

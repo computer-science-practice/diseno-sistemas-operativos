@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cerrar-en-dos-fases
+enunciado:
+  es: Una base de datos contesta "operación cancelada por interbloqueo". ¿Qué hace el programa?
+  en: A database answers "operation cancelled due to deadlock". What does the program do?
+opciones:
+- texto:
+    es: Terminar lo que faltaba
+    en: Finish what was left
+  porque:
+    es: No queda nada hecho.
+    en: Nothing is left done.
+- texto:
+    es: Repetir la operación
+    en: Repeat the operation
+  correcta: true
+  porque:
+    es: Ya se ha deshecho entera.
+    en: It has already been undone in full.
+- texto:
+    es: Avisar de que el disco está mal
+    en: Warn that the disk is faulty
+  porque:
+    es: Es algo normal.
+    en: It is something normal.
+- texto:
+    es: Abrir los cerrojos a mano
+    en: Unlock the locks by hand
+  porque:
+    es: Ya están abiertos.
+    en: They are already unlocked.
+pistas:
+- es: ¿Queda algo a medias?
+  en: Is anything left half done?
+explicacion:
+  es: Ver [[cerrar-en-dos-fases]].
+  en: See [[cerrar-en-dos-fases]].

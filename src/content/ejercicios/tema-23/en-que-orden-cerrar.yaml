@@ -1,0 +1,33 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- orden-sin-numeros
+enunciado:
+  es: Se cierran siempre dos cuentas por orden de número, de menor a mayor. ¿Cuál se cierra primero en
+    cada operación?
+  en: Two accounts are always locked in order of number, lowest first. Which is locked first in each operation?
+columnas:
+- es: Operación
+  en: Operation
+- es: Primera
+  en: First
+filas:
+- - es: De la 8 a la 3
+    en: From 8 to 3
+  - ?3
+- - es: De la 3 a la 8
+    en: From 3 to 8
+  - ?3
+- - es: De la 12 a la 21
+    en: From 12 to 21
+  - ?12
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Da igual de dónde a dónde va.
+  en: It does not matter which way it goes.
+explicacion:
+  es: Ver [[orden-sin-numeros]].
+  en: See [[orden-sin-numeros]].

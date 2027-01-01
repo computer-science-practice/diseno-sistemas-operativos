@@ -1,0 +1,6 @@
+nombre: { es: "Por qué casi nadie usa el banquero", en: "Why hardly anyone uses the banker" }
+tipo: regla
+definicion:
+  es: "No se sabe cuánto pedirá cada uno, los procesos cambian y hace esperar de más."
+  en: "It is not known how much each will ask for, processes change and it makes them wait too much."
+relacionados: [banquero-con-varios-recursos]

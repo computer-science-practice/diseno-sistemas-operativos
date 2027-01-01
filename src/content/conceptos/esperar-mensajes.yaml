@@ -1,0 +1,6 @@
+nombre: { es: "Interbloqueo con mensajes", en: "Deadlock with messages" }
+tipo: regla
+definicion:
+  es: "Cada uno espera un mensaje del otro, o los dos escriben en tuberías llenas (64 KiB) y nadie lee."
+  en: "Each waits for a message from the other, or both write to full pipes (64 KiB) and nobody reads."
+relacionados: [sistemas-operativos/interbloqueo]

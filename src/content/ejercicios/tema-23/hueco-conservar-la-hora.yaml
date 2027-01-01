@@ -1,0 +1,45 @@
+tipo: test
+dificultad: alta
+conceptos:
+- esperar-o-morir
+enunciado:
+  es: Una operación se repite hasta que sale. Completa para que nadie pase hambre.
+  en: An operation is repeated until it works. Complete so that nobody goes hungry.
+figura:
+  codigo:
+    es: "long ahora(void);\nint intenta(long hora);          // 0 si la cancelan\n\nvoid operacion(void)\
+      \ {\n    long hora = ahora();\n    while (!intenta(hora))\n        ____;\n}"
+    en: "long ahora(void);\nint intenta(long hora);          // 0 if it is cancelled\n\nvoid operacion(void)\
+      \ {\n    long hora = ahora();\n    while (!intenta(hora))\n        ____;\n}"
+opciones:
+- texto:
+    es: '`hora = ahora()`'
+    en: '`hora = ahora()`'
+  porque:
+    es: Siempre sería la más joven.
+    en: It would always be the youngest.
+- texto:
+    es: '`sched_yield()`'
+    en: '`sched_yield()`'
+  correcta: true
+  porque:
+    es: 'Deja paso y repite con la misma hora: acabará siendo la más vieja.'
+    en: 'It gives way and repeats with the same time: it will end up the oldest.'
+- texto:
+    es: '`break`'
+    en: '`break`'
+  porque:
+    es: La operación se queda sin hacer.
+    en: The operation is left undone.
+- texto:
+    es: '`hora++`'
+    en: '`hora++`'
+  porque:
+    es: Cada vez es más joven.
+    en: It is younger each time.
+pistas:
+- es: ¿Qué hora tiene que llevar al repetir?
+  en: What time must it carry on repeating?
+explicacion:
+  es: Ver [[esperar-o-morir]].
+  en: See [[esperar-o-morir]].

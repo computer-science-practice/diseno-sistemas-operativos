@@ -47,4 +47,4 @@ A full explanation of each topic in the subject.
 
 21. [Synchronising inside the kernel](tema-21/)
 22. [Critical regions and monitors](tema-22/)
-23. Deadlocks in depth
+23. [Deadlocks in depth](tema-23/)

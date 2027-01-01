@@ -1,0 +1,45 @@
+tipo: test
+dificultad: alta
+conceptos:
+- ordenes-entre-clases
+enunciado:
+  es: 'Un lockdep pequeño: `va[x][y]` dice si se puede llegar de x a y. Completa.'
+  en: 'A small lockdep: `va[x][y]` says whether you can get from x to y. Complete.'
+figura:
+  codigo:
+    es: "int va[8][8];\n\n// Antes de apuntar x -> y: devuelve 1 si se cerraría un círculo\nint peligro(int\
+      \ x, int y) {\n    return x == y || ____;\n}"
+    en: "int va[8][8];\n\n// Before noting x -> y: returns 1 if a circle would close\nint peligro(int\
+      \ x, int y) {\n    return x == y || ____;\n}"
+opciones:
+- texto:
+    es: '`va[x][x]`'
+    en: '`va[x][x]`'
+  porque:
+    es: Mira si ya había un círculo antes.
+    en: It looks for a circle that was there before.
+- texto:
+    es: '`va[x][y]`'
+    en: '`va[x][y]`'
+  porque:
+    es: 'Esa flecha ya se conocía: no es un peligro.'
+    en: 'That arrow was already known: it is no danger.'
+- texto:
+    es: '`!va[y][x]`'
+    en: '`!va[y][x]`'
+  porque:
+    es: Está al revés.
+    en: It is the wrong way round.
+- texto:
+    es: '`va[y][x]`'
+    en: '`va[y][x]`'
+  correcta: true
+  porque:
+    es: Si ya se iba de y a x, x -> y cierra el círculo.
+    en: If you could already go from y to x, x -> y closes the circle.
+pistas:
+- es: La vuelta tiene que existir ya.
+  en: The way back must already exist.
+explicacion:
+  es: Ver [[ordenes-entre-clases]].
+  en: See [[ordenes-entre-clases]].

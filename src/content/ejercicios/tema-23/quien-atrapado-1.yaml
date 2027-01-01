@@ -1,0 +1,32 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- detectar-con-varias-copias
+- matrices-de-recursos
+enunciado:
+  es: Hay 2 recursos y no queda ninguna copia libre. A tiene 1, 0 y pide 0, 1; B tiene 0, 1 y pide 0,
+    0; C tiene 1, 1 y pide 1, 0. ¿Quién está atrapado?
+  en: There are 2 resources and no free copies. A has 1, 0 and asks for 0, 1; B has 0, 1 and asks for
+    0, 0; C has 1, 1 and asks for 1, 0. Who is trapped?
+columnas:
+- es: Proceso
+  en: Process
+- es: ¿Atrapado? (sí/no)
+  en: Trapped? (sí = yes, no)
+filas:
+- - A
+  - ?no
+- - B
+  - ?no
+- - C
+  - ?no
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: Empieza por quien no pide nada.
+  en: Start with whoever asks for nothing.
+explicacion:
+  es: Ver [[detectar-con-varias-copias]].
+  en: See [[detectar-con-varias-copias]].

@@ -1,0 +1,49 @@
+tipo: test
+dificultad: media
+conceptos:
+- orden-sin-numeros
+enunciado:
+  es: Las dos cuentas pueden ser la misma. Completa.
+  en: Both accounts may be the same one. Complete.
+figura:
+  codigo:
+    es: "struct cuenta { int numero; pthread_mutex_t m; };\n\nvoid cierra_dos(struct cuenta *a, struct\
+      \ cuenta *b) {\n    if (a->numero > b->numero) {\n        struct cuenta *t = a;\n        a = b;\n\
+      \        b = t;\n    }\n    pthread_mutex_lock(&a->m);\n    if (____)\n        pthread_mutex_lock(&b->m);\n\
+      }"
+    en: "struct cuenta { int numero; pthread_mutex_t m; };\n\nvoid cierra_dos(struct cuenta *a, struct\
+      \ cuenta *b) {\n    if (a->numero > b->numero) {\n        struct cuenta *t = a;\n        a = b;\n\
+      \        b = t;\n    }\n    pthread_mutex_lock(&a->m);\n    if (____)\n        pthread_mutex_lock(&b->m);\n\
+      }"
+opciones:
+- texto:
+    es: '`b != NULL`'
+    en: '`b != NULL`'
+  porque:
+    es: No distingue si es la misma.
+    en: It does not tell if it is the same one.
+- texto:
+    es: '`a != b`'
+    en: '`a != b`'
+  correcta: true
+  porque:
+    es: Si es la misma, ya está cerrada.
+    en: If it is the same, it is already locked.
+- texto:
+    es: '`a->numero >= 0`'
+    en: '`a->numero >= 0`'
+  porque:
+    es: No distingue si es la misma.
+    en: It does not tell if it is the same one.
+- texto:
+    es: '`a == b`'
+    en: '`a == b`'
+  porque:
+    es: La cierra dos veces, y se para ella sola.
+    en: It locks it twice, and gets stuck on its own.
+pistas:
+- es: ¿Qué pasa al cerrar dos veces el mismo mutex?
+  en: What happens when the same mutex is locked twice?
+explicacion:
+  es: Ver [[orden-sin-numeros]].
+  en: See [[orden-sin-numeros]].

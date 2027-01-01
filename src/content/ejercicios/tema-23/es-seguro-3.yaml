@@ -1,0 +1,33 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- banquero-con-varios-recursos
+enunciado:
+  es: Un solo recurso, con 3 copias libres. A tiene 5 y podría llegar a 13; B tiene 3 y podría llegar
+    a 7; C tiene 4 y podría llegar a 12; D tiene 1 y podría llegar a 4. ¿Es seguro? ¿Cuántas copias habría
+    que añadir, como poco, para que lo fuera? (0 si ya lo es.)
+  en: A single resource, with 3 free copies. A has 5 and could reach 13; B has 3 and could reach 7; C
+    has 4 and could reach 12; D has 1 and could reach 4. Is it safe? How many copies would have to be
+    added, at least, for it to be? (0 if it already is.)
+columnas:
+- es: Pregunta
+  en: Question
+- es: Respuesta
+  en: Answer
+filas:
+- - es: ¿Seguro? (sí/no)
+    en: Safe? (sí = yes, no)
+  - ?no
+- - es: Copias que faltan
+    en: Copies missing
+  - ?1
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Ve acabando al que menos le falte.
+  en: Keep finishing the one that needs least.
+explicacion:
+  es: Ver [[banquero-con-varios-recursos]].
+  en: See [[banquero-con-varios-recursos]].

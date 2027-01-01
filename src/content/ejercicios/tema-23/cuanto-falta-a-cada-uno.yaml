@@ -1,0 +1,28 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- banquero-con-varios-recursos
+enunciado:
+  es: Un proceso dijo que llegaría a necesitar 7, 4, 2 copias de tres recursos, y tiene 3, 4, 0. ¿Cuántas
+    le faltan de cada uno?
+  en: A process said it would come to need 7, 4, 2 copies of three resources, and has 3, 4, 0. How many
+    more of each does it still need?
+casillas:
+- nombre:
+    es: Del 1
+    en: Of 1
+  respuesta: 4
+- nombre:
+    es: Del 2
+    en: Of 2
+  respuesta: 0
+- nombre:
+    es: Del 3
+    en: Of 3
+  respuesta: 2
+pistas:
+- es: Máximo menos lo que tiene.
+  en: Maximum minus what it has.
+explicacion:
+  es: Ver [[banquero-con-varios-recursos]].
+  en: See [[banquero-con-varios-recursos]].

@@ -1,0 +1,6 @@
+nombre: { es: "Tablas de recursos", en: "Resource tables" }
+tipo: regla
+definicion:
+  es: "Tiene, Pide y Libres. Por recurso: total = lo que tienen entre todos + lo libre."
+  en: "Has, Asks and Free. Per resource: total = what they all have + what is free."
+relacionados: [detectar-con-varias-copias]

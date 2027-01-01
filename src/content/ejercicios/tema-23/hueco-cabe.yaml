@@ -1,0 +1,45 @@
+tipo: test
+dificultad: media
+conceptos:
+- banquero-con-varios-recursos
+enunciado:
+  es: 'Completa: a un proceso tienen que bastarle todos los recursos a la vez.'
+  en: 'Complete: a process must have enough of every resource at once.'
+figura:
+  codigo:
+    es: "int le_basta(const int *falta, const int *libres, int m) {\n    for (int j = 0; j < m; j++)\n\
+      \        if (____)\n            return 0;\n    return 1;\n}"
+    en: "int le_basta(const int *falta, const int *libres, int m) {\n    for (int j = 0; j < m; j++)\n\
+      \        if (____)\n            return 0;\n    return 1;\n}"
+opciones:
+- texto:
+    es: '`libres[j] == 0`'
+    en: '`libres[j] == 0`'
+  porque:
+    es: Puede no quedar y no hacerle falta.
+    en: There may be none left and none needed.
+- texto:
+    es: '`falta[j] > libres[j]`'
+    en: '`falta[j] > libres[j]`'
+  correcta: true
+  porque:
+    es: Con uno que no llegue, no puede acabar.
+    en: With one falling short, it cannot finish.
+- texto:
+    es: '`falta[j] > 0`'
+    en: '`falta[j] > 0`'
+  porque:
+    es: Solo valdrían los que no piden nada.
+    en: Only those asking for nothing would do.
+- texto:
+    es: '`falta[j] <= libres[j]`'
+    en: '`falta[j] <= libres[j]`'
+  porque:
+    es: Diría que no en cuanto uno basta.
+    en: It would say no as soon as one is enough.
+pistas:
+- es: Devuelve 0 cuando algo falla.
+  en: It returns 0 when something falls short.
+explicacion:
+  es: Ver [[banquero-con-varios-recursos]].
+  en: See [[banquero-con-varios-recursos]].

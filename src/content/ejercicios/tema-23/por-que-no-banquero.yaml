@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- por-que-no-se-usa
+enunciado:
+  es: ¿Por qué Linux no usa el banquero con los programas?
+  en: Why does Linux not use the banker with programs?
+opciones:
+- texto:
+    es: No sabe cuánto pedirá cada uno
+    en: It does not know how much each will ask for
+  correcta: true
+  porque:
+    es: Los programas no lo dicen.
+    en: Programs do not say.
+- texto:
+    es: Porque solo vale con dos procesos
+    en: Because it only works with two processes
+  porque:
+    es: Vale con cualquiera.
+    en: It works with any number.
+- texto:
+    es: No puede contar tantos recursos
+    en: It cannot count so many resources
+  porque:
+    es: Sí puede.
+    en: It can.
+- texto:
+    es: Porque el banquero cancela procesos
+    en: Because the banker cancels processes
+  porque:
+    es: Los hace esperar.
+    en: It makes them wait.
+pistas:
+- es: ¿Qué dato necesita el banquero?
+  en: What does the banker need to know?
+explicacion:
+  es: Ver [[por-que-no-se-usa]].
+  en: See [[por-que-no-se-usa]].

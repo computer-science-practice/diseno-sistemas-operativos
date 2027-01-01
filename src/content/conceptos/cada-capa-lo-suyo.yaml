@@ -1,0 +1,6 @@
+nombre: { es: "Cada recurso, lo suyo", en: "Each resource its own way" }
+tipo: regla
+definicion:
+  es: "Orden para los cerrojos, quitar la memoria, un encargado para la impresora y cancelar en las bases de datos."
+  en: "Order for locks, taking memory away, one program in charge of the printer and cancelling in databases."
+relacionados: [por-que-funciona-el-orden, elegir-a-quien-cancelar]

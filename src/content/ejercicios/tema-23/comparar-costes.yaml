@@ -1,0 +1,31 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- reclamaciones
+- cada-cuanto-buscar
+enunciado:
+  es: Con 40 procesos y 30 recursos de una sola copia, mirar si una petición es segura cuesta n² · m con
+    el banquero y n² buscando un ciclo. ¿Cuántas veces más cuesta el banquero? Si hay 5000 peticiones
+    por segundo y cada operación tarda 1 ns, ¿cuántos ms por segundo gasta cada uno?
+  en: With 40 processes and 30 single-copy resources, checking whether a request is safe costs n² · m
+    with the banker and n² looking for a cycle. How many times more does the banker cost? If there are
+    5000 requests per second and each operation takes 1 ns, how many ms per second does each use?
+casillas:
+- nombre:
+    es: Veces
+    en: Times
+  respuesta: 30
+- nombre:
+    es: Banquero
+    en: Banker
+  respuesta: 240
+- nombre:
+    es: Ciclo
+    en: Cycle
+  respuesta: 8
+pistas:
+- es: n² son 1600.
+  en: n² is 1600.
+explicacion:
+  es: Ver [[reclamaciones]].
+  en: See [[reclamaciones]].

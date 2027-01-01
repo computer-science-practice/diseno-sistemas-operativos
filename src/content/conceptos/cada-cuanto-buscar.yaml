@@ -1,0 +1,6 @@
+nombre: { es: "Cada cuánto buscar", en: "How often to search" }
+tipo: regla
+definicion:
+  es: "En cada petición que no se da, o cada cierto tiempo. Cuesta hasta n² · m."
+  en: "On each request not granted, or every so often. It costs up to n² · m."
+relacionados: [detectar-con-varias-copias]

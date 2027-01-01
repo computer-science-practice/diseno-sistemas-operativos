@@ -48,3 +48,4 @@ número, las casillas de una tabla o lo que muestra un programa. Se corrigen al 
 
 21. [Sincronizar dentro del núcleo](tema-21/) · [examen](tema-21/examen/)
 22. [Regiones críticas y monitores](tema-22/) · [examen](tema-22/examen/)
+23. [Interbloqueos a fondo](tema-23/) · [examen](tema-23/examen/)

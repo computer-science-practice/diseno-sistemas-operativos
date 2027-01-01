@@ -1,0 +1,47 @@
+tipo: test
+dificultad: baja
+conceptos:
+- orden-sin-numeros
+enunciado:
+  es: Completa para que dos cuentas se cierren siempre en el mismo orden.
+  en: Complete so that two accounts are always locked in the same order.
+figura:
+  codigo:
+    es: "struct cuenta { int numero; pthread_mutex_t m; };\n\nvoid cierra_dos(struct cuenta *a, struct\
+      \ cuenta *b) {\n    if (____) {\n        struct cuenta *t = a;\n        a = b;\n        b = t;\n\
+      \    }\n    pthread_mutex_lock(&a->m);\n    pthread_mutex_lock(&b->m);\n}"
+    en: "struct cuenta { int numero; pthread_mutex_t m; };\n\nvoid cierra_dos(struct cuenta *a, struct\
+      \ cuenta *b) {\n    if (____) {\n        struct cuenta *t = a;\n        a = b;\n        b = t;\n\
+      \    }\n    pthread_mutex_lock(&a->m);\n    pthread_mutex_lock(&b->m);\n}"
+opciones:
+- texto:
+    es: '`a->numero > 0`'
+    en: '`a->numero > 0`'
+  porque:
+    es: No compara las dos.
+    en: It does not compare them.
+- texto:
+    es: '`a->numero > b->numero`'
+    en: '`a->numero > b->numero`'
+  correcta: true
+  porque:
+    es: Deja siempre la de número menor delante.
+    en: It always leaves the lowest number in front.
+- texto:
+    es: '`a != b`'
+    en: '`a != b`'
+  porque:
+    es: 'Las cambia siempre: el orden sigue dependiendo de quién llama.'
+    en: 'It always swaps them: the order still depends on the caller.'
+- texto:
+    es: '`a->numero == b->numero`'
+    en: '`a->numero == b->numero`'
+  porque:
+    es: Casi nunca las cambia.
+    en: It hardly ever swaps them.
+pistas:
+- es: Tiene que dar igual el orden en que lleguen a y b.
+  en: The order in which a and b arrive must not matter.
+explicacion:
+  es: Ver [[orden-sin-numeros]].
+  en: See [[orden-sin-numeros]].

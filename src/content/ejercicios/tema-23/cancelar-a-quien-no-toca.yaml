@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- detectar-con-varias-copias
+- elegir-a-quien-cancelar
+enunciado:
+  es: Están atrapados C y D. C espera algo de D, y D algo de C; E espera algo de C y no tiene nada. Se
+    cancela a E. ¿Qué pasa?
+  en: C and D are trapped. C is waiting for something from D, and D for something from C; E is waiting
+    for something from C and holds nothing. E is cancelled. What happens?
+opciones:
+- texto:
+    es: C puede seguir, porque ya nadie le pide lo que tiene
+    en: C can go on, as nobody asks it for what it has any more
+  porque:
+    es: C espera a D, no a E.
+    en: C is waiting for D, not E.
+- texto:
+    es: Se deshace todo, porque ya solo quedan dos procesos atrapados
+    en: Everything is undone, as only two trapped processes are left
+  porque:
+    es: Dos bastan para un interbloqueo.
+    en: Two are enough for a deadlock.
+- texto:
+    es: 'C y D siguen igual: E no tenía nada que les hiciera falta'
+    en: 'C and D stay the same: E held nothing they needed'
+  correcta: true
+  porque:
+    es: Hay que cancelar a uno del círculo.
+    en: One from the circle must be cancelled.
+- texto:
+    es: D recibe lo que tenía E y puede acabar antes que C
+    en: D receives what E had and can finish before C
+  porque:
+    es: E no tenía nada.
+    en: E had nothing.
+pistas:
+- es: ¿Quién está en el círculo y quién solo espera?
+  en: Who is in the circle and who is only waiting?
+explicacion:
+  es: Ver [[detectar-con-varias-copias]].
+  en: See [[detectar-con-varias-copias]].

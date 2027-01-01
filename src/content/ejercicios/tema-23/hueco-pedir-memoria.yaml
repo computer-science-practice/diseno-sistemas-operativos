@@ -1,0 +1,47 @@
+tipo: test
+dificultad: media
+conceptos:
+- memoria-para-soltar-memoria
+enunciado:
+  es: Una función de un sistema de archivos pide memoria con un cerrojo suyo cogido. Completa.
+  en: A file system function asks for memory while holding one of its own locks. Complete.
+figura:
+  codigo:
+    es: 'mutex_lock(&fs->cerrojo);
+
+      p = kmalloc(sizeof *p, ____);'
+    en: 'mutex_lock(&fs->cerrojo);
+
+      p = kmalloc(sizeof *p, ____);'
+opciones:
+- texto:
+    es: '`GFP_KERNEL | __GFP_ZERO`'
+    en: '`GFP_KERNEL | __GFP_ZERO`'
+  porque:
+    es: Solo añade que venga a ceros.
+    en: It only adds that it comes zeroed.
+- texto:
+    es: '`GFP_USER`'
+    en: '`GFP_USER`'
+  porque:
+    es: Es para memoria de los programas, y puede llamar igual.
+    en: It is for program memory, and may call it just the same.
+- texto:
+    es: '`GFP_NOFS`'
+    en: '`GFP_NOFS`'
+  correcta: true
+  porque:
+    es: No vuelve a llamar al sistema de archivos para liberar.
+    en: It does not call the file system again to free some.
+- texto:
+    es: '`GFP_KERNEL`'
+    en: '`GFP_KERNEL`'
+  porque:
+    es: Podría llamar al sistema de archivos, que pediría el mismo cerrojo.
+    en: It might call the file system, which would ask for the same lock.
+pistas:
+- es: ¿A quién no hay que llamar?
+  en: Who must not be called?
+explicacion:
+  es: Ver [[memoria-para-soltar-memoria]].
+  en: See [[memoria-para-soltar-memoria]].

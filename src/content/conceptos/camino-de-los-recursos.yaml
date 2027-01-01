@@ -1,0 +1,6 @@
+nombre: { es: "Cuadrícula de dos hilos", en: "Two-thread grid" }
+tipo: metodo
+definicion:
+  es: "Cada orden es un camino; las casillas donde los dos tendrían lo mismo están prohibidas. Un callejón es un interbloqueo."
+  en: "Each order is a path; squares where both would hold the same thing are forbidden. A dead end is a deadlock."
+relacionados: [por-que-funciona-el-orden]

@@ -1,0 +1,295 @@
+---
+title: 'Topic 23. Deadlocks in depth'
+description: 'How many copies are enough, how to find those trapped when there are several copies, who is sacrificed, the banker with several resources, why asking in order works, and what databases and Linux do.'
+sidebar:
+  label: '23. Deadlocks in depth'
+  order: 23
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+[[sistemas-operativos/cuatro-condiciones|Operating Systems]] covered what a deadlock is and the four conditions. Here the sums are done properly: with many copies, with several resources and with processes that come and go.
+
+## Seeing it coming
+
+<Explica concepto="cuantas-copias-bastan">
+
+
+There is a sum that saves a lot of work. If there are *n* processes and each needs at most *k* copies of a resource, the worst case is that **they are all one short**: they have *k* − 1 each. With one more copy, one of them finishes.
+
+**n × (k − 1) + 1 copies are enough.**
+
+**Example.** Four programmes need up to 3 microphones each. With 4 · 2 + 1 = 9 they never get stuck. With 8 they can: 2 each and none free.
+
+If each needs a different amount, add up each one's minus 1, and 1 at the end.
+
+
+</Explica>
+
+<Explica concepto="camino-de-los-recursos">
+
+
+With two threads a grid can be drawn: one moves to the right and the other, upwards. An execution order is a **path** that never goes back. There are forbidden squares: those where both would hold the same thing.
+
+**Example.** Ana locks 1, locks 2, unlocks 2 and unlocks 1. Leo locks 2, locks 1, unlocks 1 and unlocks 2. When each has taken one step, Ana holds 1 and Leo, 2. Moving either way is a forbidden square: it is a **dead end**.
+
+If both lock 1 and then 2, there is no dead end. The bad thing about the dead end is that **going into it was allowed**: nobody notices anything until it is too late.
+
+
+</Explica>
+
+## Detecting
+
+<Explica concepto="matrices-de-recursos">
+
+
+When there are several resources and several copies, everything is written in tables, with a row per process and a column per resource:
+
+- **Has**: what each one has.
+- **Asks**: what it is asking for now and has not got.
+- **Free**: what is left.
+
+For each resource: what they all have together plus what is free is the **total**, which does not change.
+
+
+</Explica>
+
+<Explica concepto="detectar-con-varias-copias">
+
+
+With several copies it is not enough to [[sistemas-operativos/buscar-el-ciclo|look for a cycle]]. It is done the other way round: **removing those that can finish**.
+
+1. Look for a process whose *Asks* fits in what is free.
+2. Suppose it finishes and returns everything it has.
+3. Repeat. Those left at the end are **trapped**.
+
+**Example.** Microphones and desks, with nothing free:
+
+| Process | Has | Asks |
+|---|---|---|
+| A | 0, 1 | 0, 0 |
+| B | 2, 0 | 0, 1 |
+| C | 1, 1 | 3, 0 |
+| D | 1, 0 | 0, 2 |
+
+A asks for nothing: it finishes, leaving 0, 1. B finishes, leaving 2, 1. C needs 3 microphones and D, 2 desks: **C and D are trapped**.
+
+The order in which they are removed does not matter: returning resources never makes things worse.
+
+
+</Explica>
+
+<Explica concepto="cada-cuanto-buscar">
+
+
+Searching has a cost: with *n* processes and *m* resources, up to about *n*² · *m* comparisons. When should it be done?
+
+- **On each request that cannot be granted**: it is found at once and it is known who closed the circle. It is expensive if there are many.
+- **Every so often**, or when processor use drops: cheaper, but meanwhile there are some stuck, and more and more of them.
+
+
+</Explica>
+
+<Explica concepto="elegir-a-quien-cancelar">
+
+
+Once found, it must be broken. A resource can be taken from someone or someone can be cancelled, one at a time, checking again after each. The **cheapest** one is chosen:
+
+- it has done little, and can be repeated with no trouble;
+- it has a lot left to do;
+- it has just what the others need;
+- **it has been cancelled few times already**. If this is not counted, it is always the same one's turn, and it goes [[sistemas-operativos/hambre|hungry]].
+
+Cancelling halfway may leave the data wrong. That is why it is only done well when you can **go back**: databases undo the whole operation, as with a [[diario-por-dentro|journal]].
+
+
+</Explica>
+
+## Avoiding
+
+<Explica concepto="banquero-con-varios-recursos">
+
+
+With several resources, a [[sistemas-operativos/estado-seguro|safe state]] is checked in the same way, but each process must have enough of **all of them** at once. Instead of *Asks*, **Still needs** is used: the most it can ask for minus what it has.
+
+**Example.** Free: 1, 1.
+
+| Process | Has | Maximum | Still needs |
+|---|---|---|---|
+| A | 2, 0 | 4, 2 | 2, 2 |
+| B | 1, 1 | 2, 2 | 1, 1 |
+| C | 0, 2 | 3, 3 | 3, 1 |
+
+B can finish, leaving 2, 2. A finishes, leaving 4, 2. C finishes. It is safe, in the order B, A, C.
+
+The difference from detecting is the question. Detecting looks at what they ask for **now**; avoiding, at the worst they **could** ask for.
+
+
+</Explica>
+
+<Explica concepto="pedir-al-banquero">
+
+
+When a process asks for something, the banker asks three questions:
+
+1. Is it asking for more than it said? **Error**.
+2. Is there not that much free? **Wait**.
+3. Pretend it is granted: is it still safe? If so, **it is granted**. If not, **wait**, even if it is free.
+
+**Example.** In the case above, A asks for 1, 0. It is free. But 0, 1 would be left, and nobody would have enough: A would still need 1, 2; B, 1, 1, and C, 3, 1. It waits. If B asks for it, it is granted: it would still need 0, 1, which is exactly what is left.
+
+
+</Explica>
+
+<Explica concepto="reclamaciones">
+
+
+With **a single copy** of each resource there is something cheaper. Dotted arrows are added to the [[sistemas-operativos/grafo-de-esperas|drawing]]: what each process **might** ask for. On a request, check whether granting it would close a circle, counting the dotted ones too. If it does, wait.
+
+It is enough to look for a cycle, about *n*² operations, instead of all the banker's work.
+
+
+</Explica>
+
+<Explica concepto="por-que-no-se-usa">
+
+
+Hardly any system avoids them like this, and not because of the sums:
+
+- It is hardly ever known **how much** each process will ask for.
+- The number of processes changes all the time.
+- It makes many wait for a danger that hardly ever comes.
+
+Where the idea is used is in closed systems, with known tasks: machines sharing out parts, or trains sharing out stretches of track.
+
+
+</Explica>
+
+## Preventing
+
+<Explica concepto="por-que-funciona-el-orden">
+
+
+Why can there be no circle if everyone asks [[sistemas-operativos/siempre-el-mismo-orden|in the same order]]? It is proved like this:
+
+If there were one, each process would hold a resource and ask for another with a **higher** number. That is held by the next one, which asks for one **higher still**. Going round, we would get to the first, with a number higher than itself. **Impossible.**
+
+Another way to see it: look at who holds the resource with the highest number. Anything it asks for will be higher, and nobody holds that: **there is always one that can go on**.
+
+
+</Explica>
+
+<Explica concepto="orden-sin-numeros">
+
+
+Real resources carry no number. Something that **everyone sees the same way** is used:
+
+- The **address** in memory. That is how Linux locks two files at once.
+- The **level**: the folder above before the one below.
+- The account number, the processor number… That is how Linux locks two process queues.
+
+```c
+int a = 7, c = 3;                       // two accounts
+int antes = a < c ? a : c, luego = a < c ? c : a;
+printf("%d %d\n", antes, luego);        // whoever asks
+```
+
+```text
+3 7
+```
+
+If both are **the same one**, it must be locked only once.
+
+Moving one folder into another is the hard case: the order depends on the tree, and the tree may be changing. Linux uses one more lock for the whole file system, so only one of those moves is made at a time.
+
+
+</Explica>
+
+<Explica concepto="esperar-o-morir">
+
+
+When it cannot be known beforehand what will be needed, **age** helps. Each operation carries the time it started, and the oldest rules. There are two rules:
+
+| Asks for something another has | **Wait-die** | **Wound-wait** |
+|---|---|---|
+| The one asking is **older** | Waits | Takes it: the other is cancelled |
+| The one asking is **younger** | Is cancelled itself | Waits |
+
+In the first, only the old wait for the young; in the second, only the young wait for the old. The arrows all go the same way in age: **no circle can be closed**.
+
+The cancelled one starts again **with its earlier time**. That way, sooner or later it will be the oldest of all, and nobody goes hungry. If it were given a new time, it might never finish.
+
+Linux has a lock that does this, `ww_mutex`. It is used with graphics cards, where each program asks for many pieces of memory in whatever order it likes.
+
+
+</Explica>
+
+<Explica concepto="cerrar-en-dos-fases">
+
+
+Databases lock each row as they use it, and **do not unlock any until the end**: first only locking and then only unlocking. That way nobody sees half-done data, but it is exactly *hold and wait*: deadlocks are normal.
+
+That is why they detect them, or set a maximum time, and cancel one of the operations. The program gets an error and has to **repeat it**.
+
+A maximum time is the simplest, but it makes mistakes: it may cancel one that was just going slowly.
+
+
+</Explica>
+
+## Other deadlocks
+
+<Explica concepto="esperar-mensajes">
+
+
+No lock is needed. A **message** is also waited for, and is used up on being received. If A waits for a message from B and B for one from A, they are just as stuck.
+
+"Taking it from whoever has it" is no use here: nobody has it, it has yet to be made. It is fixed with a maximum time or by taking care with the order.
+
+**Example.** A program sends 100 KiB down a pipe to another and only then reads the answer. The other answers while it reads. A pipe holds 64 KiB. If the answer fills its pipe too, both are stuck writing and nobody reads. With little data it always works: the fault shows up the day the file is large.
+
+
+</Explica>
+
+<Explica concepto="memoria-para-soltar-memoria">
+
+
+The kernel has one of its own. Memory is short, and to get some, pages must be written to disk. But writing to disk **needs a bit of memory**.
+
+And another: a file system function, holding a lock, asks for memory. To get it, the kernel calls the file system, which asks for **that same lock**.
+
+They are avoided with two things: a **reserve** that only those freeing memory use, and a way of asking that says "do not call the file system" (`GFP_NOFS`).
+
+
+</Explica>
+
+<Explica concepto="ordenes-entre-clases">
+
+
+[[vigilar-los-cerrojos|lockdep]] does not look at individual locks, but at **classes**: all the locks that do the same thing count as one. Each time one is taken while holding another, it notes an arrow "before → after". If adding one **closes a circle**, it warns.
+
+**Example.** Three functions, each tested on its own: the first takes *cola* and then *disco*; the second, *disco* and then *red*; the third, *red* and then *cola*. Nothing has ever got stuck, but the circle is there: cola → disco → red → cola.
+
+It is enough for **each** function to run once, even if they do not coincide. It does not see what does not run.
+
+
+</Explica>
+
+<Explica concepto="cada-capa-lo-suyo">
+
+
+In practice they are mixed: **each kind of resource with what suits it best**, and the layers in a fixed order:
+
+| Resource | What is done |
+|---|---|
+| Kernel locks | Fixed order, and lockdep to check it |
+| Process memory | It can be taken away: it is [[donde-va-una-pagina-echada\|sent to disk]] |
+| Printer or sound card | It is shared out: a single program holds it and the others send it jobs |
+| Rows of a database | Detect and cancel |
+| Program locks | Nothing: it is up to whoever writes them |
+
+
+</Explica>
+
+## To practise
+
+Unless stated otherwise, resources are only released on finishing, and when several can go on the first in the table is chosen.

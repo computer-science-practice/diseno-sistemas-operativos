@@ -1,0 +1,24 @@
+tipo: ordenar
+dificultad: baja
+conceptos:
+- detectar-con-varias-copias
+enunciado:
+  es: Ordena cómo se buscan los atrapados con varias copias.
+  en: Order how trapped processes are found with several copies.
+pasos:
+- es: Apuntar qué tiene y qué pide cada uno
+  en: Write down what each has and asks for
+- es: Buscar uno al que le baste con lo libre
+  en: Look for one for which what is free is enough
+- es: Suponer que acaba y devuelve lo suyo
+  en: Suppose it finishes and returns its own
+- es: Repetir hasta que nadie más pueda
+  en: Repeat until nobody else can
+- es: Los que quedan están atrapados
+  en: Those left are trapped
+pistas:
+- es: Se quitan los que pueden acabar.
+  en: Those that can finish are removed.
+explicacion:
+  es: Ver [[detectar-con-varias-copias]].
+  en: See [[detectar-con-varias-copias]].

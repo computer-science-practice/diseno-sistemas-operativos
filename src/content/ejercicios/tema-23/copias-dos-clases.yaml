@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- cuantas-copias-bastan
+enunciado:
+  es: Hay 4 procesos grandes, que necesitan hasta 5 copias, y 10 pequeños, que necesitan hasta 2. ¿Cuántas
+    copias bastan para que nunca haya interbloqueo?
+  en: There are 4 large processes, needing up to 5 copies, and 10 small ones, needing up to 2. How many
+    copies are enough for there never to be a deadlock?
+casillas:
+- respuesta: 27
+pistas:
+- es: Cada uno, uno menos.
+  en: Each one, one less.
+explicacion:
+  es: 4 · 4 + 10 · 1 + 1. Ver [[cuantas-copias-bastan]].
+  en: 4 · 4 + 10 · 1 + 1. See [[cuantas-copias-bastan]].

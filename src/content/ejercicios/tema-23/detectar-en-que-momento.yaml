@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- cada-cuanto-buscar
+enunciado:
+  es: ¿Qué ventaja tiene buscar en cada petición que no se puede dar?
+  en: What is the advantage of searching on each request that cannot be granted?
+opciones:
+- texto:
+    es: Se sabe justo quién cerró el círculo
+    en: It is known exactly who closed the circle
+  correcta: true
+  porque:
+    es: Y no da tiempo a que se sume más gente.
+    en: And there is no time for more to join.
+- texto:
+    es: No hace falta cancelar a nadie
+    en: Nobody needs cancelling
+  porque:
+    es: Hay que hacerlo igual.
+    en: It still has to be done.
+- texto:
+    es: Es lo que menos procesador gasta
+    en: It is what uses least processor
+  porque:
+    es: Es lo que más, si hay muchas.
+    en: It uses the most, if there are many.
+- texto:
+    es: Evita que se forme el círculo
+    en: It stops the circle from forming
+  porque:
+    es: Lo encuentra ya formado.
+    en: It finds it already formed.
+pistas:
+- es: ¿Qué petición lo ha provocado?
+  en: Which request caused it?
+explicacion:
+  es: Ver [[cada-cuanto-buscar]].
+  en: See [[cada-cuanto-buscar]].

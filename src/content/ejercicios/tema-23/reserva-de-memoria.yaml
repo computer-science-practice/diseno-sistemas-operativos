@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- memoria-para-soltar-memoria
+enunciado:
+  es: ¿Para qué guarda el núcleo una reserva de memoria que casi nadie puede usar?
+  en: Why does the kernel keep a reserve of memory that hardly anyone can use?
+opciones:
+- texto:
+    es: Para los programas importantes
+    en: For important programs
+  porque:
+    es: Es para quien libera.
+    en: It is for whoever is freeing.
+- texto:
+    es: Para poder liberar más
+    en: To be able to free more
+  correcta: true
+  porque:
+    es: Escribir páginas en el disco también gasta un poco.
+    en: Writing pages to disk also takes some.
+- texto:
+    es: Para arrancar antes
+    en: To boot faster
+  porque:
+    es: No tiene que ver.
+    en: It is unrelated.
+- texto:
+    es: Por si se estropea un chip
+    en: In case a chip breaks
+  porque:
+    es: No sirve para eso.
+    en: It is no use for that.
+pistas:
+- es: ¿Qué hace falta para echar una página?
+  en: What is needed to evict a page?
+explicacion:
+  es: Ver [[memoria-para-soltar-memoria]].
+  en: See [[memoria-para-soltar-memoria]].

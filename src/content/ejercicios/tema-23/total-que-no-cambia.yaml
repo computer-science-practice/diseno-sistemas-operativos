@@ -1,0 +1,32 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- matrices-de-recursos
+enunciado:
+  es: A tiene 2, 1; B tiene 0, 3; C tiene 4, 0, y quedan libres 1, 2. Después A suelta todo y B coge 3,
+    1. ¿Cuántas copias hay en total de cada recurso? ¿Cuántas quedan libres al final?
+  en: A has 2, 1; B has 0, 3; C has 4, 0, and 1, 2 are free. Then A releases everything and B takes 3,
+    1. How many copies of each resource are there in all? How many are free at the end?
+casillas:
+- nombre:
+    es: Total del 1
+    en: Total of 1
+  respuesta: 7
+- nombre:
+    es: Total del 2
+    en: Total of 2
+  respuesta: 6
+- nombre:
+    es: Libres del 1
+    en: Free of 1
+  respuesta: 0
+- nombre:
+    es: Libres del 2
+    en: Free of 2
+  respuesta: 2
+pistas:
+- es: El total no cambia al coger ni al soltar.
+  en: The total does not change on taking or releasing.
+explicacion:
+  es: Ver [[matrices-de-recursos]].
+  en: See [[matrices-de-recursos]].

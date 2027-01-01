@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- orden-sin-numeros
+enunciado:
+  es: ¿Por qué sirve la dirección de memoria para ordenar cerrojos?
+  en: Why is the memory address good for ordering locks?
+opciones:
+- texto:
+    es: Todos la ven igual y no hay dos iguales
+    en: Everyone sees it the same way and no two are equal
+  correcta: true
+  porque:
+    es: Da un orden único.
+    en: It gives a single order.
+- texto:
+    es: Dice quién cogió antes cada uno de los cerrojos
+    en: It says who took each of the locks first
+  porque:
+    es: No cambia al cogerlos.
+    en: It does not change on taking them.
+- texto:
+    es: Las direcciones bajas son más rápidas que las altas
+    en: Low addresses are faster than high ones
+  porque:
+    es: Van igual.
+    en: They are the same.
+- texto:
+    es: Así no hace falta cerrar el segundo de los dos
+    en: That way there is no need to lock the second of the two
+  porque:
+    es: Hay que cerrar los dos.
+    en: Both must be locked.
+pistas:
+- es: ¿Qué se le pide a un orden?
+  en: What is asked of an order?
+explicacion:
+  es: Ver [[orden-sin-numeros]].
+  en: See [[orden-sin-numeros]].

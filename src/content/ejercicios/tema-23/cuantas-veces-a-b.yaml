@@ -1,0 +1,19 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- elegir-a-quien-cancelar
+enunciado:
+  es: 'A lleva 50 segundos de trabajo y B, 8. Cada vez que chocan se cancela al de menor suma: trabajo
+    hecho más 15 por cada vez que ya se le canceló. Cuando vuelven a chocar, los dos llevan otra vez el
+    mismo trabajo que antes. ¿Cuántas veces seguidas se cancela a B antes de que le toque a A?'
+  en: 'A has done 50 seconds of work and B, 8. Each time they clash the one with the lowest sum is cancelled:
+    work done plus 15 for each time it was already cancelled. When they clash again, both have done the
+    same work as before. How many times in a row is B cancelled before it is A''s turn?'
+casillas:
+- respuesta: 3
+pistas:
+- es: B suma 8, 23, 38, 53…
+  en: B's sum is 8, 23, 38, 53…
+explicacion:
+  es: Ver [[elegir-a-quien-cancelar]].
+  en: See [[elegir-a-quien-cancelar]].

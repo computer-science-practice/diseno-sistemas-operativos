@@ -1,0 +1,301 @@
+---
+title: 'Tema 23. Interbloqueos a fondo'
+description: 'Cuántas copias bastan, cómo se buscan los atrapados cuando hay varias copias, a quién se sacrifica, el banquero con varios recursos, por qué funciona pedir en orden, y qué hacen las bases de datos y Linux.'
+sidebar:
+  label: '23. Interbloqueos a fondo'
+  order: 23
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+En [[sistemas-operativos/cuatro-condiciones|Sistemas Operativos]] se vio qué es un interbloqueo y las cuatro condiciones. Aquí se hacen las cuentas en serio: con muchas copias, con varios recursos y con procesos que llegan y se van.
+
+## Verlo venir
+
+<Explica concepto="cuantas-copias-bastan">
+
+
+Hay una cuenta que ahorra mucho trabajo. Si hay *n* procesos y cada uno necesita como mucho *k* copias de un recurso, el peor caso es que **a todos les falte una**: tienen *k* − 1 cada uno. Con una copia más, alguno acaba.
+
+**Bastan n × (k − 1) + 1 copias.**
+
+**Ejemplo.** Cuatro programas necesitan hasta 3 micrófonos cada uno. Con 4 · 2 + 1 = 9 nunca se paran. Con 8 sí pueden: 2 cada uno y ninguno libre.
+
+
+Si cada uno necesita una cantidad distinta, se suma lo de cada uno menos 1, y al final 1.
+
+
+</Explica>
+
+<Explica concepto="camino-de-los-recursos">
+
+
+Con dos hilos se puede dibujar una cuadrícula: hacia la derecha avanza uno y hacia arriba, el otro. Un orden de ejecución es un **camino** que nunca vuelve atrás. Hay casillas prohibidas: en las que los dos tendrían lo mismo.
+
+**Ejemplo.** Ana cierra 1, cierra 2, abre 2 y abre 1. Leo cierra 2, cierra 1, abre 1 y abre 2. Cuando cada uno ha dado un paso, Ana tiene el 1 y Leo el 2. Avanzar hacia cualquier lado es casilla prohibida: es un **callejón sin salida**.
+
+
+Si los dos cierran 1 y luego 2, no hay ningún callejón. Lo malo del callejón es que **entrar en él estaba permitido**: nadie nota nada hasta que es tarde.
+
+
+</Explica>
+
+## Detectar
+
+<Explica concepto="matrices-de-recursos">
+
+
+Cuando hay varios recursos y varias copias, se apunta todo en tablas, con una fila por proceso y una columna por recurso:
+
+- **Tiene**: lo que tiene cada uno.
+- **Pide**: lo que está pidiendo ahora y no ha conseguido.
+- **Libres**: lo que queda.
+
+Para cada recurso: lo que tienen entre todos más lo libre es el **total**, que no cambia.
+
+
+</Explica>
+
+<Explica concepto="detectar-con-varias-copias">
+
+
+Con varias copias no basta con [[sistemas-operativos/buscar-el-ciclo|buscar un ciclo]]. Se hace al revés: se van **quitando los que pueden acabar**.
+
+1. Se busca un proceso cuyo *Pide* quepa en lo libre.
+2. Se supone que acaba y devuelve todo lo que tiene.
+3. Se repite. Los que quedan al final están **atrapados**.
+
+**Ejemplo.** Micrófonos y mesas, sin nada libre:
+
+| Proceso | Tiene | Pide |
+|---|---|---|
+| A | 0, 1 | 0, 0 |
+| B | 2, 0 | 0, 1 |
+| C | 1, 1 | 3, 0 |
+| D | 1, 0 | 0, 2 |
+
+A no pide nada: acaba, y quedan 0, 1. B acaba, y quedan 2, 1. C necesita 3 micrófonos y D, 2 mesas: **C y D están atrapados**.
+
+
+El orden en que se quitan da igual: al devolver recursos nunca se empeora.
+
+
+</Explica>
+
+<Explica concepto="cada-cuanto-buscar">
+
+
+Buscar cuesta: con *n* procesos y *m* recursos, hasta unas *n*² · *m* comparaciones. ¿Cuándo hacerlo?
+
+- **En cada petición que no se puede dar**: se encuentra al momento y se sabe quién cerró el círculo. Es caro si hay muchas.
+- **Cada cierto tiempo**, o cuando baja el uso del procesador: más barato, pero mientras tanto hay gente parada, y cada vez más.
+
+
+</Explica>
+
+<Explica concepto="elegir-a-quien-cancelar">
+
+
+Una vez encontrado, hay que romperlo. Se puede quitar un recurso a alguien o cancelar a alguien, de uno en uno, mirando otra vez después de cada uno. Se elige al que **menos cuesta**:
+
+- lleva poco hecho, y se puede repetir sin problema;
+- le queda mucho;
+- tiene justo lo que hace falta a los demás;
+- **ya se le ha cancelado pocas veces**. Si no se cuenta esto, siempre le toca al mismo, y pasa [[sistemas-operativos/hambre|hambre]].
+
+Cancelar a medias puede dejar los datos mal. Por eso solo se hace bien cuando se puede **volver atrás**: las bases de datos deshacen la operación entera, como con un [[diario-por-dentro|diario]].
+
+
+</Explica>
+
+## Evitar
+
+<Explica concepto="banquero-con-varios-recursos">
+
+
+Con varios recursos, un [[sistemas-operativos/estado-seguro|estado seguro]] se comprueba igual, pero a cada proceso tienen que bastarle **todos** a la vez. En lugar de *Pide* se usa **Le falta**: lo máximo que puede pedir menos lo que tiene.
+
+**Ejemplo.** Libres: 1, 1.
+
+| Proceso | Tiene | Máximo | Le falta |
+|---|---|---|---|
+| A | 2, 0 | 4, 2 | 2, 2 |
+| B | 1, 1 | 2, 2 | 1, 1 |
+| C | 0, 2 | 3, 3 | 3, 1 |
+
+B puede acabar, y quedan 2, 2. A acaba, y quedan 4, 2. C acaba. Es seguro, en el orden B, A, C.
+
+
+La diferencia con detectar es la pregunta. Al detectar se mira lo que piden **ahora**; al evitar, lo peor que **podrían** pedir.
+
+
+</Explica>
+
+<Explica concepto="pedir-al-banquero">
+
+
+Cuando un proceso pide algo, el banquero hace tres preguntas:
+
+1. ¿Pide más de lo que dijo? **Error**.
+2. ¿No hay tanto libre? **Espera**.
+3. Se hace como si se le diera: ¿sigue siendo seguro? Si sí, **se le da**. Si no, **espera**, aunque haya libre.
+
+**Ejemplo.** En el caso de antes, A pide 1, 0. Hay libre. Pero quedarían 0, 1, y a nadie le bastaría: a A le faltan 1, 2; a B, 1, 1, y a C, 3, 1. Espera. Si lo pide B, sí se le da: le faltarían 0, 1, que es justo lo que queda.
+
+
+
+</Explica>
+
+<Explica concepto="reclamaciones">
+
+
+Con **una sola copia** de cada recurso hay algo más barato. En el [[sistemas-operativos/grafo-de-esperas|dibujo]] se añaden flechas de puntos: lo que cada proceso **podría** pedir. Al pedir, se mira si al dárselo se cerraría un círculo contando también las de puntos. Si se cierra, espera.
+
+Basta buscar un ciclo, unas *n*² operaciones, en vez de todo lo del banquero.
+
+
+</Explica>
+
+<Explica concepto="por-que-no-se-usa">
+
+
+Casi ningún sistema evita así, y no es por las cuentas:
+
+- Casi nunca se sabe **cuánto** va a pedir cada proceso.
+- El número de procesos cambia todo el rato.
+- Hace esperar a muchos por un peligro que casi nunca llega.
+
+Donde sí se usa la idea es en sistemas cerrados, con tareas conocidas: máquinas que se reparten piezas, o trenes que se reparten tramos de vía.
+
+
+</Explica>
+
+## Prevenir
+
+<Explica concepto="por-que-funciona-el-orden">
+
+
+¿Por qué no puede haber círculo si todos piden [[sistemas-operativos/siempre-el-mismo-orden|en el mismo orden]]? Se demuestra así:
+
+Si lo hubiera, cada proceso tendría un recurso y pediría otro de número **mayor**. Ese lo tiene el siguiente, que pide uno **mayor todavía**. Al dar la vuelta se llegaría al primero, con un número mayor que él mismo. **Imposible.**
+
+Otra forma de verlo: mira quién tiene el recurso de número más alto. Todo lo que pida será mayor, y eso no lo tiene nadie: **siempre hay uno que puede seguir**.
+
+
+</Explica>
+
+<Explica concepto="orden-sin-numeros">
+
+
+Los recursos de verdad no llevan número. Se usa algo que **todos ven igual**:
+
+- La **dirección** en la memoria. Así cierra Linux dos archivos a la vez.
+- El **nivel**: antes la carpeta de arriba que la de abajo.
+- El número de cuenta, de procesador… Así cierra Linux dos colas de procesos.
+
+```c
+int a = 7, c = 3;                       // dos cuentas
+int antes = a < c ? a : c, luego = a < c ? c : a;
+printf("%d %d\n", antes, luego);        // da igual quién lo pida
+```
+
+```text
+3 7
+```
+
+Si los dos son **el mismo**, hay que cerrarlo una sola vez.
+
+Mover una carpeta a otra es el caso difícil: el orden depende del árbol, y el árbol puede estar cambiando. Linux usa un cerrojo más para todo el sistema de archivos, y así solo se hace uno de esos movimientos cada vez.
+
+
+</Explica>
+
+<Explica concepto="esperar-o-morir">
+
+
+Cuando no se puede saber antes qué hará falta, sirve la **edad**. Cada operación lleva la hora a la que empezó, y manda la más vieja. Hay dos reglas:
+
+| Pide algo que tiene otro | **Esperar o morir** | **Herir o esperar** |
+|---|---|---|
+| El que pide es **más viejo** | Espera | Se lo quita: el otro se cancela |
+| El que pide es **más joven** | Se cancela él | Espera |
+
+En la primera, solo los viejos esperan a los jóvenes; en la segunda, solo los jóvenes esperan a los viejos. Las flechas van todas en el mismo sentido de la edad: **no se puede cerrar un círculo**.
+
+El que se cancela vuelve a empezar **con su hora de antes**. Así, tarde o temprano será el más viejo de todos, y nadie pasa hambre. Si se le diera una hora nueva, podría no acabar nunca.
+
+Linux tiene un cerrojo que lo hace, `ww_mutex`. Se usa con las tarjetas gráficas, donde cada programa pide muchos trozos de memoria en el orden que quiere.
+
+
+</Explica>
+
+<Explica concepto="cerrar-en-dos-fases">
+
+
+Las bases de datos cierran cada fila al usarla, y **no abren ninguna hasta el final**: primero solo se cierra y después solo se abre. Así nadie ve datos a medias, pero es justo *tener y esperar*: los interbloqueos son normales.
+
+Por eso los detectan, o ponen un tiempo máximo, y cancelan una de las operaciones. El programa recibe un error y tiene que **repetirla**.
+
+Un tiempo máximo es lo más sencillo, pero se equivoca: puede cancelar a quien solo iba despacio.
+
+
+</Explica>
+
+## Otros interbloqueos
+
+<Explica concepto="esperar-mensajes">
+
+
+No hace falta ningún cerrojo. Un **mensaje** también se espera, y se gasta al recibirlo. Si A espera un mensaje de B y B uno de A, están igual de parados.
+
+Aquí no vale "quitárselo a quien lo tiene": nadie lo tiene, está por hacer. Se arregla con un tiempo máximo o cuidando el orden.
+
+**Ejemplo.** Un programa manda 100 KiB por una tubería a otro y solo después lee la respuesta. El otro contesta mientras lee. En una tubería caben 64 KiB. Si la respuesta también llena la suya, los dos se quedan escribiendo y nadie lee. Con pocos datos funciona siempre: el fallo aparece el día que el archivo es grande.
+
+
+
+</Explica>
+
+<Explica concepto="memoria-para-soltar-memoria">
+
+
+El núcleo tiene uno propio. Falta memoria, y para conseguirla hay que escribir páginas en el disco. Pero para escribir en el disco **hace falta un poco de memoria**.
+
+Y otro: una función del sistema de archivos, con un cerrojo cogido, pide memoria. Para conseguirla, el núcleo llama al sistema de archivos, que pide **ese mismo cerrojo**.
+
+Se evitan con dos cosas: una **reserva** que solo usan los que están liberando memoria, y una forma de pedir que dice "no llames al sistema de archivos" (`GFP_NOFS`).
+
+
+</Explica>
+
+<Explica concepto="ordenes-entre-clases">
+
+
+[[vigilar-los-cerrojos|lockdep]] no mira cerrojos sueltos, sino **clases**: todos los cerrojos que hacen lo mismo cuentan como uno. Cada vez que se coge uno teniendo otro, apunta una flecha "antes → después". Si al añadir una se **cierra un círculo**, avisa.
+
+**Ejemplo.** Tres funciones, cada una probada sola: la primera coge *cola* y luego *disco*; la segunda, *disco* y luego *red*; la tercera, *red* y luego *cola*. Nunca se ha parado nada, pero el círculo está: cola → disco → red → cola.
+
+Basta con que **cada** función se ejecute una vez, aunque no coincidan. Lo que no se ejecuta no lo ve.
+
+
+</Explica>
+
+<Explica concepto="cada-capa-lo-suyo">
+
+
+En la práctica se mezclan: **cada tipo de recurso con lo que mejor le va**, y las capas en un orden fijo:
+
+| Recurso | Qué se hace |
+|---|---|
+| Cerrojos del núcleo | Orden fijo, y lockdep para comprobarlo |
+| Memoria de los procesos | Se puede quitar: se [[donde-va-una-pagina-echada\|echa al disco]] |
+| Impresora o tarjeta de sonido | Se reparte: un solo programa la tiene y los demás le mandan trabajos |
+| Filas de una base de datos | Detectar y cancelar |
+| Cerrojos de los programas | Nada: es cosa de quien los escribe |
+
+
+</Explica>
+
+## Para practicar
+
+Salvo que se diga otra cosa, los recursos se sueltan solo al acabar, y cuando varios pueden seguir se elige el primero de la tabla.

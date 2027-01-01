@@ -1,0 +1,39 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- esperar-o-morir
+enunciado:
+  es: Cada operación se conoce por la hora a la que empezó. ¿Qué pasa con cada regla? Escribe `espera`,
+    `cancela` (se cancela la que pide) o `quita` (se cancela la que lo tiene).
+  en: Each operation is known by the time it started. What happens with each rule? Write `espera` (waits),
+    `cancela` (the one asking is cancelled) or `quita` (the one holding it is cancelled).
+columnas:
+- es: Pide
+  en: Asks
+- es: Lo tiene
+  en: Held by
+- es: Esperar o morir
+  en: Wait-die
+- es: Herir o esperar
+  en: Wound-wait
+filas:
+- - '10'
+  - '25'
+  - ?espera
+  - ?quita
+- - '30'
+  - '12'
+  - ?cancela
+  - ?espera
+casillas:
+- texto
+- texto
+- texto
+- texto
+titulos: true
+pistas:
+- es: La hora más baja es la más vieja.
+  en: The lowest time is the oldest.
+explicacion:
+  es: Ver [[esperar-o-morir]].
+  en: See [[esperar-o-morir]].

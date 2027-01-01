@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- cuantas-copias-bastan
+enunciado:
+  es: 3 procesos necesitan como mucho 2 copias cada uno del mismo recurso. ¿Con cuántas copias, como poco,
+    nunca hay interbloqueo?
+  en: 3 processes need at most 2 copies each of the same resource. With how many copies, at least, is
+    there never a deadlock?
+casillas:
+- respuesta: 4
+pistas:
+- es: A todos les falta una, y se añade otra.
+  en: They are all one short, and one more is added.
+explicacion:
+  es: 3 · 1 + 1. Ver [[cuantas-copias-bastan]].
+  en: 3 · 1 + 1. See [[cuantas-copias-bastan]].

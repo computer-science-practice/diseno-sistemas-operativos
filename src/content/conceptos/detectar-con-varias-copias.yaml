@@ -1,0 +1,9 @@
+nombre: { es: "Detectar con varias copias", en: "Detecting with several copies" }
+tipo: metodo
+definicion:
+  es: "Se quitan los que pueden acabar con lo que piden ahora y devuelven lo suyo. Los que quedan están atrapados."
+  en: "Remove those that can finish with what they ask for now and return theirs. Those left are trapped."
+relacionados: [matrices-de-recursos, banquero-con-varios-recursos]
+errores:
+  - es: "Mirar cada recurso por separado: al proceso tienen que bastarle todos a la vez."
+    en: "Looking at each resource separately: the process needs enough of all of them at once."

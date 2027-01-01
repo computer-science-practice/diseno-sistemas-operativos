@@ -1,0 +1,7 @@
+nombre: { es: "Por edad", en: "By age" }
+tipo: regla
+definicion:
+  es: "Esperar o morir: el viejo espera y el joven se cancela. Herir o esperar: el viejo se lo quita y el joven espera. Se repite con la misma hora."
+  en: "Wait-die: the old one waits and the young one is cancelled. Wound-wait: the old one takes it and the young one waits. Repeat with the same time."
+alias: { es: ["wait-die"], en: ["wait-die"] }
+relacionados: [cerrar-en-dos-fases]

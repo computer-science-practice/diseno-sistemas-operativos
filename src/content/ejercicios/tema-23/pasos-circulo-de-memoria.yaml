@@ -1,0 +1,24 @@
+tipo: ordenar
+dificultad: alta
+conceptos:
+- memoria-para-soltar-memoria
+enunciado:
+  es: Ordena cómo se para sola una tarea que pide memoria con `GFP_KERNEL` desde un sistema de archivos.
+  en: Order how a task gets stuck on its own by asking for memory with `GFP_KERNEL` from a file system.
+pasos:
+- es: Coge un cerrojo del sistema de archivos
+  en: It takes a lock of the file system
+- es: Pide memoria con `kmalloc`
+  en: It asks for memory with `kmalloc`
+- es: No queda, y el núcleo intenta liberar
+  en: There is none left, and the kernel tries to free some
+- es: Para liberar llama al mismo sistema de archivos
+  en: To free some it calls the same file system
+- es: Este pide el cerrojo que la tarea ya tiene
+  en: This asks for the lock the task already holds
+pistas:
+- es: Todo lo hace la misma tarea.
+  en: The same task does it all.
+explicacion:
+  es: Ver [[memoria-para-soltar-memoria]].
+  en: See [[memoria-para-soltar-memoria]].

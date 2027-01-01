@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- esperar-mensajes
+enunciado:
+  es: Un programa manda todos sus datos a otro por una tubería y solo después lee la respuesta. El otro
+    lee de 1 KiB en 1 KiB y contesta otro tanto por cada trozo, por una segunda tubería. En cada una caben
+    64 KiB. ¿Acaba o se paran, según los datos?
+  en: A program sends all its data to another down a pipe and only then reads the answer. The other reads
+    1 KiB at a time and answers the same amount for each piece, down a second pipe. Each holds 64 KiB.
+    Does it finish or get stuck, depending on the data?
+columnas:
+- es: Datos
+  en: Data
+- es: ¿Acaba? (sí/no)
+  en: Finishes? (sí = yes, no)
+filas:
+- - 50 KiB
+  - ?sí
+- - 120 KiB
+  - ?sí
+- - 200 KiB
+  - ?no
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: Caben 64 en la respuesta y otros 64 a la ida.
+  en: 64 fit in the answer and another 64 on the way there.
+explicacion:
+  es: 'El segundo se para tras contestar 64 KiB, y en la primera caben otros 64. Además tiene un trozo
+    leído: el límite son 129 KiB. Ver [[esperar-mensajes]].'
+  en: 'The second gets stuck after answering 64 KiB, and another 64 fit in the first. It also holds one
+    piece already read: the limit is 129 KiB. See [[esperar-mensajes]].'

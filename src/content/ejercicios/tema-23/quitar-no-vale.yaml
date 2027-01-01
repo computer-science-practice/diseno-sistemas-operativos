@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- esperar-mensajes
+enunciado:
+  es: ¿Por qué no se puede arreglar quitando el recurso un interbloqueo en el que cada uno espera un mensaje
+    del otro?
+  en: Why can a deadlock where each waits for a message from the other not be fixed by taking the resource
+    away?
+opciones:
+- texto:
+    es: El núcleo no ve los mensajes
+    en: The kernel does not see messages
+  porque:
+    es: Pasan por él.
+    en: They go through it.
+- texto:
+    es: Los mensajes no se pueden copiar
+    en: Messages cannot be copied
+  porque:
+    es: Sí se pueden.
+    en: They can.
+- texto:
+    es: 'Nadie tiene el mensaje: está por escribir'
+    en: 'Nobody has the message: it has yet to be written'
+  correcta: true
+  porque:
+    es: No hay nada que quitar.
+    en: There is nothing to take.
+- texto:
+    es: Porque no hay círculo
+    en: Because there is no circle
+  porque:
+    es: Sí lo hay.
+    en: There is one.
+pistas:
+- es: ¿Quién tiene lo que se espera?
+  en: Who has what is awaited?
+explicacion:
+  es: Ver [[esperar-mensajes]].
+  en: See [[esperar-mensajes]].

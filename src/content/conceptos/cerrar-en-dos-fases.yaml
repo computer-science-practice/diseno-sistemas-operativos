@@ -1,0 +1,6 @@
+nombre: { es: "Cerrar en dos fases", en: "Two-phase locking" }
+tipo: definicion
+definicion:
+  es: "Primero solo se cierra y después solo se abre. Nadie ve datos a medias, pero puede haber interbloqueos."
+  en: "First only locking and then only unlocking. Nobody sees half-done data, but there may be deadlocks."
+relacionados: [elegir-a-quien-cancelar]

@@ -1,0 +1,6 @@
+nombre: { es: "Órdenes entre clases", en: "Orders between classes" }
+tipo: regla
+definicion:
+  es: "lockdep apunta \"antes → después\" entre clases de cerrojos y avisa si se cierra un círculo. Solo ve lo que se ejecuta."
+  en: "lockdep notes \"before → after\" between classes of locks and warns if a circle closes. It only sees what runs."
+relacionados: [vigilar-los-cerrojos]

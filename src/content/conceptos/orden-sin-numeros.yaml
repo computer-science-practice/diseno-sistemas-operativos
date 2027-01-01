@@ -1,0 +1,6 @@
+nombre: { es: "Ordenar sin números", en: "Ordering without numbers" }
+tipo: metodo
+definicion:
+  es: "Por dirección, por nivel o por nombre: algo que todos vean igual. Si son el mismo, se cierra una vez."
+  en: "By address, by level or by name: something everyone sees the same way. If they are the same one, lock it once."
+relacionados: [por-que-funciona-el-orden]

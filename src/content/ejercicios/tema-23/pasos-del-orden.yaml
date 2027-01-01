@@ -1,0 +1,26 @@
+tipo: ordenar
+dificultad: alta
+conceptos:
+- por-que-funciona-el-orden
+enunciado:
+  es: Ordena la demostración de que pedir en orden evita el círculo.
+  en: Order the proof that asking in order avoids the circle.
+pasos:
+- es: Suponer que hay un círculo de espera
+  en: Suppose there is a circle of waits
+- es: Cada uno pide un número mayor que el que tiene
+  en: Each asks for a number higher than the one it holds
+- es: Lo que pide lo tiene el siguiente del círculo
+  en: What it asks for is held by the next in the circle
+- es: Así que los números suben en todo el círculo
+  en: So numbers go up all the way round the circle
+- es: Al volver al primero, su número sería mayor que él mismo
+  en: Back at the first, its number would be higher than itself
+- es: 'Es imposible: no había círculo'
+  en: 'It is impossible: there was no circle'
+pistas:
+- es: Se empieza suponiendo lo contrario.
+  en: It starts by supposing the opposite.
+explicacion:
+  es: Ver [[por-que-funciona-el-orden]].
+  en: See [[por-que-funciona-el-orden]].

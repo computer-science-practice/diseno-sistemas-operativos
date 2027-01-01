@@ -47,4 +47,4 @@ Explicación completa de cada tema de la asignatura.
 
 21. [Sincronizar dentro del núcleo](tema-21/)
 22. [Regiones críticas y monitores](tema-22/)
-23. Interbloqueos a fondo
+23. [Interbloqueos a fondo](tema-23/)

@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- ordenes-entre-clases
+- orden-sin-numeros
+enunciado:
+  es: 'Una función coge dos cerrojos de la **misma clase**: los de dos colas, la de menor número primero.
+    ¿Qué le parece a lockdep si nadie le dice nada?'
+  en: 'A function takes two locks of the **same class**: those of two queues, lowest number first. What
+    does lockdep think if nobody tells it anything?'
+opciones:
+- texto:
+    es: 'No avisa: solo mira cerrojos de clases distintas'
+    en: 'It does not warn: it only looks at locks of different classes'
+  porque:
+    es: También mira los de la misma.
+    en: It looks at those of the same class too.
+- texto:
+    es: 'Avisa: ve una flecha de la clase a ella misma'
+    en: 'It warns: it sees an arrow from the class to itself'
+  correcta: true
+  porque:
+    es: Por eso se le dice que el segundo es otro nivel.
+    en: That is why it is told that the second is another level.
+- texto:
+    es: Avisa solo si otra función las coge al revés
+    en: It warns only if another function takes them the other way round
+  porque:
+    es: No distingue una cola de otra.
+    en: It cannot tell one queue from another.
+- texto:
+    es: 'No avisa: sabe que las colas van por número'
+    en: 'It does not warn: it knows the queues go by number'
+  porque:
+    es: No conoce ese orden.
+    en: It does not know that order.
+pistas:
+- es: Para lockdep, ¿son dos cerrojos o uno?
+  en: For lockdep, are they two locks or one?
+explicacion:
+  es: Es un aviso de más, y se quita con una marca en el código. Ver [[ordenes-entre-clases]].
+  en: It is a false alarm, removed with a mark in the code. See [[ordenes-entre-clases]].

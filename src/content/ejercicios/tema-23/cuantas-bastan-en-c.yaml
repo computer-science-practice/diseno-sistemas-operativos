@@ -1,0 +1,20 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- cuantas-copias-bastan
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '7'
+figura:
+  codigo:
+    es: "int main(void) {\n    int maximo[4] = {3, 1, 4, 2}, t = 1;\n    for (int i = 0; i < 4; i++)\n\
+      \        t += maximo[i] - 1;\n    printf(\"%d\\n\", t);\n    return 0;\n}"
+    en: "int main(void) {\n    int maximo[4] = {3, 1, 4, 2}, t = 1;\n    for (int i = 0; i < 4; i++)\n\
+      \        t += maximo[i] - 1;\n    printf(\"%d\\n\", t);\n    return 0;\n}"
+pistas:
+- es: Uno menos cada uno, y uno al final.
+  en: One less each, and one at the end.
+explicacion:
+  es: Ver [[cuantas-copias-bastan]].
+  en: See [[cuantas-copias-bastan]].

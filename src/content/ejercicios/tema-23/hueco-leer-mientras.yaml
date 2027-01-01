@@ -1,0 +1,48 @@
+tipo: test
+dificultad: alta
+conceptos:
+- esperar-mensajes
+enunciado:
+  es: Se mandan muchos datos a otro programa, que va contestando. ¿Qué evita que los dos se paren?
+  en: A lot of data is sent to another program, which answers as it goes. What keeps both from getting
+    stuck?
+figura:
+  codigo:
+    es: "void *lee_todo(void *arg);       // lee la respuesta hasta el final\nvoid manda_todo(int fd);\n\
+      \nvoid habla(int ida, int *vuelta) {\n    pthread_t h;\n    ____\n    manda_todo(ida);\n    close(ida);\n\
+      \    pthread_join(h, NULL);\n}"
+    en: "void *lee_todo(void *arg);       // reads the answer to the end\nvoid manda_todo(int fd);\n\n\
+      void habla(int ida, int *vuelta) {\n    pthread_t h;\n    ____\n    manda_todo(ida);\n    close(ida);\n\
+      \    pthread_join(h, NULL);\n}"
+opciones:
+- texto:
+    es: '`lee_todo(vuelta); h = pthread_self();`'
+    en: '`lee_todo(vuelta); h = pthread_self();`'
+  porque:
+    es: Espera una respuesta a lo que aún no ha mandado.
+    en: It waits for an answer to what it has not sent yet.
+- texto:
+    es: '`pthread_create(&h, NULL, lee_todo, vuelta);`'
+    en: '`pthread_create(&h, NULL, lee_todo, vuelta);`'
+  correcta: true
+  porque:
+    es: Lee a la vez que escribe.
+    en: It reads while it writes.
+- texto:
+    es: '`close(*vuelta); h = pthread_self();`'
+    en: '`close(*vuelta); h = pthread_self();`'
+  porque:
+    es: Se pierde la respuesta.
+    en: The answer is lost.
+- texto:
+    es: '`sleep(1); h = pthread_self();`'
+    en: '`sleep(1); h = pthread_self();`'
+  porque:
+    es: Esperar no vacía la tubería.
+    en: Waiting does not empty the pipe.
+pistas:
+- es: Alguien tiene que vaciar la tubería de vuelta.
+  en: Someone must empty the return pipe.
+explicacion:
+  es: Ver [[esperar-mensajes]].
+  en: See [[esperar-mensajes]].

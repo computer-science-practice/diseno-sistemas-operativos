@@ -1,0 +1,6 @@
+nombre: { es: "Pedir al banquero", en: "Asking the banker" }
+tipo: metodo
+definicion:
+  es: "¿Más de lo dicho? Error. ¿No hay? Espera. ¿Dándoselo sigue seguro? Se le da; si no, espera."
+  en: "More than stated? Error. Not available? Wait. Still safe if granted? Granted; if not, wait."
+relacionados: [banquero-con-varios-recursos]

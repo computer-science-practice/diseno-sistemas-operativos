@@ -1,0 +1,22 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- elegir-a-quien-cancelar
+enunciado:
+  es: Elige a quién cancelar. ¿Qué escribe?
+  en: It chooses who to cancel. What does it write?
+salida: '3'
+figura:
+  codigo:
+    es: "int main(void) {\n    int hecho[4] = {40, 10, 25, 12}, veces[4] = {0, 3, 0, 1};\n    int k =\
+      \ 0;\n    for (int i = 1; i < 4; i++)\n        if (hecho[i] + 10 * veces[i] < hecho[k] + 10 * veces[k])\n\
+      \            k = i;\n    printf(\"%d\\n\", k);\n    return 0;\n}"
+    en: "int main(void) {\n    int hecho[4] = {40, 10, 25, 12}, veces[4] = {0, 3, 0, 1};\n    int k =\
+      \ 0;\n    for (int i = 1; i < 4; i++)\n        if (hecho[i] + 10 * veces[i] < hecho[k] + 10 * veces[k])\n\
+      \            k = i;\n    printf(\"%d\\n\", k);\n    return 0;\n}"
+pistas:
+- es: Suman 40, 40, 25 y 22.
+  en: They add up to 40, 40, 25 and 22.
+explicacion:
+  es: Ver [[elegir-a-quien-cancelar]].
+  en: See [[elegir-a-quien-cancelar]].

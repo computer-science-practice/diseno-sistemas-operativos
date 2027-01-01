@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- cerrar-en-dos-fases
+enunciado:
+  es: ¿Por qué una base de datos no abre cada fila nada más usarla?
+  en: Why does a database not unlock each row as soon as it has used it?
+opciones:
+- texto:
+    es: Para que no haya interbloqueos
+    en: So that there are no deadlocks
+  porque:
+    es: 'Al contrario: los facilita.'
+    en: 'On the contrary: it makes them easier.'
+- texto:
+    es: Otro vería datos a medias de la operación
+    en: Another would see half the operation's data
+  correcta: true
+  porque:
+    es: Y quizá luego se deshaga.
+    en: And it may later be undone.
+- texto:
+    es: Porque no sabe qué filas ha usado
+    en: Because it does not know which rows it used
+  porque:
+    es: Lleva la cuenta.
+    en: It keeps track.
+- texto:
+    es: Abrir una fila es más lento que cerrarla
+    en: Unlocking a row is slower than locking it
+  porque:
+    es: Cuesta parecido.
+    en: It costs about the same.
+pistas:
+- es: ¿Y si se cancela al final?
+  en: What if it is cancelled at the end?
+explicacion:
+  es: Ver [[cerrar-en-dos-fases]].
+  en: See [[cerrar-en-dos-fases]].

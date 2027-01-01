@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- cuantas-copias-bastan
+enunciado:
+  es: Cuatro procesos necesitan como mucho 2, 5, 3 y 4 copias de un recurso. ¿Cuántas copias bastan para
+    que nunca haya interbloqueo?
+  en: Four processes need at most 2, 5, 3 and 4 copies of a resource. How many copies are enough for there
+    never to be a deadlock?
+casillas:
+- respuesta: 11
+pistas:
+- es: Suma lo de cada uno menos 1.
+  en: Add up each one's minus 1.
+explicacion:
+  es: 1 + 4 + 2 + 3 + 1. Ver [[cuantas-copias-bastan]].
+  en: 1 + 4 + 2 + 3 + 1. See [[cuantas-copias-bastan]].

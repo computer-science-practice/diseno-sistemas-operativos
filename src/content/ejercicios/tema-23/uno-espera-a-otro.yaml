@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- camino-de-los-recursos
+enunciado:
+  es: 'Ana y Leo tienen un solo cerrojo, y cada uno hace: cerrar, abrir. ¿Cuántos órdenes distintos hay?'
+  en: 'Ana and Leo have a single lock, and each does: lock, unlock. How many different orders are there?'
+casillas:
+- respuesta: 2
+pistas:
+- es: El segundo no empieza hasta que el primero abre.
+  en: The second does not start until the first unlocks.
+explicacion:
+  es: Ver [[camino-de-los-recursos]].
+  en: See [[camino-de-los-recursos]].

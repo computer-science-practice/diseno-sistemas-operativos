@@ -1,0 +1,37 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- banquero-con-varios-recursos
+enunciado:
+  es: Quedan libres 3, 1, 1. A tiene 0, 1, 0 y podría llegar a 5, 2, 2; B tiene 2, 0, 0 y podría llegar
+    a 3, 2, 2; C tiene 3, 0, 2 y podría llegar a 6, 0, 2; D tiene 2, 1, 1 y podría llegar a 2, 2, 2. Ve
+    acabando procesos, eligiendo siempre el primero de la lista que pueda. ¿En qué lugar acaba cada uno?
+    Escribe 0 si no puede acabar.
+  en: 3, 1, 1 are free. A has 0, 1, 0 and could reach 5, 2, 2; B has 2, 0, 0 and could reach 3, 2, 2;
+    C has 3, 0, 2 and could reach 6, 0, 2; D has 2, 1, 1 and could reach 2, 2, 2. Finish processes one
+    by one, always choosing the first on the list that can. In what place does each finish? Write 0 if
+    it cannot.
+columnas:
+- es: Proceso
+  en: Process
+- es: Lugar
+  en: Place
+filas:
+- - A
+  - ?2
+- - B
+  - ?3
+- - C
+  - ?1
+- - D
+  - ?4
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Le falta = lo que podría llegar a tener menos lo que tiene.
+  en: Still needs = what it could reach minus what it has.
+explicacion:
+  es: Ver [[banquero-con-varios-recursos]].
+  en: See [[banquero-con-varios-recursos]].

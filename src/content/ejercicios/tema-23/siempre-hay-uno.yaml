@@ -1,0 +1,24 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- por-que-funciona-el-orden
+enunciado:
+  es: Cada proceso tiene un recurso y pide otro de número mayor. ¿Qué escribe?
+  en: Each process holds a resource and asks for another with a higher number. What does it write?
+salida: '1'
+figura:
+  codigo:
+    es: "int main(void) {\n    int tiene[4] = {2, 5, 1, 3}, pide[4] = {3, 7, 5, 5};\n    for (int i =\
+      \ 0; i < 4; i++) {\n        int libre = 1;\n        for (int j = 0; j < 4; j++)\n            if\
+      \ (tiene[j] == pide[i])\n                libre = 0;\n        if (libre)\n            printf(\"%d\\\
+      n\", i);\n    }\n    return 0;\n}"
+    en: "int main(void) {\n    int tiene[4] = {2, 5, 1, 3}, pide[4] = {3, 7, 5, 5};\n    for (int i =\
+      \ 0; i < 4; i++) {\n        int libre = 1;\n        for (int j = 0; j < 4; j++)\n            if\
+      \ (tiene[j] == pide[i])\n                libre = 0;\n        if (libre)\n            printf(\"%d\\\
+      n\", i);\n    }\n    return 0;\n}"
+pistas:
+- es: Busca lo que pide cada uno entre lo que tienen los demás.
+  en: Look for what each asks for among what the others hold.
+explicacion:
+  es: Puede seguir el que tiene el número más alto. Ver [[por-que-funciona-el-orden]].
+  en: The one holding the highest number can go on. See [[por-que-funciona-el-orden]].

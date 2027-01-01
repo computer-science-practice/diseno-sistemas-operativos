@@ -1,0 +1,36 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- cada-capa-lo-suyo
+enunciado:
+  es: ¿Qué forma de tratar los interbloqueos es? Escribe `prevenir`, `evitar` o `detectar`.
+  en: Which way of dealing with deadlocks is it? Write `prevenir` (prevent), `evitar` (avoid) or `detectar`
+    (detect).
+columnas:
+- es: Qué se hace
+  en: What is done
+- es: Forma
+  en: Way
+filas:
+- - es: Cerrar siempre por orden de dirección
+    en: Always locking in address order
+  - ?prevenir
+- - es: Buscar un círculo y cancelar a uno
+    en: Looking for a circle and cancelling one
+  - ?detectar
+- - es: No dar algo libre si el estado deja de ser seguro
+    en: Not granting something free if the state is no longer safe
+  - ?evitar
+- - es: Un solo programa usa la impresora
+    en: A single program uses the printer
+  - ?prevenir
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: Prevenir es que no pueda pasar nunca; evitar, decidir en cada petición.
+  en: Preventing is making it impossible; avoiding, deciding at each request.
+explicacion:
+  es: Ver [[cada-capa-lo-suyo]].
+  en: See [[cada-capa-lo-suyo]].

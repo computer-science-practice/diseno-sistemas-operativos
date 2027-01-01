@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- reclamaciones
+enunciado:
+  es: Hay una copia de R y otra de S. A y B podrían pedir las dos. Nadie tiene nada. Se hacen estas peticiones,
+    seguidas. ¿Qué se contesta, mirando también lo que cada uno podría pedir? Escribe `sí` o `espera`.
+  en: There is one copy of R and one of S. A and B might each ask for both. Nobody has anything. These
+    requests are made, one after another. What is the answer, also looking at what each might ask for?
+    Write `sí` (yes) or `espera` (wait).
+columnas:
+- es: Pide
+  en: Asks
+- es: Respuesta
+  en: Answer
+filas:
+- - es: A pide R
+    en: A asks for R
+  - ?sí
+- - es: B pide S
+    en: B asks for S
+  - ?espera
+- - es: A pide S
+    en: A asks for S
+  - ?sí
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: Si B tuviera S, ¿qué podría pasar después?
+  en: If B had S, what could happen next?
+explicacion:
+  es: S está libre, pero dársela a B cerraría un círculo. Ver [[reclamaciones]].
+  en: S is free, but giving it to B would close a circle. See [[reclamaciones]].

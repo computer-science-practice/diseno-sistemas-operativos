@@ -1,0 +1,26 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- cuantas-copias-bastan
+enunciado:
+  es: Hay 20 copias de un recurso y cada proceso necesita como mucho 4. ¿Cuántos procesos puede haber
+    a la vez, como mucho, para estar seguro de que nunca se paran? ¿Cuántas copias podrían sobrar en el
+    peor caso, con ese número?
+  en: There are 20 copies of a resource and each process needs at most 4. How many processes can there
+    be at once, at most, to be sure they never get stuck? How many copies are left over in the worst case,
+    with that number?
+casillas:
+- nombre:
+    es: Procesos
+    en: Processes
+  respuesta: 6
+- nombre:
+    es: Libres en el peor caso
+    en: Free in the worst case
+  respuesta: 2
+pistas:
+- es: n · 3 + 1 no puede pasar de 20.
+  en: n · 3 + 1 cannot be over 20.
+explicacion:
+  es: 6 · 3 + 1 = 19. Con 3 cada uno, quedan 20 − 18. Ver [[cuantas-copias-bastan]].
+  en: 6 · 3 + 1 = 19. With 3 each, 20 − 18 are left. See [[cuantas-copias-bastan]].

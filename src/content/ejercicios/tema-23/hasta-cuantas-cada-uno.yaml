@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- cuantas-copias-bastan
+enunciado:
+  es: Hay 30 copias y 7 procesos iguales. ¿Cuántas copias puede llegar a necesitar cada uno, como mucho,
+    sin que haya nunca interbloqueo?
+  en: There are 30 copies and 7 identical processes. How many copies may each come to need, at most, without
+    there ever being a deadlock?
+casillas:
+- respuesta: 5
+pistas:
+- es: 7 · (k − 1) + 1 no puede pasar de 30.
+  en: 7 · (k − 1) + 1 cannot be over 30.
+explicacion:
+  es: Con 5 hacen falta 29; con 6, 36. Ver [[cuantas-copias-bastan]].
+  en: With 5, 29 are needed; with 6, 36. See [[cuantas-copias-bastan]].

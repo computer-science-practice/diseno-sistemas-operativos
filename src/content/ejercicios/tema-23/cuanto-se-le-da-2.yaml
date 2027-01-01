@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- pedir-al-banquero
+enunciado:
+  es: Un solo recurso con 3 copias libres. A tiene 4 y dijo que llegaría a 9; B tiene 1 y dijo que llegaría
+    a 3; C tiene 3 y dijo que llegaría a 8; D tiene 2 y dijo que llegaría a 4. ¿Cuántas copias, como mucho,
+    le daría ahora el banquero a cada uno, si solo pidiera ese?
+  en: A single resource with 3 free copies. A has 4 and said it would reach 9; B has 1 and said it would
+    reach 3; C has 3 and said it would reach 8; D has 2 and said it would reach 4. How many copies, at
+    most, would the banker give each one now, if only that one asked?
+columnas:
+- es: Proceso
+  en: Process
+- es: Como mucho
+  en: At most
+filas:
+- - A
+  - ?1
+- - B
+  - ?2
+- - C
+  - ?1
+- - D
+  - ?2
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Después de dárselas, alguien tiene que poder acabar, y luego los demás.
+  en: After granting them, someone must be able to finish, and then the others.
+explicacion:
+  es: Ver [[pedir-al-banquero]].
+  en: See [[pedir-al-banquero]].

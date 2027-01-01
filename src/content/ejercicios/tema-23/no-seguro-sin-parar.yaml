@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- pedir-al-banquero
+enunciado:
+  es: El banquero deja esperando una petición de algo que está libre. ¿Habría habido interbloqueo al darlo?
+  en: The banker leaves waiting a request for something free. Would there have been a deadlock if granted?
+opciones:
+- texto:
+    es: No, nunca
+    en: No, never
+  porque:
+    es: Entonces lo habría dado.
+    en: Then it would have granted it.
+- texto:
+    es: 'No se sabe: podría haberlo'
+    en: 'It is not known: there might be'
+  correcta: true
+  porque:
+    es: Depende de lo que pidan después.
+    en: It depends on what they ask for later.
+- texto:
+    es: Sí, al momento
+    en: Yes, at once
+  porque:
+    es: Todos podrían seguir aún.
+    en: They could all still go on.
+- texto:
+    es: Sí, pero más tarde
+    en: Yes, but later
+  porque:
+    es: Quizá no pidan tanto.
+    en: They may not ask for that much.
+pistas:
+- es: No seguro no es lo mismo que interbloqueado.
+  en: Unsafe is not the same as deadlocked.
+explicacion:
+  es: Ver [[pedir-al-banquero]].
+  en: See [[pedir-al-banquero]].

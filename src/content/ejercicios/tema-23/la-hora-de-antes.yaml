@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- esperar-o-morir
+enunciado:
+  es: Al repetir una operación cancelada, ¿qué hora lleva?
+  en: On repeating a cancelled operation, what time does it carry?
+opciones:
+- texto:
+    es: Ninguna
+    en: None
+  porque:
+    es: La regla la necesita.
+    en: The rule needs it.
+- texto:
+    es: La de quien la canceló
+    en: That of whoever cancelled it
+  porque:
+    es: Empatarían.
+    en: They would tie.
+- texto:
+    es: La de ahora
+    en: The current one
+  porque:
+    es: Sería siempre la más joven.
+    en: It would always be the youngest.
+- texto:
+    es: La de la primera vez
+    en: The one from the first time
+  correcta: true
+  porque:
+    es: Así acabará siendo la más vieja.
+    en: So it will end up the oldest.
+pistas:
+- es: ¿Cómo se evita el hambre?
+  en: How is hunger avoided?
+explicacion:
+  es: Ver [[esperar-o-morir]].
+  en: See [[esperar-o-morir]].

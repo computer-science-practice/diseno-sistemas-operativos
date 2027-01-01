@@ -1,0 +1,6 @@
+nombre: { es: "Por qué funciona el orden", en: "Why ordering works" }
+tipo: regla
+definicion:
+  es: "En un círculo, los números subirían sin parar hasta volver al primero. Quien tiene el más alto siempre puede seguir."
+  en: "In a circle, the numbers would keep going up until back at the first. Whoever holds the highest can always go on."
+relacionados: [orden-sin-numeros, sistemas-operativos/siempre-el-mismo-orden]

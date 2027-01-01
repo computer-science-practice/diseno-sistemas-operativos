@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- camino-de-los-recursos
+enunciado:
+  es: En la cuadrícula de dos hilos, ¿qué es un callejón sin salida?
+  en: On the two-thread grid, what is a dead end?
+opciones:
+- texto:
+    es: Un interbloqueo
+    en: A deadlock
+  correcta: true
+  porque:
+    es: Ninguno de los dos puede avanzar.
+    en: Neither can move on.
+- texto:
+    es: Que uno ha acabado
+    en: That one has finished
+  porque:
+    es: El otro aún podría avanzar.
+    en: The other could still move on.
+- texto:
+    es: Un cerrojo libre
+    en: A free lock
+  porque:
+    es: Es lo contrario.
+    en: It is the opposite.
+- texto:
+    es: El final de los dos
+    en: The end of both
+  porque:
+    es: Eso es la esquina.
+    en: That is the corner.
+pistas:
+- es: ¿Hacia dónde se puede ir?
+  en: Which way can you go?
+explicacion:
+  es: Ver [[camino-de-los-recursos]].
+  en: See [[camino-de-los-recursos]].

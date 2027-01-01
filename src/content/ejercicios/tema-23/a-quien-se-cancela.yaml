@@ -1,0 +1,30 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- elegir-a-quien-cancelar
+enunciado:
+  es: Para elegir a quién cancelar se suman los segundos de trabajo ya hecho y 20 por cada vez que ya
+    se le ha cancelado. Se cancela al que menos sume. A lleva 30 s y 0 veces; B, 5 s y 2 veces; C, 12
+    s y 1 vez. ¿Cuánto suma cada uno?
+  en: To choose who to cancel, add the seconds of work already done and 20 for each time it has already
+    been cancelled. The one with the lowest sum is cancelled. A has done 30 s and 0 times; B, 5 s and
+    2 times; C, 12 s and once. What is each one's sum?
+casillas:
+- nombre:
+    es: A
+    en: A
+  respuesta: 30
+- nombre:
+    es: B
+    en: B
+  respuesta: 45
+- nombre:
+    es: C
+    en: C
+  respuesta: 32
+pistas:
+- es: Sin contar las veces le tocaría siempre a B.
+  en: Without counting the times it would always be B's turn.
+explicacion:
+  es: Se cancela a A. Ver [[elegir-a-quien-cancelar]].
+  en: A is cancelled. See [[elegir-a-quien-cancelar]].

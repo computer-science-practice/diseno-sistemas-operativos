@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- banquero-con-varios-recursos
+- detectar-con-varias-copias
+enunciado:
+  es: ¿En qué se diferencian detectar y evitar con el banquero?
+  en: How do detecting and avoiding with the banker differ?
+opciones:
+- texto:
+    es: Detectar se hace antes de dar; evitar, después de que se paren
+    en: Detecting is done before granting; avoiding, after they get stuck
+  porque:
+    es: Es al revés.
+    en: It is the other way round.
+- texto:
+    es: Detectar cancela procesos; evitar los pone en otro orden
+    en: Detecting cancels processes; avoiding puts them in another order
+  porque:
+    es: Evitar hace esperar.
+    en: Avoiding makes them wait.
+- texto:
+    es: Detectar vale con una copia; evitar, solo con varias copias
+    en: Detecting works with one copy; avoiding, only with several copies
+  porque:
+    es: Los dos valen con varias.
+    en: Both work with several.
+- texto:
+    es: Detectar mira lo que piden ahora; evitar, lo que podrían pedir
+    en: Detecting looks at what they ask for now; avoiding, at what they might
+  correcta: true
+  porque:
+    es: Las cuentas son las mismas.
+    en: The sums are the same.
+pistas:
+- es: ¿Qué columna usa cada uno?
+  en: Which column does each use?
+explicacion:
+  es: Ver [[banquero-con-varios-recursos]].
+  en: See [[banquero-con-varios-recursos]].

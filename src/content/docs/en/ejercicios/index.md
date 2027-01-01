@@ -48,3 +48,4 @@ number, the cells of a table or what a program shows. They are checked instantly
 
 21. [Synchronising inside the kernel](tema-21/) · [exam](tema-21/examen/)
 22. [Critical regions and monitors](tema-22/) · [exam](tema-22/examen/)
+23. [Deadlocks in depth](tema-23/) · [exam](tema-23/examen/)

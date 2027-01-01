@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- camino-de-los-recursos
+enunciado:
+  es: Ana tiene 3 pasos y Leo, 4, sin ningún cerrojo. ¿Cuántos órdenes distintos hay?
+  en: Ana has 3 steps and Leo, 4, with no locks. How many different orders are there?
+casillas:
+- respuesta: 35
+pistas:
+- es: Elige en qué 3 de los 7 avances se mueve Ana.
+  en: Choose in which 3 of the 7 moves Ana advances.
+explicacion:
+  es: (7 · 6 · 5) / (3 · 2 · 1). Ver [[camino-de-los-recursos]].
+  en: (7 · 6 · 5) / (3 · 2 · 1). See [[camino-de-los-recursos]].

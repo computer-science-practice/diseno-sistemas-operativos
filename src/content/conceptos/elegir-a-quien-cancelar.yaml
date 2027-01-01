@@ -1,0 +1,6 @@
+nombre: { es: "A quién cancelar", en: "Who to cancel" }
+tipo: regla
+definicion:
+  es: "Al que menos cueste, contando las veces que ya se le ha cancelado para que no le toque siempre."
+  en: "The cheapest one, counting how many times it has already been cancelled so that it is not always its turn."
+relacionados: [cerrar-en-dos-fases]

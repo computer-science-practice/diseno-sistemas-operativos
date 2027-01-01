@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- detectar-con-varias-copias
+enunciado:
+  es: Al buscar atrapados hay dos procesos que podrían acabar. Se elige uno cualquiera. ¿Puede cambiar
+    el resultado?
+  en: When looking for trapped processes there are two that could finish. Either is chosen. Can the result
+    change?
+opciones:
+- texto:
+    es: 'No: el otro seguirá pudiendo, porque lo libre solo crece'
+    en: 'No: the other will still be able to, as what is free only grows'
+  correcta: true
+  porque:
+    es: 'Nadie gasta: todos devuelven.'
+    en: 'Nobody uses any up: all return theirs.'
+- texto:
+    es: No, pero solo cuando hay una copia de cada recurso
+    en: No, but only when there is one copy of each resource
+  porque:
+    es: Vale con cualquier número.
+    en: It holds for any number.
+- texto:
+    es: Sí, si entre los dos piden más de lo que hay libre ahora
+    en: Yes, if between them they ask for more than is free now
+  porque:
+    es: Van uno detrás de otro.
+    en: They go one after the other.
+- texto:
+    es: 'Sí: hay que probar los dos órdenes y quedarse con el mejor'
+    en: 'Yes: both orders must be tried and the better one kept'
+  porque:
+    es: Dan lo mismo.
+    en: They give the same.
+pistas:
+- es: ¿Qué pasa con lo libre cuando uno acaba?
+  en: What happens to what is free when one finishes?
+explicacion:
+  es: Ver [[detectar-con-varias-copias]].
+  en: See [[detectar-con-varias-copias]].

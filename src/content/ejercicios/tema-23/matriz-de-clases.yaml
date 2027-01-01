@@ -1,0 +1,26 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- ordenes-entre-clases
+enunciado:
+  es: Busca círculos entre clases de cerrojos. ¿Qué escribe?
+  en: It looks for circles between classes of locks. What does it write?
+salida: '0110'
+figura:
+  codigo:
+    es: "int main(void) {\n    int va[4][4] = {{0}};\n    va[0][1] = va[1][2] = va[3][0] = va[2][1] =\
+      \ 1;\n    for (int k = 0; k < 4; k++)\n        for (int i = 0; i < 4; i++)\n            for (int\
+      \ j = 0; j < 4; j++)\n                if (va[i][k] && va[k][j])\n                    va[i][j] =\
+      \ 1;\n    for (int i = 0; i < 4; i++)\n        printf(\"%d\", va[i][i]);\n    printf(\"\\n\");\n\
+      \    return 0;\n}"
+    en: "int main(void) {\n    int va[4][4] = {{0}};\n    va[0][1] = va[1][2] = va[3][0] = va[2][1] =\
+      \ 1;\n    for (int k = 0; k < 4; k++)\n        for (int i = 0; i < 4; i++)\n            for (int\
+      \ j = 0; j < 4; j++)\n                if (va[i][k] && va[k][j])\n                    va[i][j] =\
+      \ 1;\n    for (int i = 0; i < 4; i++)\n        printf(\"%d\", va[i][i]);\n    printf(\"\\n\");\n\
+      \    return 0;\n}"
+pistas:
+- es: Al final, va[i][j] dice si se puede llegar de i a j. Un 1 en va[i][i] es un círculo.
+  en: In the end, va[i][j] says whether you can get from i to j. A 1 in va[i][i] is a circle.
+explicacion:
+  es: Solo 1 y 2 están en el círculo. Ver [[ordenes-entre-clases]].
+  en: Only 1 and 2 are in the circle. See [[ordenes-entre-clases]].

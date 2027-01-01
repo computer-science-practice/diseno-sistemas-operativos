@@ -1,0 +1,25 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- camino-de-los-recursos
+enunciado:
+  es: 'L cierra y U abre. Ana hace: L1 L2 L3 U3 U2 U1. Leo hace: L3 L1 U1 U3. Cada paso es un avance en
+    la cuadrícula. ¿A cuántos callejones sin salida se puede llegar? ¿De cuántos órdenes distintos pueden
+    acabar los dos?'
+  en: 'L locks and U unlocks. Ana does: L1 L2 L3 U3 U2 U1. Leo does: L3 L1 U1 U3. Each step is one move
+    on the grid. How many dead ends can be reached? In how many different orders can both finish?'
+casillas:
+- nombre:
+    es: Callejones
+    en: Dead ends
+  respuesta: 1
+- nombre:
+    es: Órdenes
+    en: Orders
+  respuesta: 6
+pistas:
+- es: Dibuja la cuadrícula y tacha donde los dos tendrían el mismo.
+  en: Draw the grid and cross out where both would hold the same one.
+explicacion:
+  es: Ver [[camino-de-los-recursos]].
+  en: See [[camino-de-los-recursos]].

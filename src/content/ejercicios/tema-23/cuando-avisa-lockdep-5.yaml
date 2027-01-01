@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- ordenes-entre-clases
+enunciado:
+  es: 'Se cogen cerrojos de varias clases, y lockdep apunta, por orden, estas parejas "antes → después":
+    a → b, c → a, c → b. ¿En cuál avisa, contando desde 1? Escribe 0 si no avisa.'
+  en: 'Locks of several classes are taken, and lockdep notes, in order, these "before → after" pairs:
+    a → b, c → a, c → b. At which one does it warn, counting from 1? Write 0 if it does not.'
+casillas:
+- respuesta: 0
+pistas:
+- es: Al añadir x → y, mira si ya se podía ir de y a x.
+  en: On adding x → y, see whether you could already go from y to x.
+explicacion:
+  es: Ver [[ordenes-entre-clases]].
+  en: See [[ordenes-entre-clases]].
