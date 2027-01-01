@@ -21,7 +21,7 @@ QEMU, el programa de máquinas virtuales, trae un dispositivo PCI hecho para apr
 |---|---|
 | 0x00 | Identificación: vale 0x010000ed |
 | 0x04 | Se escribe un número y se lee con todos los bits cambiados. Sirve para probar |
-| 0x08 | Se escribe $n$; al acabar, se lee $n!$ |
+| 0x08 | Se escribe $n$; al acabar, se lee $n!$. Mientras calcula, no hace caso de otro número |
 | 0x20 | Estado. El bit 0 dice si está calculando. Con el bit 7 a 1, avisa al acabar |
 | 0x24 | Por qué ha interrumpido |
 | 0x64 | Se escribe aquí el motivo para que deje de interrumpir |
@@ -188,6 +188,8 @@ static ssize_t calc_write(struct file *f, const char __user *de, size_t n, loff_
 ```
 
 Si devuelve menos de `n`, el programa volverá a llamar con lo que falta. `echo hola > /dev/calc` da `Invalid argument`.
+
+Falta un detalle: si la calculadora aún está con la cuenta anterior, no hace caso del número nuevo. El controlador del proyecto espera antes a que acabe.
 
 Devolver 0 en un `write` es mala idea: muchos programas lo repetirían sin parar.
 

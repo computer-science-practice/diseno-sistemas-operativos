@@ -21,7 +21,7 @@ QEMU, the virtual machine program, comes with a PCI device made for learning. It
 |---|---|
 | 0x00 | Identification: it is 0x010000ed |
 | 0x04 | A number is written and read back with every bit flipped. Used for testing |
-| 0x08 | $n$ is written; on finishing, $n!$ is read |
+| 0x08 | $n$ is written; on finishing, $n!$ is read. While it computes, it ignores any other number |
 | 0x20 | Status. Bit 0 says whether it is computing. With bit 7 set to 1, it gives notice on finishing |
 | 0x24 | Why it has interrupted |
 | 0x64 | The reason is written here so that it stops interrupting |
@@ -188,6 +188,8 @@ static ssize_t calc_write(struct file *f, const char __user *de, size_t n, loff_
 ```
 
 If it returns less than `n`, the program will call again with what is left. `echo hola > /dev/calc` gives `Invalid argument`.
+
+One detail is missing: if the calculator is still busy with the previous sum, it ignores the new number. The driver in the project waits for it to finish first.
 
 Returning 0 from a `write` is a bad idea: many programs would repeat it without end.
 
